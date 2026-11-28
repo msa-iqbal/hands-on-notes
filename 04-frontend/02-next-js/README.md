@@ -26,18 +26,18 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Next.js fundamentals and project structure
-- App Router and navigation
-- Static, dynamic, server, and client rendering
-- Server and Client Components
-- Data fetching, caching, and revalidation
-- Route Handlers and API development
-- Middleware and Proxy
-- Images, fonts, metadata, and styling
-- Authentication and authorization
-- Performance optimization
-- Production builds and deployment
-- Docker and platform deployment
+* Next.js fundamentals and project structure
+* App Router and navigation
+* Static, dynamic, server, and client rendering
+* Server and Client Components
+* Data fetching, caching, and revalidation
+* Route Handlers and API development
+* Middleware and Proxy
+* Images, fonts, metadata, and styling
+* Authentication and authorization
+* Performance optimization
+* Production builds and deployment
+* Docker and platform deployment
 
 ## Goal
 

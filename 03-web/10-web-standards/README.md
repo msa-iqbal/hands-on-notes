@@ -23,14 +23,14 @@ Each topic is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- Web standards and specifications
-- HTML and CSS standards
-- DOM and Web API standards
-- Browser compatibility
-- Interoperability
-- Progressive enhancement
-- Feature detection
-- Standards-based web development
+* Web standards and specifications
+* HTML and CSS standards
+* DOM and Web API standards
+* Browser compatibility
+* Interoperability
+* Progressive enhancement
+* Feature detection
+* Standards-based web development
 
 ## Goal
 

@@ -2,7 +2,7 @@
 
 Practical, structured notes for learning, configuring, managing, automating, troubleshooting, and administering **Windows systems**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -16,7 +16,7 @@ Practical, structured notes for learning, configuring, managing, automating, tro
 |08|Administration|Registry, event logs, Task Scheduler, and system administration|
 |—|Toolkits|Windows tools, utilities, commands, and practical tool collections|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **Windows fundamentals → filesystem and permissions → processes and services → PowerShell and automation → networking → system administration**.
 
@@ -28,30 +28,30 @@ The later sections focus on networking and administrative capabilities such as t
 
 Each topic is separated into focused notes for easier learning, reference, troubleshooting, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Windows architecture and editions
-- Windows system settings
-- Windows filesystem and NTFS
-- Drives, paths, and system directories
-- User accounts and groups
-- NTFS permissions and UAC
-- Administrative access
-- Processes and Task Manager
-- `taskkill` and process management
-- Windows services
-- Event Viewer and event logs
-- PowerShell fundamentals
-- PowerShell commands and pipelines
-- PowerShell scripting and automation
-- Network configuration
-- `ipconfig`, `ping`, and `netstat`
-- DNS and Windows Firewall
-- Windows Registry
-- Task Scheduler
-- System administration and management
-- Windows tools and utilities
+* Windows architecture and editions
+* Windows system settings
+* Windows filesystem and NTFS
+* Drives, paths, and system directories
+* User accounts and groups
+* NTFS permissions and UAC
+* Administrative access
+* Processes and Task Manager
+* `taskkill` and process management
+* Windows services
+* Event Viewer and event logs
+* PowerShell fundamentals
+* PowerShell commands and pipelines
+* PowerShell scripting and automation
+* Network configuration
+* `ipconfig`, `ping`, and `netstat`
+* DNS and Windows Firewall
+* Windows Registry
+* Task Scheduler
+* System administration and management
+* Windows tools and utilities
 
-## Goal
+# 🗁 Goal
 
 > Build a practical Windows knowledge base that makes it easy to understand, configure, administer, automate, troubleshoot, and manage Windows systems in everyday development and system administration work.

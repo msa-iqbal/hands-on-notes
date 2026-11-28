@@ -2,7 +2,7 @@
 
 Practical, structured notes for learning, designing, developing, securing, optimizing, and operating **databases and data systems**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -20,7 +20,7 @@ Practical, structured notes for learning, designing, developing, securing, optim
 |12|ORM & Tools|ORM concepts, Prisma, TypeORM, Sequelize, Drizzle, migrations, and database client tools|
 |13|Security|Users, roles, permissions, least privilege, SQL injection prevention, secrets, encryption, and database security practices|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **database fundamentals → SQL → database systems → database design → indexing and transactions → backup, replication, and performance → ORM and tools → database security**.
 
@@ -30,34 +30,34 @@ The final sections focus on application-level database access through ORMs and d
 
 Each topic is separated into focused notes for easier learning, reference, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Database fundamentals and architecture
-- Relational and non-relational databases
-- SQL and advanced SQL
-- PostgreSQL
-- MongoDB
-- Redis
-- Data modeling and schema design
-- Normalization and relationships
-- Database indexes
-- Query performance and optimization
-- Transactions and concurrency control
-- Locking and isolation levels
-- Database backup and recovery
-- Point-in-time recovery
-- Database replication
-- Read replicas and failover
-- ORM and database access
-- Prisma, TypeORM, Sequelize, and Drizzle
-- Database migrations
-- Database client tools
-- Database authentication and authorization
-- Least-privilege access
-- SQL injection prevention
-- Secrets and encryption
-- Database security
+* Database fundamentals and architecture
+* Relational and non-relational databases
+* SQL and advanced SQL
+* PostgreSQL
+* MongoDB
+* Redis
+* Data modeling and schema design
+* Normalization and relationships
+* Database indexes
+* Query performance and optimization
+* Transactions and concurrency control
+* Locking and isolation levels
+* Database backup and recovery
+* Point-in-time recovery
+* Database replication
+* Read replicas and failover
+* ORM and database access
+* Prisma, TypeORM, Sequelize, and Drizzle
+* Database migrations
+* Database client tools
+* Database authentication and authorization
+* Least-privilege access
+* SQL injection prevention
+* Secrets and encryption
+* Database security
 
-## Goal
+# 🗁 Goal
 
 > Build a practical database knowledge base that makes it easy to learn database concepts, work with different database systems, design reliable schemas, optimize performance, manage recovery and replication, integrate databases with applications, and maintain strong database security.

@@ -23,16 +23,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Backend project structure
-- Layered architecture
-- Clean Architecture
-- Hexagonal Architecture
-- Dependency inversion
-- Module boundaries and coupling
-- Modular monoliths
-- Microservices architecture
-- Domain-Driven Design
-- Scalable and maintainable backend systems
+* Backend project structure
+* Layered architecture
+* Clean Architecture
+* Hexagonal Architecture
+* Dependency inversion
+* Module boundaries and coupling
+* Modular monoliths
+* Microservices architecture
+* Domain-Driven Design
+* Scalable and maintainable backend systems
 
 ## Goal
 

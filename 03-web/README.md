@@ -25,16 +25,16 @@ Each area is separated into focused notes so topics can be learned, referenced, 
 
 ## Focus
 
-- HTML and semantic markup
-- CSS and modern layout
-- Browser JavaScript and TypeScript
-- Browser internals and DevTools
-- DOM manipulation and events
-- Web APIs
-- Accessibility
-- Web performance
-- Browser compatibility and standards
-- Practical, standards-based web development
+* HTML and semantic markup
+* CSS and modern layout
+* Browser JavaScript and TypeScript
+* Browser internals and DevTools
+* DOM manipulation and events
+* Web APIs
+* Accessibility
+* Web performance
+* Browser compatibility and standards
+* Practical, standards-based web development
 
 ## Goal
 

@@ -1,6 +1,12 @@
 # Observability
 
-Practical, structured notes for monitoring, diagnosing, and understanding **backend systems in production**.
+Observability is the ability to understand the internal state and behavior of a software system by examining the data it produces during execution.
+
+In backend development, applications run across multiple services, databases, message brokers, APIs, containers, and infrastructure components. When something goes wrong, developers need to understand what happened, where it happened, why it happened, and how it affected users.
+
+Observability provides the tools and practices needed to investigate these questions.
+
+It helps development and operations teams monitor application behavior, detect failures, troubleshoot production incidents, and maintain system reliability.
 
 ## Contents
 
@@ -22,16 +28,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Application and system logging
-- Structured and machine-readable logs
-- Metrics and monitoring
-- Distributed tracing
-- Request and dependency tracing
-- Liveness and readiness checks
-- Alerting and incident detection
-- OpenTelemetry
-- Production diagnostics
-- Observability architecture
+* Application and system logging
+* Structured and machine-readable logs
+* Metrics and monitoring
+* Distributed tracing
+* Request and dependency tracing
+* Liveness and readiness checks
+* Alerting and incident detection
+* OpenTelemetry
+* Production diagnostics
+* Observability architecture
 
 ## Goal
 

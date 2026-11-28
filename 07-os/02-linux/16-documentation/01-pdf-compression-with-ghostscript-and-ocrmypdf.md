@@ -1,92 +1,31 @@
 # PDF Compression with Ghostscript and OCRmyPDF
 
-A practical guide to reducing PDF file sizes using free, open-source command-line tools on Ubuntu and other Debian-based Linux distributions.
+PDF files are widely used for documents, reports, scanned records, invoices, manuals, and digital archives. However, PDFs containing high-resolution images or scanned pages can become unnecessarily large.
 
-## Table of Contents
+Linux provides several command-line tools for optimizing PDF files. Two particularly useful tools are:
 
-1. [Introduction](#1-introduction)
-2. [How PDF Compression Works](#2-how-pdf-compression-works)
-3. [Install Required Tools](#3-install-required-tools)
-4. [Check PDF Information](#4-check-pdf-information)
-5. [Compress a PDF with Ghostscript](#5-compress-a-pdf-with-ghostscript)
-6. [Understand Compression Profiles](#6-understand-compression-profiles)
-7. [Control Image Resolution and Quality](#7-control-image-resolution-and-quality)
-8. [Compress Scanned PDFs](#8-compress-scanned-pdfs)
-9. [Optimize PDFs with OCRmyPDF](#9-optimize-pdfs-with-ocrmypdf)
-10. [Compress Multiple PDFs](#10-compress-multiple-pdfs)
-11. [Compress PDFs Recursively](#11-compress-pdfs-recursively)
-12. [Create a Reusable Compression Script](#12-create-a-reusable-compression-script)
-13. [Create a Global Compression Command](#13-create-a-global-compression-command)
-14. [Compare File Sizes](#14-compare-file-sizes)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Best Practices](#16-best-practices)
-17. [Quick Reference](#17-quick-reference)
+* **Ghostscript:** Processes PDF and PostScript files, optimizes images, and reduces PDF file size.
+* **OCRmyPDF:** Adds searchable text layers to scanned PDFs using Optical Character Recognition (OCR), with options for image optimization and PDF processing.
 
----
+This guide explains how to install, configure, and use both tools on Ubuntu and other Debian-based Linux distributions.
 
-## 1. Introduction
+# 🗁 Ghostscript vs OCRmyPDF
 
-PDF compression reduces the amount of storage required by a PDF document.
+| Feature | Ghostscript | OCRmyPDF |
+|---|---|---|
+| Main purpose | PDF processing and optimization | OCR and searchable PDFs |
+| Image compression | Yes | Yes |
+| Text recognition | No | Yes |
+| Scanned PDF processing | Yes | Yes |
+| Searchable text layer | No | Yes |
+| PDF conversion | Yes | Yes |
+| Command-line interface | Yes | Yes |
 
-It is useful when preparing documents for:
+Choose Ghostscript when you primarily need to reduce PDF size or optimize existing PDF files.
 
-* Email attachments
-* Online submissions
-* Websites
-* Document archives
-* Mobile devices
-* Cloud storage
-* Sharing over messaging applications
+Choose OCRmyPDF when you need to make scanned documents searchable or add an OCR text layer.
 
-The amount of compression depends on the PDF's contents. A scanned document containing hundreds of high-resolution images can often be reduced considerably, while a text-only PDF may already be close to its minimum practical size.
-
-This guide uses local Linux applications, so documents can be processed without uploading them to an online service.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 2. How PDF Compression Works
-
-PDF optimization can involve several techniques.
-
-### 2.1 Image Downsampling
-
-Reduces image resolution, measured in dots per inch (DPI).
-
-For example, reducing an image from 600 DPI to 150 DPI can significantly reduce its size.
-
-### 2.2 Image Compression
-
-Re-encodes images using compression methods such as JPEG.
-
-Lossy compression can reduce file size substantially but may introduce visible artifacts.
-
-### 2.3 Font and Resource Optimization
-
-PDF optimization may reduce duplicated resources, optimize embedded fonts, and rewrite internal objects.
-
-The result depends on how the original PDF was created.
-
-### 2.4 Lossless and Lossy Compression
-
-| Type | Characteristics |
-| --- | --- |
-| Lossless | Preserves the original encoded image or data information where supported |
-| Lossy | Discards some image information to reduce file size |
-| Mixed optimization | Combines resource optimization and image compression |
-
-Ghostscript's standard compression profiles may downsample images and change their encoding. They should not be assumed to preserve every original object or visual detail.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 3. Install Required Tools
+# 🗁 Install Ghostscript
 
 Update the package index:
 
@@ -94,863 +33,763 @@ Update the package index:
 sudo apt update
 ```
 
-Install Ghostscript and Poppler utilities:
+Install Ghostscript:
 
 ```bash
-sudo apt install ghostscript poppler-utils
+sudo apt install ghostscript -y
 ```
 
-Install OCRmyPDF if you also need OCR and scanned-document optimization:
-
-```bash
-sudo apt install ocrmypdf
-```
-
-Verify the installations:
+Verify the installation:
 
 ```bash
 gs --version
-pdfinfo -v
-pdfimages -v
+```
+
+Display available command-line options:
+
+```bash
+gs --help
+```
+
+Ghostscript is commonly available through the Ubuntu package repositories.
+
+# 🗁 Install OCRmyPDF
+
+OCRmyPDF depends on several components, including Tesseract OCR and PDF processing utilities.
+
+Install it using APT:
+
+```bash
+sudo apt update
+sudo apt install ocrmypdf tesseract-ocr qpdf -y
+```
+
+Verify the installation:
+
+```bash
 ocrmypdf --version
 ```
 
-The commands serve different purposes:
-
-| Tool | Purpose |
-| --- | --- |
-| `gs` | PDF generation and compression |
-| `pdfinfo` | PDF metadata and document information |
-| `pdfimages` | List or extract embedded images |
-| `pdftotext` | Extract searchable text |
-| `ocrmypdf` | Add OCR text layers and optimize scanned PDFs |
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 4. Check PDF Information
-
-Before compressing a document, inspect its size and structure.
-
-### 4.1 Check File Size
+Check the Tesseract installation:
 
 ```bash
-ls -lh document.pdf
+tesseract --version
 ```
 
-Example:
+Check available OCR languages:
 
-```text
--rw-r--r-- 1 user user 25M document.pdf
+```bash
+tesseract --list-langs
 ```
 
-### 4.2 Inspect PDF Metadata
+For additional languages, install the corresponding language package.
+
+For example, English:
+
+```bash
+sudo apt install tesseract-ocr-eng -y
+```
+
+Bengali:
+
+```bash
+sudo apt install tesseract-ocr-ben -y
+```
+
+# 🗁 Install Additional PDF Utilities
+
+Several utilities make PDF inspection and processing easier.
+
+```bash
+sudo apt install poppler-utils qpdf pdfinfo -y
+```
+
+Useful commands include:
+
+| Tool | Purpose |
+|---|---|
+| `pdfinfo` | Display PDF metadata and page information |
+| `pdftotext` | Extract text from PDF files |
+| `pdfimages` | Extract embedded images |
+| `qpdf` | Inspect, transform, and validate PDF structures |
+| `pdftoppm` | Convert PDF pages into images |
+| `pdfseparate` | Extract individual PDF pages |
+| `pdfunite` | Merge PDF files |
+
+# 🗁 Inspect PDF Files
+
+Before compressing a PDF, inspect its metadata and current size.
+
+Display PDF information:
 
 ```bash
 pdfinfo document.pdf
 ```
 
-Useful fields include:
-
-```text
-Pages:          25
-Page size:      595 x 842 pts (A4)
-File size:      26214400 bytes
-PDF version:    1.7
-```
-
-The exact output depends on the document.
-
-### 4.3 Check Embedded Images
+Check the file size:
 
 ```bash
-pdfimages -list document.pdf
+ls -lh document.pdf
 ```
 
-This lists embedded images, their dimensions, color spaces, and other information.
-
-A PDF containing large page-sized images may benefit from image downsampling.
-
-### 4.4 Check Whether Text Is Searchable
+Get the exact size in bytes:
 
 ```bash
-pdftotext document.pdf -
+stat -c '%n: %s bytes' document.pdf
 ```
 
-If text appears in the terminal, the document contains extractable text.
+Check the number of pages:
 
-If the output is empty, the PDF may consist of scanned images, although other document restrictions or unusual encodings can also affect extraction.
+```bash
+pdfinfo document.pdf | grep Pages
+```
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+Inspect the PDF structure:
 
-## 5. Compress a PDF with Ghostscript
+```bash
+qpdf --check document.pdf
+```
 
-Ghostscript is the primary tool used in this guide.
+These commands help identify the original file's page count, metadata, and structural issues.
 
-### 5.1 Basic Compression
+# 🗁 Basic Ghostscript Compression
 
-Run:
+Ghostscript provides predefined PDF compatibility and image-quality settings through its `PDFSETTINGS` parameter.
+
+Common profiles include:
+
+| Profile | Intended use |
+|---|---|
+| `/screen` | Smaller files, lower image resolution |
+| `/ebook` | Moderate compression and readable quality |
+| `/printer` | Higher-quality printing |
+| `/prepress` | Higher-quality professional printing |
+| `/default` | General-purpose processing |
+
+Compress a PDF using the screen profile:
 
 ```bash
 gs -sDEVICE=pdfwrite \
-  -dCompatibilityLevel=1.4 \
-  -dPDFSETTINGS=/ebook \
-  -dNOPAUSE \
-  -dQUIET \
-  -dBATCH \
-  -sOutputFile="compressed.pdf" \
-  "document.pdf"
+   -dCompatibilityLevel=1.4 \
+   -dPDFSETTINGS=/screen \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -sOutputFile=compressed.pdf \
+   document.pdf
 ```
 
-This creates `compressed.pdf` while leaving `document.pdf` unchanged.
+Use the ebook profile for a balance between file size and readability:
 
-### 5.2 Explanation of the Options
+```bash
+gs -sDEVICE=pdfwrite \
+   -dCompatibilityLevel=1.4 \
+   -dPDFSETTINGS=/ebook \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -sOutputFile=compressed.pdf \
+   document.pdf
+```
+
+Use the printer profile when image quality is more important:
+
+```bash
+gs -sDEVICE=pdfwrite \
+   -dCompatibilityLevel=1.4 \
+   -dPDFSETTINGS=/printer \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -sOutputFile=compressed.pdf \
+   document.pdf
+```
+
+The profiles are presets, not guaranteed compression ratios. The resulting file may become smaller, remain similar in size, or even become larger depending on the original PDF.
+
+# 🗁 Understanding Ghostscript Options
 
 | Option | Description |
-| --- | --- |
-| `-sDEVICE=pdfwrite` | Produces a PDF file |
+|---|---|
+| `-sDEVICE=pdfwrite` | Uses the PDF-writing output device |
 | `-dCompatibilityLevel=1.4` | Sets the output PDF compatibility level |
-| `-dPDFSETTINGS=/ebook` | Selects a predefined optimization profile |
-| `-dNOPAUSE` | Prevents page-by-page pauses |
-| `-dQUIET` | Suppresses most routine messages |
+| `-dPDFSETTINGS=/ebook` | Selects a predefined quality profile |
+| `-dNOPAUSE` | Processes pages without interactive pauses |
+| `-dQUIET` | Reduces informational output |
 | `-dBATCH` | Exits after processing |
-| `-sOutputFile=...` | Specifies the destination file |
+| `-sOutputFile=` | Specifies the output filename |
 
-**Important:** Ghostscript rewrites the PDF. Some digital signatures, interactive features, forms, annotations, or specialized PDF structures may not survive unchanged. Keep the original and verify the output.
+Always write the result to a different file rather than overwriting the original.
 
-### 5.3 Use Filenames Containing Spaces
+# 🗁 Custom Ghostscript Image Compression
 
-Always quote filenames containing spaces:
+Predefined profiles are convenient, but custom parameters provide more control over image processing.
 
-```bash
-gs -sDEVICE=pdfwrite \
-  -dPDFSETTINGS=/ebook \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -sOutputFile="compressed document.pdf" \
-  "original document.pdf"
-```
-
-### 5.4 Specify Absolute Paths
+For example, configure downsampling for color and grayscale images:
 
 ```bash
 gs -sDEVICE=pdfwrite \
-  -dPDFSETTINGS=/ebook \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -sOutputFile="/home/user/Documents/compressed.pdf" \
-  "/home/user/Documents/original.pdf"
+   -dCompatibilityLevel=1.4 \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -dDownsampleColorImages=true \
+   -dColorImageResolution=150 \
+   -dDownsampleGrayImages=true \
+   -dGrayImageResolution=150 \
+   -dDownsampleMonoImages=true \
+   -dMonoImageResolution=300 \
+   -sOutputFile=custom-compressed.pdf \
+   document.pdf
 ```
 
-Replace `/home/user/Documents/` with the actual directory path.
+This configuration requests:
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+* Color images at approximately 150 DPI.
+* Grayscale images at approximately 150 DPI.
+* Monochrome images at approximately 300 DPI.
 
-## 6. Understand Compression Profiles
+The actual output depends on the input PDF, image types, and Ghostscript's processing decisions.
 
-Ghostscript provides four common PDF settings.
+For documents containing small text or detailed diagrams, test different resolutions before applying compression to an entire archive.
 
-### 6.1 Screen Profile
+# 🗁 Compress PDFs with JPEG Quality
 
-```bash
--dPDFSETTINGS=/screen
-```
+Ghostscript supports JPEG quality controls for applicable image data.
 
-Use when small file size is the priority and reduced image quality is acceptable.
-
-Suitable for:
-
-* Screen-only reading
-* Quick previews
-* Documents with relaxed quality requirements
-
-### 6.2 Ebook Profile
-
-```bash
--dPDFSETTINGS=/ebook
-```
-
-A practical starting point for everyday documents.
-
-Suitable for:
-
-* Email attachments
-* Online submissions
-* Digital reading
-* General document sharing
-
-### 6.3 Printer Profile
-
-```bash
--dPDFSETTINGS=/printer
-```
-
-Designed for higher-quality output than the more aggressive screen profile.
-
-Suitable for:
-
-* Documents intended for printing
-* Reports with illustrations
-* Documents requiring clearer images
-
-### 6.4 Prepress Profile
-
-```bash
--dPDFSETTINGS=/prepress
-```
-
-Designed for print-oriented workflows where image quality and print characteristics matter.
-
-It is not necessarily the best choice for the smallest file size.
-
-### 6.5 Profile Comparison
-
-| Profile | Compression tendency | Typical use |
-| --- | --- | --- |
-| `/screen` | Most aggressive | Screen viewing |
-| `/ebook` | Moderate to aggressive | General sharing |
-| `/printer` | More conservative | Printing |
-| `/prepress` | Print-oriented | Prepress workflows |
-
-Actual file sizes and quality vary with the source PDF. These profiles are presets, not guaranteed size targets.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 7. Control Image Resolution and Quality
-
-For image-heavy PDFs, explicit settings can provide more control than predefined profiles.
-
-### 7.1 Custom Compression Command
+Example:
 
 ```bash
 gs -sDEVICE=pdfwrite \
-  -dCompatibilityLevel=1.4 \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -dDownsampleColorImages=true \
-  -dColorImageDownsampleType=/Bicubic \
-  -dColorImageResolution=150 \
-  -dDownsampleGrayImages=true \
-  -dGrayImageDownsampleType=/Bicubic \
-  -dGrayImageResolution=150 \
-  -dDownsampleMonoImages=true \
-  -dMonoImageDownsampleType=/Subsample \
-  -dMonoImageResolution=300 \
-  -dAutoFilterColorImages=false \
-  -dColorImageFilter=/DCTEncode \
-  -dAutoFilterGrayImages=false \
-  -dGrayImageFilter=/DCTEncode \
-  -dJPEGQ=70 \
-  -sOutputFile="compressed.pdf" \
-  "document.pdf"
+   -dCompatibilityLevel=1.4 \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -dAutoFilterColorImages=false \
+   -dColorImageFilter=/DCTEncode \
+   -dJPEGQ=75 \
+   -sOutputFile=jpeg-compressed.pdf \
+   document.pdf
 ```
 
-This example targets 150 DPI for color and grayscale images and 300 DPI for monochrome images.
+The `-dJPEGQ` parameter controls JPEG encoding quality when JPEG encoding is used.
 
-The JPEG quality setting applies to JPEG encoding performed by Ghostscript; it does not guarantee that every image in the PDF will be re-encoded as JPEG.
+Lower quality values can reduce file size but introduce visible compression artifacts.
 
-### 7.2 Understand DPI Settings
+This approach is most useful for image-heavy documents. It is not a universal way to compress every PDF object.
 
-| Resolution | Typical use |
-| --- | --- |
-| 72–100 DPI | Small screen-only documents |
-| 100–150 DPI | Everyday digital reading |
-| 150–200 DPI | General documents and many scans |
-| 200–300 DPI | Higher-quality printing |
-| 300 DPI or higher | Detailed scans and specialized requirements |
+# 🗁 Optimize Scanned PDFs
 
-These are practical starting points, not universal rules. Small text, line drawings, diagrams, and archival scans may need higher resolution.
+Scanned PDFs often contain large raster images instead of searchable text.
 
-### 7.3 Understand JPEG Quality
+Ghostscript can reduce image dimensions and re-encode image data, but it does not create a searchable text layer.
 
-The `-dJPEGQ` parameter controls JPEG encoding quality when that encoder is used.
-
-| Setting | General tendency |
-| --- | --- |
-| 90 | Higher quality, usually larger |
-| 80 | Good general image quality |
-| 70 | More aggressive compression |
-| 60 | Smaller files with increased risk of artifacts |
-| 40 | Strong compression; visible degradation is more likely |
-
-Text rendered as images can become blurry at low quality. Inspect the smallest text and fine lines after compression.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 8. Compress Scanned PDFs
-
-Scanned documents are often large because each page is stored as an image.
-
-### 8.1 Recommended Starting Command
+For example:
 
 ```bash
 gs -sDEVICE=pdfwrite \
-  -dCompatibilityLevel=1.4 \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -dDownsampleColorImages=true \
-  -dColorImageResolution=200 \
-  -dDownsampleGrayImages=true \
-  -dGrayImageResolution=200 \
-  -dDownsampleMonoImages=true \
-  -dMonoImageResolution=300 \
-  -dJPEGQ=75 \
-  -sOutputFile="scanned-compressed.pdf" \
-  "scanned-original.pdf"
+   -dCompatibilityLevel=1.4 \
+   -dPDFSETTINGS=/ebook \
+   -dNOPAUSE \
+   -dQUIET \
+   -dBATCH \
+   -sOutputFile=scanned-compressed.pdf \
+   scanned-document.pdf
 ```
 
-This is a balanced starting point for many scanned documents.
+After compression, inspect the result visually.
 
-### 8.2 For Smaller Files
+Pay particular attention to:
 
-Try 150 DPI for color and grayscale images and reduce JPEG quality to 60–70.
+* Small text.
+* Tables and numerical values.
+* Signatures.
+* Stamps.
+* Handwritten annotations.
+* Fine lines and diagrams.
 
-### 8.3 For Better Readability
+# 🗁 Introduction to OCR
 
-Use 200–300 DPI for grayscale or color scans and a higher JPEG quality setting.
+Optical Character Recognition converts text visible in scanned images into machine-readable text.
 
-For black-and-white pages containing tiny text or line art, preserve sufficient resolution and avoid overly aggressive lossy compression.
+A scanned PDF may visually contain text while having no actual text objects that applications can search or select.
 
-### 8.4 Check the Result
+OCRmyPDF solves this by recognizing text and adding a searchable text layer to the PDF.
 
-Inspect:
+```mermaid
+flowchart TD
+    A[Scanned PDF] --> B[Image Processing]
+    B --> C[Tesseract OCR]
+    C --> D[Recognized Text]
+    D --> E[Searchable PDF]
+    E --> F[Text Search and Copy]
+```
 
-* Small text
-* Page edges
-* Tables and diagrams
-* Photographs
-* Signatures and stamps
-* Faint marks and footnotes
+# 🗁 Basic OCRmyPDF Usage
 
-Never judge the output solely by its file size.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 9. Optimize PDFs with OCRmyPDF
-
-OCRmyPDF is particularly useful for scanned documents that need searchable text.
-
-### 9.1 Basic Optimization
+Create a searchable PDF:
 
 ```bash
-ocrmypdf --optimize 1 \
-  "scanned-original.pdf" \
-  "optimized.pdf"
+ocrmypdf input.pdf searchable.pdf
 ```
 
-Optimization levels:
+OCRmyPDF processes pages and adds a text layer where appropriate.
 
-| Level | Description                                                           |
-| ----- | --------------------------------------------------------------------- |
-| `0`   | No additional optimization                                            |
-| `1`   | Lossless optimization                                                 |
-| `2`   | Additional optimization; lossy image optimization may be used         |
-| `3`   | More aggressive optimization; greater quality trade-offs are possible |
+The original PDF remains unchanged.
 
-Higher optimization levels do not guarantee smaller files. The result depends on the document.
+# 🗁 Specify OCR Language
 
-### 9.2 Add OCR and Optimize
+Specify English OCR:
 
 ```bash
-ocrmypdf --optimize 2 \
-  "scanned-original.pdf" \
-  "searchable.pdf"
+ocrmypdf -l eng input.pdf searchable.pdf
 ```
 
-This adds an OCR text layer where possible and optimizes the output.
-
-### 9.3 Use OCR with Image Processing
-
-For a document that needs rotation correction and deskewing:
+Specify Bengali OCR:
 
 ```bash
-ocrmypdf --rotate-pages \
-  --deskew \
-  --optimize 2 \
-  "scanned-original.pdf" \
-  "searchable.pdf"
+ocrmypdf -l ben input.pdf searchable.pdf
 ```
 
-These options can improve usability, but OCR results should be checked for accuracy.
-
-### 9.4 Check Searchability
+Use multiple languages when the document contains more than one language:
 
 ```bash
-pdftotext "searchable.pdf" -
+ocrmypdf -l eng+ben input.pdf searchable.pdf
 ```
 
-If the text is extracted correctly, the document is searchable.
+The corresponding Tesseract language data must be installed.
 
-**Important:** OCRmyPDF is not simply a replacement for Ghostscript. Use it when OCR or scanned-document processing is required. For an already searchable PDF, Ghostscript may be sufficient.
+# 🗁 Deskew Scanned Documents
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+Scanned pages may be slightly rotated or misaligned.
 
-## 10. Compress Multiple PDFs
+OCRmyPDF can automatically correct page skew:
 
-To compress every PDF in the current directory, create an output folder:
+```bash
+ocrmypdf --deskew input.pdf searchable.pdf
+```
+
+Deskewing is particularly useful for documents scanned through physical scanners or mobile applications.
+
+# 🗁 Clean Scanned Documents
+
+Use OCRmyPDF's cleaning option:
+
+```bash
+ocrmypdf --clean input.pdf searchable.pdf
+```
+
+The `--clean` option processes page images to improve their appearance for OCR while preserving the original page image in the output workflow.
+
+For more aggressive processing, use:
+
+```bash
+ocrmypdf --clean-final input.pdf searchable.pdf
+```
+
+`--clean-final` applies the cleaned image to the final PDF pages. Inspect the result carefully because cleaning can remove or alter faint details.
+
+# 🗁 Rotate Incorrectly Scanned Pages
+
+Automatically detect and correct page orientation:
+
+```bash
+ocrmypdf --rotate-pages input.pdf searchable.pdf
+```
+
+Combine rotation correction and deskewing:
+
+```bash
+ocrmypdf --rotate-pages --deskew input.pdf searchable.pdf
+```
+
+These options are useful for documents containing pages scanned in different orientations.
+
+# 🗁 Compress PDFs with OCRmyPDF
+
+OCRmyPDF provides image optimization options.
+
+Use its optimization levels:
+
+```bash
+ocrmypdf --optimize 1 input.pdf optimized.pdf
+```
+
+The available levels are:
+
+| Level | Description |
+|---|---|
+| `0` | Disable optimization |
+| `1` | Lossless optimization |
+| `2` | More aggressive optimization |
+| `3` | Maximum optimization effort |
+
+Higher optimization levels may alter image quality or increase processing time. Compare the output against the original before choosing a level for important documents.
+
+# 🗁 OCR and Compression Together
+
+Combine OCR, rotation correction, deskewing, and optimization:
+
+```bash
+ocrmypdf \
+   -l eng \
+   --rotate-pages \
+   --deskew \
+   --optimize 1 \
+   input.pdf \
+   output.pdf
+```
+
+For Bengali and English documents:
+
+```bash
+ocrmypdf \
+   -l eng+ben \
+   --rotate-pages \
+   --deskew \
+   --optimize 1 \
+   input.pdf \
+   output.pdf
+```
+
+This workflow is useful for scanned reports, administrative records, and archived documents.
+
+# 🗁 Handle Existing OCR Text
+
+OCRmyPDF normally avoids unnecessarily reprocessing pages that already contain text.
+
+To force OCR processing, use:
+
+```bash
+ocrmypdf --force-ocr input.pdf output.pdf
+```
+
+This rasterizes page content before applying OCR. It can affect existing vector content, text quality, and document structure.
+
+Use it only when the existing text layer is incorrect or unsuitable.
+
+If you want to preserve existing text and OCR only pages without text, use:
+
+```bash
+ocrmypdf --skip-text input.pdf output.pdf
+```
+
+If a PDF contains pages with existing text that need to be preserved while other pages need OCR, choose the appropriate processing mode rather than blindly forcing OCR.
+
+# 🗁 Extract Text from PDFs
+
+After OCR processing, extract searchable text using Poppler:
+
+```bash
+pdftotext searchable.pdf output.txt
+```
+
+Preserve the approximate page layout:
+
+```bash
+pdftotext -layout searchable.pdf output.txt
+```
+
+Read the extracted text:
+
+```bash
+cat output.txt
+```
+
+Search for a particular phrase:
+
+```bash
+grep -i "invoice number" output.txt
+```
+
+This provides a convenient way to verify whether OCR generated useful text.
+
+# 🗁 Compare Original and Compressed File Sizes
+
+Check both files:
+
+```bash
+ls -lh document.pdf compressed.pdf
+```
+
+Calculate the percentage reduction:
+
+```bash
+original=$(stat -c '%s' document.pdf)
+compressed=$(stat -c '%s' compressed.pdf)
+
+awk -v original="$original" -v compressed="$compressed" \
+'BEGIN {
+    if (original <= 0) {
+        print "Invalid original file size"
+        exit 1
+    }
+
+    reduction = (original - compressed) / original * 100
+
+    printf "Original: %.2f MB\n", original / 1048576
+    printf "Compressed: %.2f MB\n", compressed / 1048576
+    printf "Size reduction: %.2f%%\n", reduction
+}'
+```
+
+A positive reduction means the output is smaller. A negative result means the output is larger.
+
+# 🗁 Batch Compress PDFs
+
+To compress every PDF in the current directory using Ghostscript:
 
 ```bash
 mkdir -p compressed
-```
 
-Run:
-
-```bash
-for file in ./*.pdf; do
+for file in *.pdf; do
     [ -f "$file" ] || continue
 
-    name="${file##*/}"
-    output="compressed/${name%.pdf}-compressed.pdf"
+    filename="${file%.pdf}"
 
-    if gs -sDEVICE=pdfwrite \
-        -dPDFSETTINGS=/ebook \
-        -dNOPAUSE -dQUIET -dBATCH \
-        -sOutputFile="$output" \
-        "$file"; then
-        printf 'Created: %s\n' "$output"
-    else
-        printf 'Failed: %s\n' "$file" >&2
-    fi
+    gs -sDEVICE=pdfwrite \
+       -dCompatibilityLevel=1.4 \
+       -dPDFSETTINGS=/ebook \
+       -dNOPAUSE \
+       -dQUIET \
+       -dBATCH \
+       -sOutputFile="compressed/${filename}-compressed.pdf" \
+       "$file"
 done
 ```
 
 This script:
 
-* Processes PDF files in the current directory.
-* Handles filenames containing spaces.
-* Saves results in `compressed/`.
-* Leaves original files untouched.
-* Reports individual failures.
+1. Finds PDF files in the current directory.
+2. Creates a `compressed` directory.
+3. Processes each PDF.
+4. Saves the output using a separate filename.
+5. Preserves the original files.
 
-The pattern `./*.pdf` matches lowercase `.pdf` extensions. To include uppercase `.PDF`, use the recursive approach below or adjust the script.
+# 🗁 Batch OCR PDFs
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 11. Compress PDFs Recursively
-
-To process PDFs in the current directory and all its subdirectories, use:
+Process every PDF in the current directory:
 
 ```bash
-find . -type f -iname '*.pdf' \
-  ! -iname '*-compressed.pdf' -print0 |
-while IFS= read -r -d '' file; do
-    output="${file%.*}-compressed.pdf"
+mkdir -p searchable
 
-    if gs -sDEVICE=pdfwrite \
-        -dPDFSETTINGS=/ebook \
-        -dNOPAUSE -dQUIET -dBATCH \
-        -sOutputFile="$output" \
-        "$file"; then
-        printf 'Created: %s\n' "$output"
-    else
-        printf 'Failed: %s\n' "$file" >&2
-    fi
+for file in *.pdf; do
+    [ -f "$file" ] || continue
+
+    filename="${file%.pdf}"
+
+    ocrmypdf \
+       -l eng \
+       --deskew \
+       --rotate-pages \
+       --optimize 1 \
+       "$file" \
+       "searchable/${filename}-searchable.pdf"
 done
 ```
 
-**Note:** This places compressed files beside the originals. For large directory trees, consider a separate destination directory to keep the folder structure organized. Avoid running the script repeatedly against previously generated files.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 12. Create a Reusable Compression Script
-
-Create a script:
+For Bengali and English documents, replace `-l eng` with:
 
 ```bash
-nano pdf-compress.sh
+-l eng+ben
 ```
 
-Add the following content:
+# 🗁 Validate Output PDFs
+
+Check the generated PDF structure:
 
 ```bash
-#!/usr/bin/env bash
-
-set -u
-
-usage() {
-    printf 'Usage: %s input.pdf output.pdf [screen|ebook|printer|prepress]\n' "$0"
-}
-
-if [[ $# -lt 2 || $# -gt 3 ]]; then
-    usage
-    exit 1
-fi
-
-input=$1
-output=$2
-profile=${3:-ebook}
-
-if [[ ! -f "$input" ]]; then
-    printf 'Error: Input file does not exist: %s\n' "$input" >&2
-    exit 1
-fi
-
-if [[ ! -r "$input" ]]; then
-    printf 'Error: Input file is not readable: %s\n' "$input" >&2
-    exit 1
-fi
-
-case "$profile" in
-    screen|ebook|printer|prepress) ;;
-    *)
-        printf 'Error: Invalid compression profile: %s\n' "$profile" >&2
-        usage
-        exit 1
-        ;;
-esac
-
-if [[ "$input" -ef "$output" ]]; then
-    printf 'Error: Input and output must be different files.\n' >&2
-    exit 1
-fi
-
-if [[ -e "$output" ]]; then
-    printf 'Error: Output already exists: %s\n' "$output" >&2
-    printf 'Choose another filename to avoid overwriting it.\n' >&2
-    exit 1
-fi
-
-if gs -sDEVICE=pdfwrite \
-    -dCompatibilityLevel=1.4 \
-    "-dPDFSETTINGS=/$profile" \
-    -dNOPAUSE -dQUIET -dBATCH \
-    -sOutputFile="$output" \
-    "$input"; then
-
-    printf 'Compression completed.\n'
-    printf 'Output: %s\n' "$output"
-    ls -lh -- "$input" "$output"
-else
-    rm -f -- "$output"
-    printf 'Error: PDF compression failed.\n' >&2
-    exit 1
-fi
+qpdf --check compressed.pdf
 ```
 
-Save and exit the editor.
-
-Make the script executable:
-
-```bash
-chmod +x pdf-compress.sh
-```
-
-### Usage
-
-Default to the ebook profile:
-
-```bash
-./pdf-compress.sh original.pdf compressed.pdf
-```
-
-Use a specific profile:
-
-```bash
-./pdf-compress.sh original.pdf compressed.pdf screen
-```
-
-Other options:
-
-```bash
-./pdf-compress.sh original.pdf compressed.pdf printer
-./pdf-compress.sh original.pdf compressed.pdf prepress
-```
-
-The script refuses to overwrite an existing output file, helping protect your documents.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 13. Create a Global Compression Command
-
-To use the script from any directory, install it in `/usr/local/bin`.
-
-```bash
-sudo install -m 755 pdf-compress.sh /usr/local/bin/pdf-compress
-```
-
-Now run:
-
-```bash
-pdf-compress original.pdf compressed.pdf
-```
-
-For aggressive compression:
-
-```bash
-pdf-compress original.pdf compressed.pdf screen
-```
-
-Verify the command is available:
-
-```bash
-command -v pdf-compress
-```
-
-Expected result:
-
-```text
-/usr/local/bin/pdf-compress
-```
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 14. Compare File Sizes
-
-### 14.1 Display Human-Readable Sizes
-
-```bash
-ls -lh original.pdf compressed.pdf
-```
-
-### 14.2 Calculate the Percentage Reduction
-
-Run:
-
-```bash
-original=$(stat -c '%s' original.pdf)
-compressed=$(stat -c '%s' compressed.pdf)
-
-awk -v original="$original" -v compressed="$compressed" '
-BEGIN {
-    if (original <= 0) {
-        print "Error: Original file is empty."
-        exit 1
-    }
-
-    printf "Original size:   %.2f MB\n", original / 1048576
-    printf "Compressed size: %.2f MB\n", compressed / 1048576
-    printf "Size reduction:  %.2f%%\n",
-        (original - compressed) * 100 / original
-}'
-```
-
-For example, reducing a 25 MB PDF to 5 MB gives an 80% reduction.
-
-If the result is negative, the compressed file is larger than the original. This can happen when the original PDF is already optimized or the rewriting process adds overhead.
-
-### 14.3 Verify the Output
-
-Check its metadata:
+Inspect metadata:
 
 ```bash
 pdfinfo compressed.pdf
 ```
 
-Check that text remains extractable:
+Extract text:
 
 ```bash
 pdftotext compressed.pdf -
 ```
 
-Open the file in a PDF viewer and inspect representative pages.
+Check the page count:
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+```bash
+pdfinfo compressed.pdf | grep Pages
+```
 
-## 15. Troubleshooting
+Validation should include both structural checks and visual inspection.
 
-### 15.1 `gs: command not found`
+A structurally valid PDF is not necessarily a visually correct PDF.
+
+# 🗁 Common Troubleshooting
+
+**Ghostscript command not found**
 
 Install Ghostscript:
 
 ```bash
 sudo apt update
-sudo apt install ghostscript
+sudo apt install ghostscript -y
 ```
 
-### 15.2 The Output File Is Larger
-
-Try a more aggressive profile:
+Verify:
 
 ```bash
-gs -sDEVICE=pdfwrite \
-  -dPDFSETTINGS=/screen \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -sOutputFile=smaller.pdf \
-  original.pdf
+gs --version
 ```
 
-If the file is still large, inspect embedded images with `pdfimages -list`.
+**OCRmyPDF command not found**
 
-### 15.3 Text or Images Look Blurry
-
-Use a less aggressive profile:
+Install OCRmyPDF:
 
 ```bash
--dPDFSETTINGS=/printer
+sudo apt install ocrmypdf -y
 ```
 
-Alternatively, increase the image resolution in your custom command and use a higher JPEG quality setting.
-
-### 15.4 Some Fonts or Layouts Change
-
-Ghostscript rewrites the document, which can affect specialized fonts, transparency, forms, annotations, and other features. Compare the output against the original. If fidelity is critical, test a copy and consider a lossless optimization workflow instead.
-
-### 15.5 The PDF Is Password-Protected
-
-Some PDFs require a password before they can be processed. Supply the appropriate credentials using the tool's supported password options, or unlock the document through an authorized PDF application first.
-
-Do not remove restrictions from documents you are not authorized to modify.
-
-### 15.6 Digital Signatures Become Invalid
-
-Rewriting a signed PDF typically invalidates its existing digital signature. Preserve the original signed document and compress an unsigned copy only when appropriate.
-
-### 15.7 OCRmyPDF Reports an Error
-
-Check the installed version:
+Verify:
 
 ```bash
 ocrmypdf --version
 ```
 
-Read its help:
+**Tesseract language data is missing**
+
+Check installed languages:
 
 ```bash
-ocrmypdf --help
+tesseract --list-langs
 ```
 
-Some options and behavior vary by version. For password-protected files, invalid input PDFs, or files with existing text layers, follow the specific error message.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 16. Best Practices
-
-1. **Keep the original file.** Write compressed output to a different filename.
-2. **Start with `/ebook`.** It is a reasonable general-purpose setting.
-3. **Use `/screen` only when appropriate.** Smaller files can come at the cost of readability.
-4. **Inspect scanned documents carefully.** Fine text and line drawings can degrade quickly.
-5. **Use OCRmyPDF when searchable text is required.** Compression alone does not create an OCR text layer.
-6. **Verify the output.** Check file size, metadata, text extraction, and visual quality.
-7. **Preserve signed originals.** Rewriting can invalidate signatures.
-8. **Avoid repeated lossy compression.** Recompressing an already compressed document can reduce quality further.
-9. **Test specialized PDFs.** Interactive forms, embedded media, annotations, and accessibility features may need special handling.
-10. **Choose resolution based on the document's purpose.** Archival scans and professional printing may need more detail than screen-only reading.
-
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
-
-## 17. Quick Reference
-
-Install the toolkit:
+Install the required language package:
 
 ```bash
-sudo apt update
-sudo apt install ghostscript poppler-utils ocrmypdf
+sudo apt install tesseract-ocr-eng
 ```
 
-Compress a PDF for general use:
+For Bengali:
 
 ```bash
-gs -sDEVICE=pdfwrite \
-  -dPDFSETTINGS=/ebook \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -sOutputFile=compressed.pdf \
-  original.pdf
+sudo apt install tesseract-ocr-ben
 ```
 
-Compress aggressively:
+**OCR output contains incorrect text**
+
+Possible causes include:
+
+* Low-resolution scans.
+* Blurred pages.
+* Skewed images.
+* Incorrect language selection.
+* Complex tables or layouts.
+* Handwriting.
+* Poor contrast.
+
+Try deskewing and selecting the correct OCR language:
 
 ```bash
-gs -sDEVICE=pdfwrite \
-  -dPDFSETTINGS=/screen \
-  -dNOPAUSE -dQUIET -dBATCH \
-  -sOutputFile=compressed.pdf \
-  original.pdf
+ocrmypdf -l eng --deskew input.pdf output.pdf
 ```
 
-Inspect PDF metadata:
+**Compressed PDF is larger than the original**
 
-```bash
-pdfinfo original.pdf
-```
+The source PDF may already contain optimized images and compressed objects.
 
-List embedded images:
+Try a different Ghostscript profile or compare OCRmyPDF optimization levels.
 
-```bash
-pdfimages -list original.pdf
-```
+**PDF output has reduced image quality**
 
-Extract text:
+Use a less aggressive Ghostscript profile, increase image resolution, or reduce JPEG compression.
 
-```bash
-pdftotext original.pdf -
-```
+Always compare representative pages before processing large collections.
 
-Optimize a scanned PDF with OCR:
+**PDF contains unsupported features**
 
-```bash
-ocrmypdf --optimize 2 original.pdf searchable.pdf
-```
+Some PDFs include digital signatures, forms, annotations, embedded files, transparency, or specialized structures that may not survive rewriting unchanged.
 
-Compare sizes:
+Keep the original file and validate important features after processing.
 
-```bash
-ls -lh original.pdf compressed.pdf
-```
+# 🗁 Important Considerations
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+* Ghostscript rewrites PDF content and may change metadata, document structure, or interactive features.
+* OCRmyPDF adds searchable text but cannot guarantee perfect recognition.
+* OCR quality depends heavily on the original scan.
+* Compression does not always reduce file size.
+* JPEG compression is lossy and may introduce artifacts.
+* Avoid processing digitally signed PDFs when the signature must remain valid; rewriting the file generally invalidates existing signatures.
+* Password-protected PDFs may require additional handling.
+* Keep original copies of important documents.
+* Test the output before deleting or archiving the source.
 
-## Conclusion
+# 🗁 Practical Labs
 
-Ghostscript is a practical choice for routine PDF compression on Ubuntu/Linux. Use `/ebook` for everyday documents, `/screen` when file size is the priority, and custom image-resolution settings for scanned PDFs that need more precise control.
+**Lab: Install PDF tools**
 
-Use OCRmyPDF when scanned documents need searchable text and OCR-related processing. Always retain the original and verify that the resulting PDF meets your requirements for readability, document structure, and quality.
+1. Install Ghostscript.
+2. Install OCRmyPDF.
+3. Install Tesseract.
+4. Install Poppler utilities.
+5. Verify all tool versions.
 
-<!-- START "Jump to Top"-->
- <p align="right">
-   <a href="#table-of-contents">Jump to Top ▲</a>
- </p>
-<!-- END "Jump to Top" -->
+**Lab: Compress a PDF**
+
+1. Select a PDF containing images.
+2. Inspect its metadata and file size.
+3. Compress it using `/screen`.
+4. Compress it again using `/ebook`.
+5. Compare the resulting file sizes.
+6. Inspect image and text quality.
+
+**Lab: Make a scanned PDF searchable**
+
+1. Select a scanned document.
+2. Identify the language used in the document.
+3. Install the corresponding Tesseract language data.
+4. Run OCRmyPDF.
+5. Extract the resulting text using `pdftotext`.
+6. Search for a word or phrase.
+7. Verify the recognized text against the original pages.
+
+**Lab: Automate PDF processing**
+
+1. Create a directory containing multiple PDFs.
+2. Write a Bash script to process each file.
+3. Save output files in a separate directory.
+4. Record original and output file sizes.
+5. Validate the generated PDFs.
+6. Review the results.
+
+# 🗁 Knowledge Check
+
+1. What is the primary difference between Ghostscript and OCRmyPDF?
+2. What does the Ghostscript `/ebook` profile do?
+3. Which option specifies the Ghostscript output filename?
+4. What is the purpose of Tesseract?
+5. How do you specify multiple OCR languages?
+6. What does `--deskew` do?
+7. What is the difference between `--clean` and `--clean-final`?
+8. How can you extract searchable text from a PDF?
+9. How do you calculate PDF size reduction?
+10. Why should the original PDF be preserved during compression?
+
+# 🗁 Key Takeaways
+
+* Ghostscript is useful for PDF rewriting, image downsampling, and compression.
+* OCRmyPDF creates searchable PDFs by adding recognized text layers.
+* Tesseract provides the OCR engine used by OCRmyPDF.
+* Poppler utilities help inspect PDFs and extract text.
+* Compression quality depends on the source document and selected processing options.
+* Batch processing can automate document optimization.
+* PDF validation should include structural checks, text extraction, and visual inspection.
+* Original documents should be preserved whenever document integrity matters.
+
+# 🗁 Further Reading
+
+* [Ghostscript Documentation](https://ghostscript.readthedocs.io/)
+* [OCRmyPDF Documentation](https://ocrmypdf.readthedocs.io/)
+* [OCRmyPDF GitHub Repository](https://github.com/ocrmypdf/OCRmyPDF)
+* [Tesseract OCR Documentation](https://tesseract-ocr.github.io/)
+* [Poppler Utilities](https://poppler.freedesktop.org/)
+* [QPDF Documentation](https://qpdf.readthedocs.io/)

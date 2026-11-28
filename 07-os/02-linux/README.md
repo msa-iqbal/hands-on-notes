@@ -2,7 +2,7 @@
 
 Practical, structured notes for learning, configuring, managing, troubleshooting, and monitoring **Linux systems**.
 
-## Contents
+# 🗁 Contents
 
 | #   | Topic            | What You'll Learn                                                                                                                 |
 | --- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,7 +24,7 @@ Practical, structured notes for learning, configuring, managing, troubleshooting
 | 16  | Documentation    | PDF compression and OCR using Ghostscript and OCRmyPDF                                                                            |
 | 17  | Miscellaneous    | Android screen mirroring and other useful Linux tips and tools                                                                    |
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **Linux fundamentals → filesystem and user management → permissions and processes → services and storage → networking and boot → package management → system monitoring**.
 
@@ -34,31 +34,31 @@ The later sections focus increasingly on system administration, including servic
 
 Each topic is separated into focused notes for easier learning, reference, troubleshooting, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Linux distributions and fundamentals
-- Linux kernel, shell, and terminal
-- Package management
-- Linux filesystem hierarchy
-- Users and groups
-- `sudo` and privilege management
-- File permissions and ACLs
-- Processes, signals, and jobs
-- Process priorities
-- `systemd` and service management
-- `systemctl` and `journald`
-- Disks, partitions, and mounting
-- `/etc/fstab` and LVM
-- Disk usage and storage management
-- Network interfaces and IP configuration
-- Routing and DNS
-- SSH and firewall management
-- Linux boot process
-- GRUB and initramfs
-- APT, `dpkg`, Snap, and Flatpak
-- CPU, memory, disk, and network monitoring
-- Linux administration tools and utilities
+* Linux distributions and fundamentals
+* Linux kernel, shell, and terminal
+* Package management
+* Linux filesystem hierarchy
+* Users and groups
+* `sudo` and privilege management
+* File permissions and ACLs
+* Processes, signals, and jobs
+* Process priorities
+* `systemd` and service management
+* `systemctl` and `journald`
+* Disks, partitions, and mounting
+* `/etc/fstab` and LVM
+* Disk usage and storage management
+* Network interfaces and IP configuration
+* Routing and DNS
+* SSH and firewall management
+* Linux boot process
+* GRUB and initramfs
+* APT, `dpkg`, Snap, and Flatpak
+* CPU, memory, disk, and network monitoring
+* Linux administration tools and utilities
 
-## Goal
+# 🗁 Goal
 
 > Build a practical Linux knowledge base that makes it easy to understand, configure, administer, troubleshoot, and monitor Linux systems in everyday development and system administration work.

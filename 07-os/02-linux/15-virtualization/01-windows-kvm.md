@@ -1,4 +1,72 @@
-# How to Install Windows 10/11 on Ubuntu Using KVM/QEMU
+# KVM/QEMU Virtual Machine on Linux
+
+KVM (Kernel-based Virtual Machine) is a Linux virtualization technology that allows a Linux system to run multiple virtual machines using hardware-assisted virtualization.
+
+With KVM, QEMU, and libvirt, you can run Windows inside Ubuntu without installing Windows directly on your physical hardware.
+
+This setup is useful for:
+
+* Running Windows applications on Linux.
+* Testing Windows software and configurations.
+* Developing cross-platform applications.
+* Testing browsers and web applications.
+* Running Windows development environments.
+* Learning virtualization and system administration.
+* Building isolated Windows testing environments.
+
+This guide covers installing KVM, configuring virtual machine management, creating a Windows virtual machine, installing VirtIO drivers, enabling TPM 2.0, and optimizing performance.
+
+# 🗁 Understanding KVM Virtualization
+
+KVM is integrated into the Linux kernel and provides hardware-assisted virtualization using Intel VT-x or AMD-V.
+
+QEMU provides the machine emulation and virtual hardware, while libvirt manages virtual machines and their resources.
+
+### 🖆 Main Components
+
+| Component | Purpose |
+| --- | --- |
+| KVM | Kernel-based virtualization infrastructure |
+| QEMU | Virtual machine hardware emulation |
+| libvirt | Virtual machine management API and service |
+| Virt-Manager | Graphical virtual machine management application |
+| VirtIO | Paravirtualized drivers for improved performance |
+| OVMF | UEFI firmware for virtual machines |
+| TPM Emulator | Provides virtual TPM functionality |
+| SPICE | Remote display and interaction protocol |
+
+### 🖆 How Windows KVM Works
+
+```mermaid
+flowchart TD
+    A["Physical Computer"] --> B["Ubuntu Linux Host"]
+    B --> C["Linux Kernel"]
+    C --> D["KVM"]
+    B --> E["QEMU"]
+    D --> E
+    E --> F["libvirt"]
+    F --> G["Windows Virtual Machine"]
+    G --> H["Windows Applications"]
+    G --> I["Virtual Disk"]
+    G --> J["Virtual Network"]
+    G --> K["Virtual Hardware"]
+```
+
+### 🖆 KVM vs VirtualBox vs VMware
+
+| Feature | KVM | VirtualBox | VMware Workstation |
+| --- | --- | --- | --- |
+| Host support | Linux | Multiple operating systems | Multiple operating systems |
+| Virtualization | Kernel-integrated | Hosted hypervisor | Hosted hypervisor |
+| Performance | Excellent | Good | Excellent |
+| Management | Virt-Manager, CLI | GUI, CLI | GUI |
+| Linux integration | Excellent | Good | Good |
+| VirtIO support | Native | Different virtual drivers | Different virtual drivers |
+| Automation | libvirt, QEMU | VBoxManage | VMware tools |
+
+KVM is particularly attractive on Linux because it integrates directly with the kernel and provides extensive automation capabilities.
+
+# 🗁 Install Windows 10/11 on KVM/QEMU
 
 Running Windows inside Ubuntu is easy with KVM, QEMU, libvirt, and Virtual Machine Manager (virt-manager). These tools let you run Windows in a virtual machine without dual-booting.
 
@@ -7,36 +75,62 @@ Features include hardware virtualization, fast VirtIO storage and networking, US
 > Example: <mark>This guide uses Windows 10</mark>. Windows 11 can also run in a VM but requires TPM 2.0 and UEFI support for Secure Boot.
 
 Note: Windows 10 support ended on October 14, 2025. For a new VM in 2026, Windows 11 is generally the better choice.
-# ☰ RESOURCES & REFERENCES
 
-> Explore the documentation, tools, guides, and references behind the topic.
-
-* [Install windows 10 on Ubuntu KVM](https://youtu.be/ip0HqeMK5yo)
-
----
-# 🗁 STEP 1: KVM and QEMU Installation
+## 🕮 STEP 1: KVM and QEMU Installation
 
 **What We Are Building**
 
 The final environment will look like this:
 
-![Linux KVM/QEMU](https://res.cloudinary.com/du7tjwbyi/image/upload/v1794731574/linux-kvm-qemu_q1z0wt.jpg)
+```mermaid
+flowchart TD
+    subgraph HOST["Ubuntu 26.04 Host"]
+        direction TD
+
+        subgraph VMM["Virtual Machine Manager"]
+            direction TD
+
+            A["virt-manager"] --> B["libvirt"]
+            B --> C["QEMU"]
+            C --> D["KVM"]
+
+            D --> WINDOWS
+
+            subgraph WINDOWS["Windows 10/11"]
+                direction TB
+                E["✓ 4 vCPU"]
+                F["✓ 6 GB RAM"]
+                G["✓ VirtIO Disk"]
+                H["✓ VirtIO Network"]
+                I["✓ SPICE Display"]
+                J["✓ UEFI"]
+            end
+        end
+
+        K["Intel VT-x / AMD-V"]
+    end
+```
 
 The technologies have different responsibilities.
 
-* **KVM** — KVM (Kernel-based Virtual Machine) is the Linux kernel's hardware virtualization mechanism.
-* **QEMU** — Its provides the virtual machine process and virtual hardware.
-* **libvirt** — Its provides a management layer for QEMU/KVM virtual machines.
-* **virt-manager** — Virtual Machine Manager (`virt-manager`) provides a graphical interface for managing libvirt VMs.
+| Component        | Description                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| **KVM**          | Kernel-based Virtual Machine (KVM) is the Linux kernel's hardware virtualization mechanism.       |
+| **QEMU**         | Provides the virtual machine process and virtual hardware.                                        |
+| **libvirt**      | Provides a management layer for QEMU/KVM virtual machines.                                        |
+| **virt-manager** | Virtual Machine Manager (`virt-manager`) provides a graphical interface for managing libvirt VMs. |
 
 This combination is widely used for Linux virtualization and is an excellent foundation for learning virtualization and DevOps.
 
 Other essentials are —
 
-* **OVMF** — Its provides UEFI firmware for the virtual machine.
-* **VirtIO** — Its provides high-performance paravirtualized devices such as `Virtual disks`, `Network adapters`, `SCSI controllers`
-* **SPICE** — Its provides the graphical console and guest integration features.
-### ၊၊||၊ Windows 10 vs Windows 11
+| Component  | Description                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| **OVMF**   | Provides UEFI firmware for the virtual machine.                                                                  |
+| **VirtIO** | Provides high-performance paravirtualized devices such as virtual disks, network adapters, and SCSI controllers. |
+| **SPICE**  | Provides the graphical console and guest integration features.                                                   |
+
+### 🖆 Windows 10 vs Windows 11
 
 The basic KVM architecture works for both Windows 10 and Windows 11.
 
@@ -74,7 +168,7 @@ SPICE
 
 For this practical guide, Windows 10 is used because it makes the VirtIO installation process particularly easy to demonstrate.
 
-### ၊၊||၊ Requirements (Hardware)
+### 🖆 Requirements (Hardware)
 
 Recommended:
 
@@ -109,7 +203,7 @@ Firmware  : UEFI
 
 These values are starting points, not strict requirements.
 
-### ၊၊||၊ Check Hardware Virtualization
+### 🖆 Check Hardware Virtualization
 
 Open Terminal.
 
@@ -132,7 +226,7 @@ For AMD:
 Virtualization: AMD-V
 ```
 
-### ၊၊||၊ Check whether `/dev/kvm` exists
+### 🖆 Check whether `/dev/kvm` exists
 
 Run:
 
@@ -146,7 +240,7 @@ You should see something similar to:
 crw-rw----+ 1 root kvm ... /dev/kvm
 ```
 
-### ၊၊||၊ Install the KVM checker
+### 🖆 Install the KVM checker
 
 ```bash
 sudo apt update
@@ -183,7 +277,7 @@ SVM
 AMD-V
 ```
 
-### ၊၊||၊ Install KVM/QEMU and Virtualization Packages
+### 🖆 Install KVM/QEMU and Virtualization Packages
 
 Ubuntu 26.04 uses newer HWE virtualization packages, so older tutorials may show slightly different package names.
 
@@ -220,7 +314,7 @@ What these packages provide -
 | `dnsmasq-base`          | Virtual network DHCP/DNS support |
 | `cpu-checker`           | KVM capability checking          |
 
-### ၊၊||၊ What about `qemu-kvm`? (Optional)
+### 🖆 What about `qemu-kvm`? (Optional)
 
 On some Ubuntu versions, tutorials tell you to run:
 
@@ -246,7 +340,7 @@ sudo apt install qemu-system-x86
 
 is sufficient.
 
-### ၊၊||၊ Configure User Permissions
+### 🖆 Configure User Permissions
 
 Add your user to the KVM and libvirt groups:
 
@@ -283,7 +377,7 @@ After logging back in:
 groups
 ```
 
-### ၊၊||၊ Configure the `libvirt` Network
+### 🖆 Configure the `libvirt` Network
 
 libvirt normally provides a default NAT network.
 
@@ -319,32 +413,22 @@ Check again:
  virsh net-list --all
 ```
 
-### ၊၊||၊ How the default network works
+### 🖆 How the default network works
 
 The typical architecture is:
 
-```plaintext
-Windows VM
-    │
-    ▼
-VirtIO Network Adapter
-    │
-    ▼
-libvirt default network
-    │
-    ▼
-   NAT
-    │
-    ▼
-  Ubuntu
-    │
-    ▼
- Internet
+```mermaid
+flowchart TD
+    A["Windows VM"] --> B["VirtIO Network Adapter"]
+    B --> C["libvirt Default Network"]
+    C --> D["NAT"]
+    D --> E["Ubuntu Host"]
+    E --> F["Internet"]
 ```
 
 The Windows VM does not need a physical network adapter.
 
-### ၊၊||၊ Verify the KVM Installation
+### 🖆 Verify the KVM Installation
 
 Run:
 
@@ -383,9 +467,9 @@ virsh net-list --all
 
 You want the `default` network active.
 
-# 🗁 STEP-2: Configuration `virt-manager`
+## 🕮 STEP-2: Configuration `virt-manager`
 
-### ၊၊||၊ Download the Windows ISO
+### 🖆 Download the Windows ISO
 
 For Windows 10, download the ISO from Microsoft's official [Windows 10 download page](https://www.microsoft.com/en-us/software-download/windows10ISO)
 
@@ -411,7 +495,7 @@ For Windows 11:
 
 Use a legitimate Windows license/product key for activation.
 
-### ၊၊||၊ Download `VirtIO` Drivers
+### 🖆 Download `VirtIO` Drivers
 
 Windows does not necessarily contain the VirtIO drivers required for your virtual storage and network devices.
 
@@ -437,7 +521,7 @@ You should now have:
 
 VirtIO provides optimized virtual storage and networking drivers for Windows guests running on QEMU/KVM.
 
-### ၊၊||၊ Create the Windows 10 Virtual Machine
+### 🖆 Create the Windows 10 Virtual Machine
 
 Open Terminal and type:
 
@@ -458,7 +542,7 @@ File
 → New Virtual Machine
 ```
 
-#### STEP 1 — INSTALLATION MEDIA
+#### 🗎 STEP 1 — INSTALLATION MEDIA
 
 The configuration method is shown in the image below:
 
@@ -467,7 +551,7 @@ The configuration method is shown in the image below:
 * Select **Local install media (ISO image or CDROM)**
 * Then click **Forward**
 
-#### STEP 2 — SELECT THE WINDOWS ISO
+#### 🗎 STEP 2 — SELECT THE WINDOWS ISO
 
 The configuration method is shown in the image below:
 
@@ -478,7 +562,7 @@ The configuration method is shown in the image below:
 * virt-manager may automatically detect: `Microsoft Windows 10`. (If it doesn't, select the appropriate Windows version manually.)
 * Click **Forward**
 
-#### STEP 3 — ALLOCATE RAM AND CPU
+#### 🗎 STEP 3 — ALLOCATE RAM AND CPU
 
 For a 16 GB host, a reasonable starting point is:
 
@@ -508,7 +592,7 @@ The configuration method is shown in the image below:
 * Set CPU cores as `4` (NB: Its depends on your host computer)
 * Then Click **Forward**.
 
-#### STEP 4 — ALLOCATE STORAGE
+#### 🗎 STEP 4 — ALLOCATE STORAGE
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1792466195/1._KVM-Configuration_ejx3tf.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1792466195/1._KVM-Configuration_ejx3tf.png)
 
@@ -540,7 +624,7 @@ For example:
 /var/lib/libvirt/images/Windows-10.qcow2
 ```
 
-#### STEP 5 — CREATE A NEW VIRTUAL MACHINE
+#### 🗎 STEP 5 — CREATE A NEW VIRTUAL MACHINE
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1789885405/4_Create_new_virtual_machine_zum7sh.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1789885405/4_Create_new_virtual_machine_zum7sh.png)
 
@@ -563,7 +647,7 @@ The configuration method is shown in the image below:
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1789885739/5_Create_new_virtual_machine_hjqipv.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1789885739/5_Create_new_virtual_machine_hjqipv.png)
 
-### ၊၊||၊ Configure UEFI (Especially for `Windows 11`)
+### 🖆 Configure UEFI (Especially for `Windows 11`)
 
 💡<mark>If you want to install Windows 10 os, you can ignore this step.</mark>
 
@@ -602,9 +686,9 @@ UEFI
 
 Microsoft requires TPM 2.0 and UEFI/Secure Boot capability for Windows 11.
 
-### ၊၊||၊ Configure the Virtual Disk
+### 🖆 Configure the Virtual Disk
 
-#### STEP-1: CONFIGURE THE `SATA DISK-1`
+#### 🗎 STEP-1: CONFIGURE THE `SATA DISK-1`
 
 The configuration method is shown in the image below:
 
@@ -618,7 +702,7 @@ This gives Windows high-performance paravirtualized storage.
 
 However, Windows Setup may not initially recognize the disk. That is why the VirtIO ISO must also be attached.
 
-#### STEP-2: ATTACH THE `VirtIO` ISO
+#### 🗎 STEP-2: ATTACH THE `VirtIO` ISO
 
 The configuration method is shown in the image below:
 
@@ -640,7 +724,7 @@ Now, Which setting you have to configure that shown in the image below:
 * Set **Bus type** as `SATA`
 * Then click **Finish**
 
-#### STEP-3: CHECK `SATA CDROM-1` and `SATA CDROM-2`
+#### 🗎 STEP-3: CHECK `SATA CDROM-1` and `SATA CDROM-2`
 
 `SATA CDROM-1` will be configured with Windows 10 ISO.
 
@@ -650,7 +734,7 @@ Now, Which setting you have to configure that shown in the image below:
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1792468435/6.2_lu1nla.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1792468435/6.2_lu1nla.png)
 
-#### STEP-4: SET BOOT SEQUENCE
+#### 🗎 STEP-4: SET BOOT SEQUENCE
 
 Which setting you have to configure that shown in the image below:
 
@@ -662,7 +746,7 @@ Which setting you have to configure that shown in the image below:
   * `VirtIO Disk 1`
 * Click **Apply**
 
-### ၊၊||၊ Configure SPICE Display
+### 🖆 Configure SPICE Display
 
 The configuration method is shown in the image below:
 
@@ -676,7 +760,8 @@ The configuration method is shown in the image below:
 For the video device, use a model supported by your current virt-manager/QEMU/Windows combination. QXL remains a common SPICE configuration; VirtIO-GPU may also be available depending on the stack and Windows driver support.
 
 Note: If any problem faced for selecting as `Spice server`, then switched as `VNC server`
-### ၊၊||၊ Configure the Network
+
+### 🖆 Configure the Network
 
 The configuration method is shown in the image below:
 
@@ -701,7 +786,7 @@ VirtIO_NIC
 Windows
 ```
 
-### ၊၊||၊ Configure the CPU
+### 🖆 Configure the CPU
 
 Use:
 
@@ -755,9 +840,9 @@ The configuration method is shown in the image below:
 * Select `Manually set CPU topology` and set as Sockets: `1`, Cores: `2`, Threads: `2`
 * Click **Apply**
 
-# 🗁 STEP-3: Windows Installation
+## 🕮 STEP-3: Windows Installation
 
-### STEP-1: START WINDOWS INSTALLATION
+### 🖆 STEP-1: START WINDOWS INSTALLATION
 
 The configuration method is shown in the image below:
 
@@ -792,7 +877,7 @@ Accept **I accept the license terms**
 
 Select as `Custom: Install Windows only (advanced)`
 
-### STEP-2 (Method-1): LOAD THE `VirtIO` STORAGE DRIVER
+### 🖆 STEP-2 (Method-1): LOAD THE `VirtIO` STORAGE DRIVER
 
 When you may reach as `Where do you want to install Windows?` and No drives were found.
 
@@ -818,7 +903,7 @@ Windows will create the necessary partitions automatically. The installation wil
 
 💡Keep the `VirtIO ISO` attached until the required drivers have been installed.
 
-### STEP-2 (Method-2): LOAD THE `VirtIO` STORAGE DRIVER (Recommended)
+### 🖆 STEP-2 (Method-2): LOAD THE `VirtIO` STORAGE DRIVER (Recommended)
 
 When you may reach as `Where do you want to install Windows?` and No drives were found.
 
@@ -848,7 +933,7 @@ Once Windows starts booting from the virtual disk, you may remove the Windows in
 
 Keep the `VirtIO ISO` attached until the required drivers have been installed.
 
-### STEP-3: COMPLETE WINDOWS INITIAL SETUP
+### 🖆 STEP-3: COMPLETE WINDOWS INITIAL SETUP
 
 Complete the normal Windows setup:
 
@@ -878,9 +963,9 @@ Complete the normal Windows setup:
 
 If you temporarily install without Internet access, you can connect the VirtIO network after installing the network driver.
 
-# 🗁 STEP-4: Install `VirtIO` Guest Drivers
+## 🕮 STEP-4: Install `VirtIO` Guest Drivers
 
-### STEP-1: NETWORK CONNECTION AND OTHERS PERIPHERALS
+### 🖆 STEP-1: NETWORK CONNECTION AND OTHERS PERIPHERALS
 
 After reaching the Windows desktop, open:
 
@@ -912,7 +997,7 @@ When the pop-up box come to up, click **Yes**.
 
 Restart Windows.
 
-### STEP-2: INSTALL `SPICE Guest Agent` (DISPLAY/GRAPHICS DRIVER)
+### 🖆 STEP-2: INSTALL `SPICE Guest Agent` (DISPLAY/GRAPHICS DRIVER)
 
 SPICE guest components are separate from the general VirtIO driver package.
 
@@ -937,7 +1022,7 @@ The configuration method is shown in the image below:
 
 Restart Windows after installation.
 
-### STEP-3: VERIFY `VirtIO` DEVICES
+### 🖆 STEP-3: VERIFY `VirtIO` DEVICES
 
 Go to **Search box**
 
@@ -977,9 +1062,9 @@ Click **OK**.
 
 💡 This method is highly likely to solve this issue.
 
-# 🖆 Run and Manage Windows-OS
+## 🕮 Run and Manage Windows-OS
 
-### STEP-1: INSTALL `virt-viewer` ON UBUNTU
+### 🖆 STEP-1: INSTALL `virt-viewer` ON UBUNTU
 
 `virt-viewer` can connect to a virtual machine and display its graphical console in full-screen mode. Therefore, you can use it to view your Windows VM. This step is optional.
 
@@ -1001,7 +1086,7 @@ If `virt-viewer` is not installed, install it using:
 sudo apt install virt-viewer
 ```
 
-### STEP-2 (Method-1): RUN WINDOWS 10/11 OS WITH KVM-QEMU
+### 🖆 STEP-2 (Method-1): RUN WINDOWS 10/11 OS WITH KVM-QEMU
 
 Suppose you are using Windows 10 as the guest OS.
 
@@ -1035,9 +1120,9 @@ When the **Allow inhibiting shortcuts** dialog box appears, click the **Allow** 
 
 Now, enjoy!
 
-### STEP-2 (Method-2): RUN WINDOWS 10/11 OS WITH KVM-QEMU
+### 🖆 STEP-2 (Method-2): RUN WINDOWS 10/11 OS WITH KVM-QEMU
 
-#### START VIRTUAL MACHINE
+#### 🗎 START VIRTUAL MACHINE
 
 Open terminal and type:
 
@@ -1077,7 +1162,7 @@ Now your **Windows 10 OS** will be run.
 
 Now, enjoy!
 
-#### SHUTDOWN VIRTUAL MACHINE
+#### 🗎 SHUTDOWN VIRTUAL MACHINE
 
 Shutdown your Windows OS
 
@@ -1099,7 +1184,7 @@ virsh destroy win10
 
 Use graceful shutdown whenever possible.
 
-# 🖆 Create the First Snapshot
+# 🗁 Create the First Snapshot
 
 Once Windows is completely configured, shut it down.
 
@@ -1125,7 +1210,7 @@ Windows-10-Base-Apps
 
 Snapshots are useful recovery points, but they should **not replace proper VM backups**.
 
-# 🖆 USB Passthrough
+# 🗁 USB Passthrough
 
 USB devices can be passed from Ubuntu to Windows.
 
@@ -1137,7 +1222,7 @@ Examples include:
 * USB adapters
 * USB license dongles
 
-### STEP-1: WHEN YOU WANT TO CONNECT USB DEVICES
+### 🖆 STEP-1: WHEN YOU WANT TO CONNECT USB DEVICES
 
 The configuration method is shown in the image below:
 
@@ -1154,13 +1239,13 @@ Select the desired USB device and click.
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1789905747/59_USB_Device_Allow-Disallow_qohbq5.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1789905747/59_USB_Device_Allow-Disallow_qohbq5.png)
 
-### STEP-2: WHEN YOU WANT TO DISCONNECT / EJECT USB DEVICES
+### 🖆 STEP-2: WHEN YOU WANT TO DISCONNECT / EJECT USB DEVICES
 
 ![https://res.cloudinary.com/du7tjwbyi/image/upload/v1789905753/61_USB_Device_Allow-Disallow_pr2etl.png](https://res.cloudinary.com/du7tjwbyi/image/upload/v1789905753/61_USB_Device_Allow-Disallow_pr2etl.png)
 
 **Unchecked** your USB-Device and close the windows.
 
-### ၊၊||၊ YOU CAN ALSO INSPECT USB DEVICES FROM UBUNTU
+### 🖆 YOU CAN ALSO INSPECT USB DEVICES FROM UBUNTU
 
 ```bash
 lsusb
@@ -1172,11 +1257,11 @@ Example:
 Bus 001 Device 003: ID 046d:c077 Logitech Mouse
 ```
 
-# 🖆 File Sharing Between Ubuntu and Windows
+# 🗁 File Sharing Between Ubuntu and Windows
 
 There are two different directions.
 
-### STEP-1: Ubuntu → Windows
+### 🖆 STEP-1: Ubuntu → Windows
 
 If Ubuntu contains the files you want Windows to access, use Samba or another network-sharing mechanism on Ubuntu.
 
@@ -1190,7 +1275,7 @@ Windows can then access:
 
 depending on the host-side network configuration.
 
-### STEP-2: Windows → Ubuntu
+### 🖆 STEP-2: Windows → Ubuntu
 
 If Windows contains the files you want Ubuntu to access, share the folder from Windows using SMB.
 
@@ -1198,7 +1283,7 @@ If Windows contains the files you want Ubuntu to access, share the folder from W
 Windows shared folder ➜ [---SMB---] ➜ Ubuntu Files
 ```
 
-#### 🗺️ In `Windows OS`
+#### 🗎 In `Windows OS`
 
 The configuration method is shown in the image below:
 
@@ -1251,7 +1336,7 @@ ipconfig
 
 Then look for the **IPv4 Address**. This is the IP address of the Windows 10 VM. For example, suppose the IP address is `192.168.122.128`.
 
-#### 🗺️ Access from `Ubuntu`
+#### 🗎 Access from `Ubuntu`
 
 > 💡 Note: If you want to learn how to install and configure SMB on Linux, see [this note](06-file-sharing-with-linux.md).
 
@@ -1283,7 +1368,7 @@ spice-guest-tools-latest.exe
 
 You can then access this file from Ubuntu through the Windows SMB share.
 
-# 🖆 Backup the Virtual Machine (VM)
+# 🗁 Backup the Virtual Machine (VM)
 
 First shut down Windows:
 
@@ -1320,7 +1405,7 @@ Windows-10.qcow2
 
 For a serious backup strategy, store the backup on a **different physical disk** from the original VM.
 
-# 🖆 Useful `virsh` Commands
+# 🗁 Useful `virsh` Commands
 
 **List VMs**
 
@@ -1388,9 +1473,9 @@ virsh autostart Windows-10
 virsh autostart --disable Windows-10
 ```
 
-# 🖆 Common Problem
+# 🗁 Common Problem
 
-### ❏❏❏  `/dev/kvm` Doesn't Exist
+### 🖆  `/dev/kvm` Doesn't Exist
 
 Check:
 
@@ -1424,7 +1509,7 @@ ls -l /dev/kvm
 
 If it still doesn't exist, verify that virtualization is enabled in BIOS/UEFI.
 
-### ❏❏❏ KVM Acceleration Is Unavailable
+### 🖆 KVM Acceleration Is Unavailable
 
 Run:
 
@@ -1446,7 +1531,7 @@ kvm-ok
 
 again.
 
-### ❏❏❏ `default` Network Is Inactive
+### 🖆 `default` Network Is Inactive
 
 Check:
 
@@ -1466,7 +1551,7 @@ Then:
 sudo virsh net-autostart default
 ```
 
-### ❏❏❏ Windows Says "No Drives Found"
+### 🖆 Windows Says "No Drives Found"
 
 This normally means that the VirtIO storage driver has not been loaded.
 
@@ -1485,7 +1570,7 @@ Select the appropriate `.inf` file.
 
 The virtual disk should then appear.
 
-### ❏❏❏ Windows Has No Internet
+### 🖆 Windows Has No Internet
 
 In **virt-manager**, check:
 
@@ -1518,7 +1603,7 @@ Device Manager
 
 and install the appropriate VirtIO driver.
 
-### ❏❏❏ Display Is Slow
+### 🖆 Display Is Slow
 
 Verify:
 
@@ -1531,7 +1616,7 @@ and make sure the appropriate Windows display/guest components are installed.
 
 Also verify that the video device configured in virt-manager has a compatible Windows driver.
 
-### ❏❏❏ Windows Won't Boot After Changing Disk Bus
+### 🖆 Windows Won't Boot After Changing Disk Bus
 
 Suppose Windows was installed using:
 
@@ -1563,7 +1648,7 @@ Boot Windows
 
 Don't change storage controllers randomly after installation.
 
-### ❏❏❏ VM Is Extremely Slow
+### 🖆 VM Is Extremely Slow
 
 Check:
 
@@ -1598,7 +1683,7 @@ top
 
 If Ubuntu is running out of RAM or CPU, reduce the VM's allocation.
 
-# 🖆 Recommended Configuration
+# 🗁 Recommended Configuration
 
 For a host with 16 GB RAM:
 
@@ -1626,37 +1711,88 @@ TPM            2.0
 Secure Boot    Enabled/Supported
 ```
 
-# ☰ Final Architecture
+# 🗁 Final Architecture
 
 After configuration:
 
-```text
-                         INTERNET
-                            │
-                            ▼
-                    Ubuntu 26.04 Host
-                            │
-                 ┌──────────┴──────────┐
-                 │                     │
-              libvirt                 KVM
-                 │                     │
-                 └──────────┬──────────┘
-                            │
-                           QEMU
-                            │
-                   ┌────────┴────────┐
-                   │                 │
-                VirtIO             SPICE
-                   │                 │
-                   ▼                 ▼
-             Windows 10/11       VM Console
-                   │
-        ┌──────────┼───────────┐
-        │          │           │
-      Disk       Network      USB
-     VirtIO      VirtIO     Passthrough
+```mermaid
+flowchart TD
+    A["INTERNET"] --> B["Ubuntu 26.04 Host"]
+
+    B --> C["libvirt"]
+    B --> D["KVM"]
+
+    C --> E["QEMU"]
+    D --> E
+
+    E --> F["VirtIO"]
+    E --> G["SPICE"]
+
+    F --> H["Windows 10/11"]
+    G --> I["VM Console"]
+
+    H --> J["Disk VirtIO"]
+    H --> K["Network VirtIO"]
+    H --> L["USB Passthrough"]
 ```
 
-# ☰ Conclusion
+# 🗁 Best Practices
 
-KVM/QEMU is a powerful way to run Windows inside Ubuntu without dual-booting.
+* Enable Intel VT-x or AMD-V in firmware before installing KVM.
+* Use Virt-Manager for convenient graphical management.
+* Prefer UEFI firmware for modern Windows installations.
+* Use an emulated TPM 2.0 device for Windows 11 compatibility.
+* Configure Secure Boot when required by your security requirements.
+* Install VirtIO drivers for better virtual storage and network performance.
+* Use QCOW2 for flexible desktop virtual machine storage.
+* Allocate resources according to the host's actual capacity.
+* Prefer NAT networking unless direct LAN access is required.
+* Shut down virtual machines cleanly before backing up their disks.
+* Keep virtual machine configuration and firmware state with backups.
+* Treat snapshots as recovery points, not independent backups.
+* Avoid forcefully stopping virtual machines unless necessary.
+* Keep Ubuntu, QEMU, libvirt, and guest drivers updated.
+
+# 🗁 Knowledge Check
+
+1. What is KVM?
+2. What roles do QEMU and libvirt perform?
+3. What is the purpose of Virt-Manager?
+4. How do you verify CPU virtualization support?
+5. What is the purpose of the `/dev/kvm` device?
+6. What is OVMF?
+7. Why does Windows 11 require a virtual TPM 2.0 device?
+8. What is the purpose of VirtIO drivers?
+9. Why might Windows Setup fail to detect a VirtIO virtual disk?
+10. What is the difference between NAT and bridge networking?
+11. What is the purpose of a QCOW2 disk?
+12. How do you manage a virtual machine using `virsh`?
+13. What is the difference between a snapshot and a backup?
+14. What is GPU passthrough?
+15. Why should a virtual machine be shut down before backing up its disk?
+
+# 🗁 Key Takeaways
+
+* KVM provides hardware-assisted virtualization integrated into the Linux kernel.
+* QEMU provides virtual hardware and machine emulation.
+* libvirt manages virtual machines and their resources.
+* Virt-Manager provides a graphical interface for managing KVM.
+* OVMF enables UEFI firmware in virtual machines.
+* An emulated TPM 2.0 device helps meet Windows 11 requirements.
+* VirtIO drivers improve virtual storage and network performance.
+* NAT networking is a convenient default for desktop virtual machines.
+* QCOW2 provides flexible virtual disk management.
+* `virsh` enables command-line virtual machine administration.
+* Snapshots and independent backups serve different recovery purposes.
+
+# 🗁 References
+
+* [KVM Official Website](https://www.linux-kvm.org/)
+* [QEMU Documentation](https://www.qemu.org/docs/master/)
+* [libvirt Documentation](https://libvirt.org/docs.html)
+* [Virt-Manager Documentation](https://virt-manager.org/)
+* [Ubuntu Server Virtualization Documentation](https://documentation.ubuntu.com/server/how-to/virtualisation/)
+* [Fedora VirtIO Windows Drivers](https://github.com/virtio-win/virtio-win-pkg-scripts)
+* [OVMF Project](https://github.com/tianocore/edk2)
+* [Swtpm Project](https://github.com/stefanberger/swtpm)
+* [Microsoft Windows 11 Download](https://www.microsoft.com/software-download/windows11)

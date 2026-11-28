@@ -22,17 +22,17 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Tailwind CSS fundamentals
-- Utility-first styling
-- Responsive design
-- Flexbox and Grid
-- Typography and spacing
-- Colors, backgrounds, and gradients
-- Reusable UI components
-- Themes and customization
-- Custom utilities and plugins
-- Production optimization
-- Maintainable Tailwind CSS practices
+* Tailwind CSS fundamentals
+* Utility-first styling
+* Responsive design
+* Flexbox and Grid
+* Typography and spacing
+* Colors, backgrounds, and gradients
+* Reusable UI components
+* Themes and customization
+* Custom utilities and plugins
+* Production optimization
+* Maintainable Tailwind CSS practices
 
 ## Goal
 

@@ -22,16 +22,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Routing fundamentals
-- Client-side navigation
-- Dynamic and nested routes
-- Route parameters and query parameters
-- Protected routes
-- Authentication and authorization
-- Programmatic navigation
-- Route layouts and guards
-- Routing errors and redirects
-- Scalable routing patterns
+* Routing fundamentals
+* Client-side navigation
+* Dynamic and nested routes
+* Route parameters and query parameters
+* Protected routes
+* Authentication and authorization
+* Programmatic navigation
+* Route layouts and guards
+* Routing errors and redirects
+* Scalable routing patterns
 
 ## Goal
 

@@ -10,15 +10,15 @@ For a developer's workstation, **Samba (SMB)** is recommended for setting up per
 
 The IP addresses shown in the example are for illustration only. Your computers may use different IP addresses.
 
-- **Ubuntu → Windows:** Windows accesses a shared folder on Ubuntu.
-- **Windows → Ubuntu:** Ubuntu accesses a shared folder on Windows.
-- **Two-way file sharing:** Configure shared folders on both computers, or use a single shared folder with read/write permissions for both computers.
+* **Ubuntu → Windows:** Windows accesses a shared folder on Ubuntu.
+* **Windows → Ubuntu:** Ubuntu accesses a shared folder on Windows.
+* **Two-way file sharing:** Configure shared folders on both computers, or use a single shared folder with read/write permissions for both computers.
 
 **Note:** An internet connection is not required if both computers can communicate over the same local network (LAN).
 
 # 🗁 PART A — Ubuntu to Other Operating Systems
 
-## STEP 1: Install Samba on Ubuntu
+### 🖆 STEP 1: Install Samba on Ubuntu
 
 Open Terminal using `Ctrl + Alt + T`.
 
@@ -69,7 +69,7 @@ Example output:
 
 Use the IP address associated with your local network interface.
 
-## STEP 2: Create a Shared Folder
+### 🖆 STEP 2: Create a Shared Folder
 
 Create a dedicated directory rather than sharing your entire home directory:
 
@@ -89,7 +89,7 @@ Verify the directory contents:
 ls -la ~/Shared
 ```
 
-## STEP 3: Configure the Samba Share
+### 🖆 STEP 3: Configure the Samba Share
 
 Open the Samba configuration file:
 
@@ -126,7 +126,7 @@ The `0644` file mask and `0755` directory mask are suitable for a typical single
 
 **Save the file:** Press `Ctrl + O`, then `Enter`, and exit using `Ctrl + X`.
 
-## STEP 4: Configure Samba Authentication
+### 🖆 STEP 4: Configure Samba Authentication
 
 Create a Samba password for your existing Ubuntu user:
 
@@ -178,7 +178,7 @@ smbclient -L localhost -U "$(whoami)"
 
 The `Shared` share should appear in the output.
 
-## STEP 5: Configure the Ubuntu Firewall
+### 🖆 STEP 5: Configure the Ubuntu Firewall
 
 Check whether UFW is active:
 
@@ -214,7 +214,7 @@ If UFW is inactive, you do not need to enable it solely for this tutorial.
 
 **Security note:** Avoid exposing SMB ports 139 and 445 directly to the internet. Restrict access to your trusted local network.
 
-## STEP 6: Access the Ubuntu Share from Windows
+### 🖆 STEP 6: Access the Ubuntu Share from Windows
 
 On your Windows computer:
 
@@ -247,7 +247,7 @@ ls -la ~/Shared
 
 If the new file appears, file sharing is working in both directions.
 
-#### OPTIONAL: Map the Samba Share as a Windows Network Drive
+### 🖆 OPTIONAL: Map the Samba Share as a Windows Network Drive
 
 Mapping the share makes it easier to access repeatedly.
 
@@ -268,7 +268,7 @@ The shared folder should now appear as a network drive in File Explorer.
 
 **Result:** Your Ubuntu `~/Shared` directory is accessible from Windows over the local network using authenticated Samba file sharing.
 
-### ☰ TROUBLESHOOTING — Ubuntu to Windows
+### 🖆 TROUBLESHOOTING — Ubuntu to Windows
 
 | Problem                                 | Solution                                                                                           |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -288,7 +288,7 @@ If the files you want to access are stored on Windows, share the folder from Win
 Windows Shared Folder ── SMB ──> Ubuntu Files
 ```
 
-## STEP 1: Share a Folder on Windows
+### 🖆 STEP 1: Share a Folder on Windows
 
 Locate the folder you want to share. For this example, assume the folder is named `Drivers`.
 
@@ -304,15 +304,15 @@ Open **Sharing** > **Advanced Sharing**.
 4. Select `Everyone` if you want to grant access to all users who can reach the share.
 5. Configure the required permissions:
 
-    - **Read** — View and copy files.
-    - **Change** — Read, create, modify, and delete files.
-    - **Full Control** — Includes changing permissions and taking ownership where permitted.
+    * **Read** — View and copy files.
+    * **Change** — Read, create, modify, and delete files.
+    * **Full Control** — Includes changing permissions and taking ownership where permitted.
 
 6. Click **Apply** > **OK**.
 
 **Important:** Grant only the permissions you need. `Everyone` does not automatically bypass Windows authentication, and it does not grant filesystem permissions by itself.
 
-## STEP 2: Configure Windows Folder Security Permissions
+### 🖆 STEP 2: Configure Windows Folder Security Permissions
 
 In the same folder's **Properties** window, open the **Security** tab.
 
@@ -320,14 +320,14 @@ In the same folder's **Properties** window, open the **Security** tab.
 
 Windows requires both share permissions and NTFS security permissions to allow an operation. The effective access is determined by both.
 
-- For read-only access, grant the appropriate read permissions.
-- For copying files into the folder or modifying its contents, grant the required write or modify permissions.
+* For read-only access, grant the appropriate read permissions.
+* For copying files into the folder or modifying its contents, grant the required write or modify permissions.
 
 You can use a dedicated Windows account instead of granting access to `Everyone`. If you choose `Everyone`, verify that its permissions are appropriate for your intended access.
 
 Click **Apply** > **OK** when finished.
 
-## STEP 3: Enable Network Discovery and File Sharing
+### 🖆 STEP 3: Enable Network Discovery and File Sharing
 
 Open Windows Search and type:
 
@@ -345,8 +345,8 @@ Expand **Private networks** (or `Private (current profile)` on some Windows vers
 
 Enable:
 
-- **Turn on network discovery**
-- **Turn on file and printer sharing**
+* **Turn on network discovery**
+* **Turn on file and printer sharing**
 
 Use the Private network profile for your trusted home or lab network. Avoid enabling discovery on a public network.
 
@@ -354,7 +354,7 @@ Use the Private network profile for your trusted home or lab network. Avoid enab
 
 You generally do not need to enable network discovery or file sharing under the **Guest or Public** profile.
 
-## STEP 4: Configure All Networks
+### 🖆 STEP 4: Configure All Networks
 
 Expand **All networks**.
 
@@ -362,13 +362,13 @@ Expand **All networks**.
 
 For normal authenticated file sharing:
 
-- Keep **password-protected sharing** enabled.
-- Leave the Public folder sharing option disabled unless you specifically intend to share files through Windows' Public folders.
-- Keep **Use 128-bit encryption to help protect file sharing connections (recommended)** enabled.
+* Keep **password-protected sharing** enabled.
+* Leave the Public folder sharing option disabled unless you specifically intend to share files through Windows' Public folders.
+* Keep **Use 128-bit encryption to help protect file sharing connections (recommended)** enabled.
 
 These settings allow you to share a specific folder without making it an unrestricted guest-access share.
 
-## STEP 5: Find the Windows IP Address
+### 🖆 STEP 5: Find the Windows IP Address
 
 Open Windows Search, type `cmd`, and launch **Command Prompt**.
 
@@ -394,7 +394,7 @@ In this example, `192.168.122.128` is the Windows machine's IP address. Your act
 
 If Windows is running in a virtual machine, ensure the Ubuntu machine can reach the VM's network.
 
-## STEP 6: Access the Windows Share from Ubuntu
+### 🖆 STEP 6: Access the Windows Share from Ubuntu
 
 On Ubuntu, open **Files** and select **Other Locations** or the Network section, depending on your Ubuntu version.
 
@@ -416,7 +416,7 @@ smb://192.168.122.128/Drivers
 
 ![View the Ubuntu SMB authentication screenshot](https://res.cloudinary.com/du7tjwbyi/image/upload/v1789898851/44_Share_specific_folder_publicly_m09wqu.png)
 
-## STEP 7: Authenticate with Windows Credentials
+### 🖆 STEP 7: Authenticate with Windows Credentials
 
 An authentication dialog may appear.
 
@@ -424,15 +424,15 @@ Select the appropriate authentication option and enter the credentials for a Win
 
 Typically:
 
-- **Username:** Your Windows account username.
-- **Password:** The password for that Windows account.
-- **Domain:** Your Windows computer name or domain, if requested.
+* **Username:** Your Windows account username.
+* **Password:** The password for that Windows account.
+* **Domain:** Your Windows computer name or domain, if requested.
 
 If your Windows account is linked to a Microsoft account, the required username format may differ. Use credentials accepted by Windows SMB authentication.
 
 Click **Connect**.
 
-## STEP 8: Open the Shared Folder and Copy Files
+### 🖆 STEP 8: Open the Shared Folder and Copy Files
 
 Once authenticated, select the shared folder, such as `Drivers`.
 
@@ -452,7 +452,7 @@ To copy files **from Ubuntu to Windows**, the Windows share must grant write acc
 
 **Result:** Ubuntu can access files shared from Windows over SMB, allowing you to copy files between the two systems according to the permissions configured on Windows.
 
-## ☰ TROUBLESHOOTING — Windows to Ubuntu
+### 🖆 TROUBLESHOOTING — Windows to Ubuntu
 
 | Problem                                       | Solution                                                                            |
 | --------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -464,21 +464,22 @@ To copy files **from Ubuntu to Windows**, the Windows share must grant write acc
 
 # 🗁 PART C — Ubuntu to Android
 
-### STEP-1: Install a file manager
+### 🖆 STEP-1: Install a file manager
 
 Install [CX File Explorer](https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer) or another Android file manager that supports SMB/LAN connections.
 
-### STEP-2: Add your Ubuntu computer
+### 🖆 STEP-2: Add your Ubuntu computer
 
-- Connect your phone to the same Wi-Fi as Ubuntu.
-- Open the file manager and find Network, LAN, or SMB.
-- Add a new server or network location.
-- Enter your Ubuntu IP address, e.g. `192.168.1.105`.
+* Connect your phone to the same Wi-Fi as Ubuntu.
+* Open the file manager and find Network, LAN, or SMB.
+* Add a new server or network location.
+* Enter your Ubuntu IP address, e.g. `192.168.1.105`.
 
-### STEP-3: Log in
+### 🖆 STEP-3: Log in
 
 Enter your Ubuntu username and the Samba password you created in Step 4. Open the `Shared` folder.
-### ☰ TROUBLESHOOTING — Ubuntu to Android
+
+### 🖆 TROUBLESHOOTING — Ubuntu to Android
 
 |Problem|Solution|
 |---|---|

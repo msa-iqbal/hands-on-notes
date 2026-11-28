@@ -2,7 +2,7 @@
 
 Practical, structured notes for learning and using **SQL** to query, modify, and manage relational data.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -16,29 +16,29 @@ Practical, structured notes for learning and using **SQL** to query, modify, and
 |08|Window Functions|Window fundamentals, ranking, partitioning, and window frames|
 |09|Advanced|Views, materialized views, stored procedures, functions, and triggers|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **SQL fundamentals → data definition and manipulation → joins and functions → subqueries → CTEs → window functions → advanced SQL features**.
 
 Each topic is separated into focused notes for easier learning, reference, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- SQL query fundamentals
-- Filtering, sorting, and pagination
-- Creating and modifying database objects
-- Inserting, updating, deleting, and upserting data
-- Joins and relational data
-- SQL functions
-- Subqueries and correlated queries
-- Common Table Expressions
-- Recursive queries
-- Window functions
-- Views and materialized views
-- Stored procedures and functions
-- Database triggers
-- Practical SQL query patterns
+* SQL query fundamentals
+* Filtering, sorting, and pagination
+* Creating and modifying database objects
+* Inserting, updating, deleting, and upserting data
+* Joins and relational data
+* SQL functions
+* Subqueries and correlated queries
+* Common Table Expressions
+* Recursive queries
+* Window functions
+* Views and materialized views
+* Stored procedures and functions
+* Database triggers
+* Practical SQL query patterns
 
-## Goal
+# 🗁 Goal
 
 > Learn SQL systematically, write clear and efficient queries, understand relational data deeply, and keep practical SQL knowledge easy to find.

@@ -21,16 +21,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- CSS architecture and organization
-- Component-scoped styling
-- CSS Modules
-- CSS-in-JS
-- Tailwind CSS
-- Design tokens
-- CSS variables
-- Light and dark themes
-- Scalable styling systems
-- Maintainable frontend styling
+* CSS architecture and organization
+* Component-scoped styling
+* CSS Modules
+* CSS-in-JS
+* Tailwind CSS
+* Design tokens
+* CSS variables
+* Light and dark themes
+* Scalable styling systems
+* Maintainable frontend styling
 
 ## Goal
 

@@ -22,15 +22,15 @@ Each API is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- Fetch API and HTTP requests
-- URL and URL parameter handling
-- Browser storage
-- Web, Shared, and Service Workers
-- WebSocket and Server-Sent Events
-- Media devices and screen capture
-- Clipboard and Geolocation
-- Notifications
-- Observer APIs
+* Fetch API and HTTP requests
+* URL and URL parameter handling
+* Browser storage
+* Web, Shared, and Service Workers
+* WebSocket and Server-Sent Events
+* Media devices and screen capture
+* Clipboard and Geolocation
+* Notifications
+* Observer APIs
 
 ## Goal
 

@@ -23,18 +23,18 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Message queues and brokers
-- Producer and consumer patterns
-- Pub/sub messaging
-- RabbitMQ
-- Apache Kafka
-- Event-driven architecture
-- Message delivery and acknowledgements
-- Retries and backoff strategies
-- Dead-letter queues
-- Idempotent message processing
-- Reliable messaging patterns
-- Scalable asynchronous communication
+* Message queues and brokers
+* Producer and consumer patterns
+* Pub/sub messaging
+* RabbitMQ
+* Apache Kafka
+* Event-driven architecture
+* Message delivery and acknowledgements
+* Retries and backoff strategies
+* Dead-letter queues
+* Idempotent message processing
+* Reliable messaging patterns
+* Scalable asynchronous communication
 
 ## Goal
 

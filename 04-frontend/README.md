@@ -27,18 +27,18 @@ Framework-specific knowledge is kept separate from general frontend concepts so 
 
 ## Focus
 
-- React and Next.js
-- Modern frontend development
-- Component design and architecture
-- State and form management
-- Routing and navigation
-- API and data fetching
-- Testing and quality
-- CSS and styling systems
-- Frontend architecture
-- Performance optimization
-- Accessibility and maintainability
-- Production-ready frontend practices
+* React and Next.js
+* Modern frontend development
+* Component design and architecture
+* State and form management
+* Routing and navigation
+* API and data fetching
+* Testing and quality
+* CSS and styling systems
+* Frontend architecture
+* Performance optimization
+* Accessibility and maintainability
+* Production-ready frontend practices
 
 ## Goal
 

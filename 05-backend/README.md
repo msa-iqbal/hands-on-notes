@@ -2,7 +2,7 @@
 
 Practical, structured notes for building, securing, testing, optimizing, architecting, deploying, and operating **backend applications and services**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -23,7 +23,7 @@ Practical, structured notes for building, securing, testing, optimizing, archite
 |15|Backend Architecture|Project structure, layered architecture, Clean Architecture, Hexagonal Architecture, dependency inversion, modular monoliths, microservices, and DDD|
 |16|Production|Environment configuration, graceful shutdown, health checks, rate limiting, security, logging, monitoring, deployment, and production readiness|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **backend runtimes and frameworks → API development → authentication and validation → databases and caching → messaging and testing → observability and performance → background jobs and file processing → backend architecture → production operations**.
 
@@ -33,34 +33,34 @@ Testing, observability, and performance address the quality and operational char
 
 Each topic is separated into focused notes so the section remains easy to navigate, reference, and expand.
 
-## Focus
+# 🗁 Focus
 
-- Node.js runtime and server-side JavaScript
-- Express and NestJS
-- REST, GraphQL, and WebSockets
-- API design and versioning
-- Authentication and authorization
-- Passwords, JWT, OAuth, and RBAC
-- Input and schema validation
-- Database integration and transactions
-- ORM and query builders
-- Redis and caching strategies
-- Message queues and event-driven systems
-- RabbitMQ and Kafka
-- Backend testing
-- Logging, metrics, and distributed tracing
-- Health checks and alerting
-- Backend performance and load testing
-- Background jobs and workers
-- File uploads, downloads, and processin
-- Object storage
-- Backend architecture and system structure
-- Clean and Hexagonal Architecture
-- Modular monoliths and microservices
-- Domain-Driven Design
-- Production configuration and deployment
-- Production security, monitoring, and reliability
+* Node.js runtime and server-side JavaScript
+* Express and NestJS
+* REST, GraphQL, and WebSockets
+* API design and versioning
+* Authentication and authorization
+* Passwords, JWT, OAuth, and RBAC
+* Input and schema validation
+* Database integration and transactions
+* ORM and query builders
+* Redis and caching strategies
+* Message queues and event-driven systems
+* RabbitMQ and Kafka
+* Backend testing
+* Logging, metrics, and distributed tracing
+* Health checks and alerting
+* Backend performance and load testing
+* Background jobs and workers
+* File uploads, downloads, and processin
+* Object storage
+* Backend architecture and system structure
+* Clean and Hexagonal Architecture
+* Modular monoliths and microservices
+* Domain-Driven Design
+* Production configuration and deployment
+* Production security, monitoring, and reliability
 
-## Goal
+# 🗁 Goal
 
 > Build a practical backend knowledge base that makes it easy to learn, develop, test, secure, optimize, architect, deploy, and operate reliable backend applications.

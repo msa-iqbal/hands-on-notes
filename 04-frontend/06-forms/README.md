@@ -23,16 +23,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Form fundamentals
-- Controlled and uncontrolled inputs
-- Form state management
-- Client-side validation
-- Schema-based validation
-- Error handling and feedback
-- File uploads
-- Dynamic and reusable forms
-- Accessible form design
-- Scalable form patterns
+* Form fundamentals
+* Controlled and uncontrolled inputs
+* Form state management
+* Client-side validation
+* Schema-based validation
+* Error handling and feedback
+* File uploads
+* Dynamic and reusable forms
+* Accessible form design
+* Scalable form patterns
 
 ## Goal
 

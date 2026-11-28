@@ -21,16 +21,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Express.js fundamentals
-- Server and route setup
-- Routing and route parameters
-- Middleware architecture
-- Request and response handling
-- Headers, cookies, and file responses
-- Error handling
-- Security and logging
-- Graceful shutdown
-- Production practices
+* Express.js fundamentals
+* Server and route setup
+* Routing and route parameters
+* Middleware architecture
+* Request and response handling
+* Headers, cookies, and file responses
+* Error handling
+* Security and logging
+* Graceful shutdown
+* Production practices
 
 ## Goal
 

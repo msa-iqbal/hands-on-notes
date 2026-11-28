@@ -21,16 +21,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Caching fundamentals
-- Cache layers and strategies
-- Cache-aside and write strategies
-- Redis caching
-- TTL and expiration
-- Cache invalidation
-- Cache consistency
-- Distributed caching
-- Scalable caching architecture
-- Performance optimization
+* Caching fundamentals
+* Cache layers and strategies
+* Cache-aside and write strategies
+* Redis caching
+* TTL and expiration
+* Cache invalidation
+* Cache consistency
+* Distributed caching
+* Scalable caching architecture
+* Performance optimization
 
 ## Goal
 

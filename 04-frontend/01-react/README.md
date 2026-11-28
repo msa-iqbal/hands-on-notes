@@ -25,17 +25,17 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- React fundamentals and JSX
-- Component design and composition
-- Props and state management
-- React Hooks and custom hooks
-- Context and shared state
-- Events and forms
-- Rendering and reconciliation
-- Performance optimization
-- Data fetching and server state
-- Advanced React features and architecture
-- Reusable and maintainable React patterns
+* React fundamentals and JSX
+* Component design and composition
+* Props and state management
+* React Hooks and custom hooks
+* Context and shared state
+* Events and forms
+* Rendering and reconciliation
+* Performance optimization
+* Data fetching and server state
+* Advanced React features and architecture
+* Reusable and maintainable React patterns
 
 ## Goal
 

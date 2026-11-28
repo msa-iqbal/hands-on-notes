@@ -24,17 +24,17 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Backend performance fundamentals
-- Latency and response time
-- Throughput and system capacity
-- Concurrency and resource contention
-- Memory usage and optimization
-- Database performance
-- Caching and cache efficiency
-- Load and stress testing
-- Profiling and bottleneck analysis
-- Performance debugging
-- Scalable backend systems
+* Backend performance fundamentals
+* Latency and response time
+* Throughput and system capacity
+* Concurrency and resource contention
+* Memory usage and optimization
+* Database performance
+* Caching and cache efficiency
+* Load and stress testing
+* Profiling and bottleneck analysis
+* Performance debugging
+* Scalable backend systems
 
 ## Goal
 

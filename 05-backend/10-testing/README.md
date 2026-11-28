@@ -24,16 +24,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Backend testing strategy
-- Unit and integration testing
-- API testing
-- End-to-end testing
-- Mocking and test doubles
-- Database and external-service testing
-- Contract testing
-- Test organization and maintainability
-- Test coverage
-- Reliable backend testing patterns
+* Backend testing strategy
+* Unit and integration testing
+* API testing
+* End-to-end testing
+* Mocking and test doubles
+* Database and external-service testing
+* Contract testing
+* Test organization and maintainability
+* Test coverage
+* Reliable backend testing patterns
 
 ## Goal
 

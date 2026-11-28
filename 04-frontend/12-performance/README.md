@@ -25,16 +25,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Frontend performance fundamentals
-- Bundle and dependency optimization
-- Code splitting and lazy loading
-- Rendering performance
-- Image and font optimization
-- Browser and application caching
-- Core Web Vitals
-- Performance measurement
-- Profiling and debugging
-- Practical optimization strategies
+* Frontend performance fundamentals
+* Bundle and dependency optimization
+* Code splitting and lazy loading
+* Rendering performance
+* Image and font optimization
+* Browser and application caching
+* Core Web Vitals
+* Performance measurement
+* Profiling and debugging
+* Practical optimization strategies
 
 ## Goal
 

@@ -22,16 +22,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- API and HTTP data fetching
-- Asynchronous UI states
-- Loading and error handling
-- Client-side caching
-- Cache invalidation and revalidation
-- Pagination strategies
-- Infinite scrolling
-- Mutations and optimistic updates
-- Data synchronization
-- Reliable remote-data patterns
+* API and HTTP data fetching
+* Asynchronous UI states
+* Loading and error handling
+* Client-side caching
+* Cache invalidation and revalidation
+* Pagination strategies
+* Infinite scrolling
+* Mutations and optimistic updates
+* Data synchronization
+* Reliable remote-data patterns
 
 ## Goal
 

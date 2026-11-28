@@ -1,53 +1,160 @@
 # Storage
 
-Practical, structured notes for understanding and managing **storage devices, disks, partitions, volumes, filesystems, mounting, and disk usage** across operating systems.
+Storage is a fundamental component of an operating system. It provides persistent and temporary locations for storing operating-system files, applications, user data, databases, and other information.
 
-## Contents
+Operating systems manage storage devices, organize data, allocate disk space, mount filesystems, and control access to stored information.
 
-|#|Topic|What You'll Learn|
-|---|---|---|
-|01|Storage Basics|Storage concepts, storage devices, capacity, units, interfaces, and storage architecture|
-|02|Disks|Physical disks, HDDs, SSDs, disk devices, disk identification, and disk management|
-|03|Partitions|Partition tables, partitions, partition types, MBR, GPT, and partition management|
-|04|Volumes|Volumes, logical volumes, volume management, storage pools, and logical storage organization|
-|05|Mounting|Mount points, mounting and unmounting filesystems, mount options, and persistent mounts|
-|06|Filesystems|Filesystem concepts, filesystem structures, common filesystem types, formatting, and filesystem management|
-|07|Disk Monitoring|Disk usage, capacity monitoring, I/O monitoring, health checks, performance metrics, and storage diagnostics|
+This section covers storage fundamentals, disks, partitions, volumes, mounting, filesystems, and disk monitoring across Linux, Windows, and macOS.
 
-## Structure
+# 🗁 Learning Objectives
 
-The notes progress from **storage fundamentals → disks and partitions → volumes → mounting → filesystems → disk monitoring**.
+After completing this section, you should be able to:
 
-The early topics establish how storage devices are organized and how physical disks are divided into partitions and logical volumes. Mounting explains how filesystems become accessible through the operating system's directory structure.
+* Understand how computer storage works.
+* Differentiate between primary memory and secondary storage.
+* Identify common storage devices and interfaces.
+* Understand disks, partitions, and volumes.
+* Create and manage partitions.
+* Understand logical volume management.
+* Mount and unmount filesystems.
+* Identify common filesystem types.
+* Monitor disk capacity and performance.
+* Diagnose common storage problems.
+* Perform basic storage administration across operating systems.
 
-The final sections focus on filesystem management and monitoring storage capacity, disk I/O, health, and performance.
+# 🗁 Storage Curriculum
 
-Each topic is separated into focused notes for easier learning, reference, troubleshooting, and expansion.
+### 🖆 Storage Fundamentals
 
-## Focus
+Understand storage concepts, storage hierarchies, capacity, performance, and the differences between volatile and persistent storage.
 
-- Storage fundamentals
-- Storage devices and interfaces
-- Storage capacity and units
-- HDDs and SSDs
-- Disk devices and identification
-- Partition tables
-- MBR and GPT
-- Disk partitions
-- Logical volumes
-- Volume management
-- Storage pools
-- Mount points
-- Mounting and unmounting
-- Persistent mounts
-- Filesystem concepts and structures
-- Common filesystem types
-- Filesystem formatting and management
-- Disk usage and capacity
-- Disk I/O monitoring
-- Storage health monitoring
-- Disk performance analysis
+### 🖆 Disks
 
-## Goal
+Learn about HDDs, SSDs, NVMe devices, storage interfaces, device identification, and disk health.
 
-> Build a practical storage knowledge base that makes it easy to understand how data is physically and logically stored, configure disks and filesystems, manage mounted storage, and monitor storage capacity, health, and performance.
+### 🖆 Partitions
+
+Understand partition tables, partition types, partition creation, resizing, and management.
+
+### 🖆 Volumes
+
+Explore logical volumes, volume management, storage pools, and combining physical storage devices.
+
+### 🖆 Mounting
+
+Learn how operating systems make filesystems accessible through mount points, drive letters, and volume mounting mechanisms.
+
+### 🖆 Filesystems
+
+Study filesystem structures, allocation methods, journaling, metadata, and common filesystem formats.
+
+### 🖆 Disk Monitoring
+
+Monitor storage capacity, disk activity, I/O performance, filesystem health, and storage-related errors.
+
+# 🗁 Operating-System Coverage
+
+### 🖆 Linux
+
+Topics include:
+
+* Block devices and device identification.
+* `lsblk`, `blkid`, and `fdisk`.
+* Partition management.
+* LVM and device mapper.
+* Mounting and `/etc/fstab`.
+* ext4, XFS, Btrfs, and other filesystems.
+* `df`, `du`, `iostat`, and SMART monitoring.
+
+### 🖆 Windows
+
+Topics include:
+
+* Physical disks and storage devices.
+* Disk Management.
+* DiskPart.
+* MBR and GPT partitioning.
+* Basic and dynamic disks.
+* Storage Spaces.
+* Drive letters and mount points.
+* NTFS, ReFS, and exFAT.
+* Performance and health monitoring.
+
+### 🖆 macOS
+
+Topics include:
+
+* Physical disks and storage devices.
+* Disk Utility.
+* APFS containers and volumes.
+* GUID Partition Map.
+* Mounting and unmounting volumes.
+* APFS and HFS+.
+* Disk health and storage monitoring.
+
+# 🗁 Practical Tools
+
+### 🖆 Linux Tools
+
+| Tool | Purpose |
+|---|---|
+| `lsblk` | List block devices |
+| `blkid` | Display filesystem identifiers |
+| `fdisk` | Manage disk partitions |
+| `parted` | Manage partition tables |
+| `df` | Display filesystem capacity |
+| `du` | Analyze directory disk usage |
+| `mount` | Mount filesystems |
+| `umount` | Unmount filesystems |
+| `findmnt` | Inspect mounted filesystems |
+| `mkfs` | Create filesystems |
+| `fsck` | Check and repair supported filesystems |
+| `iostat` | Monitor storage I/O |
+| `smartctl` | Inspect drive health information |
+
+### 🖆 Windows Tools
+
+| Tool | Purpose |
+|---|---|
+| Disk Management | Graphical disk administration |
+| DiskPart | Command-line disk management |
+| `Get-Disk` | List physical disks |
+| `Get-Partition` | Inspect partitions |
+| `Get-Volume` | Inspect volumes |
+| `Get-PhysicalDisk` | Inspect physical storage devices |
+| `Get-StoragePool` | Inspect storage pools |
+| Resource Monitor | Monitor disk activity |
+| Performance Monitor | Analyze storage performance |
+| `chkdsk` | Check filesystem integrity |
+
+### 🖆 macOS Tools
+
+| Tool | Purpose |
+|---|---|
+| Disk Utility | Graphical disk administration |
+| `diskutil` | Manage disks and volumes |
+| `df` | Display filesystem capacity |
+| `du` | Analyze directory disk usage |
+| `mount` | Inspect mounted filesystems |
+| `diskutil list` | List disks and partitions |
+| `diskutil info` | Display disk information |
+| `iostat` | Monitor I/O statistics |
+| `fsck` | Check supported filesystems |
+
+# 🗁 Recommended Learning Sequence
+
+Follow the original curriculum order:
+
+1. `01-storage-basics.md`
+2. `02-disks.md`
+3. `03-partitions.md`
+4. `04-volumes.md`
+5. `05-mounting.md`
+6. `06-filesystems.md`
+7. `07-disk-monitoring.md`
+
+Each topic builds on the previous one, progressing from basic storage concepts to practical storage administration and monitoring.
+
+# 🗁 Expected Outcome
+
+By completing this section, you should be able to understand how operating systems manage persistent storage, identify and organize storage devices, work with partitions and volumes, configure filesystems, and monitor storage health and performance.

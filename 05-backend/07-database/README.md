@@ -23,16 +23,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Database integration
-- Database connections and pooling
-- Transactions and isolation
-- Schema migrations
-- ORM usage and patterns
-- Query builders
-- Repository pattern
-- Data-access abstraction
-- Database architecture
-- Reliable database integration
+* Database integration
+* Database connections and pooling
+* Transactions and isolation
+* Schema migrations
+* ORM usage and patterns
+* Query builders
+* Repository pattern
+* Data-access abstraction
+* Database architecture
+* Reliable database integration
 
 ## Goal
 

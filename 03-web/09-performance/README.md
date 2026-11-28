@@ -28,15 +28,15 @@ Each topic is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- Web performance fundamentals
-- Critical rendering path
-- Core Web Vitals
-- JavaScript and CSS performance
-- Image and font optimization
-- Network optimization
-- Browser and HTTP caching
-- Lazy loading
-- Performance measurement and debugging
+* Web performance fundamentals
+* Critical rendering path
+* Core Web Vitals
+* JavaScript and CSS performance
+* Image and font optimization
+* Network optimization
+* Browser and HTTP caching
+* Lazy loading
+* Performance measurement and debugging
 
 ## Goal
 

@@ -22,17 +22,17 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Node.js fundamentals and runtime
-- CommonJS and ES Modules
-- Node.js runtime and event loop
-- Built-in modules and APIs
-- Asynchronous programming
-- Streams and data processing
-- Processes and environment variables
-- Signals and graceful shutdown
-- Memory and performance
-- Profiling and performance debugging
-- Worker threads
+* Node.js fundamentals and runtime
+* CommonJS and ES Modules
+* Node.js runtime and event loop
+* Built-in modules and APIs
+* Asynchronous programming
+* Streams and data processing
+* Processes and environment variables
+* Signals and graceful shutdown
+* Memory and performance
+* Profiling and performance debugging
+* Worker threads
 
 ## Goal
 

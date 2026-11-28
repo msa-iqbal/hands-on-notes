@@ -24,16 +24,16 @@ Each topic is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- Web accessibility fundamentals
-- WCAG principles and requirements
-- Semantic and accessible HTML
-- Keyboard navigation
-- Focus management
-- Screen reader support
-- ARIA
-- Color and contrast
-- Accessible forms
-- Accessibility testing
+* Web accessibility fundamentals
+* WCAG principles and requirements
+* Semantic and accessible HTML
+* Keyboard navigation
+* Focus management
+* Screen reader support
+* ARIA
+* Color and contrast
+* Accessible forms
+* Accessibility testing
 
 ## Goal
 

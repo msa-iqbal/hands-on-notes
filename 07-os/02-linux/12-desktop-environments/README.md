@@ -2,7 +2,7 @@
 
 A structured knowledge base for learning Linux desktop environments, with a primary focus on **GNOME Desktop Environment (GNOME DE)** and its customization on Ubuntu Linux.
 
-# Contents
+# 🗁 Contents
 
 | #   | Topic                      | What You'll Learn                                                                               |
 | --- | -------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -21,26 +21,26 @@ A structured knowledge base for learning Linux desktop environments, with a prim
 | 13  | Practical Labs             | Hands-on GNOME and Ubuntu desktop customization exercises                                       |
 | 14  | References & Resources     | Common commands, configuration paths, glossary, customization tools, and official documentation |
 
-## Topics Covered
+# 🗁 Topics Covered
 
-- Linux desktop fundamentals
-- Popular Linux desktop environments
-- GNOME desktop and its components
-- GNOME Settings and customization tools
-- GTK themes, icons, fonts, and appearance
-- Ubuntu Dock, top bar, and desktop customization
-- Window management and workspaces
-- GSettings and Dconf
-- GNOME extensions
-- Applications and system settings
-- Troubleshooting common problems
-- Practical GNOME customization labs
-- Commands, references, and useful resources
+* Linux desktop fundamentals
+* Popular Linux desktop environments
+* GNOME desktop and its components
+* GNOME Settings and customization tools
+* GTK themes, icons, fonts, and appearance
+* Ubuntu Dock, top bar, and desktop customization
+* Window management and workspaces
+* GSettings and Dconf
+* GNOME extensions
+* Applications and system settings
+* Troubleshooting common problems
+* Practical GNOME customization labs
+* Commands, references, and useful resources
 
-## Official Resources
+# 🗁 Official Resources
 
-- [GNOME Official Website](https://www.gnome.org/)
-- [GNOME Help](https://help.gnome.org/)
-- [GNOME Developer Documentation](https://developer.gnome.org/)
-- [GNOME Extensions](https://extensions.gnome.org/)
-- [Ubuntu Desktop Documentation](https://documentation.ubuntu.com/desktop/)
+* [GNOME Official Website](https://www.gnome.org/)
+* [GNOME Help](https://help.gnome.org/)
+* [GNOME Developer Documentation](https://developer.gnome.org/)
+* [GNOME Extensions](https://extensions.gnome.org/)
+* [Ubuntu Desktop Documentation](https://documentation.ubuntu.com/desktop/)

@@ -23,16 +23,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Frontend testing strategy
-- Unit and component testing
-- Integration testing
-- End-to-end testing
-- User interaction testing
-- Mocking and test doubles
-- API and network testing
-- Test coverage
-- Test organization and maintainability
-- Reliable testing patterns
+* Frontend testing strategy
+* Unit and component testing
+* Integration testing
+* End-to-end testing
+* User interaction testing
+* Mocking and test doubles
+* API and network testing
+* Test coverage
+* Test organization and maintainability
+* Reliable testing patterns
 
 ## Goal
 

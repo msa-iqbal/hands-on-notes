@@ -2,7 +2,7 @@
 
 Practical, structured notes for understanding **operating system concepts, system components, execution, hardware interaction, and system architecture**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -15,7 +15,7 @@ Practical, structured notes for understanding **operating system concepts, syste
 |07|Drivers|Device drivers, hardware abstraction, driver architecture, kernel interaction, and device management|
 |08|System Architecture|Operating system architecture, monolithic kernels, microkernels, hybrid kernels, and system components|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **operating system fundamentals → kernel and user space → system calls → processes and threads → interrupts and drivers → overall system architecture**.
 
@@ -23,26 +23,26 @@ The early topics establish how an operating system manages hardware and software
 
 Each topic is separated into focused notes for easier learning, reference, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Operating system fundamentals
-- OS responsibilities and components
-- Kernel and kernel space
-- User space and applications
-- System calls
-- User-kernel interaction
-- Processes and threads
-- Process isolation and execution contexts
-- Concurrency fundamentals
-- Hardware and software interrupts
-- Interrupt handling
-- Device drivers
-- Hardware abstraction
-- Kernel architecture
-- Monolithic and microkernel architectures
-- Hybrid operating system architectures
-- System-level architecture
+* Operating system fundamentals
+* OS responsibilities and components
+* Kernel and kernel space
+* User space and applications
+* System calls
+* User-kernel interaction
+* Processes and threads
+* Process isolation and execution contexts
+* Concurrency fundamentals
+* Hardware and software interrupts
+* Interrupt handling
+* Device drivers
+* Hardware abstraction
+* Kernel architecture
+* Monolithic and microkernel architectures
+* Hybrid operating system architectures
+* System-level architecture
 
-## Goal
+# 🗁 Goal
 
 > Understand how operating systems work internally, how applications interact with hardware through the kernel, and how core OS components work together to provide a functional computing environment.

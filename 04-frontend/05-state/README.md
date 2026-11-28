@@ -23,16 +23,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- State management fundamentals
-- Local and global state
-- Server-state management
-- URL and route state
-- Form state and validation
-- State synchronization
-- State machines and transitions
-- State architecture
-- Persistence and derived state
-- Scalable state management patterns
+* State management fundamentals
+* Local and global state
+* Server-state management
+* URL and route state
+* Form state and validation
+* State synchronization
+* State machines and transitions
+* State architecture
+* Persistence and derived state
+* Scalable state management patterns
 
 ## Goal
 

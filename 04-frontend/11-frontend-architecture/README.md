@@ -22,16 +22,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Frontend project structure
-- Feature-based architecture
-- Layered architecture
-- Module boundaries
-- Separation of concerns
-- Dependency management
-- Error isolation and recovery
-- Modularity and maintainability
-- Team scalability
-- Long-term frontend architecture
+* Frontend project structure
+* Feature-based architecture
+* Layered architecture
+* Module boundaries
+* Separation of concerns
+* Dependency management
+* Error isolation and recovery
+* Modularity and maintainability
+* Team scalability
+* Long-term frontend architecture
 
 ## Goal
 

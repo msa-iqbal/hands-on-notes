@@ -24,16 +24,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Component design and architecture
-- Reusable and maintainable components
-- Composition patterns
-- Component API design
-- Design tokens and theming
-- Design systems
-- Headless components
-- Accessible UI components
-- Common component patterns
-- Scalable component libraries
+* Component design and architecture
+* Reusable and maintainable components
+* Composition patterns
+* Component API design
+* Design tokens and theming
+* Design systems
+* Headless components
+* Accessible UI components
+* Common component patterns
+* Scalable component libraries
 
 ## Goal
 

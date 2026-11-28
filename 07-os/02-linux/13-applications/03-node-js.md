@@ -1,1437 +1,974 @@
-# Node.js on Ubuntu
+# Node.js on Linux
 
-# 1. Check your Ubuntu system
+Node.js is a JavaScript runtime that allows developers to execute JavaScript outside a web browser.
 
-```bash
-lsb_release -a
+It is widely used for backend development, REST APIs, command-line tools, automation, build systems, real-time applications, and full-stack web development.
+
+On Linux, Node.js can be installed through distribution repositories, official binary distributions, version managers, or third-party package repositories.
+
+For development environments, a version manager such as NVM is particularly useful because it allows multiple Node.js versions to coexist and makes switching between projects easier.
+
+# 🗁 What Is Node.js?
+
+Node.js is an open-source, cross-platform JavaScript runtime built on Google's V8 JavaScript engine.
+
+It provides an environment for executing JavaScript applications without requiring a browser.
+
+Common use cases include:
+
+* Backend applications.
+* REST and GraphQL APIs.
+* Real-time applications.
+* Command-line utilities.
+* Development tooling.
+* Frontend build systems.
+* Automation scripts.
+* Server-side rendering.
+* Microservices.
+
+Official website:
+
+<https://nodejs.org/>
+
+# 🗁 Node.js Architecture
+
+Node.js uses the V8 JavaScript engine to execute JavaScript and an event-driven architecture to handle asynchronous operations.
+
+Important components include:
+
+| Component | Responsibility |
+|---|---|
+| V8 | Executes JavaScript |
+| libuv | Provides asynchronous I/O and the event loop |
+| Event Loop | Coordinates asynchronous callbacks and tasks |
+| Node.js APIs | Provide filesystem, networking, process, and other capabilities |
+| npm | Installs and manages JavaScript packages |
+
+Simplified architecture:
+
+```mermaid
+flowchart TD
+    A["JavaScript Application"] --> B["Node.js Runtime"]
+    B --> C["V8 Engine"]
+    B --> D["Node.js APIs"]
+    D --> E["libuv"]
+    E --> F["Event Loop"]
+    E --> G["Thread Pool"]
+    E --> H["Operating System"]
+    C --> I["JavaScript Execution"]
+    F --> J["Callbacks and Async Operations"]
 ```
 
-Also check architecture:
+Node.js is not simply a JavaScript engine. It combines V8 with runtime APIs and supporting infrastructure.
 
-```bash
-uname -m
-```
+# 🗁 Node.js Versions
 
-Typical output:
+Node.js releases are published in different release lines.
 
-```text
-x86_64
-```
+Important categories:
 
-Update your system:
+* **Current:** The newest active feature release line.
+* **LTS:** Long-term support releases intended for production stability.
+* **Maintenance LTS:** Older LTS lines receiving maintenance updates.
+* **End of Life:** Releases that no longer receive official maintenance.
 
-```bash
-sudo apt update
-sudo apt upgrade -y
-```
+For new development, prefer an actively supported LTS release unless a project requires another version.
 
-Install basic tools:
+Check official release information:
 
-```bash
-sudo apt install -y curl git build-essential
-```
+<https://nodejs.org/en/about/previous-releases>
 
-Verify:
+# 🗁 Check Existing Node.js Installation
 
-```bash
-curl --version
-git --version
-gcc --version
-```
+Before installing Node.js, check whether it is already available.
 
----
-
-# 2. Recommended method: Install NVM
-
-NVM allows you to manage multiple Node.js versions.
-
-For example:
-
-```text
-Node 20
-Node 22
-Node 24
-Node 25
-```
-
-and switch between them:
-
-```bash
-nvm use 22
-```
-
-### Install NVM
-
-Use the official NVM installation script:
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-```
-
-Then reload your shell:
-
-```bash
-source ~/.bashrc
-```
-
-Verify:
-
-```bash
-nvm --version
-```
-
-You should get something similar to:
-
-```text
-0.40.3
-```
-
-If you're using Zsh:
-
-```bash
-source ~/.zshrc
-```
-
----
-
-# 3. Verify NVM
-
-Run:
-
-```bash
-command -v nvm
-```
-
-Expected:
-
-```text
-nvm
-```
-
-You can also run:
-
-```bash
-nvm --version
-```
-
----
-
-# 4. See available Node.js versions
-
-```bash
-nvm ls-remote
-```
-
-This displays available Node.js releases.
-
-If you only want LTS releases:
-
-```bash
-nvm ls-remote --lts
-```
-
----
-
-# 5. Install the latest LTS Node.js
-
-For a development machine, this is usually the best choice:
-
-```bash
-nvm install --lts
-```
-
-Then verify:
+Check Node.js:
 
 ```bash
 node --version
 ```
 
+Check npm:
+
 ```bash
 npm --version
 ```
 
-Example:
-
-```text
-v24.x.x
-11.x.x
-```
-
-The exact versions will change over time.
-
----
-
-# 6. Make LTS your default Node.js
-
-Run:
+Check the executable locations:
 
 ```bash
-nvm alias default 'lts/*'
+command -v node
+command -v npm
 ```
 
-Now open a new terminal:
-
-```bash
-node -v
-```
-
-Your LTS version should automatically be selected.
-
----
-
-# 7. Install a specific Node.js version
-
-For example:
-
-```bash
-nvm install 22
-```
-
-Or:
-
-```bash
-nvm install 24
-```
-
-Then:
-
-```bash
-nvm use 22
-```
-
-Check:
-
-```bash
-node -v
-```
-
----
-
-# 8. Install the latest Node.js
-
-If you specifically want the newest current release:
-
-```bash
-nvm install node
-```
-
-Then:
-
-```bash
-node -v
-```
-
-`node` is NVM's alias for the latest Node.js release.
-
-For production/development stability, however, I generally recommend **LTS**.
-
----
-
-# 9. Install multiple Node versions
-
-For example:
-
-```bash
-nvm install 20
-nvm install 22
-nvm install 24
-```
-
-See installed versions:
-
-```bash
-nvm ls
-```
-
-You'll see something similar to:
-
-```text
-       v20.x.x
-->     v22.x.x
-       v24.x.x
-default -> 22
-```
-
----
-
-# 10. Switch Node.js versions
-
-Switch to Node 20:
-
-```bash
-nvm use 20
-```
-
-Switch to Node 22:
-
-```bash
-nvm use 22
-```
-
-Switch to Node 24:
-
-```bash
-nvm use 24
-```
-
-Verify:
-
-```bash
-node -v
-```
-
----
-
-# 11. Set your default Node version
-
-For example:
-
-```bash
-nvm alias default 22
-```
-
-Now every new terminal will use Node 22.
-
-Check:
-
-```bash
-nvm current
-```
-
----
-
-# 12. Node.js + npm relationship
-
-Installing Node.js through NVM automatically installs npm.
-
-Check:
-
-```bash
-node -v
-```
-
-```bash
-npm -v
-```
-
-You can also check their locations:
+Check the installed Node.js binary:
 
 ```bash
 which node
 ```
 
-```bash
-which npm
-```
-
-With NVM, you should see paths similar to:
-
-```text
-/home/username/.nvm/versions/node/v22.x.x/bin/node
-```
-
-and:
-
-```text
-/home/username/.nvm/versions/node/v22.x.x/bin/npm
-```
-
----
-
-# 13. Test Node.js
-
-Create a test file:
-
-```bash
-mkdir -p ~/node-test
-cd ~/node-test
-```
-
-Create:
-
-```bash
-nano app.js
-```
-
-Put:
-
-```javascript
-console.log("Node.js is working!");
-```
-
-Save and run:
-
-```bash
-node app.js
-```
-
-Output:
-
-```text
-Node.js is working!
-```
-
----
-
-# 14. Test npm
-
-Initialize a project:
-
-```bash
-npm init
-```
-
-Or skip the questions:
-
-```bash
-npm init -y
-```
-
-You'll get:
-
-```text
-package.json
-```
-
-View it:
-
-```bash
-cat package.json
-```
-
----
-
-# 15. Install an npm package
-
-For example:
-
-```bash
-npm install lodash
-```
-
-You'll get:
-
-```text
-node_modules/
-package-lock.json
-package.json
-```
-
-Check:
-
-```bash
-ls
-```
-
----
-
-# 16. Install development dependencies
-
-Example:
-
-```bash
-npm install --save-dev eslint
-```
-
-Or:
-
-```bash
-npm install -D prettier
-```
-
-The package will appear under:
-
-```json
-"devDependencies"
-```
-
----
-
-# 17. Install a package globally
-
-Example:
-
-```bash
-npm install -g typescript
-```
-
-Check:
-
-```bash
-tsc --version
-```
-
-Because you're using NVM, global packages are installed under your NVM-managed Node environment instead of requiring:
-
-```bash
-sudo npm install -g ...
-```
-
-**Avoid `sudo npm install -g` when using NVM.**
-
----
-
-# 18. Useful global developer tools
-
-For your JavaScript/TypeScript development environment, you might want:
-
-### TypeScript
-
-```bash
-npm install -g typescript
-```
-
-### tsx
-
-```bash
-npm install -g tsx
-```
-
-### pnpm
-
-```bash
-npm install -g pnpm
-```
-
-### Yarn
-
-```bash
-npm install -g yarn
-```
-
-### npm-check-updates
-
-```bash
-npm install -g npm-check-updates
-```
-
-Check:
-
-```bash
-tsc --version
-tsx --version
-pnpm --version
-yarn --version
-ncu --version
-```
-
----
-
-# 19. npm configuration
-
-Check your configuration:
-
-```bash
-npm config list
-```
-
-Check npm prefix:
-
-```bash
-npm config get prefix
-```
-
-Check cache:
-
-```bash
-npm config get cache
-```
-
-Check registry:
-
-```bash
-npm config get registry
-```
-
-Normally:
-
-```text
-https://registry.npmjs.org/
-```
-
----
-
-# 20. npm cache
-
-Check cache:
-
-```bash
-npm cache verify
-```
-
-If you genuinely need to clear it:
-
-```bash
-npm cache clean --force
-```
-
-Normally, you shouldn't need to clear npm's cache.
-
----
-
-# 21. Update npm
-
-You can update npm:
-
-```bash
-npm install -g npm@latest
-```
-
-Check:
-
-```bash
-npm -v
-```
-
-However, don't blindly update npm across every Node version. Your Node/npm combination should remain compatible.
-
----
-
-# 22. Update Node.js
-
-With NVM, this is easy.
-
-First see installed versions:
-
-```bash
-nvm ls
-```
-
-Install the newest LTS:
-
-```bash
-nvm install --lts
-```
-
-Then:
-
-```bash
-nvm use --lts
-```
-
-Make it default:
-
-```bash
-nvm alias default 'lts/*'
-```
-
----
-
-# 23. Update an existing Node version
-
-Suppose you're using Node 22:
-
-```bash
-nvm install 22
-```
-
-NVM will install the latest available Node 22 release.
-
-Then:
-
-```bash
-nvm use 22
-```
-
----
-
-# 24. Remove an old Node.js version
-
-See installed versions:
-
-```bash
-nvm ls
-```
-
-Suppose you have:
+If the commands are unavailable, Node.js may not be installed or may not be included in your `PATH`.
 
-```text
-v20.x.x
-v22.x.x
-v24.x.x
-```
-
-Remove Node 20:
-
-```bash
-nvm uninstall 20
-```
-
-Or a specific version:
-
-```bash
-nvm uninstall 20.19.0
-```
-
----
-
-# 25. Project-specific Node.js versions
-
-This is one of NVM's best features.
-
-Go into your project:
-
-```bash
-cd ~/Projects/my-project
-```
-
-Set Node 22:
-
-```bash
-nvm use 22
-```
-
-Create:
-
-```bash
-echo "22" > .nvmrc
-```
-
-Now whenever you enter the project:
-
-```bash
-nvm use
-```
-
-NVM reads `.nvmrc` and selects Node 22.
-
-A better `.nvmrc` can be:
-
-```text
-22
-```
-
-or:
-
-```text
-24
-```
-
-depending on your project requirements.
-
----
-
-# 26. Recommended project setup
-
-For a new JavaScript project:
-
-```bash
-mkdir my-project
-cd my-project
-
-nvm use 22
-npm init -y
-```
-
-Then:
-
-```bash
-git init
-```
-
-Create:
-
-```bash
-.gitignore
-```
-
-Add:
-
-```gitignore
-node_modules/
-.env
-.env.*
-dist/
-build/
-coverage/
-```
-
----
-
-# 27. npm scripts
-
-Your `package.json` can contain:
-
-```json
-{
-  "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "test": "node --test"
-  }
-}
-```
-
-Run:
-
-```bash
-npm run dev
-```
-
-or:
-
-```bash
-npm start
-```
-
-or:
-
-```bash
-npm test
-```
-
-Modern Node.js has built-in capabilities such as `--watch` and the built-in test runner, so you don't necessarily need a package for everything.
-
----
-
-# 28. Node.js REPL
-
-Simply run:
-
-```bash
-node
-```
-
-You'll get:
-
-```text
->
-```
-
-Try:
-
-```javascript
-2 + 2
-```
-
-Output:
-
-```text
-4
-```
-
-Try:
-
-```javascript
-console.log("Hello Ubuntu");
-```
-
-Exit:
-
-```text
-.exit
-```
-
-Or press:
-
-```text
-Ctrl+D
-```
+# 🗁 Installing Node.js Through Ubuntu APT
 
----
+Ubuntu provides Node.js packages through its configured repositories.
 
-# 29. Run JavaScript directly
+Update package information:
 
-You can execute:
-
-```bash
-node -e "console.log('Hello World')"
-```
-
-Output:
-
-```text
-Hello World
-```
-
-Useful for quick testing.
-
----
-
-# 30. Environment variables
-
-Linux:
-
-```bash
-export NODE_ENV=development
-```
-
-Check:
-
-```bash
-echo $NODE_ENV
-```
-
-Inside Node:
-
-```javascript
-console.log(process.env.NODE_ENV);
-```
-
-For project-specific environment variables, `.env` files are commonly used.
-
-Example:
-
-```env
-PORT=3000
-DATABASE_URL=...
-```
-
-Never commit secrets:
-
-```gitignore
-.env
-```
-
----
-
-# 31. Check Node.js executable location
-
-```bash
-which node
-```
-
-```bash
-readlink -f "$(which node)"
-```
-
-Check npm:
-
-```bash
-which npm
-```
-
-This is particularly useful when diagnosing multiple Node installations.
-
----
-
-# 32. Check NVM environment
-
-```bash
-echo $NVM_DIR
-```
-
-Normally:
-
-```text
-/home/username/.nvm
-```
-
-Check:
-
-```bash
-ls ~/.nvm
-```
-
----
-
-# 33. If `nvm: command not found`
-
-Run:
-
-```bash
-source ~/.bashrc
-```
-
-Then:
-
-```bash
-nvm --version
-```
-
-If you're using Zsh:
-
-```bash
-source ~/.zshrc
-```
-
-You can check:
-
-```bash
-grep -n "NVM" ~/.bashrc
-```
-
-You should have NVM initialization lines.
-
----
-
-# 34. If Node works but npm doesn't
-
-Check:
-
-```bash
-which node
-which npm
-```
-
-Then:
-
-```bash
-nvm current
-```
-
-Try:
-
-```bash
-nvm use default
-```
-
-Then:
-
-```bash
-node -v
-npm -v
-```
-
----
-
-# 35. If Ubuntu has an old Node.js installation
-
-Check:
-
 ```bash
-which node
+sudo apt update
 ```
-
-If you see:
-
-```text
-/usr/bin/node
-```
-
-you may have an APT-installed Node.js competing with NVM.
 
-Check:
+Inspect the available package version:
 
 ```bash
 apt policy nodejs
 ```
 
-You can also inspect:
+Install Node.js and npm:
 
 ```bash
-dpkg -l | grep nodejs
+sudo apt install nodejs npm
 ```
 
-If you're migrating completely to NVM, remove the APT Node.js installation:
+Verify the installation:
 
 ```bash
-sudo apt remove nodejs npm
+node --version
+npm --version
 ```
 
-Then:
+This method is straightforward, but the repository version may be older than the version required by a modern JavaScript project.
+
+# 🗁 Installing Node.js Using NVM
+
+NVM stands for Node Version Manager.
+
+It allows developers to:
+
+* Install multiple Node.js versions.
+* Switch between Node.js versions.
+* Set a default version.
+* Install the latest supported LTS release.
+* Test applications against different runtime versions.
+* Manage Node.js versions without replacing system packages.
+
+Official repository:
+
+<https://github.com/nvm-sh/nvm>
+
+For most development environments, NVM is a convenient way to manage Node.js.
+
+# 🗁 Install NVM
+
+Install the dependencies:
 
 ```bash
-sudo apt autoremove
+sudo apt update
+sudo apt install curl git
 ```
 
-Reload:
+Download the official NVM installation script from its repository.
+
+A typical installation command is:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+```
+
+The installation script adds NVM initialization to a supported shell configuration file.
+
+Reload your shell configuration:
 
 ```bash
 source ~/.bashrc
 ```
 
-Then:
+Check whether NVM is available:
+
+```bash
+command -v nvm
+```
+
+If you use Zsh, reload its configuration instead:
+
+```bash
+source ~/.zshrc
+```
+
+NVM is a shell function, so checking it with `command -v` is more appropriate than using `which`.
+
+# 🗁 Install Node.js LTS
+
+Install the latest LTS release recognized by NVM:
+
+```bash
+nvm install --lts
+```
+
+Set the LTS release as the default:
+
+```bash
+nvm alias default 'lts/*'
+```
+
+Activate the LTS release:
 
 ```bash
 nvm use --lts
 ```
 
-Verify:
+Verify Node.js:
 
 ```bash
-which node
+node --version
 ```
 
-It should now point somewhere under:
-
-```text
-~/.nvm/versions/node/
-```
-
----
-
-# 36. Don't mix installation methods
-
-I recommend **not** doing this:
-
-```text
-APT Node.js
-+
-Snap Node.js
-+
-NVM Node.js
-+
-Flatpak Node.js
-```
-
-That can create PATH conflicts and extremely confusing npm behavior.
-
-For a developer workstation:
-
-```text
-Ubuntu
-   │
-   └── NVM
-        ├── Node 20
-        ├── Node 22
-        └── Node 24
-```
-
-is a much cleaner architecture.
-
----
-
-# 37. NVM + VS Code
-
-VS Code terminals should normally inherit your shell environment.
-
-Check inside VS Code terminal:
+Verify npm:
 
 ```bash
-node -v
+npm --version
 ```
+
+# 🗁 Install a Specific Node.js Version
+
+You can install a particular Node.js release when a project requires it.
+
+For example:
 
 ```bash
-npm -v
+nvm install 22
 ```
+
+Activate it:
 
 ```bash
-nvm current
+nvm use 22
 ```
 
-If VS Code doesn't recognize NVM, restart VS Code after installing NVM.
-
----
-
-# 38. NVM + Git
-
-A good project workflow:
+Check the active version:
 
 ```bash
-git clone https://github.com/example/project.git
-cd project
+node --version
 ```
 
-If the repository has:
+You can also install a specific patch version:
 
-```text
-.nvmrc
+```bash
+nvm install 22.14.0
 ```
 
-run:
+Use a version that is still supported and compatible with your project.
+
+# 🗁 List Installed Node.js Versions
+
+Show all versions installed through NVM:
+
+```bash
+nvm ls
+```
+
+Show available Node.js versions:
+
+```bash
+nvm ls-remote
+```
+
+Show available LTS releases:
+
+```bash
+nvm ls-remote --lts
+```
+
+# 🗁 Switch Between Node.js Versions
+
+Switch to Node.js 22:
+
+```bash
+nvm use 22
+```
+
+Switch to the latest LTS release:
+
+```bash
+nvm use --lts
+```
+
+Set a default version:
+
+```bash
+nvm alias default 22
+```
+
+Display the active version:
+
+```bash
+node --version
+```
+
+The active version is determined by the current shell environment.
+
+# 🗁 Use a Project-Specific Node.js Version
+
+A project can specify the expected Node.js version using an `.nvmrc` file.
+
+Create the file:
+
+```bash
+echo "22" > .nvmrc
+```
+
+Install the specified version if necessary:
+
+```bash
+nvm install
+```
+
+Activate the project version:
 
 ```bash
 nvm use
 ```
 
-Then:
+This makes it easier to maintain consistent runtime versions across development environments.
+
+For team projects, document the supported Node.js version and keep the `.nvmrc` file aligned with the project's requirements.
+
+# 🗁 npm Package Manager
+
+npm is the default package manager distributed with Node.js.
+
+It manages JavaScript dependencies, project scripts, package metadata, and package publishing.
+
+Check the npm version:
+
+```bash
+npm --version
+```
+
+Display npm configuration:
+
+```bash
+npm config list
+```
+
+Check the global package directory:
+
+```bash
+npm root -g
+```
+
+Check the npm cache directory:
+
+```bash
+npm config get cache
+```
+
+# 🗁 Create a Node.js Project
+
+Create a project directory:
+
+```bash
+mkdir node-demo
+cd node-demo
+```
+
+Initialize a project:
+
+```bash
+npm init -y
+```
+
+This generates a `package.json` file.
+
+Example structure:
+
+```text
+node-demo/
+├── package.json
+└── index.js
+```
+
+The `package.json` file describes project metadata, scripts, dependencies, and other configuration.
+
+# 🗁 Create Your First Node.js Application
+
+Create the application file:
+
+```bash
+nano index.js
+```
+
+Add:
+
+```javascript
+console.log("Hello from Node.js on Linux!");
+```
+
+Run the application:
+
+```bash
+node index.js
+```
+
+Expected output:
+
+```text
+Hello from Node.js on Linux!
+```
+
+# 🗁 Understanding package.json
+
+The `package.json` file is central to Node.js project management.
+
+Example:
+
+```json
+{
+  "name": "node-demo",
+  "version": "1.0.0",
+  "description": "A simple Node.js project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+```
+
+Important fields:
+
+| Field | Purpose |
+|---|---|
+| name | Project package name |
+| version | Project version |
+| description | Project description |
+| main | Package entry point |
+| scripts | Custom executable commands |
+| dependencies | Production dependencies |
+| devDependencies | Development dependencies |
+| engines | Runtime compatibility requirements |
+| type | JavaScript module system configuration |
+
+# 🗁 Install npm Packages
+
+Install a production dependency:
+
+```bash
+npm install express
+```
+
+This adds Express to the project's dependencies.
+
+Install a development dependency:
+
+```bash
+npm install --save-dev nodemon
+```
+
+Development dependencies are intended for development and testing workflows.
+
+Install all dependencies declared in `package.json`:
 
 ```bash
 npm install
 ```
 
-Then:
+Install dependencies according to the lockfile in a reproducible environment:
+
+```bash
+npm ci
+```
+
+`npm ci` requires a compatible lockfile and removes the existing `node_modules` directory before installing dependencies.
+
+# 🗁 Global npm Packages
+
+Global packages are useful for command-line tools that should be available across projects.
+
+Install a global package:
+
+```bash
+npm install -g typescript
+```
+
+Check the installed version:
+
+```bash
+tsc --version
+```
+
+List global packages:
+
+```bash
+npm list -g --depth=0
+```
+
+When using NVM, global packages are associated with the active Node.js installation. Installing another Node.js version may require installing those tools again.
+
+# 🗁 npm Scripts
+
+You can define commands inside the `scripts` section of `package.json`.
+
+Example:
+
+```json
+{
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
+  }
+}
+```
+
+Run the start script:
+
+```bash
+npm start
+```
+
+Run the development script:
 
 ```bash
 npm run dev
 ```
 
-This makes the Node version explicit per project.
-
----
-
-# 39. npm install vs npm ci
-
-### Development
-
-Usually:
+Run tests:
 
 ```bash
-npm install
+npm test
 ```
 
-### CI/CD / production
+npm automatically adds the project's local `node_modules/.bin` directory to the script execution path.
 
-Prefer:
+# 🗁 Node.js Environment Variables
+
+Environment variables allow applications to receive configuration without hardcoding values.
+
+Set a variable for one command:
 
 ```bash
-npm ci
+NODE_ENV=development node index.js
 ```
 
-`npm ci` uses `package-lock.json` and is designed for clean, reproducible installations.
-
----
-
-# 40. Update project dependencies
-
-Check outdated packages:
-
-```bash
-npm outdated
-```
-
-Update according to your package.json ranges:
-
-```bash
-npm update
-```
-
-For more aggressive dependency updates, tools such as `npm-check-updates` can help:
-
-```bash
-ncu
-```
-
----
-
-# 41. Security audit
-
-Run:
-
-```bash
-npm audit
-```
-
-Try automatic fixes:
-
-```bash
-npm audit fix
-```
-
-Review changes before using:
-
-```bash
-npm audit fix --force
-```
-
-`--force` can introduce breaking dependency changes, so don't use it casually.
-
----
-
-# 42. Find globally installed packages
-
-```bash
-npm list -g --depth=0
-```
-
-Example:
-
-```text
-├── npm
-├── pnpm
-├── typescript
-└── tsx
-```
-
----
-
-# 43. Remove global npm packages
-
-Example:
-
-```bash
-npm uninstall -g typescript
-```
-
-Check:
-
-```bash
-npm list -g --depth=0
-```
-
----
-
-# 44. Clean `node_modules`
-
-If a project becomes problematic:
-
-```bash
-rm -rf node_modules
-```
-
-Then:
-
-```bash
-npm install
-```
-
-For a clean lockfile-based installation:
-
-```bash
-rm -rf node_modules
-npm ci
-```
-
-Don't delete `package-lock.json` unless you intentionally want to regenerate dependency resolution.
-
----
-
-# 45. Check Node.js system information
-
-Run:
-
-```bash
-node
-```
-
-Then:
+Read an environment variable in Node.js:
 
 ```javascript
-process.versions
+console.log(process.env.NODE_ENV);
 ```
 
-Or directly:
+Set a variable for the current shell session:
 
 ```bash
-node -p "process.versions"
+export NODE_ENV=production
 ```
 
-Check architecture:
+Inspect it:
 
 ```bash
-node -p "process.arch"
+echo "$NODE_ENV"
 ```
 
-Check OS:
+Remove it:
 
 ```bash
-node -p "process.platform"
+unset NODE_ENV
 ```
 
----
+For projects requiring many configuration values, an environment file can be used with a suitable library or Node.js's supported environment-file functionality.
 
-# 46. Node.js memory information
+Do not commit passwords, API tokens, or private credentials to Git repositories.
 
-```bash
-node -e "console.log(require('os').totalmem())"
+# 🗁 Node.js Module Systems
+
+Node.js supports two major JavaScript module systems.
+
+**CommonJS**
+
+CommonJS uses `require()` and `module.exports`.
+
+Example:
+
+```javascript
+const path = require("node:path");
+
+console.log(path.basename("/home/user/project/index.js"));
 ```
 
-You can also inspect:
+**ECMAScript Modules**
 
-```bash
-node -p "require('os').cpus().length"
+ECMAScript Modules use `import` and `export`.
+
+Example:
+
+```javascript
+import path from "node:path";
+
+console.log(path.basename("/home/user/project/index.js"));
 ```
 
----
+To use ECMAScript Modules consistently, configure the project with:
 
-# 47. Useful Node.js commands
+```json
+{
+  "type": "module"
+}
+```
 
-|Task|Command|
+Alternatively, use the `.mjs` extension for ES modules and `.cjs` for CommonJS files when needed.
+
+# 🗁 Node.js Development Tools
+
+Useful tools for Node.js development include:
+
+| Tool | Purpose |
 |---|---|
-|Node version|`node -v`|
-|npm version|`npm -v`|
-|NVM version|`nvm -v`|
-|Current Node|`nvm current`|
-|Installed Nodes|`nvm ls`|
-|Available LTS|`nvm ls-remote --lts`|
-|Install LTS|`nvm install --lts`|
-|Use LTS|`nvm use --lts`|
-|Install Node 22|`nvm install 22`|
-|Use Node 22|`nvm use 22`|
-|Default Node|`nvm alias default 22`|
-|Remove Node|`nvm uninstall 20`|
-|npm packages|`npm list`|
-|Global packages|`npm list -g --depth=0`|
-|Audit|`npm audit`|
-|Outdated|`npm outdated`|
-|Project init|`npm init -y`|
-|Install dependencies|`npm install`|
-|CI install|`npm ci`|
+| npm | Package management |
+| npx | Execute package binaries |
+| TypeScript | Static typing for JavaScript |
+| ESLint | Code linting |
+| Prettier | Code formatting |
+| Jest | JavaScript testing |
+| Vitest | Modern test runner |
+| Nodemon | Development process monitoring |
+| Express | Web application framework |
+| Fastify | High-performance web framework |
 
----
+Install tools according to the requirements of each project.
 
-# 48. My recommended Ubuntu developer setup
+# 🗁 Run a Simple HTTP Server
 
-For your JavaScript/TypeScript + React/Node development environment, I'd structure it like this:
+Node.js includes a built-in HTTP module.
 
-```text
-Ubuntu
-│
-├── Git
-│
-├── NVM
-│   │
-│   ├── Node.js 20 LTS
-│   ├── Node.js 22 LTS
-│   └── Node.js 24 LTS
-│
-├── npm
-│
-├── pnpm
-│
-├── TypeScript
-│
-├── VS Code
-│
-├── React
-│
-├── Next.js
-│
-├── Node.js APIs
-│
-├── PostgreSQL
-│
-└── MongoDB
+Create `server.js`:
+
+```javascript
+import { createServer } from "node:http";
+
+const server = createServer((request, response) => {
+  response.writeHead(200, {
+    "Content-Type": "text/plain"
+  });
+
+  response.end("Hello from Node.js server!");
+});
+
+server.listen(3000, "127.0.0.1", () => {
+  console.log("Server running at http://127.0.0.1:3000");
+});
 ```
 
-For most new projects, I'd use:
+If the project uses ECMAScript Modules, configure `"type": "module"` in `package.json`.
+
+Start the server:
 
 ```bash
-nvm install --lts
-nvm alias default 'lts/*'
+node server.js
 ```
 
-Then:
+Test it from another terminal:
 
 ```bash
-npm install -g pnpm typescript tsx
+curl http://127.0.0.1:3000
 ```
 
-Verify the whole environment:
+Stop the server with `Ctrl + C`.
+
+# 🗁 Node.js Process Management
+
+Node.js applications can run as foreground processes, background processes, or managed services.
+
+Find Node.js processes:
 
 ```bash
-node -v
-npm -v
-pnpm -v
-tsc -v
-tsx -v
-git --version
+pgrep -a node
 ```
 
----
-
-# 49. One-command recommended installation
-
-If you want the clean setup without all the explanations:
+Inspect processes:
 
 ```bash
-sudo apt update && \
-sudo apt install -y curl git build-essential && \
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash && \
-source ~/.bashrc && \
-nvm install --lts && \
-nvm alias default 'lts/*'
+ps aux | grep node
 ```
 
-Then:
+For production process management, tools such as systemd or PM2 can be used depending on the deployment architecture.
+
+PM2 is a process manager designed for Node.js applications.
+
+Official website:
+
+<https://pm2.keymetrics.io/>
+
+Install PM2 globally:
 
 ```bash
-node -v
-npm -v
-nvm -v
+npm install -g pm2
 ```
 
----
+Start an application:
 
-## My recommendation
+```bash
+pm2 start server.js --name node-server
+```
 
-For **Ubuntu + professional JavaScript/TypeScript development**, use:
+List managed applications:
 
-**NVM → Node.js LTS → npm/pnpm → project-level `.nvmrc`**
+```bash
+pm2 list
+```
 
-rather than:
+View logs:
 
-**`sudo apt install nodejs npm`**
+```bash
+pm2 logs node-server
+```
 
-The NVM approach is substantially better when you work across different React, Next.js, Node.js, and TypeScript projects because each project can pin its own Node version without fighting Ubuntu's system packages.
+Stop an application:
+
+```bash
+pm2 stop node-server
+```
+
+Remove an application from PM2:
+
+```bash
+pm2 delete node-server
+```
+
+For production deployments, configure process startup and environment variables deliberately.
+
+# 🗁 Node.js Troubleshooting
+
+**Problem: node command not found**
+
+Check whether Node.js is installed:
+
+```bash
+command -v node
+```
+
+If you use NVM, load its shell configuration:
+
+```bash
+source ~/.bashrc
+```
+
+Check NVM:
+
+```bash
+command -v nvm
+```
+
+Activate an installed version:
+
+```bash
+nvm use --lts
+```
+
+**Problem: npm command not found**
+
+Check the active Node.js installation:
+
+```bash
+node --version
+npm --version
+```
+
+If you use NVM, reinstall or activate the intended Node.js version through NVM.
+
+**Problem: Permission denied during npm installation**
+
+Avoid solving npm permission problems by routinely running global npm commands with `sudo`.
+
+If you use NVM, global packages are installed inside the managed Node.js environment.
+
+Check the global package prefix:
+
+```bash
+npm config get prefix
+```
+
+**Problem: Wrong Node.js version**
+
+Check the active version:
+
+```bash
+node --version
+```
+
+Inspect installed versions:
+
+```bash
+nvm ls
+```
+
+Switch to the required version:
+
+```bash
+nvm use 22
+```
+
+**Problem: Dependency installation fails**
+
+Inspect the project files:
+
+```bash
+ls -la
+```
+
+Check the package manager version:
+
+```bash
+npm --version
+```
+
+Check dependency metadata:
+
+```bash
+cat package.json
+```
+
+For a reproducible installation, use:
+
+```bash
+npm ci
+```
+
+Only remove and regenerate lockfiles when you understand the impact on dependency resolution.
+
+**Problem: Port already in use**
+
+Inspect the process listening on port 3000:
+
+```bash
+sudo ss -ltnp | grep ':3000'
+```
+
+Stop the application using its normal process-management mechanism or configure your server to use another available port.
+
+# 🗁 Uninstalling Node.js
+
+The removal procedure depends on the installation method.
+
+**Remove a Node.js version managed by NVM**
+
+List installed versions:
+
+```bash
+nvm ls
+```
+
+Remove a specific version:
+
+```bash
+nvm uninstall 22
+```
+
+Replace `22` with the actual version identifier.
+
+**Remove Ubuntu APT packages**
+
+If Node.js was installed through APT:
+
+```bash
+sudo apt remove nodejs npm
+```
+
+Remove unused dependencies when appropriate:
+
+```bash
+sudo apt autoremove
+```
+
+Do not mix APT-managed Node.js installations with NVM installations without understanding which executable is active.
+
+# 🗁 Node.js Best Practices
+
+* Use an actively supported Node.js release.
+* Prefer LTS for most production projects.
+* Use NVM for development environments requiring multiple versions.
+* Keep `.nvmrc` aligned with project requirements.
+* Commit `package.json` and the appropriate lockfile.
+* Use `npm ci` in reproducible CI environments.
+* Avoid unnecessary global dependencies.
+* Keep secrets out of source code and Git repositories.
+* Use explicit environment configuration.
+* Keep dependencies updated.
+* Test Node.js version upgrades before production deployment.
+* Avoid using `sudo` to install project dependencies.
+* Use process managers or service managers for production workloads.
+
+# 🗁 Practical Exercises
+
+**Exercise: Install Node.js using NVM**
+
+1. Install NVM.
+2. Reload your shell.
+3. Install the latest LTS release.
+4. Verify Node.js and npm versions.
+5. Set the default Node.js version.
+
+**Exercise: Manage multiple Node.js versions**
+
+1. Install Node.js 22.
+2. Install another supported Node.js release.
+3. Switch between the installed versions.
+4. Inspect the active version.
+5. Create an `.nvmrc` file.
+6. Activate the project-specific version.
+
+**Exercise: Build a simple Node.js application**
+
+1. Create a project directory.
+2. Initialize `package.json`.
+3. Create an `index.js` file.
+4. Print a message using `console.log()`.
+5. Add a start script.
+6. Run the application through npm.
+
+**Exercise: Create an HTTP server**
+
+1. Create `server.js`.
+2. Import Node.js's HTTP module.
+3. Create an HTTP server.
+4. Listen on port 3000.
+5. Test it using `curl`.
+6. Stop the server and inspect its process.
+
+# 🗁 Knowledge Check
+
+1. What is Node.js?
+2. Which JavaScript engine does Node.js use?
+3. What is the responsibility of libuv?
+4. What is the difference between Node.js and npm?
+5. Why is NVM useful for developers?
+6. What is the purpose of an `.nvmrc` file?
+7. What is the difference between `npm install` and `npm ci`?
+8. How do CommonJS and ECMAScript Modules differ?
+9. Why should production applications use actively supported Node.js versions?
+10. Why should global npm installation permissions be configured instead of routinely using `sudo`?
+
+# 🗁 Key Takeaways
+
+* Node.js executes JavaScript outside web browsers.
+* V8 executes JavaScript, while libuv provides asynchronous I/O infrastructure.
+* NVM simplifies installing and switching between Node.js versions.
+* npm manages project dependencies, scripts, and packages.
+* `package.json` and lockfiles help maintain consistent project environments.
+* Node.js supports both CommonJS and ECMAScript Modules.
+* Linux provides several options for running and managing Node.js applications.
+* Use supported runtime versions and reproducible dependency installation practices.
+
+# 🗁 Further Reading
+
+* Node.js Official Website: <https://nodejs.org/>
+* Node.js Documentation: <https://nodejs.org/docs/latest/api/>
+* Node.js Release Schedule: <https://nodejs.org/en/about/previous-releases>
+* NVM GitHub Repository: <https://github.com/nvm-sh/nvm>
+* npm Documentation: <https://docs.npmjs.com/>
+* Express Documentation: <https://expressjs.com/>
+* TypeScript Documentation: <https://www.typescriptlang.org/docs/>
+* PM2 Documentation: <https://pm2.keymetrics.io/docs/>

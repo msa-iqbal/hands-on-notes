@@ -20,16 +20,16 @@ Each topic is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- Browser DevTools
-- Client-side storage
-- Browser rendering pipeline
-- DOM and CSSOM
-- Layout, paint, and compositing
-- Same-origin policy and CORS
-- Content Security Policy
-- Browser security features
-- Browser tabs, history, and location
-- Clipboard and notifications
+* Browser DevTools
+* Client-side storage
+* Browser rendering pipeline
+* DOM and CSSOM
+* Layout, paint, and compositing
+* Same-origin policy and CORS
+* Content Security Policy
+* Browser security features
+* Browser tabs, history, and location
+* Clipboard and notifications
 
 ## Goal
 

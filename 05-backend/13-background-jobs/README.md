@@ -21,16 +21,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Background job processing
-- Job queues and workers
-- Scheduled and recurring tasks
-- Worker processes and concurrency
-- Retry and backoff strategies
-- Delayed and scheduled jobs
-- Failed-job handling
-- Idempotent job execution
-- Duplicate prevention
-- Reliable background processing
+* Background job processing
+* Job queues and workers
+* Scheduled and recurring tasks
+* Worker processes and concurrency
+* Retry and backoff strategies
+* Delayed and scheduled jobs
+* Failed-job handling
+* Idempotent job execution
+* Duplicate prevention
+* Reliable background processing
 
 ## Goal
 

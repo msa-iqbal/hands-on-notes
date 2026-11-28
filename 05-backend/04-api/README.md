@@ -4,12 +4,12 @@ Practical, structured notes for designing, building, and working with **modern A
 
 ## Contents
 
-|#|Topic|What You'll Learn|
-|---|---|---|
-|01|REST|REST fundamentals, resources, HTTP methods, status codes, headers, query parameters, pagination, filtering, sorting, and versioning|
-|02|GraphQL|Schemas, types, queries, mutations, subscriptions, resolvers, and fragments|
-|03|WebSocket|WebSocket fundamentals, connections, events, reconnection, and real-time communication patterns|
-|04|API Design|Resource design, error formats, versioning, idempotency, rate limiting, and API documentation|
+| #   | Topic      | What You'll Learn                                                                                                                   |
+| --- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | REST       | REST fundamentals, resources, HTTP methods, status codes, headers, query parameters, pagination, filtering, sorting, and versioning |
+| 02  | GraphQL    | Schemas, types, queries, mutations, subscriptions, resolvers, and fragments                                                         |
+| 03  | WebSocket  | WebSocket fundamentals, connections, events, reconnection, and real-time communication patterns                                     |
+| 04  | API Design | Resource design, error formats, versioning, idempotency, rate limiting, and API documentation                                       |
 
 ## Structure
 
@@ -19,17 +19,17 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- REST API design
-- HTTP methods and status codes
-- Resources and query parameters
-- Pagination, filtering, and sorting
-- API versioning
-- GraphQL schemas and operations
-- WebSocket and real-time communication
-- Resource and error design
-- Idempotency and rate limiting
-- API documentation
-- Reliable and maintainable API patterns
+* REST API design
+* HTTP methods and status codes
+* Resources and query parameters
+* Pagination, filtering, and sorting
+* API versioning
+* GraphQL schemas and operations
+* WebSocket and real-time communication
+* Resource and error design
+* Idempotency and rate limiting
+* API documentation
+* Reliable and maintainable API patterns
 
 ## Goal
 

@@ -26,18 +26,18 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Production environment configuration
-- Environment variables and secrets
-- Graceful startup and shutdown
-- Process signals and resource cleanup
-- Liveness and readiness checks
-- Rate limiting and throttling
-- Production security
-- Structured application logging
-- Monitoring and operational visibility
-- Deployment verification
-- Rollback preparation
-- Production readiness checklists
+* Production environment configuration
+* Environment variables and secrets
+* Graceful startup and shutdown
+* Process signals and resource cleanup
+* Liveness and readiness checks
+* Rate limiting and throttling
+* Production security
+* Structured application logging
+* Monitoring and operational visibility
+* Deployment verification
+* Rollback preparation
+* Production readiness checklists
 
 ## Goal
 

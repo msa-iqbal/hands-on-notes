@@ -24,16 +24,16 @@ Each topic is separated into focused notes for easier learning, reference, and e
 
 ## Focus
 
-- Input and data validation
-- Schema-based validation
-- Request and response validation
-- Validation errors and messages
-- Zod
-- Joi
-- Class Validator
-- DTO validation
-- Reusable validation patterns
-- Maintainable validation architecture
+* Input and data validation
+* Schema-based validation
+* Request and response validation
+* Validation errors and messages
+* Zod
+* Joi
+* Class Validator
+* DTO validation
+* Reusable validation patterns
+* Maintainable validation architecture
 
 ## Goal
 

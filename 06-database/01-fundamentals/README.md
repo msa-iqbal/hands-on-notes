@@ -2,7 +2,7 @@
 
 Practical, structured notes for understanding **database fundamentals, database types, architecture, connectivity, and essential terminology**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -15,7 +15,7 @@ Practical, structured notes for understanding **database fundamentals, database 
 |07|Database Connection|Connection concepts, connection strings, authentication, connection lifecycle, pooling, timeouts, and connection management|
 |08|Database Terminology|Tables, rows, columns, records, fields, keys, indexes, schemas, constraints, relationships, queries, transactions, and other common terms|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **basic database concepts → database types → relational and non-relational models → database architecture → database servers and clients → database connections → common database terminology**.
 
@@ -25,29 +25,29 @@ Database architecture and terminology are especially important when moving from 
 
 Each topic is separated into focused notes for easier learning, reference, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Database fundamentals
-- Data storage and retrieval
-- Database management systems
-- Relational databases
-- Non-relational databases
-- Relational vs non-relational databases
-- Database models and structures
-- Database architecture
-- Database servers and instances
-- Database clients
-- Client-server communication
-- Database connections
-- Connection strings and authentication
-- Connection lifecycle and pooling
-- Tables, rows, columns, and records
-- Keys and relationships
-- Schemas and constraints
-- Indexes and queries
-- Transactions
-- Common database terminology
+* Database fundamentals
+* Data storage and retrieval
+* Database management systems
+* Relational databases
+* Non-relational databases
+* Relational vs non-relational databases
+* Database models and structures
+* Database architecture
+* Database servers and instances
+* Database clients
+* Client-server communication
+* Database connections
+* Connection strings and authentication
+* Connection lifecycle and pooling
+* Tables, rows, columns, and records
+* Keys and relationships
+* Schemas and constraints
+* Indexes and queries
+* Transactions
+* Common database terminology
 
-## Goal
+# 🗁 Goal
 
 > Build a strong database foundation by understanding how databases are structured, accessed, connected, and used before moving into specific database technologies and advanced database concepts.

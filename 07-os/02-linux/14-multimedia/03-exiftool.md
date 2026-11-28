@@ -1,128 +1,224 @@
-# ExifTool — Complete Guide
+# ExifTool
 
-**ExifTool** is one of the most powerful command-line tools for reading, writing, copying, and managing metadata in photographs, videos, PDFs, audio files, and many other file types.
+ExifTool is a powerful, cross-platform command-line application for reading, writing, editing, and managing metadata embedded in files.
 
-For a Linux photography workflow, I would use:
+It is widely used for inspecting image metadata, organizing photographs, managing timestamps, editing copyright information, and analyzing file properties.
 
-```p
-darktable   → RAW development
-GIMP        → pixel-level editing
-ImageMagick → image processing/automation
-ExifTool    → metadata
-digiKam     → photo catalog
-```
+ExifTool supports many file formats, including:
 
-The key idea is:
+* JPEG
+* PNG
+* TIFF
+* WebP
+* HEIC
+* RAW camera formats
+* PDF
+* MP4
+* MOV
+* MP3
+* WAV
+* ZIP
+* Office documents
 
-> **ImageMagick works primarily on pixels; ExifTool works primarily on metadata.**
+For Linux users, ExifTool is especially useful for inspecting photographs, understanding EXIF metadata, managing image collections, and automating metadata operations.
 
-# 1. What is ExifTool?
+# 🗁 Understanding Metadata
 
-ExifTool is a Perl-based command-line application developed by Phil Harvey.
+Metadata is information stored inside or associated with a file that describes its properties, origin, and content.
 
-It can read and write metadata such as:
+For an image, metadata may include:
 
-- EXIF
-- IPTC
-- XMP
-- GPS
-- ICC profiles
-- MakerNotes
-- Camera information
-- Lens information
-- Copyright
-- Author/creator
-- Title
-- Description
-- Keywords
-- Date/time
-- File metadata
-- Video metadata
-- Audio metadata
-- PDF metadata
+* Camera manufacturer and model.
+* Camera lens information.
+* Date and time when the photograph was captured.
+* GPS coordinates.
+* Image dimensions.
+* Exposure time.
+* Aperture.
+* ISO sensitivity.
+* Orientation.
+* Copyright information.
+* Software used to edit the image.
 
-It supports a very large number of file and metadata formats.
+### 🖆 What Is EXIF?
 
-# 2. Install ExifTool on Ubuntu
+EXIF stands for Exchangeable Image File Format.
 
-On Ubuntu/Debian:
+It is a metadata standard commonly used by digital cameras and smartphones.
+
+Example EXIF information:
+
+| Metadata | Example |
+|---|---|
+| Camera | Canon EOS R6 |
+| Lens | RF 24-105mm |
+| Date Taken | 2026:11:28 10:30:00 |
+| Exposure | 1/250 sec |
+| Aperture | f/2.8 |
+| ISO | 400 |
+| Focal Length | 50 mm |
+| Orientation | Horizontal |
+| GPS | Location coordinates, if recorded |
+
+The actual metadata available depends on the camera, device, file format, and application that created or modified the image.
+
+### 🖆 Common Metadata Standards
+
+| Standard | Purpose |
+|---|---|
+| EXIF | Camera and image-capture information |
+| IPTC | Descriptions, captions, creator, and copyright information |
+| XMP | Extensible metadata format used by imaging and document applications |
+| GPS | Geographic location information |
+| ICC | Color profile information |
+
+These metadata formats can coexist within the same file.
+
+# 🗁 Installing ExifTool on Ubuntu
+
+ExifTool is available through Ubuntu's package repositories.
+
+### 🖆 Update Package Information
 
 ```bash
 sudo apt update
+```
+
+### 🖆 Install ExifTool
+
+```bash
 sudo apt install libimage-exiftool-perl
 ```
 
-Check installation:
+### 🖆 Verify the Installation
 
 ```bash
 exiftool -ver
 ```
 
-For example:
-
-```text
-13.x
-```
-
-Find the executable:
+### 🖆 Display Installation Information
 
 ```bash
-which exiftool
+apt show libimage-exiftool-perl
 ```
 
-Usually:
-
-```text
-/usr/bin/exiftool
-```
-
-Get help:
+### 🖆 Locate the Executable
 
 ```bash
-exiftool -h
+command -v exiftool
 ```
 
-Basic documentation:
+ExifTool is implemented in Perl, and the Ubuntu package provides the `exiftool` command.
 
-```bash
-man exiftool
-```
+# 🗁 Basic ExifTool Commands
 
-# 3. Basic ExifTool syntax
-
-The basic structure is:
-
-```bash
-exiftool [OPTIONS] [FILE...]
-```
-
-For reading:
+### 🖆 Display All Metadata
 
 ```bash
 exiftool photo.jpg
 ```
 
-For writing:
+This displays available metadata fields and their values.
+
+### 🖆 Display Metadata for Multiple Images
 
 ```bash
-exiftool -Artist="Muhammad S.A. Iqbal" photo.jpg
+exiftool *.jpg
 ```
 
-For deleting a tag:
+### 🖆 Display Metadata for Every File in a Directory
 
 ```bash
-exiftool -Artist= photo.jpg
+exiftool photos/
 ```
 
-For copying metadata:
+### 🖆 Display Metadata Recursively
 
 ```bash
-exiftool -TagsFromFile source.jpg destination.jpg
+exiftool -r photos/
 ```
 
-# 4. Read all metadata
+The `-r` option recursively processes files inside subdirectories.
 
-The first command to learn:
+### 🖆 Display File Information
+
+```bash
+exiftool -FileName -FileSize -FileType -MIMEType photo.jpg
+```
+
+### 🖆 Display Metadata in a Compact Format
+
+```bash
+exiftool -s photo.jpg
+```
+
+The `-s` option uses tag names instead of descriptive labels.
+
+### 🖆 Display Numeric Values
+
+```bash
+exiftool -n photo.jpg
+```
+
+The `-n` option disables certain human-readable value conversions and displays numeric values where applicable.
+
+# 🗁 Inspecting Specific Metadata
+
+ExifTool supports selecting individual metadata tags.
+
+### 🖆 Display Camera Information
+
+```bash
+exiftool -Make -Model -LensModel photo.jpg
+```
+
+### 🖆 Display Date and Time
+
+```bash
+exiftool -DateTimeOriginal -CreateDate -ModifyDate photo.jpg
+```
+
+### 🖆 Display Exposure Information
+
+```bash
+exiftool -ExposureTime -FNumber -ISO -FocalLength photo.jpg
+```
+
+### 🖆 Display Image Dimensions
+
+```bash
+exiftool -ImageWidth -ImageHeight photo.jpg
+```
+
+### 🖆 Display GPS Information
+
+```bash
+exiftool -GPSLatitude -GPSLongitude -GPSAltitude photo.jpg
+```
+
+### 🖆 Display Copyright Information
+
+```bash
+exiftool -Copyright -Artist -Creator photo.jpg
+```
+
+### 🖆 Display Software Information
+
+```bash
+exiftool -Software photo.jpg
+```
+
+### 🖆 Display All GPS-Related Tags
+
+```bash
+exiftool -gps:all photo.jpg
+```
+
+This is useful when examining location metadata stored in different GPS-related fields.
+
+# 🗁 Understanding ExifTool Output
+
+Consider this command:
 
 ```bash
 exiftool photo.jpg
@@ -131,1645 +227,851 @@ exiftool photo.jpg
 Example output:
 
 ```text
-ExifTool Version Number         : 13.x
 File Name                       : photo.jpg
-File Size                       : 4.2 MB
+File Size                       : 2.4 MB
 File Type                       : JPEG
-Image Width                     : 6000
-Image Height                    : 4000
+Image Width                     : 4000
+Image Height                    : 3000
 Make                            : Canon
-Camera Model Name               : EOS R5
-Date/Time Original              : 2026:09:05 18:30:00
-Exposure Time                   : 1/500
+Camera Model Name               : Canon EOS R6
+Exposure Time                   : 1/250
 F Number                        : 2.8
-ISO                             : 200
-Focal Length                    : 50.0 mm
-Artist                          : Muhammad S.A. Iqbal
-Copyright                       : © 2026 Muhammad S.A. Iqbal
-GPS Latitude                    : ...
-GPS Longitude                   : ...
+ISO                             : 400
+Date/Time Original              : 2026:11:28 10:30:00
 ```
 
-# 5. Detailed metadata
+The output contains descriptive labels followed by metadata values.
 
-Use:
+The exact output depends on the source file and the metadata available inside it.
 
-```bash
-exiftool -a -u -g1 photo.jpg
-```
+### 🖆 Understanding Tag Names
 
-These options are important:
-
-```text
--a   Allow duplicate tags
--u   Show unknown tags
--g1  Group tags by metadata family
-```
-
-This is one of my preferred commands when investigating an unfamiliar photograph.
-
-# 6. EXIF only
-
-```bash
-exiftool -EXIF:all photo.jpg
-```
-
-Or:
-
-```bash
-exiftool -EXIF:* photo.jpg
-```
-
-The first form is particularly useful when you want to inspect the EXIF family.
-
-# 7. IPTC metadata
-
-```bash
-exiftool -IPTC:all photo.jpg
-```
-
-IPTC is commonly used for professional photographic metadata such as:
-
-- Caption
-- Headline
-- Byline
-- Copyright
-- Keywords
-- Location
-- Credit
-- Source
-
-# 8. XMP metadata
-
-```bash
-exiftool -XMP:all photo.jpg
-```
-
-XMP is particularly important in professional photography workflows and applications such as Adobe Lightroom.
-
-# 9. GPS metadata
-
-```bash
-exiftool -GPS:all photo.jpg
-```
-
-You can get just the coordinates:
-
-```bash
-exiftool -GPSLatitude -GPSLongitude photo.jpg
-```
-
-Or:
-
-```bash
-exiftool -GPSPosition photo.jpg
-```
-
-# 10. Get one specific tag
-
-This is where ExifTool becomes extremely useful.
-
-Camera manufacturer:
-
-```bash
-exiftool -Make photo.jpg
-```
-
-Camera model:
-
-```bash
-exiftool -Model photo.jpg
-```
-
-Lens:
-
-```bash
-exiftool -LensModel photo.jpg
-```
-
-ISO:
-
-```bash
-exiftool -ISO photo.jpg
-```
-
-Aperture:
-
-```bash
-exiftool -FNumber photo.jpg
-```
-
-Shutter speed:
-
-```bash
-exiftool -ExposureTime photo.jpg
-```
-
-Focal length:
-
-```bash
-exiftool -FocalLength photo.jpg
-```
-
-Date:
-
-```bash
-exiftool -DateTimeOriginal photo.jpg
-```
-
-# 11. Get multiple tags
-
-```bash
-exiftool \
-  -Make \
-  -Model \
-  -LensModel \
-  -ISO \
-  -FNumber \
-  -ExposureTime \
-  -FocalLength \
-  photo.jpg
-```
-
-# 12. Get metadata without labels
-
-Use `-s`:
-
-```bash
-exiftool -s -Make -Model photo.jpg
-```
-
-Example:
-
-```text
-Make : Canon
-Model : EOS R5
-```
-
-Use `-s -s`:
-
-```bash
-exiftool -s -s -Make -Model photo.jpg
-```
-
-Use `-s -s -s`:
-
-```bash
-exiftool -s -s -s -Make -Model photo.jpg
-```
-
-This is useful for scripts.
-
-# 13. JSON output
-
-This is extremely useful for developers.
-
-```bash
-exiftool -json photo.jpg
-```
-
-Output:
-
-```json
-[
-  {
-    "SourceFile": "photo.jpg",
-    "FileName": "photo.jpg",
-    "FileSize": "4.2 MB",
-    "Make": "Canon",
-    "Model": "EOS R5",
-    "ISO": 200,
-    "FNumber": 2.8
-  }
-]
-```
-
-This makes ExifTool easy to integrate with:
-
-- Node.js
-- Python
-- PHP
-- databases
-- APIs
-- web applications
-
-# 14. CSV output
-
-```bash
-exiftool -csv *.jpg > metadata.csv
-```
-
-This is excellent for building a photography inventory.
+ExifTool internally identifies metadata fields using tag names.
 
 For example:
 
-```text
-FileName,Make,Model,ISO,FNumber,FocalLength
-IMG_001.jpg,Canon,EOS R5,100,2.8,50mm
-IMG_002.jpg,Canon,EOS R5,400,4.0,85mm
-```
+| Display Label | Tag Name |
+|---|---|
+| Camera Manufacturer | Make |
+| Camera Model | Model |
+| Exposure Time | ExposureTime |
+| Aperture | FNumber |
+| ISO | ISO |
+| Original Capture Time | DateTimeOriginal |
+| GPS Latitude | GPSLatitude |
+| GPS Longitude | GPSLongitude |
 
-You can then open the CSV in LibreOffice Calc, Excel, Python, etc.
+Use tag names when writing commands to select or modify metadata.
 
-# 15. HTML output
+# 🗁 Editing Metadata
 
-ExifTool can generate HTML:
+ExifTool can modify metadata without requiring a separate image editor.
 
-```bash
-exiftool -htmlDump photo.jpg > metadata.html
-```
-
-This is useful when debugging the actual metadata structure.
-
-# 16. Find available tags
-
-One of the most important ExifTool skills is discovering tag names.
-
-Use:
+### 🖆 Change the Artist Field
 
 ```bash
-exiftool -list
+exiftool -Artist="Muhammad Iqbal" photo.jpg
 ```
 
-You can also search documentation:
+### 🖆 Add Copyright Information
 
 ```bash
-exiftool -list | grep -i copyright
+exiftool -Copyright="Copyright 2026" photo.jpg
 ```
 
-For a specific metadata family:
+### 🖆 Add a Description
 
 ```bash
-exiftool -list | grep -i GPS
+exiftool -Description="Landscape photograph" photo.jpg
 ```
 
-# 17. Identify writable tags
-
-Not every metadata tag can necessarily be written.
-
-Use:
+### 🖆 Set the Software Tag
 
 ```bash
-exiftool -listw
+exiftool -Software="Image Processing Workflow" photo.jpg
 ```
 
-This displays writable tags.
+### 🖆 Set Multiple Metadata Fields
 
-This distinction matters:
-
-```text
-Readable tag
-      ≠
-Writable tag
+```bash
+exiftool \
+    -Artist="Muhammad Iqbal" \
+    -Copyright="Copyright 2026" \
+    -Description="Sample photograph" \
+    photo.jpg
 ```
 
-# 18. Write your name
+### 🖆 Verify Modified Metadata
+
+```bash
+exiftool -Artist -Copyright -Description photo.jpg
+```
+
+By default, ExifTool preserves the original file by creating a backup copy with an `_original` suffix before modifying supported files.
+
+# 🗁 Understanding Backup Behavior
+
+ExifTool normally creates backup files when modifying existing files.
 
 For example:
-
-```bash
-exiftool -Artist="Muhammad S.A. Iqbal" photo.jpg
-```
-
-Verify:
-
-```bash
-exiftool -Artist photo.jpg
-```
-
-# 19. Add copyright
-
-```bash
-exiftool \
-  -Copyright="© 2026 Muhammad S.A. Iqbal" \
-  photo.jpg
-```
-
-Verify:
-
-```bash
-exiftool -Copyright photo.jpg
-```
-
-# 20. Add title
-
-```bash
-exiftool \
-  -Title="Sunset Photography" \
-  photo.jpg
-```
-
-# 21. Add description
-
-```bash
-exiftool \
-  -Description="Sunset over the landscape" \
-  photo.jpg
-```
-
-# 22. Add keywords
-
-```bash
-exiftool \
-  -Keywords="sunset,landscape,nature,photography" \
-  photo.jpg
-```
-
-You can also write multiple keyword values:
-
-```bash
-exiftool \
-  -Keywords="sunset" \
-  -Keywords="landscape" \
-  -Keywords="nature" \
-  photo.jpg
-```
-
-# 23. IPTC keywords
-
-For professional photography workflows:
-
-```bash
-exiftool \
-  -IPTC:Keywords="sunset" \
-  -IPTC:Keywords="landscape" \
-  -IPTC:Keywords="nature" \
-  photo.jpg
-```
-
-# 24. XMP keywords
-
-You can also write XMP:
-
-```bash
-exiftool \
-  -XMP:Subject="sunset" \
-  -XMP:Subject="landscape" \
-  photo.jpg
-```
-
-This distinction is important because:
-
-```text
-EXIF
-IPTC
-XMP
-```
-
-are different metadata systems.
-
-# 25. Set creator/artist information
-
-A practical photography metadata set:
-
-```bash
-exiftool \
-  -Artist="Muhammad S.A. Iqbal" \
-  -Copyright="© 2026 Muhammad S.A. Iqbal" \
-  -Title="Sunset" \
-  -Description="Sunset landscape photography" \
-  photo.jpg
-```
-
-# 26. Set metadata across EXIF/IPTC/XMP
-
-For a professional workflow, you may want corresponding fields in several metadata namespaces.
-
-For example:
-
-```bash
-exiftool \
-  -EXIF:Artist="Muhammad S.A. Iqbal" \
-  -EXIF:Copyright="© 2026 Muhammad S.A. Iqbal" \
-  -IPTC:By-line="Muhammad S.A. Iqbal" \
-  -IPTC:CopyrightNotice="© 2026 Muhammad S.A. Iqbal" \
-  -XMP:Creator="Muhammad S.A. Iqbal" \
-  -XMP:Rights="© 2026 Muhammad S.A. Iqbal" \
-  photo.jpg
-```
-
-This is more explicit than relying on ExifTool's tag shortcuts.
-
-# 27. Delete a metadata field
-
-To remove Artist:
-
-```bash
-exiftool -Artist= photo.jpg
-```
-
-Remove Description:
-
-```bash
-exiftool -Description= photo.jpg
-```
-
-Remove GPS:
-
-```bash
-exiftool -GPS:all= photo.jpg
-```
-
-# 28. Remove all metadata
-
-You can remove all metadata with:
-
-```bash
-exiftool -all= photo.jpg
-```
-
-But there is an important distinction between:
-
-```bash
-exiftool -all= photo.jpg
-```
-
-and:
-
-```bash
-exiftool -all= -overwrite_original photo.jpg
-```
-
-The second version prevents ExifTool from creating its usual backup.
-
-I'd normally **not use `-overwrite_original` while experimenting**.
-
-# 29. Remove metadata from copies
-
-A safer approach is:
-
-```bash
-mkdir clean
-```
-
-Then:
-
-```bash
-exiftool \
-  -all= \
-  -o clean/photo.jpg \
-  photo.jpg
-```
-
-Your original remains untouched.
-
-This is an excellent workflow for privacy processing.
-
-# 30. Remove GPS but preserve everything else
-
-This is much better than deleting all metadata:
-
-```bash
-exiftool -GPS:all= photo.jpg
-```
-
-You can verify:
-
-```bash
-exiftool -GPS:all photo.jpg
-```
-
-# 31. Change date/time
-
-A common photography problem is an incorrect camera clock.
-
-Set the original capture time:
-
-```bash
-exiftool \
-  "-DateTimeOriginal=2026:09:05 18:30:00" \
-  photo.jpg
-```
-
-You may also want to synchronize related date fields:
-
-```bash
-exiftool \
-  "-DateTimeOriginal=2026:09:05 18:30:00" \
-  "-CreateDate=2026:09:05 18:30:00" \
-  "-ModifyDate=2026:09:05 18:30:00" \
-  photo.jpg
-```
-
-Note the EXIF date format:
-
-```text
-YYYY:MM:DD HH:MM:SS
-```
-
-not:
-
-```text
-YYYY-MM-DD
-```
-
-# 32. Shift photo dates
-
-This is extremely useful if a camera clock was wrong.
-
-For example, shift the original capture time by one hour:
-
-```bash
-exiftool "-DateTimeOriginal+=1:0:0" photo.jpg
-```
-
-Shift by one day:
-
-```bash
-exiftool "-DateTimeOriginal+=0:0:0 1" photo.jpg
-```
-
-For large batches, ExifTool's date-shifting functionality becomes extremely powerful.
-
-# 33. GPS coordinates
-
-You can write GPS coordinates.
-
-For example:
-
-```bash
-exiftool \
-  -GPSLatitude=23.8103 \
-  -GPSLatitudeRef=N \
-  -GPSLongitude=90.4125 \
-  -GPSLongitudeRef=E \
-  photo.jpg
-```
-
-You can then check:
-
-```bash
-exiftool -GPS:all photo.jpg
-```
-
-# 34. GPS in degrees/minutes/seconds
-
-ExifTool can also work with coordinates such as:
-
-```text
-23 deg 48' 37.08" N
-90 deg 24' 45" E
-```
-
-For example:
-
-```bash
-exiftool \
-  '-GPSLatitude=23 deg 48 min 37.08 sec' \
-  -GPSLatitudeRef=N \
-  '-GPSLongitude=90 deg 24 min 45 sec' \
-  -GPSLongitudeRef=E \
-  photo.jpg
-```
-
-# 35. Copy metadata from one photo to another
-
-Suppose:
-
-```text
-original.jpg
-edited.jpg
-```
-
-Copy metadata:
-
-```bash
-exiftool \
-  -TagsFromFile original.jpg \
-  edited.jpg
-```
-
-This is incredibly useful after editing photographs in another application.
-
-# 36. Copy only selected metadata
-
-Instead of copying everything:
-
-```bash
-exiftool \
-  -TagsFromFile original.jpg \
-  -EXIF:DateTimeOriginal \
-  -EXIF:Make \
-  -EXIF:Model \
-  -EXIF:LensModel \
-  edited.jpg
-```
-
-This gives you much better control.
-
-# 37. Copy metadata but exclude certain fields
-
-For example:
-
-```bash
-exiftool \
-  -TagsFromFile original.jpg \
-  --GPS:all \
-  edited.jpg
-```
-
-Conceptually:
-
-```text
-Original
-   │
-   ├── EXIF ──────────┐
-   ├── IPTC           │
-   ├── XMP            ├──> Edited image
-   ├── GPS ── X       │
-   └── ICC ───────────┘
-```
-
-# 38. Copy metadata to an entire directory
-
-```bash
-exiftool \
-  -TagsFromFile original.jpg \
-  /path/to/photos/
-```
-
-For complex batch operations, use a loop or ExifTool's conditional/file matching capabilities rather than assuming every file should receive identical metadata.
-
-# 39. Recursive processing
-
-To process directories recursively:
-
-```bash
-exiftool -r /path/to/photos
-```
-
-For example:
-
-```bash
-exiftool -r -GPS:all= /home/user/Pictures
-```
-
-This processes files under the directory tree.
-
-Use this carefully on a real photo library.
-
-# 40. Process only JPEG files
-
-```bash
-exiftool -ext jpg -ext jpeg /path/to/photos
-```
-
-Recursive:
-
-```bash
-exiftool -r -ext jpg -ext jpeg /path/to/photos
-```
-
-# 41. Process only RAW files
-
-For example:
-
-```bash
-exiftool -r -ext CR3 -ext CR2 -ext NEF -ext ARW /path/to/photos
-```
-
-Common RAW extensions include:
-
-```text
-CR2
-CR3
-NEF
-ARW
-RAF
-ORF
-RW2
-DNG
-```
-
-# 42. Rename files using metadata
-
-This is one of ExifTool's killer features.
-
-For example:
-
-```bash
-exiftool '-FileName<DateTimeOriginal' -d '%Y-%m-%d_%H-%M-%S%%-c.%%e' *.jpg
-```
-
-You can turn:
-
-```text
-IMG_4821.jpg
-```
-
-into something like:
-
-```text
-2026-09-05_18-30-00.jpg
-```
-
-The `%-c` component helps avoid collisions by adding a copy number when necessary.
-
-# 43. Organize photos by date
-
-You can move files into directories based on capture date.
-
-For example:
-
-```bash
-exiftool \
-  '-Directory<DateTimeOriginal' \
-  -d '/home/user/Pictures/%Y/%m/%d' \
-  *.jpg
-```
-
-You can create a structure like:
-
-```text
-Pictures/
-├── 2026/
-│   ├── 08/
-│   │   ├── 20/
-│   │   └── 21/
-│   └── 09/
-│       └── 05/
-```
-
-This is extremely useful for building a structured photo archive.
-
-# 44. Rename based on camera model
-
-For example:
-
-```bash
-exiftool '-FileName<Model.%e' *.jpg
-```
-
-This concept becomes much more powerful when combined with date/time and sequence numbers.
-
-# 45. File modification time
-
-ExifTool can also work with filesystem timestamps.
-
-View:
-
-```bash
-exiftool -FileModifyDate photo.jpg
-```
-
-You can set it from EXIF capture time:
-
-```bash
-exiftool '-FileModifyDate<DateTimeOriginal' photo.jpg
-```
-
-This is useful when organizing old photography archives.
-
-# 46. Copy EXIF date to file modification date
-
-For a directory:
-
-```bash
-exiftool '-FileModifyDate<DateTimeOriginal' *.jpg
-```
-
-Now the Linux filesystem modification time corresponds to the photo's capture time.
-
-# 47. Metadata in videos
-
-ExifTool isn't limited to photographs.
-
-Try:
-
-```bash
-exiftool video.mp4
-```
-
-You may see:
-
-```text
-File Type
-File Size
-Duration
-Video Width
-Video Height
-Frame Rate
-Codec
-Creation Date
-GPS
-Camera information
-```
-
-For example:
-
-```bash
-exiftool \
-  -CreateDate \
-  -Duration \
-  -ImageWidth \
-  -ImageHeight \
-  video.mp4
-```
-
-This pairs nicely with your **FFmpeg + ImageMagick** toolkit.
-
-# 48. Metadata in audio
-
-Try:
-
-```bash
-exiftool song.mp3
-```
-
-You can inspect:
-
-```bash
-exiftool \
-  -Title \
-  -Artist \
-  -Album \
-  -Genre \
-  song.mp3
-```
-
-For example:
-
-```bash
-exiftool \
-  -Title="My Song" \
-  -Artist="Artist Name" \
-  -Album="My Album" \
-  song.mp3
-```
-
-# 49. Metadata in PDFs
-
-ExifTool can inspect PDF metadata:
-
-```bash
-exiftool document.pdf
-```
-
-You may encounter:
-
-```text
-Author
-Title
-Subject
-Keywords
-Creator
-Producer
-Create Date
-Modify Date
-```
-
-For example:
-
-```bash
-exiftool \
-  -Title="My Document" \
-  -Author="Muhammad S.A. Iqbal" \
-  document.pdf
-```
-
-# 50. Metadata databases
-
-For large photo collections, you may want to maintain metadata separately.
-
-ExifTool supports writing metadata to sidecar files in various workflows.
-
-A common concept is:
-
-```text
-photo.RAW
-photo.XMP
-```
-
-The RAW file remains untouched while metadata is stored in an XMP sidecar.
-
-This is especially useful for RAW photography workflows.
-
-# 51. XMP sidecar files
-
-For example, you can write XMP metadata to a sidecar:
-
-```bash
-exiftool -o %d%f.xmp \
-  -XMP:all \
-  photo.jpg
-```
-
-However, exact sidecar workflows depend on the source format and the metadata you want to preserve.
-
-For serious RAW workflows, I'd recommend understanding **XMP sidecars** before using them across an entire library.
-
-# 52. Preserve original files
-
-By default, ExifTool protects you by creating backup copies when modifying files.
-
-For example:
-
-```bash
-exiftool -Artist="Muhammad S.A. Iqbal" photo.jpg
-```
-
-You may end up with:
 
 ```text
 photo.jpg
 photo.jpg_original
 ```
 
-This is very useful while learning.
+The `_original` file contains the previous version of the file.
 
-# 53. Disable backup
-
-Once you're confident:
+### 🖆 Disable Automatic Backup Creation
 
 ```bash
-exiftool -overwrite_original \
-  -Artist="Muhammad S.A. Iqbal" \
-  photo.jpg
+exiftool -overwrite_original -Artist="Muhammad Iqbal" photo.jpg
 ```
 
-Don't make `-overwrite_original` your default habit until you're comfortable with your commands.
+The `-overwrite_original` option disables the normal backup-file creation behavior.
 
-# 54. Dry-run before changing files
+Use this option only when you have another reliable copy of the original file.
 
-For large operations, previewing the intended filename changes is particularly useful.
+### 🖆 Remove ExifTool Backup Files
 
-For example:
+After confirming that the modified files are correct:
+
+```bash
+find . -type f -name "*_original"
+```
+
+To remove matching backup files:
+
+```bash
+find . -type f -name "*_original" -delete
+```
+
+Review the matching files before deleting them.
+
+# 🗁 Managing Date and Time Metadata
+
+Date and time metadata is important for organizing photographs and maintaining chronological order.
+
+### 🖆 Display Image Timestamps
+
+```bash
+exiftool -DateTimeOriginal -CreateDate -ModifyDate photo.jpg
+```
+
+### 🖆 Change Original Capture Time
+
+```bash
+exiftool "-DateTimeOriginal=2026:11:28 10:30:00" photo.jpg
+```
+
+### 🖆 Change File Modification Time
+
+```bash
+exiftool "-FileModifyDate=2026:11:28 10:30:00" photo.jpg
+```
+
+### 🖆 Shift Capture Time Forward
+
+```bash
+exiftool "-DateTimeOriginal+=1:0:0 0:0:0" photo.jpg
+```
+
+This shifts the selected timestamp forward by one hour.
+
+### 🖆 Shift Capture Time Backward
+
+```bash
+exiftool "-DateTimeOriginal-=0:0:0 1:0:0" photo.jpg
+```
+
+This shifts the selected timestamp backward by one minute.
+
+### 🖆 Copy Capture Time to Other Date Fields
+
+```bash
+exiftool "-CreateDate<DateTimeOriginal" photo.jpg
+```
+
+This copies the original capture time into the `CreateDate` tag.
+
+ExifTool's date operations support different timestamp formats and tag types. Check the existing values before performing bulk changes.
+
+# 🗁 Removing Metadata
+
+Metadata removal can be useful when preparing images for public distribution.
+
+### 🖆 Remove All Writable Metadata
+
+```bash
+exiftool -all= photo.jpg
+```
+
+This removes writable metadata groups supported by ExifTool. Some structural information or metadata that cannot be rewritten may remain.
+
+### 🖆 Remove GPS Metadata
+
+```bash
+exiftool -gps:all= photo.jpg
+```
+
+This removes writable GPS-related metadata.
+
+### 🖆 Remove Camera Information
+
+```bash
+exiftool -Make= -Model= -LensModel= photo.jpg
+```
+
+### 🖆 Remove Copyright and Author Information
+
+```bash
+exiftool -Artist= -Copyright= -Creator= photo.jpg
+```
+
+### 🖆 Remove Metadata from Multiple Images
+
+```bash
+exiftool -all= *.jpg
+```
+
+### 🖆 Remove Metadata Recursively
+
+```bash
+exiftool -r -all= photos/
+```
+
+Before removing metadata from an entire collection, test the command on copies of a few files.
+
+# 🗁 Working with GPS Metadata
+
+Photographs taken by GPS-enabled devices may contain geographic coordinates.
+
+ExifTool can inspect and modify GPS-related fields.
+
+### 🖆 Display GPS Coordinates
+
+```bash
+exiftool -GPSLatitude -GPSLongitude photo.jpg
+```
+
+### 🖆 Display Decimal Coordinates
+
+```bash
+exiftool -n -GPSLatitude -GPSLongitude photo.jpg
+```
+
+### 🖆 Add GPS Coordinates
 
 ```bash
 exiftool \
-  -p '$FileName -> $DateTimeOriginal' \
-  *.jpg
+    -GPSLatitude=23.8103 \
+    -GPSLatitudeRef=N \
+    -GPSLongitude=90.4125 \
+    -GPSLongitudeRef=E \
+    photo.jpg
 ```
 
-You can use formatted output to inspect what your command will operate on before performing a destructive operation.
+The example coordinates represent a location in Dhaka, Bangladesh. Replace them with the actual coordinates appropriate for the photograph.
 
-# 55. ExifTool and shell scripting
-
-Example:
+### 🖆 Remove GPS Coordinates
 
 ```bash
-#!/usr/bin/env bash
-
-for file in *.jpg; do
-    echo "Processing: $file"
-
-    exiftool \
-        -Artist="Muhammad S.A. Iqbal" \
-        -Copyright="© 2026 Muhammad S.A. Iqbal" \
-        "$file"
-done
+exiftool -gps:all= photo.jpg
 ```
 
-Now ExifTool becomes part of your automation pipeline.
+### 🖆 Inspect All Location-Related Fields
 
-# 56. ExifTool + JSON + Node.js
+```bash
+exiftool -gps:all -Location:all photo.jpg
+```
 
-This is particularly relevant to you as a developer.
+GPS metadata can contain sensitive location information. Inspect it before publishing photographs that may reveal private or precise locations.
 
-Run:
+# 🗁 Batch Metadata Operations
+
+ExifTool supports batch operations across multiple files and directories.
+
+### 🖆 Add Copyright to All JPEG Images
+
+```bash
+exiftool -Copyright="Copyright 2026" *.jpg
+```
+
+### 🖆 Add an Author to All Images
+
+```bash
+exiftool -Artist="Muhammad Iqbal" *.jpg
+```
+
+### 🖆 Add Metadata Recursively
+
+```bash
+exiftool -r -Artist="Muhammad Iqbal" photos/
+```
+
+### 🖆 Process Only PNG Files
+
+```bash
+exiftool -ext png -Artist="Muhammad Iqbal" photos/
+```
+
+### 🖆 Process JPEG and PNG Files
+
+```bash
+exiftool -ext jpg -ext jpeg -ext png -Artist="Muhammad Iqbal" photos/
+```
+
+### 🖆 Preview Changes Without Writing
+
+```bash
+exiftool -Artist="Muhammad Iqbal" -dryRun photo.jpg
+```
+
+The `-dryRun` option reports intended operations without modifying the files.
+
+### 🖆 Process Files Using a Filename Pattern
+
+```bash
+exiftool -r -if '$Make eq "Canon"' -Artist="Camera Collection" photos/
+```
+
+The `-if` option evaluates a condition for each file. This example changes the artist field only for files whose camera manufacturer is Canon.
+
+# 🗁 Copying Metadata Between Images
+
+ExifTool can copy metadata from one image to another.
+
+This is useful when images share the same author, copyright information, or other metadata.
+
+### 🖆 Copy All Metadata
+
+```bash
+exiftool -TagsFromFile source.jpg target.jpg
+```
+
+### 🖆 Copy Only Copyright Information
+
+```bash
+exiftool -TagsFromFile source.jpg -Copyright -Artist target.jpg
+```
+
+### 🖆 Copy Camera and Capture Information
+
+```bash
+exiftool -TagsFromFile source.jpg \
+    -Make -Model -LensModel \
+    -ExposureTime -FNumber -ISO \
+    -DateTimeOriginal \
+    target.jpg
+```
+
+### 🖆 Copy Metadata to Multiple Images
+
+```bash
+exiftool -TagsFromFile source.jpg \
+    -Copyright -Artist -Description \
+    image1.jpg image2.jpg image3.jpg
+```
+
+Metadata copying should be performed carefully. Copying GPS coordinates or capture timestamps from one photograph to unrelated images can create incorrect records.
+
+# 🗁 Working with XMP and IPTC Metadata
+
+ExifTool supports metadata standards beyond EXIF.
+
+### 🖆 Display XMP Metadata
+
+```bash
+exiftool -xmp:all photo.jpg
+```
+
+### 🖆 Display IPTC Metadata
+
+```bash
+exiftool -iptc:all photo.jpg
+```
+
+### 🖆 Set XMP Description
+
+```bash
+exiftool -XMP-dc:Description="Product photograph" photo.jpg
+```
+
+### 🖆 Set IPTC Caption
+
+```bash
+exiftool -IPTC:Caption-Abstract="Product photograph" photo.jpg
+```
+
+### 🖆 Set Creator Information
+
+```bash
+exiftool -XMP-dc:Creator="Muhammad Iqbal" photo.jpg
+```
+
+### 🖆 Display All Metadata Groups
+
+```bash
+exiftool -a -G1 -s photo.jpg
+```
+
+The options provide:
+
+* `-a`: Displays duplicate tags.
+* `-G1`: Shows metadata group names.
+* `-s`: Displays short tag names.
+
+This is particularly useful when the same logical field appears in multiple metadata groups.
+
+# 🗁 Exporting Metadata
+
+ExifTool can export metadata into structured formats that are useful for automation and analysis.
+
+### 🖆 Export Metadata as JSON
 
 ```bash
 exiftool -json photo.jpg
 ```
 
-From Node.js:
-
-```javascript
-import { execFile } from "node:child_process";
-
-execFile(
-  "exiftool",
-  ["-json", "photo.jpg"],
-  (error, stdout, stderr) => {
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    const metadata = JSON.parse(stdout);
-
-    console.log(metadata[0]);
-  }
-);
-```
-
-You could build an API like:
-
-```text
-POST /images
-       │
-       ▼
-   Node.js API
-       │
-       ├── ExifTool
-       │      │
-       │      └── Extract metadata
-       │
-       ├── ImageMagick
-       │      │
-       │      └── Resize/convert
-       │
-       ▼
-    Database
-       │
-       ▼
- Object Storage
-```
-
-That's a very realistic architecture for a web application.
-
-# 57. ExifTool + Python
-
-```python
-import json
-import subprocess
-
-result = subprocess.run(
-    ["exiftool", "-json", "photo.jpg"],
-    capture_output=True,
-    text=True,
-    check=True,
-)
-
-metadata = json.loads(result.stdout)[0]
-
-print(metadata.get("Make"))
-print(metadata.get("Model"))
-print(metadata.get("ISO"))
-```
-
-# 58. ExifTool for a photo archive
-
-Imagine:
-
-```text
-Photos/
-├── 2024/
-├── 2025/
-└── 2026/
-```
-
-You can inspect the entire library:
+### 🖆 Export Multiple Images as JSON
 
 ```bash
-exiftool -r Photos/
+exiftool -json *.jpg > metadata.json
 ```
 
-Export metadata:
-
-```bash
-exiftool -r -csv Photos/ > photo-metadata.csv
-```
-
-Then analyze the CSV with:
-
-- LibreOffice Calc
-- Python/pandas
-- PostgreSQL
-- DuckDB
-- your own application
-
-This is where ExifTool starts looking less like a "photo utility" and more like a **metadata extraction engine**.
-
-# 59. Useful metadata queries
-
-### Camera statistics
-
-```bash
-exiftool -Make -Model -LensModel *.jpg
-```
-
-### Exposure information
-
-```bash
-exiftool \
-  -ISO \
-  -FNumber \
-  -ExposureTime \
-  -FocalLength \
-  *.jpg
-```
-
-### Location
-
-```bash
-exiftool \
-  -GPSLatitude \
-  -GPSLongitude \
-  -GPSAltitude \
-  *.jpg
-```
-
-### Dates
-
-```bash
-exiftool \
-  -DateTimeOriginal \
-  -CreateDate \
-  -ModifyDate \
-  *.jpg
-```
-
-# 60. Metadata search
-
-You can use ExifTool to find photographs matching particular metadata.
-
-For example:
-
-```bash
-exiftool \
-  -if '$Make eq "Canon"' \
-  -filename \
-  /home/user/Pictures
-```
-
-Or ISO:
-
-```bash
-exiftool \
-  -if '$ISO > 1600' \
-  -filename \
-  /home/user/Pictures
-```
-
-This becomes extremely powerful for large collections.
-
-# 61. Find photos taken with a specific lens
-
-```bash
-exiftool \
-  -if '$LensModel =~ /50mm/' \
-  -FileName \
-  /home/user/Pictures
-```
-
-The `-if` expression is one of the features worth learning once you move beyond basic metadata editing.
-
-# 62. Find photos from a specific date
-
-```bash
-exiftool \
-  -if '$DateTimeOriginal =~ /^2026:09:05/' \
-  -FileName \
-  /home/user/Pictures
-```
-
-# 63. Metadata filtering
-
-You can combine conditions.
-
-For example:
-
-```bash
-exiftool \
-  -if '$ISO > 800 and $FNumber < 4' \
-  -FileName \
-  /home/user/Pictures
-```
-
-Now you're effectively querying your photo collection.
-
-# 64. Custom output templates
-
-ExifTool's `-p` option is useful.
-
-For example:
-
-```bash
-exiftool \
-  -p '$FileName | $Make | $Model | $ISO | $FNumber | $FocalLength' \
-  *.jpg
-```
-
-Output:
-
-```text
-IMG_001.jpg | Canon | EOS R5 | 100 | 2.8 | 50mm
-IMG_002.jpg | Canon | EOS R5 | 400 | 4.0 | 85mm
-```
-
-This is excellent for shell pipelines.
-
-# 65. Create a photography report
-
-For example:
-
-```bash
-exiftool \
-  -r \
-  -csv \
-  -FileName \
-  -DateTimeOriginal \
-  -Make \
-  -Model \
-  -LensModel \
-  -ISO \
-  -FNumber \
-  -ExposureTime \
-  -FocalLength \
-  Photos/ > photography-report.csv
-```
-
-You now have a searchable dataset.
-
-# 66. The metadata hierarchy you should understand
-
-A modern photograph can contain several metadata families:
-
-```text
-                    IMAGE
-                      │
-       ┌──────────────┼──────────────┐
-       │              │              │
-      EXIF           IPTC           XMP
-       │              │              │
-       │              │              │
- Camera settings   Editorial       Workflow
- GPS               Keywords        Ratings
- Date              Caption         Labels
- Lens              Copyright       Editing data
-```
-
-There can also be:
-
-```text
-ICC Profile
-MakerNotes
-File System metadata
-Container metadata
-```
-
-That's why ExifTool is so much more capable than simply running:
-
-```bash
-strings photo.jpg
-```
-
-# 67. EXIF vs IPTC vs XMP
-
-A useful mental model:
-
-|Metadata|Primarily used for|
-|---|---|
-|**EXIF**|Camera/technical information|
-|**IPTC**|Editorial/professional photography information|
-|**XMP**|Extensible workflow metadata|
-|**GPS**|Location|
-|**ICC**|Color management|
-|**MakerNotes**|Manufacturer-specific camera data|
-
-For example:
-
-```text
-EXIF
-├── Camera
-├── Lens
-├── ISO
-├── Shutter
-├── Aperture
-└── GPS
-
-IPTC
-├── Caption
-├── Keywords
-├── Credit
-└── Copyright
-
-XMP
-├── Rating
-├── Labels
-├── Creator
-├── Rights
-└── Editing/workflow information
-```
-
-# 68. A professional metadata template
-
-For your own photographs, you could establish a standard metadata template:
-
-```text
-Creator:
-Muhammad S.A. Iqbal
-
-Copyright:
-© 2026 Muhammad S.A. Iqbal
-
-Title:
-[Photo title]
-
-Description:
-[Photo description]
-
-Keywords:
-[comma-separated keywords]
-
-Location:
-[optional]
-
-Website:
-[your portfolio]
-```
-
-Then apply it consistently using ExifTool.
-
-# 69. Example complete command
-
-For example:
-
-```bash
-exiftool \
-  -Artist="Muhammad S.A. Iqbal" \
-  -Copyright="© 2026 Muhammad S.A. Iqbal" \
-  -Title="Sunset at Dusk" \
-  -Description="Landscape photograph captured at sunset." \
-  -Keywords="sunset,landscape,nature,photography" \
-  photo.jpg
-```
-
-Verify:
-
-```bash
-exiftool \
-  -Artist \
-  -Copyright \
-  -Title \
-  -Description \
-  -Keywords \
-  photo.jpg
-```
-
-# 70. Recommended workflow with ImageMagick
-
-For your Linux media toolkit, I'd structure things like this:
-
-```text
-                  ORIGINAL PHOTO
-                        │
-                        ▼
-                    ExifTool
-                        │
-             Read camera metadata
-                        │
-                        ▼
-                   darktable
-                  RAW processing
-                        │
-                        ▼
-                      GIMP
-                Manual editing
-                        │
-                        ▼
-                  ImageMagick
-             Resize / convert / web
-                        │
-                        ▼
-                    ExifTool
-              Metadata verification
-                        │
-                        ▼
-                    FINAL FILE
-```
-
-For web publishing:
-
-```bash
-magick photo.jpg \
-  -auto-orient \
-  -resize '1920x1920>' \
-  -colorspace sRGB \
-  -quality 82 \
-  output.webp
-```
-
-Then inspect:
-
-```bash
-exiftool output.webp
-```
-
-If you don't want metadata in the public version, deliberately remove it:
-
-```bash
-exiftool -all= output.webp
-```
-
-Or, better, selectively remove sensitive metadata such as GPS while retaining copyright information.
-
-# 71. The ExifTool commands I'd memorize
-
-If you don't want to memorize the entire manual, learn these first:
-
-### Read
-
-```bash
-exiftool photo.jpg
-```
-
-### Detailed
-
-```bash
-exiftool -a -u -g1 photo.jpg
-```
-
-### EXIF
-
-```bash
-exiftool -EXIF:all photo.jpg
-```
-
-### IPTC
-
-```bash
-exiftool -IPTC:all photo.jpg
-```
-
-### XMP
-
-```bash
-exiftool -XMP:all photo.jpg
-```
-
-### GPS
-
-```bash
-exiftool -GPS:all photo.jpg
-```
-
-### JSON
-
-```bash
-exiftool -json photo.jpg
-```
-
-### CSV
+### 🖆 Export Metadata as CSV
 
 ```bash
 exiftool -csv *.jpg > metadata.csv
 ```
 
-### Write
+### 🖆 Export Selected Fields
 
 ```bash
-exiftool -Artist="Your Name" photo.jpg
+exiftool -csv \
+    -FileName \
+    -FileSize \
+    -ImageWidth \
+    -ImageHeight \
+    -Make \
+    -Model \
+    *.jpg > image-report.csv
 ```
 
-### Delete one tag
+### 🖆 Export Metadata with Group Names
 
 ```bash
-exiftool -Artist= photo.jpg
+exiftool -json -G1 -a photo.jpg
 ```
 
-### Remove GPS
+JSON and CSV exports are useful for inventory systems, media libraries, scripts, and reporting workflows.
 
-```bash
-exiftool -GPS:all= photo.jpg
-```
+# 🗁 Renaming Files Using Metadata
 
-### Remove all metadata
+ExifTool can rename files using metadata values.
 
-```bash
-exiftool -all= photo.jpg
-```
-
-### Copy metadata
-
-```bash
-exiftool -TagsFromFile source.jpg destination.jpg
-```
-
-### Recursive
-
-```bash
-exiftool -r directory/
-```
-
-### Rename
+### 🖆 Rename Using Capture Date
 
 ```bash
 exiftool '-FileName<DateTimeOriginal' -d '%Y-%m-%d_%H-%M-%S%%-c.%%e' *.jpg
 ```
 
-### Search/filter
+Example filename:
 
-```bash
-exiftool -if '$ISO > 1600' -FileName directory/
+```text
+2026-11-28_10-30-00.jpg
 ```
 
-# 72. Your recommended learning progression
+The `%-c` component adds a sequence number when filenames would otherwise conflict.
 
-I'd learn ExifTool in this order:
-
-### Level 1 — Reading
+### 🖆 Organize Photos into Year and Month Directories
 
 ```bash
+exiftool '-Directory<DateTimeOriginal' -d 'photos/%Y/%m' -r photos/
+```
+
+This uses capture dates to determine destination directories.
+
+### 🖆 Rename Without Modifying Metadata
+
+File renaming operations should be tested on a small collection first.
+
+Use a separate copy of the photo directory when developing a naming strategy.
+
+# 🗁 Working with Non-Image Files
+
+ExifTool supports metadata operations on many file types.
+
+### 🖆 Inspect PDF Metadata
+
+```bash
+exiftool document.pdf
+```
+
+### 🖆 Inspect MP3 Metadata
+
+```bash
+exiftool song.mp3
+```
+
+### 🖆 Inspect MP4 Metadata
+
+```bash
+exiftool video.mp4
+```
+
+### 🖆 Inspect Office Document Metadata
+
+```bash
+exiftool document.docx
+```
+
+### 🖆 Display File Type and MIME Information
+
+```bash
+exiftool -FileType -MIMEType document.pdf
+```
+
+Supported metadata fields vary by format. Not every file type supports every metadata operation.
+
+# 🗁 ExifTool in Automation and Shell Scripts
+
+ExifTool can be integrated into shell scripts and automated file-management workflows.
+
+### 🖆 Generate a Metadata Report
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SOURCE_DIR="${1:-photos}"
+OUTPUT_FILE="${2:-metadata.csv}"
+
+if [[ ! -d "$SOURCE_DIR" ]]; then
+    echo "Error: directory not found: $SOURCE_DIR" >&2
+    exit 1
+fi
+
+exiftool -r -csv \
+    -FileName \
+    -FileSize \
+    -ImageWidth \
+    -ImageHeight \
+    -DateTimeOriginal \
+    "$SOURCE_DIR" > "$OUTPUT_FILE"
+
+echo "Metadata report created: $OUTPUT_FILE"
+```
+
+Save the script as `generate-report.sh`.
+
+Run it:
+
+```bash
+chmod +x generate-report.sh
+
+./generate-report.sh photos report.csv
+```
+
+### 🖆 Find Images Without Capture Dates
+
+```bash
+exiftool -r -if 'not $DateTimeOriginal' \
+    -FileName \
+    photos/
+```
+
+### 🖆 Find Images Without GPS Coordinates
+
+```bash
+exiftool -r -if 'not $GPSLatitude or not $GPSLongitude' \
+    -FileName \
+    photos/
+```
+
+### 🖆 Find Images from a Specific Camera
+
+```bash
+exiftool -r -if '$Make eq "Canon"' \
+    -FileName -Model \
+    photos/
+```
+
+These commands are useful for auditing and organizing large media collections.
+
+# 🗁 ExifTool and ImageMagick
+
+ExifTool and ImageMagick are complementary tools.
+
+| Feature | ExifTool | ImageMagick |
+|---|---|---|
+| Read metadata | Excellent | Basic image information |
+| Edit EXIF metadata | Excellent | Limited |
+| Edit XMP and IPTC | Excellent | Limited |
+| Resize images | No | Excellent |
+| Crop images | No | Excellent |
+| Convert image formats | No general-purpose conversion | Excellent |
+| Add watermarks | No | Excellent |
+| Batch processing | Excellent | Excellent |
+| Metadata reporting | Excellent | Basic |
+
+### 🖆 Example Combined Workflow
+
+Use ImageMagick to resize an image:
+
+```bash
+magick original.jpg -resize 1200x1200 resized.jpg
+```
+
+Inspect its metadata:
+
+```bash
+exiftool resized.jpg
+```
+
+Add copyright information:
+
+```bash
+exiftool -Copyright="Copyright 2026" resized.jpg
+```
+
+Verify the final metadata:
+
+```bash
+exiftool -Copyright -ImageWidth -ImageHeight resized.jpg
+```
+
+This workflow separates image transformation from metadata management.
+
+# 🗁 Troubleshooting ExifTool
+
+### 🖆 Command Not Found
+
+If the terminal reports:
+
+```text
+exiftool: command not found
+```
+
+Install the package:
+
+```bash
+sudo apt update
+sudo apt install libimage-exiftool-perl
+```
+
+Verify:
+
+```bash
+exiftool -ver
+```
+
+### 🖆 Metadata Is Missing
+
+Not every image contains EXIF information.
+
+Inspect all available metadata:
+
+```bash
+exiftool -a -G1 -s photo.jpg
+```
+
+Some applications remove metadata when exporting or sharing images.
+
+### 🖆 Metadata Changes Are Not Visible
+
+Verify the modified fields:
+
+```bash
+exiftool -Artist -Copyright photo.jpg
+```
+
+Some applications cache metadata or display a different metadata group.
+
+### 🖆 Backup Files Are Appearing
+
+ExifTool creates backup files by default when modifying files.
+
+Use:
+
+```bash
+exiftool -overwrite_original -Artist="Example" photo.jpg
+```
+
+Only disable backups when the original files are safely preserved elsewhere.
+
+### 🖆 Permission Denied
+
+Inspect file permissions:
+
+```bash
+ls -l photo.jpg
+```
+
+Check directory permissions:
+
+```bash
+ls -ld photos/
+```
+
+Ensure that the current user has the necessary read and write permissions.
+
+### 🖆 GPS Coordinates Are Not Displayed
+
+Check all GPS-related tags:
+
+```bash
+exiftool -gps:all photo.jpg
+```
+
+If the image was captured without location recording, GPS metadata may not exist.
+
+# 🗁 Practical Labs
+
+### 🖆 Lab: Install and Inspect ExifTool
+
+1. Install ExifTool on Ubuntu.
+2. Verify its version.
+3. Inspect a JPEG photograph.
+4. Display camera information.
+5. Display capture date and image dimensions.
+
+```bash
+sudo apt update
+sudo apt install libimage-exiftool-perl
+
+exiftool -ver
 exiftool photo.jpg
-exiftool -a -u -g1 photo.jpg
+
+exiftool -Make -Model -DateTimeOriginal \
+    -ImageWidth -ImageHeight photo.jpg
 ```
 
-### Level 2 — Individual tags
+### 🖆 Lab: Add Copyright Metadata
+
+1. Select a test image.
+2. Add an artist name.
+3. Add copyright information.
+4. Add a description.
+5. Verify the changes.
 
 ```bash
-exiftool -Make photo.jpg
-exiftool -Model photo.jpg
-exiftool -ISO photo.jpg
-exiftool -DateTimeOriginal photo.jpg
+exiftool \
+    -Artist="Muhammad Iqbal" \
+    -Copyright="Copyright 2026" \
+    -Description="Ubuntu metadata lab" \
+    photo.jpg
+
+exiftool -Artist -Copyright -Description photo.jpg
 ```
 
-### Level 3 — Writing
+### 🖆 Lab: Remove GPS Metadata
+
+1. Inspect the GPS metadata of a photograph.
+2. Remove GPS-related fields.
+3. Verify that the selected GPS tags are no longer present.
 
 ```bash
-exiftool -Artist="..." photo.jpg
-exiftool -Copyright="..." photo.jpg
+exiftool -gps:all photo.jpg
+
+exiftool -gps:all= photo.jpg
+
+exiftool -gps:all photo.jpg
 ```
 
-### Level 4 — Removing
+Perform this lab on a copy of the original image.
+
+### 🖆 Lab: Generate a JSON Metadata Report
+
+1. Create a directory containing several photographs.
+2. Export their metadata as JSON.
+3. Save the output to a file.
+4. Inspect the resulting JSON document.
 
 ```bash
-exiftool -GPS:all= photo.jpg
-exiftool -all= photo.jpg
+exiftool -r -json photos/ > metadata.json
 ```
 
-### Level 5 — Metadata families
+### 🖆 Lab: Organize Photographs by Date
 
-Learn:
-
-```text
-EXIF
-IPTC
-XMP
-GPS
-ICC
-MakerNotes
-```
-
-### Level 6 — Batch processing
-
-Learn:
+1. Create a backup of a photo collection.
+2. Inspect the capture dates.
+3. Test the date-based directory organization on a small collection.
+4. Verify the resulting directory structure.
 
 ```bash
--r
--ext
--o
--overwrite_original
+exiftool -DateTimeOriginal photos/*.jpg
+
+exiftool '-Directory<DateTimeOriginal' \
+    -d 'organized/%Y/%m' \
+    photos/*.jpg
 ```
 
-### Level 7 — Querying
+### 🖆 Lab: Create an Image Inventory
 
-Learn:
+1. Collect JPEG and PNG files.
+2. Export their filenames.
+3. Record their file sizes and dimensions.
+4. Export the results as CSV.
+5. Open the CSV file in a spreadsheet application.
 
 ```bash
--if
--p
--format
+exiftool -csv \
+    -FileName \
+    -FileSize \
+    -FileType \
+    -ImageWidth \
+    -ImageHeight \
+    photos/ > image-inventory.csv
 ```
 
-### Level 8 — Automation
+# 🗁 Best Practices
 
-Integrate with:
+* Inspect metadata before modifying files.
+* Keep original files and maintain backups before bulk operations.
+* Use `-dryRun` to preview potentially large changes.
+* Avoid using `-overwrite_original` until the workflow is verified.
+* Remove GPS metadata when geographic information should not be published.
+* Preserve useful copyright and author information.
+* Avoid copying capture dates or GPS coordinates between unrelated images.
+* Use JSON and CSV exports for reporting and automation.
+* Test metadata changes in multiple applications when interoperability matters.
+* Remember that metadata support differs across file formats.
+* Use recursive operations carefully because they can affect many files.
+* Keep ExifTool updated through trusted package repositories.
 
-```text
-Bash
-Python
-Node.js
-PostgreSQL
-REST APIs
-CI/CD
-```
+# 🗁 Knowledge Check
 
-## The big three for your Linux media toolkit
+1. What is ExifTool?
+2. What does EXIF stand for?
+3. What is the difference between EXIF, IPTC, and XMP?
+4. How do you display all metadata from a JPEG image?
+5. How can you inspect camera manufacturer and model information?
+6. How do you add copyright information?
+7. What does `-overwrite_original` do?
+8. How can you remove GPS metadata?
+9. How can you export metadata as JSON?
+10. How do you copy metadata from one image to another?
+11. How can ExifTool rename photographs using capture dates?
+12. What is the difference between ExifTool and ImageMagick?
 
-You now have a very solid foundation with these three:
+# 🗁 Key Takeaways
 
-```text
-┌──────────────────────────────────────────┐
-│              LINUX MEDIA STACK            │
-├──────────────────────────────────────────┤
-│                                          │
-│  FFmpeg                                  │
-│  ├── Video                               │
-│  ├── Audio                               │
-│  ├── Transcoding                         │
-│  └── Streaming                           │
-│                                          │
-│  ImageMagick                             │
-│  ├── Image conversion                    │
-│  ├── Resize                              │
-│  ├── Crop                                │
-│  ├── Compression                         │
-│  └── Image automation                   │
-│                                          │
-│  ExifTool                                │
-│  ├── EXIF                                │
-│  ├── IPTC                                │
-│  ├── XMP                                 │
-│  ├── GPS                                 │
-│  └── Metadata automation                 │
-│                                          │
-└──────────────────────────────────────────┘
-```
+* ExifTool is a command-line utility for reading, writing, and managing file metadata.
+* It supports EXIF, IPTC, XMP, GPS, and many other metadata formats.
+* It can inspect metadata from images, videos, audio, PDFs, and documents.
+* It supports batch operations, metadata removal, metadata copying, and file renaming.
+* It can export structured reports in JSON and CSV.
+* Its backup behavior helps preserve original files during metadata modification.
+* It complements ImageMagick by handling metadata-focused tasks.
+* It is valuable for media organization, digital asset management, and automation.
 
-For a **software engineer**, the particularly powerful combination is:
+# 🗁 References
 
-FFmpeg + ImageMagick + ExifTool + Bash + Node.js/Python.
-
-That gives you a command-line media-processing toolkit that can handle everything from a single photograph to an automated image/video processing backend.
+* [ExifTool Official Website](https://exiftool.org/)
+* [ExifTool Documentation](https://exiftool.org/ExifTool.html)
+* [ExifTool Tag Names](https://exiftool.org/TagNames/)
+* [ExifTool FAQ](https://exiftool.org/faq.html)
+* [ExifTool Examples](https://exiftool.org/examples.html)
+* [ExifTool Forum](https://exiftool.org/forum/)

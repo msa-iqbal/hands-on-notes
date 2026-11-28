@@ -18,12 +18,12 @@ The notes focus on **using TypeScript for browser development**, from compilatio
 
 ## Focus
 
-- TypeScript in browser applications
-- TypeScript compilation
-- Module configuration
-- Browser build workflows
-- JavaScript output
-- Source maps and debugging
+* TypeScript in browser applications
+* TypeScript compilation
+* Module configuration
+* Browser build workflows
+* JavaScript output
+* Source maps and debugging
 
 ## Goal
 

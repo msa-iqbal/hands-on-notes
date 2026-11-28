@@ -28,15 +28,15 @@ Each topic is separated into focused notes for easier learning and reference.
 
 ## Focus
 
-- DOM structure and APIs
-- Element selection and manipulation
-- Attributes, classes, and styles
-- Event handling and propagation
-- Event delegation
-- Forms and validation
-- DOM observer APIs
-- Reflow, repaint, and rendering impact
-- Efficient DOM manipulation
+* DOM structure and APIs
+* Element selection and manipulation
+* Attributes, classes, and styles
+* Event handling and propagation
+* Event delegation
+* Forms and validation
+* DOM observer APIs
+* Reflow, repaint, and rendering impact
+* Efficient DOM manipulation
 
 ## Goal
 
