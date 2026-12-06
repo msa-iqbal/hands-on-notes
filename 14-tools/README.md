@@ -2,7 +2,7 @@
 
 Practical, structured notes for understanding and using **developer tools, editors, API clients, command-line utilities, data-processing tools, package managers, and build automation tools**.
 
-## Contents
+# 🗁 Contents
 
 | #   | Topic       | What You'll Learn                                                                                                |
 | --- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Practical, structured notes for understanding and using **developer tools, edito
 | 12  | Make        | Makefiles, targets, variables, dependencies, pattern rules, automatic variables, functions, and build automation |
 | 13  | Note taking | Note organization, Obsidian, note-taking workflows, and knowledge management                                     |
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **development environments → text editors → API tools → command-line utilities → package managers → build automation**.
 
@@ -32,16 +32,16 @@ The final section covers Make and build automation through Makefiles, targets, v
 
 Each tool is separated into focused notes for easier learning, daily usage, reference, troubleshooting, and practical development work.
 
-## Focus
+# 🗁 Focus
 
-- Editors and development environments
-- API clients and HTTP tools
-- JSON and text processing
-- Command-line search and transformation
-- JavaScript package managers
-- Workspaces and monorepos
-- Build automation
+* Editors and development environments
+* API clients and HTTP tools
+* JSON and text processing
+* Command-line search and transformation
+* JavaScript package managers
+* Workspaces and monorepos
+* Build automation
 
-## Goal
+# 🗁 Goal
 
 > Build a practical developer-tools knowledge base that makes it easy to learn, use, configure, automate, and troubleshoot the tools commonly used in software development.

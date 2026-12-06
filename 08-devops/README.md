@@ -1,8 +1,12 @@
 # DevOps
 
-Practical, structured notes for learning, automating, deploying, securing, monitoring, and troubleshooting **DevOps tools, workflows, infrastructure, and operations**.
+DevOps is a set of practices, cultural principles, and technical approaches that brings software development (Dev) and IT operations (Ops) closer together.
 
-## Contents
+It focuses on improving collaboration, automating repetitive tasks, delivering software continuously, and maintaining reliable systems throughout the software delivery lifecycle.
+
+This curriculum provides a practical path to learning DevOps concepts, tools, workflows, infrastructure automation, deployment strategies, monitoring, and security.
+
+## 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -22,7 +26,7 @@ Practical, structured notes for learning, automating, deploying, securing, monit
 |14|Security|DevOps, container, CI/CD, secrets, image, and software supply-chain security|
 |15|Troubleshooting|Diagnosing and resolving Docker, Kubernetes, Nginx, CI/CD, deployment, Terraform, Ansible, monitoring, and logging problems|
 
-## Structure
+## 🗁 Structure
 
 The notes progress from **DevOps fundamentals → containers and orchestration → web infrastructure → CI/CD and automation → deployment → infrastructure as code → configuration management → monitoring and logging → secrets and security → troubleshooting**.
 
@@ -34,38 +38,38 @@ The final sections bring these areas together through DevOps security and system
 
 Each topic is separated into focused notes for easier learning, reference, practical use, and expansion.
 
-## Focus
+## 🗁 Focus
 
-- DevOps fundamentals and lifecycle
-- Development-to-production workflow
-- Infrastructure and automation
-- Configuration management
-- Docker and containerization
-- Docker images and containers
-- Docker Compose and registries
-- Container networking and storage
-- Kubernetes
-- Kubernetes workloads and services
-- Kubernetes networking and storage
-- Kubernetes security and Helm
-- Nginx and reverse proxy
-- Load balancing and static file serving
-- SSL/TLS and caching
-- CI/CD concepts and pipelines
-- Deployment strategies and rollback
-- GitHub Actions
-- Workflow automation and runners
-- Terraform and Infrastructure as Code
-- Terraform state and modules
-- Ansible automation and playbooks
-- Monitoring and observability
-- Prometheus and Grafana
-- Logging and log aggregation
-- Secrets management and Vault
-- Infrastructure components and patterns
-- DevOps and supply-chain security
-- Operational troubleshooting
+* DevOps fundamentals and lifecycle
+* Development-to-production workflow
+* Infrastructure and automation
+* Configuration management
+* Docker and containerization
+* Docker images and containers
+* Docker Compose and registries
+* Container networking and storage
+* Kubernetes
+* Kubernetes workloads and services
+* Kubernetes networking and storage
+* Kubernetes security and Helm
+* Nginx and reverse proxy
+* Load balancing and static file serving
+* SSL/TLS and caching
+* CI/CD concepts and pipelines
+* Deployment strategies and rollback
+* GitHub Actions
+* Workflow automation and runners
+* Terraform and Infrastructure as Code
+* Terraform state and modules
+* Ansible automation and playbooks
+* Monitoring and observability
+* Prometheus and Grafana
+* Logging and log aggregation
+* Secrets management and Vault
+* Infrastructure components and patterns
+* DevOps and supply-chain security
+* Operational troubleshooting
 
-## Goal
+## 🗁 Goal
 
 > Build a practical DevOps knowledge base that makes it easy to understand modern software delivery and operations, automate infrastructure and deployments, manage containers and cloud-native workloads, monitor systems, protect sensitive information, secure the software supply chain, and troubleshoot production problems.

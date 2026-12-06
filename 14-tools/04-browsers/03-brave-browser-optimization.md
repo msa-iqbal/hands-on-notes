@@ -1,10 +1,16 @@
-# BROWSER: Brave Browser Optimization Guide
+# Brave Browser Optimization Guide
 
-Best Performance, Security & Privacy Setup for Developers and Power Users
+Best Performance, Security, Privacy & Developer Setup for Developers and Power Users
 
-Brave already includes built-in ad blocking, tracker protection, HTTPS upgrades, and privacy features that typically require extensions in Chrome. This guide focuses on optimizing Brave for **security, privacy, performance, and development workflows**.
+Brave is a Chromium-based browser with built-in advertisement blocking, tracker protection, HTTPS upgrades, fingerprinting protection, and privacy-focused features.
+
+Many protections that require extensions in other browsers are already integrated into Brave through **Brave Shields**.
+
+This guide focuses on optimizing Brave for **security, privacy, performance, battery efficiency, Linux compatibility, and web development workflows** without unnecessarily compromising website compatibility.
 
 # 🗁 UPDATE BRAVE FIRST
+
+Before changing browser settings, ensure Brave is running the latest stable version.
 
 Check your current version:
 
@@ -12,14 +18,30 @@ Check your current version:
 brave://settings/help
 ```
 
-Brave should update automatically.
+Brave normally checks for updates automatically.
 
-#### Ubuntu / Debian
+### 🖆 Ubuntu / Debian
+
+For an APT-managed installation:
 
 ```bash
 sudo apt update
 sudo apt upgrade brave-browser
 ```
+
+For Flatpak installations:
+
+```bash
+flatpak update com.brave.Browser
+```
+
+Check the installed version:
+
+```bash
+brave-browser --version
+```
+
+**Recommendation:** Use the stable release for everyday browsing. Beta and Nightly releases are intended for testing and may contain unfinished features or bugs.
 
 # 🗁 SETTINGS: GET STARTED
 
@@ -29,23 +51,30 @@ Navigate to:
 brave://settings/getStarted
 ```
 
-#### On Startup
+### 🖆 On Startup
 
 Recommended:
 
-* 🗹 Open the New Tab Page
+* Open the New Tab Page.
 
-Avoid:
+Optional:
 
-* ⛝ Continue Where You Left Off
+* Continue Where You Left Off.
 
-Benefits:
+For a lightweight startup experience:
 
-* Faster startup
-* Lower memory usage
-* Prevents restoring dozens of tabs
+* Avoid automatically restoring dozens of tabs.
+* Keep frequently used websites bookmarked.
+* Close unnecessary tabs before exiting Brave.
 
----
+Benefits of opening a new tab on startup:
+
+* Faster browser startup.
+* Reduced initial memory consumption.
+* Fewer websites loading simultaneously.
+* More predictable browsing sessions.
+
+Session restoration remains useful if you regularly work with multiple websites and want to resume your previous workspace.
 
 # 🗁 SETTINGS: BRAVE SHIELDS
 
@@ -55,70 +84,118 @@ Navigate to:
 brave://settings/shields
 ```
 
-### Global Shield Defaults
+Brave Shields provides built-in protection against advertisements, trackers, third-party cookies, and browser fingerprinting.
 
-#### Trackers & Ads Blocking
+### 🖆 Global Shields Defaults
 
-Recommended:
+#### 🗎 Trackers & Ads Blocking
 
-* 🗹 Aggressive
+Recommended for maximum built-in blocking:
 
-Benefits:
-
-* Better privacy
-* Faster page loading
-* Reduced bandwidth usage
-
-#### Upgrade Connections to HTTPS
-
-Enable:
-
-* 🗹 Strict
+* Aggressive.
 
 Benefits:
 
-* Forces encrypted connections
-* Better protection on public networks
+* Blocks additional advertisements and trackers.
+* Reduces unwanted third-party requests.
+* Can reduce bandwidth consumption.
+* May improve page loading performance.
 
-#### Block Fingerprinting
+Trade-offs:
+
+* Some websites may not display correctly.
+* Embedded content may disappear.
+* Login and payment integrations may fail.
+* Some website functionality may require exceptions.
+
+For maximum compatibility, use Standard protection.
+
+**Recommendation:** Start with Aggressive if privacy is your priority. If a website breaks, adjust Shields for that website instead of weakening global protection.
+
+#### 🗎 Upgrade Connections to HTTPS
 
 Recommended:
 
-🗹 Strict
+* Strict.
 
 Benefits:
 
-* Makes browser fingerprinting more difficult
-* Improves privacy
+* Attempts to use encrypted HTTPS connections.
+* Reduces exposure to unencrypted HTTP traffic.
+* Improves protection on public networks.
 
-#### Block Cookies
+Some websites do not support HTTPS. Strict HTTPS upgrades can prevent access to those websites rather than silently using insecure HTTP.
+
+Use a less restrictive option if you regularly access legacy HTTP-only services.
+
+#### 🗎 Block Fingerprinting
 
 Recommended:
 
-* 🗹 Block Third-Party Cookies
+* Strict, if compatible with your browsing requirements.
 
-Maximum Privacy:
+Benefits:
 
-🗹 Block All Cookies
+* Makes browser fingerprinting more difficult.
+* Reduces exposure of certain browser and device characteristics.
+* Adds protection against tracking techniques that do not depend on cookies.
 
-> Note: Blocking all cookies may break some websites.
+Trade-offs:
 
-#### Prevent WebRTC IP Leakage
+* Some websites may experience compatibility problems.
+* Certain browser-dependent applications may behave differently.
 
-Navigate to
+Use Standard protection if you encounter website compatibility issues.
+
+#### 🗎 Block Cookies
+
+Recommended:
+
+* Block Third-Party Cookies.
+
+Benefits:
+
+* Reduces cross-site tracking.
+* Limits third-party cookie access.
+* Improves browsing privacy.
+
+Maximum privacy option:
+
+* Block All Cookies.
+
+**Note:** Blocking all cookies can break authentication, shopping carts, website preferences, and other application functionality. Third-party cookie blocking is generally a more practical everyday configuration.
+
+#### 🗎 Prevent WebRTC IP Leakage
+
+Review the available WebRTC IP handling option in Brave's privacy settings.
+
+Navigate to:
 
 ```text
 brave://settings/privacy
 ```
 
-Enable:
+Where available, enable:
 
-* 🗹 Disable Non-Proxied UDP
+* Disable Non-Proxied UDP.
+
+This restricts certain WebRTC network paths that could expose an IP address outside a configured proxy.
 
 Useful for:
 
-* VPN users
-* Privacy-conscious users
+* VPN users.
+* Privacy-conscious users.
+* Users who want stricter WebRTC network handling.
+
+Trade-offs:
+
+* Browser-based video conferencing may stop working correctly.
+* WebRTC applications may experience connection problems.
+* Peer-to-peer communication can be affected.
+
+Test Google Meet, Zoom Web, and Microsoft Teams after changing this setting.
+
+Keep the default behavior if you depend on WebRTC applications and do not have a specific requirement to restrict it.
 
 # 🗁 SETTINGS: PRIVACY & SECURITY
 
@@ -128,15 +205,19 @@ Navigate to:
 brave://settings/privacy
 ```
 
-### Disable Telemetry
+### 🖆 Disable Diagnostic Reports
 
-Disable:
+Review the available diagnostic and data-collection settings.
 
-* ⛝ Automatically Send Diagnostic Reports
+Where available, disable:
 
-### Safe Browsing
+* Automatically Send Diagnostic Reports.
 
-Navigate to
+This is a privacy preference. Disabling diagnostic reports does not necessarily disable every form of network communication or service interaction performed by Brave.
+
+### 🖆 Safe Browsing
+
+Navigate to:
 
 ```text
 brave://settings/security
@@ -144,43 +225,67 @@ brave://settings/security
 
 Recommended:
 
-* 🗹 Standard Protection
+* Standard protection.
 
-Maximum Security:
+For stronger protection:
 
-* 🗹 Enhanced Protection
+* Enhanced protection, if available in your Brave version.
 
-Benefits:
+Potential benefits of stronger protection:
 
-* Phishing protection
-* Malware detection
-* Safer downloads
+* Better phishing protection.
+* Additional protection against malicious websites.
+* Safer download and browsing checks.
 
-### Secure DNS
+Review the privacy implications of the selected protection level because enhanced security services may involve additional information sharing.
 
-Enable:
+Keep security protection enabled rather than disabling it for performance reasons.
 
-* 🗹 Use Secure DNS
+### 🖆 Secure DNS
 
-#### Recommended Providers
+Navigate to:
 
-| Provider   | DNS     |
-| ---------- | ------- |
-| Cloudflare | 1.1.1.1 |
-| Quad9      | 9.9.9.9 |
-| Google     | 8.8.8.8 |
+```text
+brave://settings/security
+```
+
+Find the Secure DNS setting.
 
 Recommended:
 
+* Enable Use Secure DNS.
+
+Secure DNS encrypts DNS queries between the browser and a compatible DNS resolver.
+
+#### 🗎 Recommended Providers
+
+| Provider | Conventional DNS Address |
+| --- | --- |
+| Cloudflare | `1.1.1.1` |
+| Quad9 | `9.9.9.9` |
+| Google | `8.8.8.8` |
+
+Recommended privacy-focused options:
+
 ```text
-Cloudflare (1.1.1.1)
+Cloudflare
 ```
 
-Privacy-focused alternative:
+or:
 
 ```text
-Quad9 (9.9.9.9)
+Quad9
 ```
+
+When configuring a custom provider, use its supported DNS-over-HTTPS service endpoint rather than entering a conventional DNS IP address as an HTTPS URL.
+
+Provider considerations:
+
+* Cloudflare offers a widely used public resolver.
+* Quad9 focuses on security-oriented DNS filtering.
+* Google offers a widely available public DNS service.
+
+**Important:** Secure DNS can conflict with VPN DNS settings, corporate networks, local DNS resolution, and captive portals. Test your network after changing providers.
 
 # 🗁 SETTINGS: SEARCH
 
@@ -190,25 +295,41 @@ Navigate to:
 brave://settings/search
 ```
 
-Recommended search engines:
+### 🖆 Recommended Search Engines
 
-#### Privacy Focused
+#### 🗎 Privacy-Focused
 
-* Brave Search
-* DuckDuckGo
+* Brave Search.
+* DuckDuckGo.
 
-#### Development & Research
+#### 🗎 Development & Research
 
-* Brave Search
-* Google
+* Brave Search.
+* Google.
 
 Suggested default:
 
-* 🗹 Brave Search
+```text
+Brave Search
+```
 
-Disable:
+Choose Google when its search coverage or ecosystem is more useful for a particular research task.
 
-* ⛝ Improve search suggestions
+### 🖆 Search Suggestions
+
+Review the search suggestion settings.
+
+Optional privacy configuration:
+
+* Disable Improve Search Suggestions, if available.
+
+Benefits:
+
+* Reduces some suggestion-related data transmission.
+* Provides a more private address-bar search experience.
+* Reduces unwanted suggestions.
+
+Search suggestions are a convenience feature, so disable them only if you prefer not to receive them.
 
 # 🗁 SETTINGS: PASSWORDS & AUTOFILL
 
@@ -218,17 +339,35 @@ Navigate to:
 brave://password-manager/settings
 ```
 
-#### If Using Bitwarden
+Brave includes a built-in password manager.
 
-Disable:
+If using Bitwarden exclusively:
 
-* ⛝ Offer to Save Passwords
-* ⛝ Sign In Automatically
+Disable the corresponding Brave password-manager options:
+
+* Offer to Save Passwords.
+* Sign In Automatically.
 
 Benefits:
 
-* Avoid duplicate password managers
-* Cleaner browser experience
+* Avoids duplicate password managers.
+* Prevents conflicting autofill behavior.
+* Provides a consistent password-management workflow.
+
+Before disabling Brave password saving:
+
+1. Install Bitwarden.
+2. Configure your Bitwarden account.
+3. Import existing passwords if necessary.
+4. Test autofill.
+5. Confirm that important credentials are accessible.
+
+Recommended password-management practices:
+
+* Use unique passwords.
+* Enable multifactor authentication.
+* Protect Bitwarden with a strong master password.
+* Keep a secure recovery method.
 
 # 🗁 SETTINGS: PERFORMANCE
 
@@ -238,54 +377,73 @@ Navigate to:
 brave://settings/system
 ```
 
-### Hardware Acceleration
+### 🖆 Hardware Acceleration
 
-Enable:
+Recommended:
 
-* 🗹 Use Hardware Acceleration When Available
-
-Benefits:
-
-* Better rendering
-* Improved video playback
-* Lower CPU utilization
-
-### Background Apps
-
-Disable:
-
-* ⛝ Continue Running Background Apps When Brave Is Closed
+* Enable Use graphics acceleration when available.
 
 Benefits:
 
-* Reduced RAM usage
-* Better battery life
+* Improved graphics rendering.
+* Better video playback where supported.
+* Reduced CPU utilization for supported workloads.
+* Improved WebGL and graphics-intensive application performance.
 
-# 🗁 SETTINGS: APPEARANCE
+Hardware acceleration depends on the GPU, graphics driver, operating system, and browser configuration.
 
-Navigate to
+If you experience flickering, crashes, or rendering problems:
+
+1. Disable hardware acceleration.
+2. Restart Brave.
+3. Test the affected websites.
+4. Compare the results.
+5. Re-enable it if the issue persists.
+
+### 🖆 Background Apps
+
+Recommended:
+
+* Disable Continue running background apps when Brave is closed, if you do not need background execution.
+
+Benefits:
+
+* Reduced background resource usage.
+* Potentially lower memory consumption after closing Brave.
+* Better battery efficiency on laptops.
+
+Trade-offs:
+
+* Some applications or extensions may require background execution.
+* Background notifications and application features may stop working.
+
+# 🗁 SETTINGS: APPEARANCE & NEW TAB PAGE
+
+Navigate to:
 
 ```text
-brave://settings/origin
+brave://settings/appearance
 ```
 
-Optional but recommended:
+For New Tab Page customization, open a new tab and select Customize or use the available New Tab Page settings.
 
-Disable:
+Recommended optional changes:
 
-* ⛝ Brave Rewards
-* ⛝ Show Brave News
-* ⛝ Sponsored Images
-* ⛝ Sponsored Content
+* Disable Brave Rewards promotional elements if unused.
+* Hide Brave News if you do not use it.
+* Disable sponsored images if you prefer a clean background.
+* Disable sponsored content where the corresponding option is available.
 
 Benefits:
 
-* Cleaner New Tab Page
-* Reduced distractions
-* Simpler browser experience
-* Fewer background processes
+* Cleaner New Tab Page.
+* Reduced distractions.
+* Simpler browsing experience.
+* Less unwanted promotional content.
 
-# 🗁 SETTINGS: SOCIAL MEDIA BLOCKING
+These options primarily affect the New Tab Page experience. Disabling them should not be treated as a significant CPU or RAM optimization.
+
+# 🗁 SETTINGS: SOCIAL MEDIA BLOCKING & FILTER LISTS
 
 Navigate to:
 
@@ -293,16 +451,31 @@ Navigate to:
 brave://settings/shields/filters
 ```
 
-Enable:
+Brave provides additional filter lists for blocking advertisements, trackers, annoyances, and other unwanted website elements.
 
-* 🗹 Fanboy's Annoyances
-* 🗹 EasyList Cookie Notices
+### 🖆 Optional Filter Lists
 
-Benefits:
+Depending on the available lists in your Brave version, consider:
 
-* Blocks cookie banners
-* Removes social widgets
-* Cleaner browsing experience
+* Fanboy's Annoyances.
+* EasyList Cookie Notices.
+
+Potential benefits:
+
+* Blocks additional cookie notices.
+* Removes certain unwanted page elements.
+* Reduces social media widgets.
+* Improves browsing cleanliness.
+
+### 🖆 Filter List Configuration
+
+1. Open the Shields filter settings.
+2. Review available filter lists.
+3. Enable only the lists you need.
+4. Allow the filter lists to update.
+5. Test frequently used websites.
+
+**Important:** Additional filter lists can overlap with Brave's built-in protections and may break website functionality. Avoid enabling every available list without testing.
 
 # 🗁 VERIFY GPU ACCELERATION
 
@@ -312,39 +485,77 @@ Open:
 brave://gpu
 ```
 
-Under **Graphics Feature Status**, look for:
+Under Graphics Feature Status, inspect:
+
+* Compositing.
+* OpenGL.
+* Rasterization.
+* Video Decode.
+* WebGL.
+* WebGL2.
+
+Example of an accelerated configuration:
 
 ```text
-Hardware Accelerated
-```
-
-Examples:
-
-```text
+Compositing: Hardware Accelerated
 OpenGL: Hardware Accelerated
 Rasterization: Hardware Accelerated
 Video Decode: Hardware Accelerated
 ```
 
+Actual feature names and statuses vary by platform and hardware.
+
+A feature marked Software Only or Disabled does not automatically indicate a problem. Some features may be unsupported or disabled by the browser for compatibility or stability reasons.
+
 # 🗁 LINUX VIDEO ACCELERATION
 
-#### Intel GPUs
+Hardware video decoding can reduce CPU utilization during supported video playback.
+
+### 🖆 Intel GPUs
+
+On supported Ubuntu/Debian systems:
 
 ```bash
+sudo apt update
 sudo apt install intel-media-va-driver-non-free
 ```
 
-#### AMD GPUs
+Package availability depends on your distribution version and enabled repositories.
+
+### 🖆 AMD GPUs
 
 ```bash
+sudo apt update
 sudo apt install mesa-va-drivers
+```
+
+### 🖆 Install VA-API Diagnostic Tools
+
+```bash
+sudo apt install vainfo
 ```
 
 Verify:
 
+```bash
+vainfo
+```
+
+Inspect Brave:
+
 ```text
 brave://gpu
 ```
+
+Review:
+
+* Video Decode.
+* GPU information.
+* Graphics Feature Status.
+
+Hardware video acceleration depends on the GPU, driver, codec support, browser build, and operating-system configuration.
+
+Do not assume that installing a VA-API package automatically enables hardware decoding.
 
 # 🗁 EXTENSION MANAGEMENT
 
@@ -354,24 +565,42 @@ Open:
 brave://extensions
 ```
 
-Because Brave already blocks ads and trackers, keep extensions minimal.
+Because Brave already provides built-in advertisement and tracker protection, keep extensions minimal.
 
-#### Recommended
+Install extensions only when they provide functionality that Brave does not already provide adequately.
 
-###### Security & Productivity
+### 🖆 Recommended Extensions
+
+#### 🗎 Security & Productivity
 
 * [uBlock Origin Lite](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh?hl=en)
-* [Bitwarden](https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb?hl=en)
+* [Bitwarden](https://chromewebstore.google.com/detail/bitwarden-password-manager/nngceckbapebfimnlniiiahkandclblb?hl=en)
 
-###### Web Development
+#### 🗎 Web Development
 
 * [React Developer Tools](https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)
-* [Wappalyzer](https://chromewebstore.google.com/detail/wappalyzer-technology-pro/gppongmhjkpfnbhagpmjfkannfbllamg?hl=en)
+* [Wappalyzer](https://chromewebstore.google.com/detail/wappalyzer-technology-prof/gppongmhjkpfnbhagpmjfkannfbllamg?hl=en)
 * [JSON Viewer Pro](https://chromewebstore.google.com/detail/json-viewer-pro/eifflpmocdbdmepbjaopkkhbfmdgijcc?hl=en)
 * [Lighthouse](https://chromewebstore.google.com/detail/lighthouse/blipmdconlkpinefehnmjammfjpmpbjk?hl=en)
 * [ColorZilla](https://chromewebstore.google.com/detail/colorzilla/bhlhnicpbhignbdhedgjhgdocnmhomnp?hl=en)
 
-> uBlock Origin Lite is generally unnecessary because Brave Shields already provide excellent ad and tracker blocking.
+### 🖆 uBlock Origin Lite
+
+uBlock Origin Lite is generally unnecessary for users who are satisfied with Brave Shields.
+
+However, it can be considered when additional filtering is required.
+
+Avoid stacking multiple blockers without understanding their overlap and compatibility implications.
+
+### 🖆 Extension Security
+
+Recommended:
+
+* Review extension permissions.
+* Install extensions from trusted developers.
+* Remove unused extensions.
+* Keep extensions updated.
+* Avoid extensions that request unnecessary access to website data.
 
 # 🗁 DEVELOPER TOOLS SETUP
 
@@ -381,50 +610,170 @@ Open:
 F12
 ```
 
+Or:
+
+```text
+Ctrl + Shift + I
+```
+
 Navigate to:
 
 ```text
-Settings → Preferences
+Developer Tools → Settings
 ```
 
-Recommended:
+### 🖆 Recommended Developer Tools Configuration
 
-* 🗹 Preserve Log
-* 🗹 Local Overrides
-* 🗹 Network Throttling
+#### 🗎 Preserve Log
+
+Enable Preserve Log in the Network panel when debugging navigation, redirects, and API requests.
+
+Benefits:
+
+* Keeps network entries after page navigation.
+* Helps debug redirects.
+* Preserves request history during testing.
+
+#### 🗎 Local Overrides
+
+Use the Sources panel to configure Local Overrides.
+
+Benefits:
+
+* Modify local copies of website resources.
+* Test CSS changes without editing the original server files.
+* Experiment with JavaScript changes.
+* Validate browser-side modifications.
+
+Local Overrides are useful for debugging, but they do not modify the actual source files in your project repository.
+
+#### 🗎 Network Throttling
+
+Open the Network panel.
+
+Use the throttling dropdown to simulate:
+
+* Slow network connections.
+* Mobile network conditions.
+* Offline behavior.
+* High-latency environments.
+
+Useful for testing:
+
+* API performance.
+* Loading behavior.
+* Frontend responsiveness.
+* Error handling.
+* Progressive loading.
+
+#### 🗎 Additional Developer Tools
+
+**Elements**
+
+* Inspect HTML.
+* Modify CSS.
+* Inspect computed styles.
+* Debug layout issues.
+
+**Console**
+
+* Execute JavaScript.
+* Inspect runtime errors.
+* Debug application behavior.
+
+**Sources**
+
+* Set breakpoints.
+* Inspect variables.
+* Debug JavaScript execution.
+
+**Network**
+
+* Inspect HTTP requests.
+* Analyze headers.
+* Inspect API responses.
+* Diagnose failed requests.
+
+**Performance**
+
+* Record runtime activity.
+* Analyze rendering performance.
+* Identify long tasks.
+
+**Application**
+
+* Inspect cookies.
+* Inspect local storage.
+* Inspect session storage.
+* Inspect IndexedDB.
+* Inspect service workers.
 
 # 🗁 PROFILE MANAGEMENT
 
-Recommended profiles:
+Use separate Brave profiles for different browsing environments.
 
-#### Personal
+Open:
 
-* Email
-* Social Media
-* Banking
+```text
+brave://settings/manageProfile
+```
 
-#### Work
+You can also access profile management through the profile icon.
 
-* GitHub
-* Company Accounts
-* Development Platforms
+### 🖆 Personal Profile
 
-#### Testing
+Use for:
 
-* No Extensions
-* Default Settings
-* Bug Reproduction
+* Email.
+* Social media.
+* Banking.
+* Personal browsing.
+
+### 🖆 Work Profile
+
+Use for:
+
+* GitHub.
+* Company accounts.
+* Development platforms.
+* Work email.
+* Project management systems.
+
+### 🖆 Testing Profile
+
+Recommended:
+
+* No unnecessary extensions.
+* Default browser settings.
+* No personal accounts.
+* Clean browsing history.
+* Website debugging and bug reproduction.
+
+Separate profiles help isolate:
+
+* Cookies.
+* Browsing history.
+* Extensions.
+* Website sessions.
+* Browser settings.
 
 # 🗁 USEFUL KEYBOARD SHORTCUTS
 
-| Action             | Shortcut         |
-| ------------------ | ---------------- |
-| New Tab            | Ctrl + T         |
-| Close Tab          | Ctrl + W         |
-| Restore Closed Tab | Ctrl + Shift + T |
-| Search Tabs        | Ctrl + Shift + A |
-| Private Window     | Ctrl + Shift + N |
-| Developer Tools    | F12              |
+| Action | Shortcut |
+| --- | --- |
+| New Tab | `Ctrl + T` |
+| Close Tab | `Ctrl + W` |
+| Restore Closed Tab | `Ctrl + Shift + T` |
+| Search Tabs | `Ctrl + Shift + A` |
+| Private Window | `Ctrl + Shift + N` |
+| Developer Tools | `F12` |
+| Inspect Element | `Ctrl + Shift + C` |
+| Find on Page | `Ctrl + F` |
+| Open Downloads | `Ctrl + J` |
+| Open History | `Ctrl + H` |
+| Bookmarks Manager | `Ctrl + Shift + O` |
+| Hard Reload | `Ctrl + Shift + R` |
+| Reset Zoom | `Ctrl + 0` |
 
 # 🗁 ADVANCED BRAVE FLAGS (OPTIONAL)
 
@@ -434,53 +783,243 @@ Open:
 brave://flags
 ```
 
-Enable if available:
+Experimental flags can change browser behavior and may introduce instability.
 
-| Flag                 | Benefit            |
-| -------------------- | ------------------ |
-| GPU Rasterization    | Faster rendering   |
-| Zero-Copy Rasterizer | Lower CPU usage    |
-| Smooth Scrolling     | Smoother scrolling |
-| Parallel Downloading | Faster downloads   |
+Potentially relevant flags include:
 
-> Flags are experimental and may change or disappear in future releases.
+| Feature | Potential Benefit |
+| --- | --- |
+| GPU Rasterization | GPU-based rasterization where supported |
+| Zero-Copy Rasterizer | Can reduce certain graphics memory copies |
+| Smooth Scrolling | Changes scrolling behavior |
+| Parallel Downloading | Can improve download speed in suitable conditions |
 
-# ☰ RECOMMENDED CONFIGURATION SUMMARY
+These features are version-dependent. Their names, availability, defaults, and performance effects can change.
 
-#### Security
+**Recommendation:** Keep default values unless you have a specific testing objective.
 
-* 🗹 Enhanced Safe Browsing
-* 🗹 HTTPS Upgrades (Strict)
-* 🗹 Secure DNS (Cloudflare or Quad9)
-* 🗹 Password Breach Detection
+If experimenting:
 
-#### Privacy
+1. Record the original configuration.
+2. Change one flag at a time.
+3. Restart Brave.
+4. Benchmark the result.
+5. Reset the flag if stability or performance becomes worse.
 
-* 🗹 Aggressive Ad & Tracker Blocking
-* 🗹 Fingerprinting Protection (Strict)
-* 🗹 Third-Party Cookie Blocking
-* 🗹 Disable Telemetry
+Do not enable flags merely because an optimization guide lists them.
 
-#### Performance
+# 🗁 USEFUL BRAVE INTERNAL URLS
 
-* 🗹 Hardware Acceleration
-* 🗹 GPU Acceleration
-* 🗹 Minimal Extensions
-* ⛝ Background Apps
+| URL | Purpose |
+| --- | --- |
+| `brave://settings` | General settings |
+| `brave://settings/getStarted` | Startup configuration |
+| `brave://settings/shields` | Brave Shields |
+| `brave://settings/shields/filters` | Filter lists |
+| `brave://settings/privacy` | Privacy settings |
+| `brave://settings/security` | Security and Secure DNS |
+| `brave://settings/search` | Search engine settings |
+| `brave://settings/system` | Performance and system settings |
+| `brave://settings/appearance` | Appearance settings |
+| `brave://settings/manageProfile` | Profile management |
+| `brave://settings/braveSync` | Brave Sync |
+| `brave://password-manager/settings` | Password manager |
+| `brave://extensions` | Extension management |
+| `brave://gpu` | GPU diagnostics |
+| `brave://version` | Version and command-line information |
+| `brave://flags` | Experimental features |
+| `brave://policy` | Enterprise policies |
 
-#### Developer Essentials
+Some internal pages and settings may change between Brave releases.
 
-* 🛠 React Developer Tools
-* 🛠 Wappalyzer
-* 🛠 Lighthouse
-* 🛠 JSON Viewer Pro
-* 🔐 Bitwarden
+# 🗁 TROUBLESHOOTING BRAVE
 
-This setup gives Brave users an excellent balance of **privacy, security, performance, battery efficiency, and developer productivity** while taking advantage of Brave's built-in protections.
+### 🖆 Website Is Not Loading Correctly
 
----
-# ☰ RESOURCES & REFERENCES
+Try:
 
-> Explore the documentation, tools, guides, and references behind the topic.
+1. Reload the page.
+2. Review Brave Shields.
+3. Temporarily adjust Shields for the affected website.
+4. Clear the website's cookies and cache.
+5. Test in a private window.
+6. Test with a clean browser profile.
 
-* [Brave (Extensions) - Based on Chromium](01-google-chrome.md)
+Avoid disabling Shields globally to fix an individual website.
+
+### 🖆 Website Login Is Not Working
+
+Possible causes:
+
+* Third-party cookies blocked.
+* Strict tracker blocking.
+* Authentication redirects.
+* Expired website sessions.
+* Incorrect site permissions.
+
+Try adjusting Shields for the trusted website and testing again.
+
+### 🖆 High CPU or Memory Usage
+
+Review:
+
+```text
+brave://settings/system
+```
+
+Then:
+
+* Close unused tabs.
+* Disable unnecessary extensions.
+* Disable background apps if not needed.
+* Inspect resource-intensive websites.
+* Verify hardware acceleration.
+* Update Brave.
+
+### 🖆 Graphics Problems
+
+Open:
+
+```text
+brave://gpu
+```
+
+Inspect GPU status and rendering features.
+
+If problems continue:
+
+1. Update graphics drivers.
+2. Restart Brave.
+3. Temporarily disable hardware acceleration.
+4. Compare the results.
+5. Restore the original setting if it was not responsible.
+
+### 🖆 Extension Problems
+
+Open:
+
+```text
+brave://extensions
+```
+
+Disable extensions individually to identify conflicts.
+
+### 🖆 Shields Compatibility Problems
+
+If a trusted website fails:
+
+1. Open the website.
+2. Click the Shields icon.
+3. Review blocked resources.
+4. Adjust the relevant protection setting.
+5. Reload the website.
+6. Restore stronger protection when possible.
+
+### 🖆 Reset Brave Settings
+
+Navigate to:
+
+```text
+brave://settings/reset
+```
+
+Review the available reset options before proceeding.
+
+Resetting settings can change the browser's configuration. Review the effects and back up important data before major recovery operations.
+
+# 🗁 RECOMMENDED CONFIGURATION SUMMARY
+
+### 🖆 Security
+
+* Enhanced Safe Browsing, if available and appropriate.
+* HTTPS upgrades enabled.
+* Secure DNS configured.
+* Password manager configured.
+* Site permissions reviewed.
+* Browser and extensions updated.
+
+### 🖆 Privacy
+
+* Aggressive Shields blocking, if compatible.
+* Strict fingerprinting protection, if compatible.
+* Third-party cookies blocked.
+* Diagnostic reports disabled according to preference.
+* WebRTC restrictions enabled only when required.
+* Minimal extension permissions.
+
+### 🖆 Performance
+
+* Hardware acceleration enabled when stable.
+* Background apps disabled when unnecessary.
+* Unused tabs closed.
+* Minimal extensions.
+* GPU acceleration verified.
+* Experimental flags left at defaults.
+
+### 🖆 Developer Essentials
+
+* React Developer Tools.
+* Wappalyzer.
+* Lighthouse.
+* JSON Viewer Pro.
+* ColorZilla.
+* Bitwarden.
+* Chromium Developer Tools.
+
+### 🖆 Linux
+
+* Official Brave APT repository.
+* Updated graphics drivers.
+* VA-API verified where supported.
+* GPU acceleration checked.
+* Browser version verified.
+
+# 🗁 PRACTICAL EXERCISES
+
+1. Install Brave using the official Linux repository.
+2. Configure Aggressive Shields and test several websites.
+3. Compare Standard and Strict fingerprinting protection.
+4. Test a website with third-party cookies blocked.
+5. Configure Secure DNS and verify normal network connectivity.
+6. Create Personal, Work, and Testing profiles.
+7. Configure Bitwarden and test password autofill.
+8. Inspect a React application's API requests.
+9. Use Local Overrides to modify a website stylesheet.
+10. Test network throttling in Developer Tools.
+11. Inspect GPU acceleration through `brave://gpu`.
+12. Test whether additional filter lists introduce website compatibility problems.
+
+# 🗁 FINAL RECOMMENDATION
+
+Brave provides an effective privacy-focused Chromium environment with built-in advertisement blocking, tracker protection, HTTPS upgrades, and fingerprinting protection.
+
+For everyday use, prioritize:
+
+* Strong but compatible Shields protection.
+* HTTPS upgrades.
+* Third-party cookie blocking.
+* Secure DNS.
+* A dedicated password manager.
+* Minimal extensions.
+* Hardware acceleration when stable.
+* Separate profiles for personal, work, and testing environments.
+
+Aggressive Shields and Strict fingerprinting protection are useful privacy options, but test them against the websites and applications you depend on.
+
+The best configuration balances **privacy, security, performance, battery efficiency, website compatibility, and developer productivity**.
+
+# 🗁 RESOURCES & REFERENCES
+
+* [Brave Browser](https://brave.com/)
+* [Brave Download](https://brave.com/download/)
+* [Brave Linux Installation](https://brave.com/linux/)
+* [Brave Shields](https://brave.com/shields/)
+* [Brave Privacy Features](https://brave.com/privacy-features/)
+* [Brave Help Center](https://support.brave.com/)
+* [Brave Community](https://community.brave.com/)
+* [Chrome DevTools Documentation](https://developer.chrome.com/docs/devtools/)
+
+**Related Hands-on-Notes documents:**
+
+* `01-google-chrome-optimization.md`
+* `02-mozilla-firefox-optimization.md`

@@ -2,7 +2,7 @@
 
 Curated **books, courses, documentation, tools, assets, and useful links** for software development and technical learning.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Find|
 |---|---|---|
@@ -13,7 +13,7 @@ Curated **books, courses, documentation, tools, assets, and useful links** for s
 |04|Assets|Images, videos, screenshots, diagrams, and other supporting resource files|
 |05|Links|Useful websites, communities, newsletters, references, and online learning resources|
 
-## Structure
+# 🗁 Structure
 
 Resources are organized by type so books, courses, documentation, tools, assets, and useful links can be found without searching through unrelated material.
 
@@ -21,19 +21,19 @@ Each resource category is further organized by subject where appropriate. Suppor
 
 Resources should be kept useful, relevant, and reasonably maintained. Prefer authoritative, active, and technically valuable sources.
 
-## Focus
+# 🗁 Focus
 
-- Technical books
-- Online courses
-- Official documentation
-- Development tools
-- Supporting images and videos
-- Technical websites
-- Developer communities
-- Learning resources
-- Newsletters
-- Software engineering references
+* Technical books
+* Online courses
+* Official documentation
+* Development tools
+* Supporting images and videos
+* Technical websites
+* Developer communities
+* Learning resources
+* Newsletters
+* Software engineering references
 
-## Goal
+# 🗁 Goal
 
 > Maintain a curated collection of useful resources that are worth learning from, revisiting, sharing, and using during technical work.

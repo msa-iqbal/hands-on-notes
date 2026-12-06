@@ -42,16 +42,16 @@ This repository is a practical guide and playground for mastering **Markdown syn
 
 Supercharge your productivity when writing and previewing Markdown in **Visual Studio Code** with these powerful extensions:
 
-- [**Markdownlint**](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)  
+* [**Markdownlint**](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)  
   Ensures clean, consistent, and error-free Markdown with real-time linting.
 
-- [**Markdown All in One**](https://marketplace.visualstudio.com/items/?itemName=yzhang.markdown-all-in-one)  
+* [**Markdown All in One**](https://marketplace.visualstudio.com/items/?itemName=yzhang.markdown-all-in-one)  
   Adds essential Markdown utilities like auto preview, shortcuts, table of contents generation, and more.
 
-- [**Markdown Preview Github Styling**](https://marketplace.visualstudio.com/items/?itemName=bierner.markdown-preview-github-styles)  
+* [**Markdown Preview Github Styling**](https://marketplace.visualstudio.com/items/?itemName=bierner.markdown-preview-github-styles)  
   Renders Markdown preview in VS Code to match GitHub's styling, making documentation look exactly as it would on GitHub.
 
-- [**Mermaid Chart**](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid)  
+* [**Mermaid Chart**](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid)  
   Instantly render [Mermaid](https://mermaid.js.org/intro/) diagrams for flowcharts, graphs, and more — right in the preview.
 
 Press `Ctrl + Shift + V` to open the preview pane and see your Markdown rendered in VSCode.
@@ -379,9 +379,9 @@ Markdown makes docs <!-- and life --> easier.
 
 **Output:**
 
-- Apple
-- Banana
-- Cherry
+* Apple
+* Banana
+* Cherry
 
 **Example (Nested Unordered List):**
 
@@ -400,14 +400,14 @@ Markdown makes docs <!-- and life --> easier.
 **Output:**
 
 1. Frontend
-   - HTML
-   - CSS
-     - Flexbox
-     - Grid
-   - JavaScript
+   * HTML
+   * CSS
+     * Flexbox
+     * Grid
+   * JavaScript
 1. Backend
-   - Node.js
-   - Express.js
+   * Node.js
+   * Express.js
 
 > [!NOTE]
 > Numbers auto-fix, formatting (bold, italic, links) allowed, indent 4 spaces for sublists.
@@ -586,8 +586,8 @@ Markdown alone doesn’t officially support visible image captions. But there ar
 
 **Use to:**
 
-- `|` (pipe) - Separates columns
-- `-` (dash) - Separates header from body
+* `|` (pipe) - Separates columns
+* `-` (dash) - Separates header from body
 
 **Output:**
 
@@ -607,9 +607,9 @@ Markdown alone doesn’t officially support visible image captions. But there ar
 
 **Use to:**
 
-- `:---` - Left align
-- `:---:` - Center align
-- `---:` - Right align
+* `:---` - Left align
+* `:---:` - Center align
+* `---:` - Right align
 
 **Output:**
 
@@ -628,8 +628,8 @@ Markdown alone doesn’t officially support visible image captions. But there ar
 
 Markdown offers two main ways to create code blocks:
 
-- Inline Code Block
-- Multiline Code Block (Fenced Code Block)
+* Inline Code Block
+* Multiline Code Block (Fenced Code Block)
 
 ### Inline Code Block
 
@@ -788,15 +788,15 @@ You can link to it like:
 
 It automatically gets an ID by:
 
-- Converting all letters to lowercase,
-- Replacing spaces with hyphens (-),
-- Removing special characters (like punctuation).
+* Converting all letters to lowercase,
+* Replacing spaces with hyphens (-),
+* Removing special characters (like punctuation).
 
-- Example
-  - `## Introduction` - Auto-Generated ID is - `#introduction`
-  - `## Features & Benefits` - Auto-Generated ID is - `#features--benefits`
-  - `## What's New?` - Auto-Generated ID is - `#whats-new`
-  - `Subsection: Updates` - Auto-Generated ID is - `#subsection-updates`
+* Example
+  * `## Introduction` - Auto-Generated ID is - `#introduction`
+  * `## Features & Benefits` - Auto-Generated ID is - `#features--benefits`
+  * `## What's New?` - Auto-Generated ID is - `#whats-new`
+  * `Subsection: Updates` - Auto-Generated ID is - `#subsection-updates`
 
 **Output:**
 
@@ -833,9 +833,9 @@ A task list lets you create checkboxes (☑ / ⏹) in Markdown.
 
 **Use to:**
 
-- [ ] for unchecked tasks (a blank space inside the brackets).
+* [ ] for unchecked tasks (a blank space inside the brackets).
 
-- [x] for checked tasks (lowercase "x" inside the brackets).
+* [x] for checked tasks (lowercase "x" inside the brackets).
 
 **Example:**
 
@@ -852,10 +852,10 @@ A task list lets you create checkboxes (☑ / ⏹) in Markdown.
 
 ### :memo: To-Do List
 
-- [ ] Learn Markdown basics
-- [x] Set up GitHub repository
-- [ ] Create README.md
-- [x] Push first commit
+* [ ] Learn Markdown basics
+* [x] Set up GitHub repository
+* [ ] Create README.md
+* [x] Push first commit
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -869,11 +869,11 @@ Markdown does not include dedicated syntax for special symbols. However, in most
 
 In Markdown, symbols usually mean:
 
-- Special characters (©, →, ★, ✓)
+* Special characters (©, →, ★, ✓)
 
-- Emoji shortcodes (`:smile:`, 😄)
+* Emoji shortcodes (`:smile:`, 😄)
 
-- HTML entities (`&copy;`, `&rarr;`)
+* HTML entities (`&copy;`, `&rarr;`)
 
 ### Method 1: Direct Unicode Characters
 
@@ -1107,13 +1107,13 @@ $$
 
 You can use the following **LaTeX math operators** within Markdown:
 
-- **Superscript and Subscript**: `x^2` for superscript, `x_1` for subscript
-- **Fractions**: `\frac{a}{b}`
-- **Sums and integrals**: `\sum`, `\int`
-- **Square root**: `\sqrt{x}`
-- **Greek letters**: `\alpha`, `\beta`, `\gamma`, etc.
-- **Trigonometric functions**: `\sin`, `\cos`, `\tan`
-- **Mathematical symbols**: `\pi`, `\infty`, `\geq`
+* **Superscript and Subscript**: `x^2` for superscript, `x_1` for subscript
+* **Fractions**: `\frac{a}{b}`
+* **Sums and integrals**: `\sum`, `\int`
+* **Square root**: `\sqrt{x}`
+* **Greek letters**: `\alpha`, `\beta`, `\gamma`, etc.
+* **Trigonometric functions**: `\sin`, `\cos`, `\tan`
+* **Mathematical symbols**: `\pi`, `\infty`, `\geq`
 
 **Example (Complex Math Expression):**
 
@@ -1161,8 +1161,8 @@ GitHub Flavored Markdown supports **Mermaid diagrams**, which allows you to draw
 
 > [!NOTE]
 >
-> - You need to make sure the platform you're using (like GitHub, GitLab, or a Markdown editor) supports Mermaid diagrams to render them properly.
-> - If you are working with Mermaid diagrams in VSCode, it is recommended to install the **Mermaid** official extension.
+> * You need to make sure the platform you're using (like GitHub, GitLab, or a Markdown editor) supports Mermaid diagrams to render them properly.
+> * If you are working with Mermaid diagrams in VSCode, it is recommended to install the **Mermaid** official extension.
 
 Mermaid code is written inside code blocks using the `mermaid` keyword, and the diagrams are rendered by supported platforms.
 
@@ -1174,13 +1174,13 @@ Mermaid code is written inside code blocks using the `mermaid` keyword, and the 
 
 **Example (Flow Chart):**
 
-- `TD` → Top Down
+* `TD` → Top Down
 
-- `LR` → Left to Right
+* `LR` → Left to Right
 
-- `RL` → Right to Left
+* `RL` → Right to Left
 
-- `BT` → Bottom to Top
+* `BT` → Bottom to Top
 
 ````markdown
 ```mermaid
@@ -1504,10 +1504,10 @@ However, you can achieve dropdown-like (collapsible) behavior using HTML `<detai
 
 Here is some hidden content that only appears when you click the dropdown!
 
-- Point 1
-- Point 2
-- **Bold Content**
-- [Link to somewhere](https://example.com)
+* Point 1
+* Point 2
+* **Bold Content**
+* [Link to somewhere](https://example.com)
 
 </details>
 
@@ -1556,11 +1556,11 @@ You can use HTML `<picture>`, `<source>`, and `<img>` tags inside your Markdown 
 
 Explanation:
 
-- If user's system is in dark mode, it will load dark-image.png.
+* If user's system is in dark mode, it will load dark-image.png.
 
-- If user's system is in light mode, it will load light-image.png.
+* If user's system is in light mode, it will load light-image.png.
 
-- Fallback img is also light-image.png.
+* Fallback img is also light-image.png.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -1580,11 +1580,11 @@ In Markdown, you can **embed a YouTube video** using a simple method with a link
 
 **Use to:**
 
-- **Get YouTube Video_ID:** This is the string after `v=` in the YouTube URL. For example, in `https://www.youtube.com/watch?v=8SbUC-UaAxE`, the ID is `8SbUC-UaAxE`.
+* **Get YouTube Video_ID:** This is the string after `v=` in the YouTube URL. For example, in `https://www.youtube.com/watch?v=8SbUC-UaAxE`, the ID is `8SbUC-UaAxE`.
 
-- Replace `VIDEO_ID` with the unique video ID from the YouTube URL.
+* Replace `VIDEO_ID` with the unique video ID from the YouTube URL.
 
-- This will show an image (thumbnail) of the video and when clicked, the user will be redirected to the **YouTube page.**
+* This will show an image (thumbnail) of the video and when clicked, the user will be redirected to the **YouTube page.**
 
 **Example:**
 
@@ -1650,16 +1650,16 @@ Use a backslash `\` before the special character.
 
 This is very useful when:
 
-- Markdown Example is too limited
-- You need more control (like tables, styled images, videos, divs)
+* Markdown Example is too limited
+* You need more control (like tables, styled images, videos, divs)
 
 **Some Common Use Cases:**
 
-- **Complex tables** - Markdown tables are basic
-- **Custom image attributes** - Add width, height, styles
-- **Centering text/images** - Markdown can’t center easily
-- **Videos/iframes** - Markdown doesn't support embeds
-- **Div blocks** - Custom layout and styling
+* **Complex tables** - Markdown tables are basic
+* **Custom image attributes** - Add width, height, styles
+* **Centering text/images** - Markdown can’t center easily
+* **Videos/iframes** - Markdown doesn't support embeds
+* **Div blocks** - Custom layout and styling
 
 **Example (HTML inside Markdown):**
 
@@ -1677,8 +1677,8 @@ This is very useful when:
 >
 > **GitHub README restrictions:**
 >
-> - Disallows `<iframe>`, `<script>`, `<style>` for security reasons.
-> - Basic tags like `<p>`, `<img>`, `<table>`, `<div>`, `<span>` are allowed.
+> * Disallows `<iframe>`, `<script>`, `<style>` for security reasons.
+> * Basic tags like `<p>`, `<img>`, `<table>`, `<div>`, `<span>` are allowed.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -1690,9 +1690,9 @@ This is very useful when:
 
 To add a footnote in Markdown, you use the following format:
 
-- Add a superscript reference number inside square brackets ([1]) where you want the footnote to appear.
+* Add a superscript reference number inside square brackets ([1]) where you want the footnote to appear.
 
-- Below the text, provide the reference using the same number in square brackets, followed by a colon and the footnote content.
+* Below the text, provide the reference using the same number in square brackets, followed by a colon and the footnote content.
 
 **Example (Basic):**
 

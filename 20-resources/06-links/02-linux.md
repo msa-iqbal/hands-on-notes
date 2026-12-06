@@ -13,7 +13,9 @@ Flatpak app store is [Flathub](https://flathub.org/en)
 * Screenshot: [Flameshot](https://flathub.org/en/apps/org.flameshot.Flameshot)
 * System: [CPU-X](https://flathub.org/en/apps/io.github.thetumultuousunicornofdarkness.cpu-x)
 * Games: [Solitaire](https://flathub.org/en/apps/org.gnome.gitlab.wwarner.Solitaire)
+
 ---
+
 * Office Suite: [🔥LibreOffice](https://flathub.org/en/apps/org.libreoffice.LibreOffice) [ONLYOFFICE (MS-Office Comfortable)](https://flathub.org/en/apps/org.onlyoffice.desktopeditors)
 * Email Client: [Thunderbird](https://flathub.org/en/apps/org.mozilla.thunderbird)
 * Remote Desktop: [AnyDesk](https://flathub.org/en/apps/com.anydesk.Anydesk) [RustDesk](https://flathub.org/en/apps/com.rustdesk.RustDesk)
@@ -23,6 +25,7 @@ Flatpak app store is [Flathub](https://flathub.org/en)
 * Image Organization: [digiKam](https://www.digikam.org/)
 * Video Editor: [Kdenlive](https://flathub.org/en/apps/org.kde.kdenlive) [Shotcut](https://flathub.org/en/apps/org.shotcut.Shotcut)
 * Media Converter & Compressor: [HandBrake (Video)](https://flathub.org/en/apps/fr.handbrake.ghb) [Frame](https://flathub.org/en/apps/io.github._66HEX.Frame)
+
 ---
 
 **DEVELOPER**
@@ -41,6 +44,7 @@ Flatpak app store is [Flathub](https://flathub.org/en)
 * Media-server Platform: [Jellyfin Desktop](https://flathub.org/en/apps/org.jellyfin.JellyfinDesktop)
 
 ---
+
 #### INSTALL FLATPAK ON UBUNTU
 
 ```bash
@@ -68,6 +72,7 @@ To complete setup, restart your system. Now all you have to do is [install apps
 * Media Converter & Compressor: [shutterencoder](https://www.shutterencoder.com/)
 
 ---
+
 #### RUN `.AppImage` FILE
 
 **Download the `.AppImage`**

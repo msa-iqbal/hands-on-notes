@@ -2,7 +2,7 @@
 
 Practical troubleshooting notes for operating systems, development tools, databases, applications, and networking problems.
 
-## Contents
+# 🗁 Contents
 
 | #   | Topic      | What You'll Learn                                                    |
 | --- | ---------- | -------------------------------------------------------------------- |
@@ -18,20 +18,20 @@ Practical troubleshooting notes for operating systems, development tools, databa
 | 10  | Backend    | Application, API, database, authentication, and performance problems |
 | 11  | Networking | Connectivity, DNS, DHCP, routing, ports, firewall, and VPN problems  |
 
-## Structure
+# 🗁 Structure
 
 The notes are organized by platform and technology to make troubleshooting problems easy to find.
 
 Each section contains focused problem-specific guides covering common symptoms, possible causes, diagnostic steps, and practical solutions.
 
-## Focus
+# 🗁 Focus
 
-- System problems
-- Development problems
-- Application errors
-- Network issues
-- Performance issues
+* System problems
+* Development problems
+* Application errors
+* Network issues
+* Performance issues
 
-## Goal
+# 🗁 Goal
 
 > Build a practical troubleshooting reference for identifying problems, diagnosing causes, and applying reliable solutions.

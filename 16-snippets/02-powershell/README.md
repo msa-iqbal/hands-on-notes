@@ -1,47 +1,286 @@
-# PowerShell
+# PowerShell Snippets
 
-Practical, reusable **PowerShell scripting snippets** for automating Windows tasks, managing files and directories, controlling processes and services, working with networks, accessing the registry, and performing system administration operations.
+PowerShell is a cross-platform command-line shell, scripting language, and automation framework designed for system administration, configuration management, and task automation.
 
-## Contents
+Unlike traditional text-based shells, PowerShell works with .NET objects through the pipeline. This makes it possible to retrieve, filter, transform, and manage structured information directly.
 
-|#|Topic|What You'll Learn|
+PowerShell is available on Windows, Linux, and macOS through PowerShell 7 and later. Windows PowerShell 5.1 remains available on supported Windows systems.
+
+This section provides practical PowerShell snippets covering variables, conditions, loops, functions, arrays, hashtables, filesystem operations, processes, services, networking, registry management, and system administration.
+
+# 🗁 Learning Objectives
+
+After completing this section, you will be able to:
+
+* Declare and manage PowerShell variables.
+* Use conditional statements and comparison operators.
+* Automate repetitive operations with loops.
+* Create reusable functions and advanced functions.
+* Work with arrays and hashtables.
+* Manage files, directories, and filesystem permissions.
+* Inspect and control processes and Windows services.
+* Perform common networking operations.
+* Read and modify Windows Registry values.
+* Automate common system administration tasks.
+* Build reusable scripts with error handling and logging.
+* Work with objects and pipelines effectively.
+
+# 🗁 Folder Structure
+
+```text
+02-powershell/
+├── README.md
+├── 01-variables.md
+├── 02-conditions.md
+├── 03-loops.md
+├── 04-functions.md
+├── 05-arrays-and-hashtables.md
+├── 06-files-and-directories.md
+├── 07-processes-and-services.md
+├── 08-networking.md
+├── 09-registry.md
+└── 10-system-administration.md
+```
+
+# 🗁 Documentation Roadmap
+
+| File | Topic | Description |
 |---|---|---|
-|01|Variables|Variable declaration, assignment, data types, environment variables, automatic variables, and variable operations|
-|02|Conditions|`if`, `elseif`, `else`, `switch`, comparisons, logical operators, and conditional expressions|
-|03|Loops|`for`, `foreach`, `while`, `do`, nested loops, loop control, `break`, and `continue`|
-|04|Functions|Function definition, parameters, return values, scopes, advanced functions, reusable logic, and function patterns|
-|05|Arrays and Hashtables|Arrays, hashtables, collections, accessing elements, iteration, modification, and data operations|
-|06|Files and Directories|Creating, reading, copying, moving, deleting, searching, testing, and managing files and directories|
-|07|Processes and Services|Process inspection, process control, jobs, Windows services, service management, and monitoring|
-|08|Networking|Network configuration, connectivity checks, DNS, IP addresses, ports, HTTP requests, and network automation|
-|09|Registry|Registry paths, keys, values, reading, modifying, creating, deleting, and registry management|
-|10|System Administration|Users, permissions, packages, scheduled tasks, system information, event logs, configuration, and administrative automation|
+| `01-variables.md` | Variables | Variable declaration, assignment, types, scope, and environment variables |
+| `02-conditions.md` | Conditions | Conditional statements, comparison operators, and logical operators |
+| `03-loops.md` | Loops | `for`, `foreach`, `while`, and `do` loops |
+| `04-functions.md` | Functions | Function declaration, parameters, return values, and reusable commands |
+| `05-arrays-and-hashtables.md` | Arrays and Hashtables | Collection creation, manipulation, filtering, and iteration |
+| `06-files-and-directories.md` | Files and Directories | File creation, copying, moving, searching, and deletion |
+| `07-processes-and-services.md` | Processes and Services | Process inspection, termination, and service management |
+| `08-networking.md` | Networking | Connectivity checks, DNS queries, HTTP requests, and network diagnostics |
+| `09-registry.md` | Registry | Registry navigation, reading, creating, modifying, and deleting values |
+| `10-system-administration.md` | System Administration | System information, monitoring, maintenance, and automation |
 
-## Structure
+# 🗁 PowerShell Installation
 
-The snippets progress from **PowerShell fundamentals → control flow → functions and data structures → filesystem operations → processes and services → networking → registry → system administration**.
+PowerShell 7 and later can be installed on Windows, Linux, and macOS.
 
-The first sections cover the core building blocks of PowerShell scripting, including variables, conditions, loops, functions, arrays, and hashtables. These provide the foundation for writing reusable scripts and automating Windows tasks.
+**Check the installed PowerShell version:**
 
-Files and directories then cover common filesystem operations, while processes and services focus on managing running applications and Windows services.
+```powershell
+$PSVersionTable
+```
 
-The networking section provides practical snippets for connectivity, DNS, IP configuration, ports, HTTP requests, and network automation. Registry snippets then cover common operations for inspecting and managing the Windows Registry.
+**Display the PowerShell version number:**
 
-The final section brings these capabilities together for system administration tasks such as user management, permissions, scheduled tasks, event logs, system information, configuration, and automation.
+```powershell
+$PSVersionTable.PSVersion
+```
 
-Each topic is separated into focused snippets for **quick lookup, adaptation, and reuse**.
+**Check the PowerShell executable location:**
 
-## Focus
+```powershell
+Get-Command pwsh
+```
 
-- PowerShell variables and scripting fundamentals
-- Conditions, loops, and functions
-- Arrays, hashtables, and data handling
-- Files and directory operations
-- Processes and Windows services
-- Networking and network automation
-- Windows Registry management
-- System administration and automation
+**Launch PowerShell 7 from a terminal:**
 
-## Goal
+```bash
+pwsh
+```
 
-> Build a practical PowerShell snippet library that makes common Windows scripting, automation, filesystem, process, networking, registry, and system administration tasks easy to find, understand, adapt, and reuse.
+**Launch Windows PowerShell 5.1:**
+
+```powershell
+powershell.exe
+```
+
+PowerShell 7 generally uses `pwsh` as its executable, while Windows PowerShell 5.1 uses `powershell.exe`.
+
+# 🗁 PowerShell Execution Policy
+
+On Windows, PowerShell execution policies help control the conditions under which scripts can run.
+
+**Display execution policies:**
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+**Display the effective execution policy:**
+
+```powershell
+Get-ExecutionPolicy
+```
+
+**Set the policy for the current user:**
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Execution policies are a safety feature, not a security boundary. Their availability and behavior vary by platform and organizational configuration.
+
+# 🗁 PowerShell Command Discovery
+
+PowerShell provides built-in commands for discovering available commands and their documentation.
+
+**Find a command by name:**
+
+```powershell
+Get-Command Get-Process
+```
+
+**Search for commands containing a keyword:**
+
+```powershell
+Get-Command *Service*
+```
+
+**Display command information:**
+
+```powershell
+Get-Help Get-Process
+```
+
+**Display examples for a command:**
+
+```powershell
+Get-Help Get-Process -Examples
+```
+
+**Display complete command documentation:**
+
+```powershell
+Get-Help Get-Process -Full
+```
+
+**Update local help documentation:**
+
+```powershell
+Update-Help
+```
+
+Some help content may require an internet connection or administrative permissions to update.
+
+# 🗁 PowerShell Object Pipeline
+
+PowerShell passes .NET objects through the pipeline instead of relying exclusively on plain text.
+
+**Display running processes:**
+
+```powershell
+Get-Process
+```
+
+**Filter processes by name:**
+
+```powershell
+Get-Process | Where-Object { $_.ProcessName -like "*chrome*" }
+```
+
+**Select specific properties:**
+
+```powershell
+Get-Process | Select-Object ProcessName, Id, CPU
+```
+
+**Sort processes by CPU usage:**
+
+```powershell
+Get-Process | Sort-Object CPU -Descending
+```
+
+**Display the five highest CPU-consuming processes:**
+
+```powershell
+Get-Process |
+    Sort-Object CPU -Descending |
+    Select-Object -First 5 ProcessName, Id, CPU
+```
+
+The pipeline allows commands to process structured objects while preserving their properties and data types.
+
+# 🗁 Common PowerShell Commands
+
+| Command | Purpose |
+|---|---|
+| `Get-Command` | Discover available commands |
+| `Get-Help` | Display command documentation |
+| `Get-Location` | Display the current location |
+| `Set-Location` | Change the current location |
+| `Get-ChildItem` | List files and directories |
+| `New-Item` | Create files and directories |
+| `Copy-Item` | Copy files and directories |
+| `Move-Item` | Move files and directories |
+| `Remove-Item` | Remove files and directories |
+| `Get-Content` | Read file contents |
+| `Set-Content` | Replace file contents |
+| `Add-Content` | Append file contents |
+| `Get-Process` | Display processes |
+| `Stop-Process` | Stop processes |
+| `Get-Service` | Display services |
+| `Start-Service` | Start services |
+| `Stop-Service` | Stop services |
+| `Restart-Service` | Restart services |
+| `Test-Connection` | Test network connectivity |
+| `Resolve-DnsName` | Resolve DNS records |
+| `Invoke-WebRequest` | Make HTTP requests |
+| `Invoke-RestMethod` | Work with REST APIs |
+| `Get-ChildItem Env:` | Display environment variables |
+| `Get-Date` | Display the current date and time |
+
+# 🗁 Recommended Learning Sequence
+
+Follow the files in their original order:
+
+```mermaid
+flowchart TD
+    A["Variables"] --> B["Conditions"]
+    B --> C["Loops"]
+    C --> D["Functions"]
+    D --> E["Arrays and Hashtables"]
+    E --> F["Files and Directories"]
+    F --> G["Processes and Services"]
+    G --> H["Networking"]
+    H --> I["Registry"]
+    I --> J["System Administration"]
+```
+
+Start with variables and control flow, then learn reusable functions and data structures. Continue with filesystem operations, process management, networking, Registry operations, and system administration.
+
+# 🗁 Practical Usage
+
+PowerShell snippets are particularly useful for:
+
+* Automating Windows administration tasks.
+* Managing files and directories.
+* Collecting system information.
+* Managing Windows services and processes.
+* Monitoring system resources.
+* Managing users and groups.
+* Automating application deployment.
+* Interacting with REST APIs.
+* Managing Windows Registry configuration.
+* Performing repetitive maintenance operations.
+
+# 🗁 Best Practices
+
+* Use meaningful variable and function names.
+* Prefer PowerShell cmdlets over external commands when suitable.
+* Use the standard `Verb-Noun` naming convention for functions.
+* Use `Get-Help` and `Get-Command` to understand unfamiliar commands.
+* Prefer object properties over parsing formatted console output.
+* Use `Where-Object` for filtering and `Select-Object` for selecting properties.
+* Use `try`, `catch`, and `finally` for structured error handling.
+* Validate user input before performing administrative operations.
+* Use `-WhatIf` and `-Confirm` when supported for potentially destructive operations.
+* Avoid hardcoding credentials and sensitive information.
+* Use explicit paths when scripts operate on important files.
+* Test scripts in a controlled environment before production deployment.
+* Keep scripts modular and reusable.
+* Document dependencies, required permissions, and expected behavior.
+* Use PowerShell 7 for new cross-platform automation when compatible with the target environment.
+
+# 🗁 Related Sections
+
+* [Bash Snippets](../01-bash/README.md)
+* [Code Editor Snippets](../03-code-editor/README.md)
+* [JavaScript Snippets](../04-javascript/README.md)
+* [TypeScript Snippets](../05-typescript/README.md)

@@ -1,8 +1,46 @@
 # Recipes
 
-Practical, step-by-step **how-to guides** for performing common software development, system administration, DevOps, cloud, database, backend, frontend, and deployment tasks.
+The Recipes section of Hands-on-Notes provides practical, step-by-step guides for solving common development, system administration, infrastructure, database, deployment, and operational tasks.
 
-## Contents
+Unlike conceptual documentation, these recipes focus on implementation. Each guide explains what to do, why it is necessary, which commands or configurations to use, and how to verify the result.
+
+The recipes are organized by technology and responsibility so that individual procedures can be located and reused independently.
+
+# 🗁 Objectives
+
+This section aims to help you:
+
+* Perform common Git recovery and repository maintenance operations.
+* Configure and administer Linux systems.
+* Manage Windows users, services, networking, and scheduled tasks.
+* Build and manage containerized development environments with Docker.
+* Back up, restore, and migrate databases.
+* Build backend APIs and implement common backend features.
+* Configure frontend projects and integrate them with APIs.
+* Automate build, test, and deployment workflows.
+* Deploy applications and configure cloud infrastructure.
+* Manage production deployments and rollback procedures.
+
+# 🗁 Folder Structure
+
+```text
+17-recipes/
+├── README.md
+├── 01-git/
+├── 02-linux/
+├── 03-windows/
+├── 04-docker/
+├── 05-database/
+├── 06-backend/
+├── 07-frontend/
+├── 08-devops/
+├── 09-cloud/
+└── 10-deployment/
+```
+
+Each technology folder contains its own README and the corresponding practical recipe files.
+
+# 🗁 Recipe Categories
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -17,31 +55,126 @@ Practical, step-by-step **how-to guides** for performing common software develop
 |09|Cloud|Application deployment to AWS, Azure, and GCP, cloud storage, databases, networking, IAM, and monitoring|
 |10|Deployment|Application deployment, static sites, Docker, Nginx, systemd, domains, HTTPS, zero-downtime deployment, and rollback procedures|
 
-## Structure
+# 🗁 Recommended Workflow
 
-The recipes progress from **version-control operations → operating-system administration → containerization → databases → backend and frontend setup → DevOps automation → cloud operations → application deployment**.
+Follow the folders and files in their listed order.
 
-The first sections focus on practical Git operations and system administration. Git recipes cover recovery, history management, repository operations, and common version-control procedures, while Linux and Windows recipes cover everyday operating-system configuration and administration.
+The overall workflow progresses from source control and operating-system administration to containerization, databases, application development, infrastructure automation, cloud platforms, and production deployment.
 
-Docker recipes then provide repeatable procedures for containerizing applications, managing persistent data, connecting containers, building images, and maintaining development environments. Database recipes cover backup, restore, and migration workflows across common database systems.
+```mermaid
+flowchart TD
+    A["Git"] --> B["Linux"]
+    B --> C["Windows"]
+    C --> D["Docker"]
+    D --> E["Database"]
+    E --> F["Backend"]
+    F --> G["Frontend"]
+    G --> H["DevOps"]
+    H --> I["Cloud"]
+    I --> J["Deployment"]
+```
 
-Backend and frontend recipes focus on setting up applications and integrating common development capabilities such as authentication, validation, file uploads, API communication, and deployment.
+This sequence provides a structured learning path. Individual recipes can also be consulted independently when solving a specific technical problem.
 
-The DevOps and cloud sections cover CI/CD, infrastructure, reverse proxies, SSL, configuration management, monitoring, cloud services, and application deployment. The final deployment section provides end-to-end procedures for deploying and maintaining applications in production environments.
+# 🗁 Documentation Conventions
 
-Each recipe is designed as an **action-oriented procedure** with clear steps, commands, configuration, verification, and relevant considerations.
+Every recipe should follow a consistent technical documentation approach.
 
-## Focus
+**Purpose and context**
 
-- Git recovery and repository operations
-- Linux and Windows administration
-- Docker and containerized environments
-- Database backup, restore, and migration
-- Backend and frontend application setup
-- DevOps automation and infrastructure
-- Cloud deployment and services
-- Production deployment and rollback
+Explain the task, its intended outcome, relevant prerequisites, and situations in which the procedure is useful.
 
-## Goal
+**Requirements**
 
-> Build a practical recipe knowledge base that makes common development, administration, infrastructure, database, cloud, and deployment procedures easy to follow, reproduce, verify, and maintain.
+Identify required software, permissions, services, tools, dependencies, and environmental assumptions.
+
+**Implementation**
+
+Provide commands and configuration examples in the correct execution order. Explain important parameters and distinguish commands that modify system state from commands used only for inspection.
+
+**Verification**
+
+Show how to confirm that the operation completed successfully. Include expected output or relevant inspection commands where appropriate.
+
+**Troubleshooting**
+
+Explain common failure conditions, their likely causes, and practical resolution steps.
+
+**Best practices**
+
+Include security considerations, operational recommendations, backup requirements, and maintainability guidance where relevant.
+
+# 🗁 Command and Configuration Guidelines
+
+* Use accurate commands for the specified operating system and tool.
+* Identify whether commands require administrative or elevated privileges.
+* Explain placeholders before using them in commands.
+* Never present example passwords, tokens, or private keys as production credentials.
+* Use configuration examples that can be adapted safely.
+* Explain destructive operations and their effects on existing data.
+* Include verification commands after important configuration changes.
+* Prefer repeatable and idempotent procedures when appropriate.
+* Distinguish development, staging, and production configurations.
+* Mention version-specific behavior when it materially affects the procedure.
+
+# 🗁 Security and Operational Practices
+
+Security and reliability are part of every infrastructure and development procedure.
+
+* Apply least-privilege access.
+* Protect credentials and sensitive configuration.
+* Use secure network and service configurations.
+* Keep software and dependencies maintained.
+* Validate backups and restoration procedures.
+* Monitor important services and application health.
+* Keep configuration changes documented.
+* Verify firewall and access-control rules.
+* Avoid exposing administrative interfaces unnecessarily.
+* Plan recovery and rollback before high-impact changes.
+
+# 🗁 Prerequisites
+
+The following knowledge is useful throughout this section:
+
+* Basic command-line operation.
+* Git and repository fundamentals.
+* Linux and Windows administration basics.
+* Networking concepts, including IP addresses, DNS, ports, and firewalls.
+* Programming fundamentals.
+* Basic database concepts.
+* HTTP and API fundamentals.
+* Familiarity with configuration files and environment variables.
+
+Some recipes require additional tools or permissions. Their individual documentation should identify those requirements.
+
+# 🗁 Practical Learning Strategy
+
+For each recipe:
+
+* Read the complete procedure before executing commands.
+* Understand the purpose of each important step.
+* Use a test environment when experimenting with unfamiliar operations.
+* Adapt placeholders to your actual environment.
+* Execute commands in the documented order.
+* Verify the result instead of assuming success.
+* Record environment-specific changes.
+* Practice recovery procedures where applicable.
+
+# 🗁 Completion Checklist
+
+* [ ] Complete Git recipes.
+* [ ] Complete Linux administration recipes.
+* [ ] Complete Windows administration recipes.
+* [ ] Complete Docker recipes.
+* [ ] Complete database recipes.
+* [ ] Complete backend development recipes.
+* [ ] Complete frontend development recipes.
+* [ ] Complete DevOps recipes.
+* [ ] Complete cloud infrastructure recipes.
+* [ ] Complete deployment recipes.
+
+# 🗁 Final Goal
+
+By completing this section, you should be able to execute common software development and infrastructure operations with a clear understanding of their purpose, implementation, verification, and operational impact.
+
+The objective is to build practical competence through repeatable procedures that can be adapted to real development environments and production systems.

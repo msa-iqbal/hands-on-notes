@@ -2,7 +2,7 @@
 
 Quick-reference commands, shortcuts, ports, HTTP status codes, MIME types, file extensions, browser extensions, environment information, problem-solving, and technical terminology for everyday software development and engineering work.
 
-## Contents
+# 🗁 Contents
 
 | #   | Topic              | What You'll Learn                              |
 | --- | ------------------ | ---------------------------------------------- |
@@ -18,7 +18,7 @@ Quick-reference commands, shortcuts, ports, HTTP status codes, MIME types, file 
 | 10  | Problem Solving    | Problem-solving and troubleshooting techniques |
 | 11  | Glossary           | Common software and technical terms            |
 
-## Structure
+# 🗁 Structure
 
 The reference collection is organized for fast lookup rather than step-by-step learning.
 
@@ -30,7 +30,7 @@ The glossary provides concise definitions of technical terms used throughout the
 
 Reference pages should remain compact, searchable, and lookup-oriented.
 
-## Focus
+# 🗁 Focus
 
 * Common commands
 * Keyboard shortcuts
@@ -44,6 +44,6 @@ Reference pages should remain compact, searchable, and lookup-oriented.
 * Technical terminology
 * Quick references and cheatsheets
 
-## Goal
+# 🗁 Goal
 
 > Build a reliable quick-reference knowledge base that makes commonly needed technical information easy to find and use.

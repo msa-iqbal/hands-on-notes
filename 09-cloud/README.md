@@ -2,7 +2,7 @@
 
 Practical, structured notes for understanding, building, managing, securing, monitoring, scaling, and troubleshooting **cloud platforms, infrastructure, services, architectures, and operations**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -26,7 +26,7 @@ Practical, structured notes for understanding, building, managing, securing, mon
 |18|Cloud Architecture|Cloud architecture, scalability, high availability, resilience, event-driven architecture, microservices, serverless, multi-region, multi-cloud, and reference architectures|
 |19|Troubleshooting|Diagnosing and resolving compute, storage, database, networking, serverless, IAM, security, monitoring, AWS, Azure, and GCP problems|
 
-## Structure
+# 🗁 Structure
 
 The notes progress from **cloud fundamentals → cloud providers → core cloud infrastructure → cloud-native services → security and identity → monitoring and cost management → availability and recovery → migration → architecture → troubleshooting**.
 
@@ -40,78 +40,78 @@ The final section provides practical troubleshooting approaches for common cloud
 
 Each topic is separated into focused notes for easier learning, reference, practical use, and expansion.
 
-## Focus
+# 🗁 Focus
 
-- Cloud computing fundamentals
-- Cloud service models
-- Cloud deployment models
-- Public, private, and hybrid cloud
-- Multi-cloud
-- Cloud regions and availability zones
-- Shared responsibility
-- Cloud-native concepts
-- Cloud best practices
-- AWS
-- Microsoft Azure
-- Google Cloud Platform (GCP)
-- Virtual machines
-- Auto scaling
-- Load balancing
-- Object storage
-- Block storage
-- File storage
-- Storage lifecycle
-- Backup and archival
-- Relational databases
-- NoSQL databases
-- Database caching and replication
-- Cloud networking
-- VPCs and VNets
-- Subnets and routing
-- NAT and firewalls
-- DNS and VPN
-- Private connectivity
-- Serverless computing
-- Functions and API gateways
-- Event-driven architecture
-- Workflows
-- Containers
-- Container registries
-- Managed Kubernetes
-- Container networking and security
-- Cloud security
-- Data security and encryption
-- Secrets management
-- IAM and access control
-- Authentication and authorization
-- RBAC and least privilege
-- Identity federation and SSO
-- Cloud monitoring
-- Metrics, logs, and traces
-- Alerting and dashboards
-- Observability
-- Cloud pricing and billing
-- Cost optimization
-- Right-sizing and budgeting
-- High availability
-- Redundancy and failover
-- Multi-zone and multi-region architectures
-- Disaster recovery
-- Backup and recovery
-- RPO and RTO
-- Business continuity
-- Cloud migration
-- Migration strategies
-- Server, database, application, and data migration
-- Cloud architecture
-- Scalability and resilience
-- Microservices
-- Serverless architecture
-- Multi-cloud architecture
-- Reference architectures
-- Cloud troubleshooting
-- AWS, Azure, and GCP troubleshooting
+* Cloud computing fundamentals
+* Cloud service models
+* Cloud deployment models
+* Public, private, and hybrid cloud
+* Multi-cloud
+* Cloud regions and availability zones
+* Shared responsibility
+* Cloud-native concepts
+* Cloud best practices
+* AWS
+* Microsoft Azure
+* Google Cloud Platform (GCP)
+* Virtual machines
+* Auto scaling
+* Load balancing
+* Object storage
+* Block storage
+* File storage
+* Storage lifecycle
+* Backup and archival
+* Relational databases
+* NoSQL databases
+* Database caching and replication
+* Cloud networking
+* VPCs and VNets
+* Subnets and routing
+* NAT and firewalls
+* DNS and VPN
+* Private connectivity
+* Serverless computing
+* Functions and API gateways
+* Event-driven architecture
+* Workflows
+* Containers
+* Container registries
+* Managed Kubernetes
+* Container networking and security
+* Cloud security
+* Data security and encryption
+* Secrets management
+* IAM and access control
+* Authentication and authorization
+* RBAC and least privilege
+* Identity federation and SSO
+* Cloud monitoring
+* Metrics, logs, and traces
+* Alerting and dashboards
+* Observability
+* Cloud pricing and billing
+* Cost optimization
+* Right-sizing and budgeting
+* High availability
+* Redundancy and failover
+* Multi-zone and multi-region architectures
+* Disaster recovery
+* Backup and recovery
+* RPO and RTO
+* Business continuity
+* Cloud migration
+* Migration strategies
+* Server, database, application, and data migration
+* Cloud architecture
+* Scalability and resilience
+* Microservices
+* Serverless architecture
+* Multi-cloud architecture
+* Reference architectures
+* Cloud troubleshooting
+* AWS, Azure, and GCP troubleshooting
 
-## Goal
+# 🗁 Goal
 
 > Build a practical cloud knowledge base that makes it easy to understand cloud computing, work with major cloud platforms, manage infrastructure and services, build secure and scalable workloads, control costs, maintain availability and recovery, migrate applications and data, design cloud architectures, monitor systems, and troubleshoot real-world cloud problems.

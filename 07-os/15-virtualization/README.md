@@ -1,57 +1,167 @@
-# Virtualization
+# Operating System Virtualization
 
-Practical, structured notes for understanding and managing **virtualization, hypervisors, virtual machines, containers, virtual networking, virtual storage, and device passthrough**.
+Virtualization is the process of creating software-based representations of computing resources, such as hardware platforms, operating systems, storage devices, and networks.
 
-## Contents
+It allows multiple isolated environments to share the physical resources of a computer while operating independently.
 
-|#|Topic|What You'll Learn|
+This section explores virtualization concepts, hypervisors, virtual machines, containers, virtual networking, virtual storage, and device passthrough.
+
+# 🗁 Learning Objectives
+
+By completing this section, you will understand:
+
+* What virtualization is and why it is used.
+* How hardware virtualization works.
+* The role of hypervisors.
+* Differences between Type 1 and Type 2 hypervisors.
+* Virtual machine architecture and lifecycle.
+* How containers differ from virtual machines.
+* Virtual networking and storage.
+* How physical devices can be assigned to virtual machines.
+* Common virtualization use cases and operational considerations.
+
+# 🗁 Curriculum Structure
+
+| File | Topic |
+|---|---|
+| `01-virtualization-basics.md` | Virtualization fundamentals, benefits, architecture, and use cases |
+| `02-hypervisors.md` | Hypervisor architecture, responsibilities, and implementations |
+| `03-type-1-vs-type-2.md` | Comparison of bare-metal and hosted hypervisors |
+| `04-vm.md` | Virtual machine architecture, configuration, and lifecycle |
+| `05-containers.md` | Container architecture, isolation, images, and runtimes |
+| `06-networking.md` | Virtual switches, bridges, adapters, and network modes |
+| `07-storage.md` | Virtual disks, storage formats, snapshots, and provisioning |
+| `08-device-passthrough.md` | Direct device assignment and hardware passthrough |
+
+# 🗁 Virtualization Architecture
+
+Virtualization introduces an abstraction layer between physical hardware and the operating environments that use it.
+
+A typical virtual machine architecture looks like this:
+
+```mermaid
+flowchart TD
+    A[Physical Hardware] --> B[Hypervisor]
+    B --> C[Virtual Machine 1]
+    B --> D[Virtual Machine 2]
+    B --> E[Virtual Machine 3]
+
+    C --> F[Guest Operating System]
+    D --> G[Guest Operating System]
+    E --> H[Guest Operating System]
+
+    F --> I[Applications]
+    G --> J[Applications]
+    H --> K[Applications]
+```
+
+The hypervisor manages access to physical resources and provides virtual hardware to each virtual machine.
+
+# 🗁 Virtualization Technologies
+
+### 🖆 Hardware Virtualization
+
+Hardware virtualization allows a physical computer to host multiple virtual machines.
+
+Each virtual machine receives virtualized resources such as:
+
+* Virtual CPUs.
+* Virtual memory.
+* Virtual disks.
+* Virtual network interfaces.
+* Virtual firmware and hardware devices.
+
+### 🖆 Operating System-Level Virtualization
+
+Operating system-level virtualization isolates applications and their dependencies using containers.
+
+Containers share the host operating system kernel while maintaining separate execution environments.
+
+### 🖆 Application Virtualization
+
+Application virtualization provides an isolated or abstracted environment for running applications without requiring traditional installation directly into the host operating system.
+
+### 🖆 Storage Virtualization
+
+Storage virtualization combines or abstracts physical storage resources into logical storage resources.
+
+### 🖆 Network Virtualization
+
+Network virtualization creates logical networks, switches, routers, and interfaces using software.
+
+# 🗁 Virtualization vs Containers
+
+| Characteristic | Virtual Machines | Containers |
 |---|---|---|
-|01|Virtualization Basics|Virtualization concepts, hardware abstraction, resource allocation, virtual resources, and common use cases|
-|02|Hypervisors|Hypervisor architecture, virtualization layers, CPU and memory virtualization, VM management, and hypervisor responsibilities|
-|03|Type 1 vs Type 2|Type 1 and Type 2 hypervisors, architecture differences, deployment models, isolation, and use cases|
-|04|Virtual Machines|VM architecture, virtual hardware, guest operating systems, virtual CPUs, memory, disks, snapshots, and VM lifecycle|
-|05|Containers|Container concepts, operating-system-level virtualization, namespaces, cgroups, images, isolation, and container workloads|
-|06|Networking|Virtual switches, bridges, NAT, virtual network interfaces, routing, network isolation, and VM/container connectivity|
-|07|Storage|Virtual disks, storage pools, disk images, snapshots, thin provisioning, storage backends, and virtual storage management|
-|08|Device Passthrough|PCI passthrough, USB passthrough, GPU passthrough, IOMMU, device assignment, and hardware access from virtual machines|
+| Isolation | Virtual hardware and guest OS | OS-level isolation |
+| Kernel | Separate guest kernel | Shared host kernel |
+| Resource overhead | Generally higher | Generally lower |
+| Startup time | Usually slower | Usually faster |
+| Operating system | Can run a different guest OS | Must be compatible with host kernel |
+| Common use | Full OS environments | Application deployment |
 
-## Structure
+Both technologies solve different problems and can be used together.
 
-The notes progress from **virtualization fundamentals → hypervisors → Type 1 and Type 2 architectures → virtual machines → containers → virtual networking → virtual storage → device passthrough**.
+# 🗁 Popular Virtualization Platforms
 
-The early topics establish how virtualization abstracts physical hardware and how hypervisors provide the execution environment for virtual machines. The VM and container sections explain two major approaches to workload isolation and resource virtualization.
+Some widely used virtualization technologies include:
 
-The later sections focus on practical infrastructure concerns, including networking between virtual workloads, virtual storage management, and direct assignment of physical devices through passthrough technologies.
+* KVM and QEMU.
+* VMware ESXi.
+* Microsoft Hyper-V.
+* Oracle VirtualBox.
+* Proxmox VE.
+* Xen.
+* Docker.
+* LXC.
 
-Each topic is separated into focused notes for easier learning, reference, troubleshooting, and expansion.
+Each platform has different architecture, management capabilities, performance characteristics, and deployment requirements.
 
-## Focus
+# 🗁 Practical Learning Environment
 
-- Virtualization fundamentals
-- Hardware abstraction
-- Resource allocation and virtualization
-- Hypervisor architecture
-- CPU and memory virtualization
-- Type 1 and Type 2 hypervisors
-- Virtual machine architecture
-- Virtual hardware
-- Guest operating systems
-- Virtual CPUs and memory
-- Virtual disks and snapshots
-- VM lifecycle management
-- Containerization
-- Namespaces and cgroups
-- Container isolation
-- Virtual switches and bridges
-- NAT and virtual networking
-- VM and container network connectivity
-- Virtual disks and storage pools
-- Disk images and snapshots
-- Thin provisioning
-- PCI and USB passthrough
-- GPU passthrough
-- IOMMU and device assignment
+You can practice virtualization using:
 
-## Goal
+* A Linux host with KVM and QEMU.
+* Oracle VirtualBox.
+* VMware Workstation.
+* Microsoft Hyper-V on supported Windows editions.
+* Proxmox VE on suitable hardware.
+* Docker or Podman for container-based environments.
 
-> Build a practical virtualization knowledge base that makes it easy to understand how workloads are virtualized and isolated, manage virtual machines and containers, configure virtual networking and storage, and use hardware passthrough when direct device access is required.
+Before creating virtual machines, understand your physical system's CPU virtualization support, memory capacity, storage capacity, and network configuration.
+
+# 🗁 Practical Exercises
+
+1. Identify whether hardware virtualization is supported by your CPU.
+2. Check whether virtualization extensions are enabled in firmware.
+3. Install a desktop or server virtualization platform.
+4. Create a virtual machine.
+5. Install a guest operating system.
+6. Configure virtual CPU, memory, and storage resources.
+7. Test virtual networking.
+8. Create and restore a virtual machine snapshot.
+9. Compare virtual machines with containers.
+10. Monitor host resource usage while running multiple virtual machines.
+
+# 🗁 Prerequisites
+
+A basic understanding of the following topics will help:
+
+* CPU architecture.
+* Memory management.
+* Storage devices and filesystems.
+* Operating system processes.
+* Network interfaces and IP addressing.
+* Linux or Windows administration.
+
+# 🗁 Completion Criteria
+
+You are ready to move forward when you can:
+
+* Explain how virtualization abstracts physical hardware.
+* Describe the responsibilities of a hypervisor.
+* Distinguish Type 1 and Type 2 hypervisors.
+* Create and manage a virtual machine.
+* Explain the architectural differences between VMs and containers.
+* Configure basic virtual networking and storage.
+* Describe how device passthrough works.

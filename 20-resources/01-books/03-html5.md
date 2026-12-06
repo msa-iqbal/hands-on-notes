@@ -6,10 +6,10 @@ Maintained by [Md. Shah Alam Iqbal](https://github.com/msa-iqbal) as part of the
 
 Perfect for learners and developers who need a quick, practical HTML5 reference and fast lookup guide.
 
-- Covers key HTML5 topics with clear explanations
-- Copy-ready code snippets
-- Best practices for accessibility & SEO
-- Beginner-friendly and continuously updated
+* Covers key HTML5 topics with clear explanations
+* Copy-ready code snippets
+* Best practices for accessibility & SEO
+* Beginner-friendly and continuously updated
 
 ---
 
@@ -48,11 +48,11 @@ HTML5 is the latest version of **HyperText Markup Language**, the standard for s
 
 ### ၊၊||၊ HTML5 Features
 
-- **Semantic Elements:** New elements like `<header>`, `<footer>`, `<nav>`, `<article>`, and `<section>` provide more meaningful structure to web pages.
-- **Multimedia:** Built-in support for audio and video with `<audio>` and `<video>` tags.
-- **Graphics:** `<canvas>` element for drawing graphics and animations, and SVG for scalable vector graphics.
-- **Offline Storage:** Local storage and IndexedDB for storing data locally on the user's device.
-- **Web APIs:** Geolocation, web sockets, drag-and-drop, and more.
+* **Semantic Elements:** New elements like `<header>`, `<footer>`, `<nav>`, `<article>`, and `<section>` provide more meaningful structure to web pages.
+* **Multimedia:** Built-in support for audio and video with `<audio>` and `<video>` tags.
+* **Graphics:** `<canvas>` element for drawing graphics and animations, and SVG for scalable vector graphics.
+* **Offline Storage:** Local storage and IndexedDB for storing data locally on the user's device.
+* **Web APIs:** Geolocation, web sockets, drag-and-drop, and more.
 
 ### ၊၊||၊ Document Structure & Boilerplate
 
@@ -77,10 +77,10 @@ HTML5 is the latest version of **HyperText Markup Language**, the standard for s
 
 **Explanation:**
 
-- The `<!DOCTYPE html>` declaration defines this document to be HTML5
-- The `<html>` element is the root element of an HTML page
-- The `<head>` element contains meta information about the document
-- The `<body>` element contains the visible page content
+* The `<!DOCTYPE html>` declaration defines this document to be HTML5
+* The `<html>` element is the root element of an HTML page
+* The `<head>` element contains meta information about the document
+* The `<body>` element contains the visible page content
 
 ### ၊၊||၊ HTML Tag & Attributes
 
@@ -94,10 +94,10 @@ In HTML, **tags** define the structure and type of content on a webpage, while *
 
 **Explanation:**
 
-- `<img>` — The image tag (self-closing element).
-- `src="logo.png"` — Attribute specifying the image source file.
-- `alt="Company Logo"` — Attribute that provides alternative text for accessibility.
-- `width="150"` and `height="150"` — Attributes that define the display size of the image.
+* `<img>` — The image tag (self-closing element).
+* `src="logo.png"` — Attribute specifying the image source file.
+* `alt="Company Logo"` — Attribute that provides alternative text for accessibility.
+* `width="150"` and `height="150"` — Attributes that define the display size of the image.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -253,9 +253,9 @@ HTML elements are categorized based on how they behave in the document flow: **b
 
 ### 1. Block-Level Elements
 
-- Always start on a new line.
-- Take up the full width of their parent container by default.
-- Can contain other block-level or inline elements.
+* Always start on a new line.
+* Take up the full width of their parent container by default.
+* Can contain other block-level or inline elements.
 
 **Common Examples:**
 `<div>`, `<p>`, `<h1> – <h6>`, `<section>`, `<article>`, `<header>`, `<footer>`, `<ul>`, `<ol>`, `<li>`
@@ -271,9 +271,9 @@ HTML elements are categorized based on how they behave in the document flow: **b
 
 ### 2. Inline Elements
 
-- Do not start on a new line.
-- Only take up as much width as necessary.
-- Cannot contain block-level elements.
+* Do not start on a new line.
+* Only take up as much width as necessary.
+* Cannot contain block-level elements.
 
 **Common Examples:**
 `<span>`, `<a>`, `<img>`, `<strong>`, `<em>`, `<small>`, `<sub>`, `<sup>`, `<code>`, `<b>`, `<i>`
@@ -310,10 +310,10 @@ Comments in HTML are written between `<!--` and `-->` and are ignored by browser
 
 **Rules & Characteristics:**
 
-- A comment starts with `<!--` and ends with `-->`.
-- The browser `ignores` everything inside the comment.
-- Comments can span `single` or `multiple` lines.
-- Avoid using `--` inside comments (invalid in HTML).
+* A comment starts with `<!--` and ends with `-->`.
+* The browser `ignores` everything inside the comment.
+* Comments can span `single` or `multiple` lines.
+* Avoid using `--` inside comments (invalid in HTML).
 
 ### ၊၊||၊ Single-line comment
 
@@ -476,10 +476,10 @@ Semantic elements clearly describe their **meaning and purpose** both to the bro
 
 > [!NOTE]
 >
-> - **Accessibility:** Screen readers and assistive devices can better understand content structure.
-> - **SEO-Friendly:** Search engines can interpret the page more accurately.
-> - **Maintainability:** Makes code easier to read and organize.
-> - **Consistency:** Helps in structuring modern web layouts effectively.
+> * **Accessibility:** Screen readers and assistive devices can better understand content structure.
+> * **SEO-Friendly:** Search engines can interpret the page more accurately.
+> * **Maintainability:** Makes code easier to read and organize.
+> * **Consistency:** Helps in structuring modern web layouts effectively.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -627,13 +627,13 @@ The `<a>` (anchor) element is used to create **hyperlinks**, which allow users t
 
 > [!TIP]
 >
-> - Use `target="_blank"` **only when necessary** (external links, downloads).
-> - Combine `target="_blank"` with `rel="noopener noreferrer"` for security.
-> - Keep URLs clean, short, and human-readable when possible.
-> - Keep anchor text as short but clear — avoid long sentences as links.
-> - Ensure the link anchor text **matches the destination content** for good UX and SEO.
-> - Use keywords in anchor text naturally (helpful for accessibility and SEO).
-> - Avoid generic phrases like "link," "here," or "this" unless context is clear.
+> * Use `target="_blank"` **only when necessary** (external links, downloads).
+> * Combine `target="_blank"` with `rel="noopener noreferrer"` for security.
+> * Keep URLs clean, short, and human-readable when possible.
+> * Keep anchor text as short but clear — avoid long sentences as links.
+> * Ensure the link anchor text **matches the destination content** for good UX and SEO.
+> * Use keywords in anchor text naturally (helpful for accessibility and SEO).
+> * Avoid generic phrases like "link," "here," or "this" unless context is clear.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -735,7 +735,7 @@ Linear, radial, conic, etc. (CSS3).
 
 The **`opacity`** property in CSS controls the transparency of an entire element — including its background, text, and content.
 
-- Value must be between **`0.0`** (fully transparent) and **`1.0`** (fully opaque).
+* Value must be between **`0.0`** (fully transparent) and **`1.0`** (fully opaque).
 
 **Example**
 
@@ -745,14 +745,14 @@ The **`opacity`** property in CSS controls the transparency of an entire element
 
 > [!TIP]
 >
-> - Use **named colors** for simplicity and readability.
-> - Use **RGB/RGBA** for precise control and transparency on screens.
-> - Use **HEX** for consistency, compatibility, and branding.
-> - Use **HSL/HSLA** for easy adjustments and better accessibility.
-> - Use **gradients** for modern, visually appealing designs.
-> - Use **CMYK** for printing (not supported in HTML).
-> - Use **opacity** to control transparency.
-> - Always check **contrast** to ensure readability.
+> * Use **named colors** for simplicity and readability.
+> * Use **RGB/RGBA** for precise control and transparency on screens.
+> * Use **HEX** for consistency, compatibility, and branding.
+> * Use **HSL/HSLA** for easy adjustments and better accessibility.
+> * Use **gradients** for modern, visually appealing designs.
+> * Use **CMYK** for printing (not supported in HTML).
+> * Use **opacity** to control transparency.
+> * Always check **contrast** to ensure readability.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -785,20 +785,20 @@ Here are the most common image file types, which are supported in all browsers.
 
 The `<img>` tag is **empty** (no closing tag) and only contains attributes.
 
-- `src` — Specifies the path to the image
-- `alt` — Provides alternative text for accessibility
-- `width` — Specifies the width of the image
-- `height` — Specifies the height of the image
-- `loading` — Specifies if the image should be loaded immediately or on demand
-- `decoding` — Specifies the decoding algorithm to use for the image
-- `fetchpriority` — Specifies the loading priority of the image
-- `referrerpolicy` — Specifies the referrer policy to use for the image
-- `crossorigin` — Specifies the CORS settings for the image
-- `sizes` — Specifies the sizes of the image
-- `srcset` — Specifies the source set of the image
-- `usemap` — Specifies the map of the image
-- `ismap` — Specifies if the image is a map
-- `longdesc` — Specifies the long description of the image
+* `src` — Specifies the path to the image
+* `alt` — Provides alternative text for accessibility
+* `width` — Specifies the width of the image
+* `height` — Specifies the height of the image
+* `loading` — Specifies if the image should be loaded immediately or on demand
+* `decoding` — Specifies the decoding algorithm to use for the image
+* `fetchpriority` — Specifies the loading priority of the image
+* `referrerpolicy` — Specifies the referrer policy to use for the image
+* `crossorigin` — Specifies the CORS settings for the image
+* `sizes` — Specifies the sizes of the image
+* `srcset` — Specifies the source set of the image
+* `usemap` — Specifies the map of the image
+* `ismap` — Specifies if the image is a map
+* `longdesc` — Specifies the long description of the image
 
 **Examples Usage —**
 
@@ -882,14 +882,14 @@ Favicons are added using the `<link>` tag inside the `<head>` section of your HT
 
 > [!TIP]
 >
-> - Use **PNG** for transparency and better quality.
-> - Use **SVG** for scalability and modern designs.
-> - Use **ICO** for best browser compatibility.
-> - Use **Apple touch icon** for iOS devices.
-> - Use **sizes** attribute to specify the size of the icon.
-> - The icon is usually 16x16 or 32x32 pixels.
-> - Place the favicon file in your root directory for automatic detection by some browsers.
-> - Multiple sizes can be provided for different devices (desktop, mobile, tablets).
+> * Use **PNG** for transparency and better quality.
+> * Use **SVG** for scalability and modern designs.
+> * Use **ICO** for best browser compatibility.
+> * Use **Apple touch icon** for iOS devices.
+> * Use **sizes** attribute to specify the size of the icon.
+> * The icon is usually 16x16 or 32x32 pixels.
+> * Place the favicon file in your root directory for automatic detection by some browsers.
+> * Multiple sizes can be provided for different devices (desktop, mobile, tablets).
 
 #### [⿻ Live Example](https://thetinsights.github.io/web-quickref/live/html/html-favicon.html)
 
@@ -918,13 +918,13 @@ It is created using the `<map>` element together with one or more `<area>` eleme
 
 **Key Attributes of `<area>`**
 
-- `shape` – Defines the clickable area shape:
-  - `rect` — Rectangle (x1, y1, x2, y2)
-  - `circle` — Circle (x, y, radius)
-  - `poly` — Polygon (x1, y1, x2, y2, x3, y3, …)
-- `coords` – Coordinates for the shape.
-- `href` – Destination link for the area.
-- `alt` – Alternative text describing the area.
+* `shape` – Defines the clickable area shape:
+  * `rect` — Rectangle (x1, y1, x2, y2)
+  * `circle` — Circle (x, y, radius)
+  * `poly` — Polygon (x1, y1, x2, y2, x3, y3, …)
+* `coords` – Coordinates for the shape.
+* `href` – Destination link for the area.
+* `alt` – Alternative text describing the area.
 
 #### [⿻ Live Example](https://thetinsights.github.io/web-quickref/live/html/html-image-map.html)
 
@@ -949,9 +949,9 @@ It is created using the `<map>` element together with one or more `<area>` eleme
 
 > [!NOTE]
 >
-> - The `usemap` attribute in `<img>` must match the `name` of the `<map>`.
-> - Always include `alt` attributes for accessibility.
-> - Image maps should be used carefully — they are not mobile-friendly if not designed properly.
+> * The `usemap` attribute in `<img>` must match the `name` of the `<map>`.
+> * Always include `alt` attributes for accessibility.
+> * Image maps should be used carefully — they are not mobile-friendly if not designed properly.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -973,10 +973,10 @@ The `<canvas>` element in HTML is a **powerful API** used to draw graphics direc
 
 Attributes:
 
-- `id` — unique identifier for targeting with JavaScript.
-- `width` — width of the canvas in pixels (default: 300px).
-- `height` — height of the canvas in pixels (default: 150px).
-- Content inside `<canvas>` is fallback text for unsupported browsers.
+* `id` — unique identifier for targeting with JavaScript.
+* `width` — width of the canvas in pixels (default: 300px).
+* `height` — height of the canvas in pixels (default: 150px).
+* Content inside `<canvas>` is fallback text for unsupported browsers.
 
 ### ၊၊||၊ Working Process
 
@@ -1198,11 +1198,11 @@ draw();
 
 > [!TIP]
 >
-> - **Always set width & height** on the canvas — prevents stretching.
-> - **Use `requestAnimationFrame`** for smooth animations.
-> - **Minimize redraws** — only clear/redraw areas that change.
-> - **Separate logic from rendering** — keeps code clean.
-> - **Fallback text** is important for accessibility.
+> * **Always set width & height** on the canvas — prevents stretching.
+> * **Use `requestAnimationFrame`** for smooth animations.
+> * **Minimize redraws** — only clear/redraw areas that change.
+> * **Separate logic from rendering** — keeps code clean.
+> * **Fallback text** is important for accessibility.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -1230,12 +1230,12 @@ The `<audio>` element is used to embed sound content, such as music or podcasts.
 
 **Common Attributes**
 
-- `src` — Path to the audio file
-- `controls` — Displays playback controls (play, pause, volume)
-- `autoplay` — Starts playing automatically when the page loads
-- `loop` — Repeats the audio indefinitely
-- `muted` — Starts audio muted
-- `preload` — Hints how the browser should load the audio (`auto`, `metadata`, `none`)
+* `src` — Path to the audio file
+* `controls` — Displays playback controls (play, pause, volume)
+* `autoplay` — Starts playing automatically when the page loads
+* `loop` — Repeats the audio indefinitely
+* `muted` — Starts audio muted
+* `preload` — Hints how the browser should load the audio (`auto`, `metadata`, `none`)
 
 ### Multiple Audio Sources
 
@@ -1261,14 +1261,14 @@ The `<video>` element is used to embed video content.
 
 **Common Attributes**
 
-- `src` — Path to the video file
-- `controls` — Displays playback controls (play, pause, volume, fullscreen)
-- `autoplay` — Starts playing automatically when the page loads
-- `loop` — Repeats the video indefinitely
-- `muted` — Starts video muted
-- `poster` — Image displayed before the video starts playing
-- `width` / `height` — Sets the dimensions of the video
-- `preload` — Hints how the browser should load the video (`auto`, `metadata`, `none`)
+* `src` — Path to the video file
+* `controls` — Displays playback controls (play, pause, volume, fullscreen)
+* `autoplay` — Starts playing automatically when the page loads
+* `loop` — Repeats the video indefinitely
+* `muted` — Starts video muted
+* `poster` — Image displayed before the video starts playing
+* `width` / `height` — Sets the dimensions of the video
+* `preload` — Hints how the browser should load the video (`auto`, `metadata`, `none`)
 
 ### Multiple Video Sources
 
@@ -1308,9 +1308,9 @@ Subtitles / Captions: Use the `<track>` element.
 
 **Key <track> attributes**
 
-- `kind="subtitles"` — Specifies that the track provides subtitles
-- `srclang="en"` — Language of the subtitles (English)
-- `label="English"` — Human-readable label shown to users
+* `kind="subtitles"` — Specifies that the track provides subtitles
+* `srclang="en"` — Language of the subtitles (English)
+* `label="English"` — Human-readable label shown to users
 
 #### [⿻ Live Example](https://thetinsights.github.io/web-quickref/live/html/html-audio-video.html)
 
@@ -1364,9 +1364,9 @@ A. Item C
 
 Explanation of example
 
-- `type` — Defines numbering style (`1`, `A`, `a`, `I`, `i`)
-- `start` — Defines starting number
-- `reversed` — Displays list in descending order
+* `type` — Defines numbering style (`1`, `A`, `a`, `I`, `i`)
+* `start` — Defines starting number
+* `reversed` — Displays list in descending order
 
 ### 2. Unordered List — `<ul>`
 
@@ -1395,8 +1395,8 @@ Syntax
 
 A description list defines terms and their descriptions using `<dl>`, `<dt>`, and `<dd>` elements.
 
-- `<dt>` — Definition term
-- `<dd>` — Definition description
+* `<dt>` — Definition term
+* `<dd>` — Definition description
 
 **Syntax**
 
@@ -1449,8 +1449,8 @@ Lists can be nested inside each other.
 
 CSS provides properties to control the appearance of lists, including bullet alignment and custom bullet images.
 
-- `list-style-position` — Controls bullet alignment (inside or outside)
-- `list-style-image` — Replaces bullets with a custom image.
+* `list-style-position` — Controls bullet alignment (inside or outside)
+* `list-style-image` — Replaces bullets with a custom image.
 
 **Example**
 
@@ -1494,20 +1494,20 @@ A table is created using the `<table>` element. It consists of rows (`<tr>`), ta
 
 **Explanation of example**
 
-- `<table>` — Defines the table
-- `<tr>` — Defines a table row
-- `<th>` — Defines a table header cell
-- `<td>` — Defines a table data cell
+* `<table>` — Defines the table
+* `<tr>` — Defines a table row
+* `<th>` — Defines a table header cell
+* `<td>` — Defines a table data cell
 
 ### ၊၊||၊ Table Attributes
 
 HTML tables can have various attributes to control their appearance and behavior.
 
-- `border` — Sets the border width (e.g., `border="1"`)
-- `cellpadding` — Adds space between cell content and its border (e.g., `cellpadding="10"`)
-- `cellspacing` — Adds space between cells (e.g., `cellspacing="10"`)
-- `width` — Defines the width of the table (e.g., `width="500"`)
-- `height` — Defines the height of the table (e.g., `height="200"`)
+* `border` — Sets the border width (e.g., `border="1"`)
+* `cellpadding` — Adds space between cell content and its border (e.g., `cellpadding="10"`)
+* `cellspacing` — Adds space between cells (e.g., `cellspacing="10"`)
+* `width` — Defines the width of the table (e.g., `width="500"`)
+* `height` — Defines the height of the table (e.g., `height="200"`)
 
 **Example**
 
@@ -1535,9 +1535,9 @@ HTML tables can have various attributes to control their appearance and behavior
 
 HTML tables can be divided into logical sections for better structure and readability:
 
-- `<thead>` — Groups the header content of the table. Usually contains column headings.
-- `<tbody>` — Groups the main body content (actual data rows).
-- `<tfoot>` — Groups the footer content, often used for totals or summaries.
+* `<thead>` — Groups the header content of the table. Usually contains column headings.
+* `<tbody>` — Groups the main body content (actual data rows).
+* `<tfoot>` — Groups the footer content, often used for totals or summaries.
 
 These elements improve accessibility, maintainability, and styling using CSS.
 
@@ -1574,8 +1574,8 @@ These elements improve accessibility, maintainability, and styling using CSS.
 
 In HTML tables, cells can be merged horizontally or vertically using the `colspan` and `rowspan` attributes.
 
-- `colspan` — Merges cells across columns (horizontally).
-- `rowspan` — Merges cells across rows (vertically).
+* `colspan` — Merges cells across columns (horizontally).
+* `rowspan` — Merges cells across rows (vertically).
 
 **Example**
 
@@ -1599,8 +1599,8 @@ In HTML tables, cells can be merged horizontally or vertically using the `colspa
 
 **Explanation of example**
 
-- `colspan="2"` — The "Details" cell spans across **two columns**.
-- `rowspan="2"` — The "Notebook" cell spans across **two rows**.
+* `colspan="2"` — The "Details" cell spans across **two columns**.
+* `rowspan="2"` — The "Notebook" cell spans across **two rows**.
 
 ### ၊၊||၊ HTML caption
 
@@ -1608,9 +1608,9 @@ The `<caption>` element **provides a title or description for a table.** It help
 
 Key Points
 
-- Must be the first child of the `<table>` element.
-- Only one `<caption>` is allowed per table.
-- Can contain text or inline HTML (like `<strong>`).
+* Must be the first child of the `<table>` element.
+* Only one `<caption>` is allowed per table.
+* Can contain text or inline HTML (like `<strong>`).
 
 **Example**
 
@@ -1679,9 +1679,9 @@ Instead of HTML attributes, CSS can style tables for better control.
 
 > [!TIP]
 >
-> - Use tables only for tabular data, not for layout.
-> - Always include `<thead>` and `<tbody>` for accessibility.
-> - Provide captions using `<caption>` to describe the table.
+> * Use tables only for tabular data, not for layout.
+> * Always include `<thead>` and `<tbody>` for accessibility.
+> * Provide captions using `<caption>` to describe the table.
 
 #### [⿻ Live Example](https://thetinsights.github.io/web-quickref/live/html/html-tables.html)
 
@@ -1707,11 +1707,11 @@ The `<form>` element is the container for all form controls (inputs, buttons, et
 
 Attributes of `<form>`
 
-- `action` — URL of the server-side script that processes the form data.
-- `method` — HTTP method: `get` (data in URL) or `post` (data in request body).
-- `enctype` — Encoding type for file uploads: `application/x-www-form-urlencoded` (default), `multipart/form-data`, `text/plain`.
-- `target` — Where to display the response: `_self`,`_blank`, `_parent`,`_top`.
-- `autocomplete` — Enables/disables automatic input completion: `on` or `off`.
+* `action` — URL of the server-side script that processes the form data.
+* `method` — HTTP method: `get` (data in URL) or `post` (data in request body).
+* `enctype` — Encoding type for file uploads: `application/x-www-form-urlencoded` (default), `multipart/form-data`, `text/plain`.
+* `target` — Where to display the response: `_self`,`_blank`, `_parent`,`_top`.
+* `autocomplete` — Enables/disables automatic input completion: `on` or `off`.
 
 ## 1. Form Input Elements
 
@@ -1890,9 +1890,9 @@ Allows users to select a color.
 
 The `<input type="hidden">` element is used to store **invisible data** in a form.
 
-- It is **not displayed** to the user on the page.
-- Its value is still **sent to the server** when the form is submitted.
-- Commonly used for passing IDs, tokens, or metadata that should not be edited by users.
+* It is **not displayed** to the user on the page.
+* Its value is still **sent to the server** when the form is submitted.
+* Commonly used for passing IDs, tokens, or metadata that should not be edited by users.
 
 **Example**
 
@@ -1933,15 +1933,15 @@ The `<textarea>` element allows users to enter multi-line text, unlike `<input t
 
 Key Attributes
 
-- `name` — Identifies the field when the form is submitted.
-- `rows` — Sets the visible number of text lines.
-- `cols` — Sets the visible width of the textarea in character units.
-- `maxlength` — Limits the maximum number of characters that can be entered.
-- `placeholder` — Shows temporary hint text inside the textarea.
-- `required` — Ensures the field must be filled before form submission.
-- `readonly` — Makes the textarea content non-editable.
-- `disabled` — Prevents the user from interacting with the textarea.
-- `wrap` — Controls text wrapping (`soft` or `hard`).
+* `name` — Identifies the field when the form is submitted.
+* `rows` — Sets the visible number of text lines.
+* `cols` — Sets the visible width of the textarea in character units.
+* `maxlength` — Limits the maximum number of characters that can be entered.
+* `placeholder` — Shows temporary hint text inside the textarea.
+* `required` — Ensures the field must be filled before form submission.
+* `readonly` — Makes the textarea content non-editable.
+* `disabled` — Prevents the user from interacting with the textarea.
+* `wrap` — Controls text wrapping (`soft` or `hard`).
 
 **Example**
 
@@ -1963,11 +1963,11 @@ Key Attributes
 
 Explanation of example
 
-- `rows="6"` — shows 6 lines by default.
-- `cols="40"` — sets width to 40 characters.
-- `maxlength="250"` — user cannot type more than 250 characters.
-- `placeholder="Enter your message here"` — provides a hint inside the box.
-- `required` — ensures user cannot submit an empty message.
+* `rows="6"` — shows 6 lines by default.
+* `cols="40"` — sets width to 40 characters.
+* `maxlength="250"` — user cannot type more than 250 characters.
+* `placeholder="Enter your message here"` — provides a hint inside the box.
+* `required` — ensures user cannot submit an empty message.
 
 ## 3. Dropdown List — Select Input
 
@@ -1985,20 +1985,20 @@ The `<select>` element creates a **drop-down list** that allows users to choose 
 
 Attributes of `<select>`
 
-- `name` — Identifies the dropdown field in the form submission.
-- `id` — Associates the dropdown with a `<label>` for accessibility.
-- `multiple` — Allows multiple selections. Users can select more than one option.
-- `size` — Specifies the number of visible options. Often used with `multiple`.
-- `disabled` — Disables the dropdown so the user cannot select options.
-- `required` — Makes selection mandatory before form submission.
-- `autofocus` — Automatically focuses on the dropdown when the page loads.
+* `name` — Identifies the dropdown field in the form submission.
+* `id` — Associates the dropdown with a `<label>` for accessibility.
+* `multiple` — Allows multiple selections. Users can select more than one option.
+* `size` — Specifies the number of visible options. Often used with `multiple`.
+* `disabled` — Disables the dropdown so the user cannot select options.
+* `required` — Makes selection mandatory before form submission.
+* `autofocus` — Automatically focuses on the dropdown when the page loads.
 
 Attributes of `<option>`
 
-- `value` — The value sent to the server when selected.
-- `selected` — Marks an option as pre-selected when the page loads.
-- `disabled` — Makes the option unselectable.
-- `label` — Alternative text for the option (used for accessibility or styling).
+* `value` — The value sent to the server when selected.
+* `selected` — Marks an option as pre-selected when the page loads.
+* `disabled` — Makes the option unselectable.
+* `label` — Alternative text for the option (used for accessibility or styling).
 
 ### 3.1. Single Selection Dropdown
 
@@ -2017,9 +2017,9 @@ Attributes of `<option>`
 
 Explanation
 
-- `required` ensures the user selects a country.
-- First `<option>` with empty value acts as a placeholder.
-- `value` is what gets sent to the server upon submission.
+* `required` ensures the user selects a country.
+* First `<option>` with empty value acts as a placeholder.
+* `value` is what gets sent to the server upon submission.
 
 ### 3.2. Multiple Selection Dropdown
 
@@ -2037,9 +2037,9 @@ Explanation
 
 Explanation
 
-- `multiple` — allows selecting more than one fruit.
-- `size="4"` — displays 4 options at once without scrolling.
-- `name="fruits[]"` — uses square brackets to send an array of selected options to the server.
+* `multiple` — allows selecting more than one fruit.
+* `size="4"` — displays 4 options at once without scrolling.
+* `name="fruits[]"` — uses square brackets to send an array of selected options to the server.
 
 ### 3.3. Grouping Options with `<optgroup>`
 
@@ -2060,8 +2060,8 @@ Explanation
 
 Explanation
 
-- `<optgroup>` — groups related options under a label for better organization.
-- Users can still select options within the group.
+* `<optgroup>` — groups related options under a label for better organization.
+* Users can still select options within the group.
 
 ## 4. Buttons
 
@@ -2092,9 +2092,9 @@ Buttons in HTML forms are interactive elements used to **trigger actions** such 
 
 > [!IMPORTANT]
 >
-> - If no `type` attribute is specified, `<button>` defaults to `type="submit"`.
-> - Buttons can also be styled using **CSS** to improve appearance.
-> - `<input type="submit">`, `<input type="reset">`, and `<input type="button">` provide simpler alternatives, but `<button>` is more flexible since it allows **HTML content** (like icons or styled text) inside.
+> * If no `type` attribute is specified, `<button>` defaults to `type="submit"`.
+> * Buttons can also be styled using **CSS** to improve appearance.
+> * `<input type="submit">`, `<input type="reset">`, and `<input type="button">` provide simpler alternatives, but `<button>` is more flexible since it allows **HTML content** (like icons or styled text) inside.
 
 ## 5. Labels
 
@@ -2102,9 +2102,9 @@ Labels in HTML improve **form accessibility** and **usability**. A `<label>` is 
 
 **Purpose of Labels**
 
-- Improve accessibility (especially for screen readers).
-- Increase usability by making the input clickable through its label.
-- Provide a clear description of the input field’s purpose.
+* Improve accessibility (especially for screen readers).
+* Increase usability by making the input clickable through its label.
+* Provide a clear description of the input field’s purpose.
 
 **Syntax**
 
@@ -2117,8 +2117,8 @@ Labels in HTML improve **form accessibility** and **usability**. A `<label>` is 
 
 Explanation
 
-- The `for` attribute of `<label>` links to the `id` of the input field.
-- When the label is clicked, the linked input field is focused.
+* The `for` attribute of `<label>` links to the `id` of the input field.
+* When the label is clicked, the linked input field is focused.
 
 ### 5.1. Input with Label
 
@@ -2146,9 +2146,9 @@ Instead of using for and id, you can wrap the input directly inside the label:
 
 > [!NOTE]
 >
-> - Always use `<label>` for better accessibility.
-> - Use `for` + `id` when labels and inputs are separate.
-> - Use wrapping method when you prefer a simpler structure.
+> * Always use `<label>` for better accessibility.
+> * Use `for` + `id` when labels and inputs are separate.
+> * Use wrapping method when you prefer a simpler structure.
 
 ## 6. Fieldsets and Legends
 
@@ -2156,9 +2156,9 @@ The `<fieldset>` and `<legend>` elements are used to group related form controls
 
 **Purpose**
 
-- Visually groups related form fields.
-- Provides context with a descriptive title.
-- Improves accessibility by giving screen readers additional context.
+* Visually groups related form fields.
+* Provides context with a descriptive title.
+* Improves accessibility by giving screen readers additional context.
 
 **Syntax**
 
@@ -2171,8 +2171,8 @@ The `<fieldset>` and `<legend>` elements are used to group related form controls
 
 Explanation
 
-- `<fieldset>` — Creates a box around related inputs.
-- `<legend>` — Provides a caption or title for the group.
+* `<fieldset>` — Creates a box around related inputs.
+* `<legend>` — Provides a caption or title for the group.
 
 **Example**
 
@@ -2197,9 +2197,9 @@ _ツ The fieldset groups all personal info inputs together, and the legend clear
 
 > [!NOTE]
 >
-> - A form can contain multiple fieldsets (e.g., "Personal Information", "Payment Details", "Preferences").
-> - `<legend>` is optional, but recommended for clarity.
-> - By default, browsers render `<fieldset>` with a border and `<legend>` as a title at the top-left.
+> * A form can contain multiple fieldsets (e.g., "Personal Information", "Payment Details", "Preferences").
+> * `<legend>` is optional, but recommended for clarity.
+> * By default, browsers render `<fieldset>` with a border and `<legend>` as a title at the top-left.
 
 ## 7. Form Validation
 
@@ -2207,9 +2207,9 @@ HTML5 provides a wide range of **built-in validation attributes** that ensure us
 
 **Purpose**
 
-- Ensures users provide **valid and complete data**.
-- Reduces errors before submitting to the server.
-- Enhances accessibility and usability with clear browser error messages.
+* Ensures users provide **valid and complete data**.
+* Reduces errors before submitting to the server.
+* Enhances accessibility and usability with clear browser error messages.
 
 ### 7.1. Required Field
 
@@ -2351,8 +2351,8 @@ Restricts allowed file types & supports multiple selection.
 
 #### Readonly & Disabled
 
-- `readonly` — user can see but not edit
-- `disabled` — input is uneditable & not submitted
+* `readonly` — user can see but not edit
+* `disabled` — input is uneditable & not submitted
 
 ```html
 <form>
@@ -2402,9 +2402,9 @@ Disables validation for the entire form.
 
 > [!IMPORTANT]
 >
-> - **Server-side validation is always required** for security, since client-side can be bypassed.
-> - Default browser error messages can be overridden with JavaScript (`setCustomValidity()`).
-> - **Browsers provide default error messages**, but `title` can add hints.
+> * **Server-side validation is always required** for security, since client-side can be bypassed.
+> * Default browser error messages can be overridden with JavaScript (`setCustomValidity()`).
+> * **Browsers provide default error messages**, but `title` can add hints.
 
 ## 8. Form Submission Methods
 
@@ -2413,11 +2413,11 @@ The two most common methods are **GET** and **POST**.
 
 ### 8.1. GET Method
 
-- Appends form data to the **URL** as a query string.
-- Data is visible in the browser’s address bar.
-- Best for **non-sensitive data** (e.g., search queries, filters).
-- Limited data length depending on browser/server.
-- Results can be bookmarked and shared.
+* Appends form data to the **URL** as a query string.
+* Data is visible in the browser’s address bar.
+* Best for **non-sensitive data** (e.g., search queries, filters).
+* Limited data length depending on browser/server.
+* Results can be bookmarked and shared.
 
 **Example**
 
@@ -2437,11 +2437,11 @@ https://example.com/search.php?query=HTML
 
 ### 8.2. POST Method
 
-- Sends form data in the **HTTP request body**, not in the URL.
-- Data is **not visible** in the browser’s address bar.
-- Suitable for **sensitive data** (passwords, login info) or **large data** (file uploads, long text).
-- Cannot be bookmarked with the form data.
-- No strict size limit like GET.
+* Sends form data in the **HTTP request body**, not in the URL.
+* Data is **not visible** in the browser’s address bar.
+* Suitable for **sensitive data** (passwords, login info) or **large data** (file uploads, long text).
+* Cannot be bookmarked with the form data.
+* No strict size limit like GET.
 
 **Example**
 
@@ -2465,11 +2465,11 @@ username=John&password=12345
 
 > [!IMPORTANT]
 >
-> - Use **GET** for retrieving or querying data that is not sensitive.
-> - Use **POST** for creating, updating, or sending sensitive/large data.
-> - **Quick rule of thumb:**
->   - `GET` = “read” operations
->   - `POST` = “write” operations.
+> * Use **GET** for retrieving or querying data that is not sensitive.
+> * Use **POST** for creating, updating, or sending sensitive/large data.
+> * **Quick rule of thumb:**
+>   * `GET` = “read” operations
+>   * `POST` = “write” operations.
 
 ### ❏❏❏ Form Layout and Styling
 
@@ -2516,18 +2516,18 @@ Forms play a crucial role in user interaction. To make them user-friendly and vi
 
 > [!TIP]
 >
-> - Use `<label>` with for — improves accessibility.
-> - Set correct type (`email`, `number`, `date`, etc.) for built-in validation.
-> - Always include `name` — required for data submission.
-> - Add validation attributes — `required`, `min`, `max`, `pattern`.
-> - Keep `placeholder` as hint, not label.
-> - Group inputs with `<fieldset>` + `<legend>`.
-> - Choose right `method`:
->   - `GET` = search/non-sensitive.
->   - `POST` = sensitive/large data.
-> - File upload needs `enctype="multipart/form-data"`.
-> - Specify button types (`submit`, `reset`, `button`).
-> - Keep forms short & mobile-friendly.
+> * Use `<label>` with for — improves accessibility.
+> * Set correct type (`email`, `number`, `date`, etc.) for built-in validation.
+> * Always include `name` — required for data submission.
+> * Add validation attributes — `required`, `min`, `max`, `pattern`.
+> * Keep `placeholder` as hint, not label.
+> * Group inputs with `<fieldset>` + `<legend>`.
+> * Choose right `method`:
+>   * `GET` = search/non-sensitive.
+>   * `POST` = sensitive/large data.
+> * File upload needs `enctype="multipart/form-data"`.
+> * Specify button types (`submit`, `reset`, `button`).
+> * Keep forms short & mobile-friendly.
 
 #### [⿻ Live Example](https://thetinsights.github.io/web-quickref/live/html/html-forms.html)
 
@@ -2541,17 +2541,17 @@ Forms play a crucial role in user interaction. To make them user-friendly and vi
 
 The `<iframe>` (Inline Frame) is an **HTML element** used to embed another HTML page, web resource, or interactive media inside the current webpage. It acts like a "window" to external or internal content.
 
-- Introduced in HTML 4.0, widely used in modern web development.
-- Often used for videos, maps, advertisements, forms, dashboards, and widgets.
+* Introduced in HTML 4.0, widely used in modern web development.
+* Often used for videos, maps, advertisements, forms, dashboards, and widgets.
 
 ### ၊၊||၊ Use Cases
 
-- `Videos & Multimedia` – Embedding YouTube, Vimeo, or other players.
-- `Interactive Maps` – Google Maps or OpenStreetMap.
-- `Third-party Widgets` – Ads, weather widgets, chatbots.
-- `Documents` – Embedding PDFs or other HTML docs.
-- `Dashboards/Analytics` – Displaying isolated apps or graphs.
-- `Forms` – Embedding payment gateways or third-party forms.
+* `Videos & Multimedia` – Embedding YouTube, Vimeo, or other players.
+* `Interactive Maps` – Google Maps or OpenStreetMap.
+* `Third-party Widgets` – Ads, weather widgets, chatbots.
+* `Documents` – Embedding PDFs or other HTML docs.
+* `Dashboards/Analytics` – Displaying isolated apps or graphs.
+* `Forms` – Embedding payment gateways or third-party forms.
 
 **Syntax**
 
@@ -2561,20 +2561,20 @@ The `<iframe>` (Inline Frame) is an **HTML element** used to embed another HTML 
 
 #### Explanation of Key Attributes
 
-- `src`: The URL of the content to be embedded.
-- `width` and `height`: Dimensions of the iframe.
-- `title`: Provides a title for the iframe, useful for accessibility.
+* `src`: The URL of the content to be embedded.
+* `width` and `height`: Dimensions of the iframe.
+* `title`: Provides a title for the iframe, useful for accessibility.
 
 #### Other Attributes
 
-- **`title`** – Provides a text description of the content (important for accessibility).
-- **`name`** – Assigns an identifier to the iframe (useful as a target for links/forms).
-- **`frameborder`** _(deprecated)_ – Controls border visibility (better handled with CSS).
-- **`allowfullscreen`** – Enables fullscreen mode for embedded media.
-- **`loading="lazy"`** – Delays loading until the iframe is visible (improves performance).
-- **`referrerpolicy`** – Controls what referrer information is sent to the iframe.
-- **`sandbox`** – Adds security restrictions. Options include `allow-scripts`, `allow-forms`, `allow-same-origin`, etc.
-- **`allow`** – Defines permissions such as camera, autoplay, geolocation, fullscreen, etc.
+* **`title`** – Provides a text description of the content (important for accessibility).
+* **`name`** – Assigns an identifier to the iframe (useful as a target for links/forms).
+* **`frameborder`** _(deprecated)_ – Controls border visibility (better handled with CSS).
+* **`allowfullscreen`** – Enables fullscreen mode for embedded media.
+* **`loading="lazy"`** – Delays loading until the iframe is visible (improves performance).
+* **`referrerpolicy`** – Controls what referrer information is sent to the iframe.
+* **`sandbox`** – Adds security restrictions. Options include `allow-scripts`, `allow-forms`, `allow-same-origin`, etc.
+* **`allow`** – Defines permissions such as camera, autoplay, geolocation, fullscreen, etc.
 
 ### ၊၊||၊ Types of `<iframe>` Usage
 
@@ -2643,45 +2643,45 @@ Google Maps can be embedded for interactive location displays, with attributes l
 
 ### 🜲 Best Practices
 
-- Always use `sandbox` for untrusted content.
-- Limit permissions with `allow` (e.g., disable autoplay).
-- Use `referrerpolicy="no-referrer"` to prevent URL leaks.
-- Avoid embedding unknown or suspicious sources.
+* Always use `sandbox` for untrusted content.
+* Limit permissions with `allow` (e.g., disable autoplay).
+* Use `referrerpolicy="no-referrer"` to prevent URL leaks.
+* Avoid embedding unknown or suspicious sources.
 
 #### Performance Considerations
 
-- Iframes increase HTTP requests → may slow page load.
-- Use `loading="lazy"` to improve performance.
-- Avoid nesting multiple iframes (heavy rendering).
-- Consider alternatives: AJAX, fetch API, server-side rendering.
+* Iframes increase HTTP requests → may slow page load.
+* Use `loading="lazy"` to improve performance.
+* Avoid nesting multiple iframes (heavy rendering).
+* Consider alternatives: AJAX, fetch API, server-side rendering.
 
 #### SEO Impact
 
-- Search engines don’t fully index iframe content.
-- Avoid iframes for core content (bad for ranking & accessibility).
-- Best for supplemental content: maps, videos, ads.
+* Search engines don’t fully index iframe content.
+* Avoid iframes for core content (bad for ranking & accessibility).
+* Best for supplemental content: maps, videos, ads.
 
 ### ၊၊||၊ Advantages & Disadvantages
 
 ✅ **Advantages**
 
-- Easy embedding of external/internal resources.
-- Isolates CSS/JS from parent page (no conflicts).
-- Useful for widgets, ads, and third-party services.
+* Easy embedding of external/internal resources.
+* Isolates CSS/JS from parent page (no conflicts).
+* Useful for widgets, ads, and third-party services.
 
 ❌ **Disadvantages**
 
-- Slower performance (extra HTTP requests).
-- Poor SEO (content not indexed well).
-- Accessibility challenges (screen readers may struggle).
-- Security vulnerabilities if used carelessly.
+* Slower performance (extra HTTP requests).
+* Poor SEO (content not indexed well).
+* Accessibility challenges (screen readers may struggle).
+* Security vulnerabilities if used carelessly.
 
 ### ❏❏❏ Alternatives to `<iframe>`
 
-- Embed multimedia — Use `<video>` or `<audio>` instead.
-- Embed objects — Use `<embed>` or `<object>`.
-- Dynamic loading — Use Fetch API or AJAX to fetch and inject content.
-- Server-side rendering — Fetch and serve external content on your server.
+* Embed multimedia — Use `<video>` or `<audio>` instead.
+* Embed objects — Use `<embed>` or `<object>`.
+* Dynamic loading — Use Fetch API or AJAX to fetch and inject content.
+* Server-side rendering — Fetch and serve external content on your server.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -2790,9 +2790,9 @@ They are built using **standard browser APIs** — no framework dependencies —
 
 Web Components rely on **three main technologies:**
 
-- `<template>` — Defines reusable, non-rendered HTML fragments.
-- `<slot>` — Defines placeholders for user-provided content.
-- **Shadow DOM** — Provides encapsulation of markup and styles using `attachShadow()`.
+* `<template>` — Defines reusable, non-rendered HTML fragments.
+* `<slot>` — Defines placeholders for user-provided content.
+* **Shadow DOM** — Provides encapsulation of markup and styles using `attachShadow()`.
 
 ### ၊၊||၊ Working Process
 
@@ -2806,8 +2806,8 @@ Web Components rely on **three main technologies:**
 
 Explanation of example
 
-- `<template>` stores HTML content that will not render until explicitly used.
-- `<slot>` acts as a placeholder where external content can be injected.
+* `<template>` stores HTML content that will not render until explicitly used.
+* `<slot>` acts as a placeholder where external content can be injected.
 
 **Using the Template Inside a Custom Element**
 
@@ -2852,50 +2852,50 @@ _✅ Result → A reusable `<custom-card>` component with isolated styles and a 
 
 ### ၊၊||၊ Web Components Architecture
 
-- **Template Definition** – Store markup in `<template>` tags. Content remains hidden until cloned.
-- **Custom Element Creation** – Extend `HTMLElement` and register with `customElements.define()`.
-- **Shadow DOM Encapsulation** – Attach with `this.attachShadow({mode: 'open'})`, add styles & HTML without leaking outside.
-- **Slots for Content Projection** – Define placeholders (`<slot>`) for flexible user-provided content.
+* **Template Definition** – Store markup in `<template>` tags. Content remains hidden until cloned.
+* **Custom Element Creation** – Extend `HTMLElement` and register with `customElements.define()`.
+* **Shadow DOM Encapsulation** – Attach with `this.attachShadow({mode: 'open'})`, add styles & HTML without leaking outside.
+* **Slots for Content Projection** – Define placeholders (`<slot>`) for flexible user-provided content.
 
 ### ၊၊||၊ Lifecycle Callbacks of Custom Elements
 
-- `connectedCallback()` – Runs when element is inserted into DOM.
-- `disconnectedCallback()` – Runs when removed.
-- `attributeChangedCallback(name, oldVal, newVal)` – Runs when observed attributes change.
-- `adoptedCallback()` – Runs when moved to a new document.
+* `connectedCallback()` – Runs when element is inserted into DOM.
+* `disconnectedCallback()` – Runs when removed.
+* `attributeChangedCallback(name, oldVal, newVal)` – Runs when observed attributes change.
+* `adoptedCallback()` – Runs when moved to a new document.
 
 ### ၊၊||၊ Advantages & Disadvantages
 
 ✅ **Advantages**
 
-- Encapsulation – Shadow DOM isolates styles and DOM.
-- Reusability – Build once, use across pages or projects.
-- Framework Agnostic – Works in plain HTML/JS or with React, Angular, Vue.
-- Custom APIs – Components expose attributes, methods, and events.
-- Performance – Native browser features (no heavy framework runtime).
+* Encapsulation – Shadow DOM isolates styles and DOM.
+* Reusability – Build once, use across pages or projects.
+* Framework Agnostic – Works in plain HTML/JS or with React, Angular, Vue.
+* Custom APIs – Components expose attributes, methods, and events.
+* Performance – Native browser features (no heavy framework runtime).
 
 ❌ **Disadvantages**
 
-- SEO challenges – Content inside shadow DOM may not be indexed well.
-- Learning curve – Developers used to frameworks may need to adapt.
-- Tooling – Smaller ecosystem compared to frameworks like React or Angular.
-- Older browser support – Needs polyfills for IE11.
+* SEO challenges – Content inside shadow DOM may not be indexed well.
+* Learning curve – Developers used to frameworks may need to adapt.
+* Tooling – Smaller ecosystem compared to frameworks like React or Angular.
+* Older browser support – Needs polyfills for IE11.
 
 ### ၊၊||၊ Real-World Use Cases
 
-- **UI Design Systems** (Google’s Material Web Components).
-- **Widgets** (chatbots, analytics, maps).
-- **Micro-frontends** (components shared across multiple apps).
-- **Reusable UI Components** (cards, modals, buttons, forms).
+* **UI Design Systems** (Google’s Material Web Components).
+* **Widgets** (chatbots, analytics, maps).
+* **Micro-frontends** (components shared across multiple apps).
+* **Reusable UI Components** (cards, modals, buttons, forms).
 
 > [!TIP]
 >
-> - Use Shadow DOM for true encapsulation.
-> - Keep components small and modular.
-> - Use slots for flexible content injection.
-> - Provide clear APIs via attributes & events.
-> - Name custom elements with kebab-case (e.g., `<user-profile>`).
-> - Use ES Modules to organize component logic.
+> * Use Shadow DOM for true encapsulation.
+> * Keep components small and modular.
+> * Use slots for flexible content injection.
+> * Provide clear APIs via attributes & events.
+> * Name custom elements with kebab-case (e.g., `<user-profile>`).
+> * Use ES Modules to organize component logic.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -2922,9 +2922,9 @@ HTML5 introduced a variety of **JavaScript APIs** that extend what the browser c
 
 > [!TIP]
 >
-> - Always check for browser support (`if ("geolocation" in navigator) { ... }`).
-> - Ask for **user permissions** clearly (Geolocation, Notifications).
-> - Use APIs responsibly to avoid harming performance or privacy.
+> * Always check for browser support (`if ("geolocation" in navigator) { ... }`).
+> * Ask for **user permissions** clearly (Geolocation, Notifications).
+> * Use APIs responsibly to avoid harming performance or privacy.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -2954,9 +2954,9 @@ HTML5 introduced a variety of **JavaScript APIs** that extend what the browser c
 
 > [!TIP]
 >
-> - Use **semantic IDs and classes** for clarity.
-> - Prefer external stylesheets over `style` for maintainability.
-> - Use `data-*` attributes to store custom metadata, not as a replacement for state management.
+> * Use **semantic IDs and classes** for clarity.
+> * Prefer external stylesheets over `style` for maintainability.
+> * Use `data-*` attributes to store custom metadata, not as a replacement for state management.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -2979,9 +2979,9 @@ HTML5 introduced a variety of **JavaScript APIs** that extend what the browser c
 
 > [!TIP]
 >
-> - Use **native HTML elements** (`<button>`, `<nav>`, `<input>`) whenever possible before adding ARIA.
-> - Keep ARIA attributes in sync with actual element states.
-> - Test accessibility with screen readers.
+> * Use **native HTML elements** (`<button>`, `<nav>`, `<input>`) whenever possible before adding ARIA.
+> * Keep ARIA attributes in sync with actual element states.
+> * Test accessibility with screen readers.
 
 <p align="center">──── That’s all for now. Happy coding! 🚀 ────</p>
 
@@ -2993,8 +2993,8 @@ HTML5 introduced a variety of **JavaScript APIs** that extend what the browser c
 
 ## 🖥️ Live Examples
 
-- **Structure:** [HTML Semantic Tags](https://thetinsights.github.io/web-quickref/live/html/html-semantic-tags.html) • [HTML Favicon](https://thetinsights.github.io/web-quickref/live/html/html-favicon.html)
-- **Text & Media:** [HTML Text & Inline Elements](https://thetinsights.github.io/web-quickref/live/html/html-text-and-inline-elements.html) • [HTML Links & Anchors](https://thetinsights.github.io/web-quickref/live/html/html-links-and-anchors.html) • [HTML Colors](https://thetinsights.github.io/web-quickref/live/html/html-colors.html)
-- **Graphics:** [HTML Image](https://thetinsights.github.io/web-quickref/live/html/html-image.html) • [HTML Image Map](https://thetinsights.github.io/web-quickref/live/html/html-image-map.html) • [HTML Canvas](https://thetinsights.github.io/web-quickref/live/html/html-canvas.html)
-- **Media:** [HTML Audio & Video](https://thetinsights.github.io/web-quickref/live/html/html-audio-video.html)
-- **Data:** [HTML Lists](https://thetinsights.github.io/web-quickref/live/html/html-lists.html) • [HTML Tables](https://thetinsights.github.io/web-quickref/live/html/html-tables.html) • [HTML Forms](https://thetinsights.github.io/web-quickref/live/html/html-forms.html)
+* **Structure:** [HTML Semantic Tags](https://thetinsights.github.io/web-quickref/live/html/html-semantic-tags.html) • [HTML Favicon](https://thetinsights.github.io/web-quickref/live/html/html-favicon.html)
+* **Text & Media:** [HTML Text & Inline Elements](https://thetinsights.github.io/web-quickref/live/html/html-text-and-inline-elements.html) • [HTML Links & Anchors](https://thetinsights.github.io/web-quickref/live/html/html-links-and-anchors.html) • [HTML Colors](https://thetinsights.github.io/web-quickref/live/html/html-colors.html)
+* **Graphics:** [HTML Image](https://thetinsights.github.io/web-quickref/live/html/html-image.html) • [HTML Image Map](https://thetinsights.github.io/web-quickref/live/html/html-image-map.html) • [HTML Canvas](https://thetinsights.github.io/web-quickref/live/html/html-canvas.html)
+* **Media:** [HTML Audio & Video](https://thetinsights.github.io/web-quickref/live/html/html-audio-video.html)
+* **Data:** [HTML Lists](https://thetinsights.github.io/web-quickref/live/html/html-lists.html) • [HTML Tables](https://thetinsights.github.io/web-quickref/live/html/html-tables.html) • [HTML Forms](https://thetinsights.github.io/web-quickref/live/html/html-forms.html)

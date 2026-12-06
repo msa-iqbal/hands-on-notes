@@ -1,43 +1,97 @@
-# Fundamentals
+# Security Fundamentals
 
-Practical, structured notes for understanding **security fundamentals, core principles, security objectives, threats, vulnerabilities, risk management, and foundational security practices**.
+Security fundamentals provide the foundation for understanding how to protect information, applications, systems, and infrastructure from threats and unauthorized activities.
 
-## Contents
+Before exploring specific vulnerabilities, security technologies, and implementation techniques, it is essential to understand the principles behind information security and how security risks are identified, evaluated, and managed.
 
-|#|Topic|What You'll Learn|
+This section introduces the core concepts used throughout cybersecurity and secure software engineering.
+
+# 🗁 Learning Objectives
+
+By completing this section, you will understand how to:
+
+* Define information security and cybersecurity.
+* Explain the fundamental principles of information security.
+* Understand the CIA triad: confidentiality, integrity, and availability.
+* Distinguish threats, vulnerabilities, exploits, and risks.
+* Identify common security threats and attack surfaces.
+* Understand security risk assessment and management.
+* Apply threat modeling to software systems.
+* Identify and categorize security controls.
+* Understand defense-in-depth architecture.
+* Apply fundamental security best practices.
+
+# 🗁 Topics Covered
+
+This section contains the following topics.
+
+| File | Topic | Description |
 |---|---|---|
-|01|Security Fundamentals|Security concepts, objectives, terminology, security domains, and foundational concepts|
-|02|Security Principles|Core security principles, least privilege, separation of duties, fail-safe design, and trust boundaries|
-|03|Confidentiality, Integrity & Availability|CIA triad, confidentiality, integrity, availability, and security trade-offs|
-|04|Threats & Vulnerabilities|Threats, vulnerabilities, attack surfaces, threat actors, and common security weaknesses|
-|05|Risk Management|Risk identification, risk assessment, risk treatment, mitigation, acceptance, and monitoring|
-|06|Threat Modeling|Threat identification, assets, trust boundaries, attack paths, threat analysis, and mitigation|
-|07|Security Controls|Preventive, detective, corrective, technical, administrative, and physical security controls|
-|08|Defense in Depth|Layered security, multiple controls, failure containment, redundancy, and layered protection|
-|09|Security Best Practices|Foundational security practices, secure defaults, least privilege, updates, monitoring, and security awareness|
+| `01-security-fundamentals.md` | Security Fundamentals | Introduction to information security, cybersecurity, and their importance. |
+| `02-security-principles.md` | Security Principles | Core principles that guide secure system design and implementation. |
+| `03-confidentiality-integrity-availability.md` | CIA Triad | Understanding confidentiality, integrity, and availability. |
+| `04-threats-and-vulnerabilities.md` | Threats and Vulnerabilities | Identifying threats, vulnerabilities, exploits, and attack vectors. |
+| `05-risk-management.md` | Risk Management | Assessing, prioritizing, treating, and monitoring security risks. |
+| `06-threat-modeling.md` | Threat Modeling | Systematically identifying threats and designing appropriate mitigations. |
+| `07-security-controls.md` | Security Controls | Understanding preventive, detective, corrective, and other security controls. |
+| `08-defense-in-depth.md` | Defense in Depth | Building multiple independent layers of security protection. |
+| `09-security-best-practices.md` | Security Best Practices | Applying essential security practices across software and infrastructure. |
 
-## Structure
+# 🗁 Conceptual Learning Flow
 
-The notes progress from **security fundamentals → security principles → CIA → threats and vulnerabilities → risk management → threat modeling → security controls → defense in depth → security best practices**.
+The following diagram illustrates how the fundamental security concepts relate to one another.
 
-The first sections establish security terminology, objectives, and fundamental principles. The CIA section then introduces the three core security objectives used to evaluate how information and systems should be protected.
+```mermaid
+flowchart TD
+    A["Security Fundamentals"] --> B["Security Principles"]
+    B --> C["CIA Triad"]
+    C --> D["Threats and Vulnerabilities"]
+    D --> E["Risk Management"]
+    E --> F["Threat Modeling"]
+    F --> G["Security Controls"]
+    G --> H["Defense in Depth"]
+    H --> I["Security Best Practices"]
+```
 
-Threats and vulnerabilities explain common sources of security risk, while risk management provides a structured approach to identifying, evaluating, treating, and monitoring those risks. Threat modeling then applies these concepts to systems by identifying assets, trust boundaries, attack paths, and appropriate mitigations.
+# 🗁 Why Security Fundamentals Matter
 
-Security controls and defense in depth introduce practical protection mechanisms and layered security strategies. The final section brings these concepts together through foundational security practices that can be applied across systems and applications.
+Security vulnerabilities often arise from architectural weaknesses, incorrect assumptions, insufficient access controls, and poor development practices.
 
-Each topic is separated into focused notes for easier learning, revision, reference, and practical security work.
+Understanding security fundamentals helps engineers:
 
-## Focus
+* Recognize security problems before implementation.
+* Make informed architectural and technical decisions.
+* Identify valuable assets and potential attack paths.
+* Prioritize vulnerabilities based on their associated risks.
+* Select appropriate security controls.
+* Reduce the likelihood and impact of security incidents.
+* Build systems that remain resilient as they evolve.
 
-- Security fundamentals and principles
-- CIA triad
-- Threats and vulnerabilities
-- Risk management
-- Threat modeling
-- Security controls and defense in depth
-- Security best practices
+# 🗁 Practical Exercises
 
-## Goal
+Throughout this section, use a simple web application as a reference system.
 
-> Build a practical security fundamentals knowledge base that makes it easy to understand core security concepts, identify threats and risks, design layered protections, and apply foundational security practices.
+Consider an application with:
+
+* User registration and login.
+* Password storage.
+* User profiles.
+* An administrative dashboard.
+* A REST API.
+* A PostgreSQL database.
+
+Analyze the application from different security perspectives:
+
+1. Identify the sensitive information that must be protected.
+2. Determine who should be allowed to access each resource.
+3. Identify possible threats against the application.
+4. Examine potential vulnerabilities in its architecture.
+5. Evaluate the risks associated with those vulnerabilities.
+6. Propose security controls to reduce the risks.
+7. Design multiple protection layers.
+
+# 🗁 Expected Outcome
+
+After completing this section, you should have a solid understanding of fundamental security concepts and be able to reason about security risks before implementing specific security technologies.
+
+These concepts will provide the foundation for the remaining sections of the security curriculum.

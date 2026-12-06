@@ -1,0 +1,887 @@
+# AWK Fields and Records
+
+AWK processes input as a collection of records, with each record divided into fields.
+
+Understanding fields and records is essential for extracting, filtering, transforming, and analyzing structured text.
+
+For example, consider the following employee data:
+
+```text
+101 John IT 50000
+102 Jane HR 45000
+103 Michael Finance 60000
+104 Sarah IT 55000
+```
+
+Each line represents a record, and each value separated by whitespace represents a field.
+
+AWK provides special variables and configuration options to control how records and fields are separated.
+
+# 🗁 Understanding Records
+
+A record represents one unit of input processed by AWK.
+
+By default, AWK uses a newline character as the record separator.
+
+Consider this file:
+
+```text
+101 John IT 50000
+102 Jane HR 45000
+103 Michael Finance 60000
+```
+
+AWK processes it as three records:
+
+| Record | Content |
+|---|---|
+| Record 1 | `101 John IT 50000` |
+| Record 2 | `102 Jane HR 45000` |
+| Record 3 | `103 Michael Finance 60000` |
+
+Print every record:
+
+```bash
+awk '{ print $0 }' employees.txt
+```
+
+Print the current record number and its content:
+
+```bash
+awk '{ print NR, $0 }' employees.txt
+```
+
+Output:
+
+```text
+1 101 John IT 50000
+2 102 Jane HR 45000
+3 103 Michael Finance 60000
+```
+
+# 🗁 Understanding Fields
+
+A field is an individual component of a record.
+
+By default, AWK separates fields using runs of spaces and tabs.
+
+Example:
+
+```text
+101 John IT 50000
+```
+
+| Field | Value |
+|---|---|
+| `$1` | `101` |
+| `$2` | `John` |
+| `$3` | `IT` |
+| `$4` | `50000` |
+| `$0` | Entire record |
+
+Extract individual fields:
+
+```bash
+awk '{ print $1 }' employees.txt
+```
+
+```bash
+awk '{ print $2 }' employees.txt
+```
+
+```bash
+awk '{ print $3 }' employees.txt
+```
+
+Print multiple fields:
+
+```bash
+awk '{ print $1, $2, $4 }' employees.txt
+```
+
+# 🗁 Special Field Variables
+
+AWK provides special variables for working with records and fields.
+
+| Variable | Description |
+|---|---|
+| `$0` | Entire current record |
+| `$1` | First field |
+| `$2` | Second field |
+| `$3` | Third field |
+| `$NF` | Last field |
+| `$(NF-1)` | Second-to-last field |
+| `NF` | Number of fields in the current record |
+| `NR` | Total number of input records read so far |
+| `FNR` | Record number within the current input file |
+
+**Print the last field:**
+
+```bash
+awk '{ print $NF }' employees.txt
+```
+
+**Print the second-to-last field:**
+
+```bash
+awk '{ print $(NF-1) }' employees.txt
+```
+
+**Print the number of fields in each record:**
+
+```bash
+awk '{ print NF }' employees.txt
+```
+
+**Display record numbers:**
+
+```bash
+awk '{ print NR, $0 }' employees.txt
+```
+
+# 🗁 NR and FNR
+
+Both `NR` and `FNR` count input records, but they behave differently when multiple files are processed.
+
+* `NR` counts records across all input files.
+* `FNR` counts records separately within each input file.
+
+Create two files:
+
+```bash
+cat > first.txt <<'EOF'
+John IT
+Jane HR
+EOF
+
+cat > second.txt <<'EOF'
+Michael Finance
+Sarah IT
+EOF
+```
+
+Display both counters:
+
+```bash
+awk '{ print "NR:", NR, "FNR:", FNR, $0 }' first.txt second.txt
+```
+
+Output:
+
+```text
+NR: 1 FNR: 1 John IT
+NR: 2 FNR: 2 Jane HR
+NR: 3 FNR: 1 Michael Finance
+NR: 4 FNR: 2 Sarah IT
+```
+
+This distinction is useful when processing multiple files and tracking their individual records.
+
+# 🗁 Field Separator (FS)
+
+The `FS` variable defines how AWK separates fields within each record.
+
+By default, AWK treats runs of spaces and tabs as field separators.
+
+**Use a comma as the field separator:**
+
+```bash
+awk -F',' '{ print $2 }' employees.csv
+```
+
+**Use a colon as the field separator:**
+
+```bash
+awk -F':' '{ print $1, $6 }' /etc/passwd
+```
+
+**Use a pipe as the field separator:**
+
+```bash
+awk -F'|' '{ print $1, $3 }' data.txt
+```
+
+**Use multiple spaces or tabs as separators:**
+
+```bash
+awk -F'[[:space:]]+' '{ print $1, $2 }' employees.txt
+```
+
+`-F` sets the input field separator and is equivalent to assigning `FS` before normal input processing.
+
+# 🗁 Setting FS in BEGIN
+
+The `FS` variable can also be assigned inside the `BEGIN` block.
+
+```bash
+awk '
+BEGIN {
+    FS = ","
+}
+{
+    print $1, $2
+}
+' employees.csv
+```
+
+This sets the separator before AWK processes the first input record.
+
+**Using a colon separator:**
+
+```bash
+awk '
+BEGIN {
+    FS = ":"
+}
+{
+    print $1, $6
+}
+' /etc/passwd
+```
+
+# 🗁 Output Field Separator (OFS)
+
+`OFS` defines the separator AWK inserts between expressions in a `print` statement.
+
+By default, its value is a single space.
+
+**Use a comma:**
+
+```bash
+awk '
+BEGIN {
+    OFS = ","
+}
+{
+    print $1, $2, $3
+}
+' employees.txt
+```
+
+Output:
+
+```text
+101,John,IT
+102,Jane,HR
+103,Michael,Finance
+104,Sarah,IT
+105,David,Marketing
+```
+
+**Use a pipe:**
+
+```bash
+awk '
+BEGIN {
+    OFS = " | "
+}
+{
+    print $1, $2, $3
+}
+' employees.txt
+```
+
+**Use a tab:**
+
+```bash
+awk '
+BEGIN {
+    OFS = "\t"
+}
+{
+    print $1, $2, $3
+}
+' employees.txt
+```
+
+Important: `OFS` affects output generated by `print`. It does not automatically change the formatting of `$0`.
+
+# 🗁 Record Separator (RS)
+
+`RS` defines how AWK separates input records.
+
+By default:
+
+```awk
+RS = "\n"
+```
+
+Each newline-delimited line is treated as one record.
+
+**Use a comma as the record separator:**
+
+```bash
+echo 'John,Jane,Michael,Sarah' |
+awk 'BEGIN { RS = "," } { print $0 }'
+```
+
+Output:
+
+```text
+John
+Jane
+Michael
+Sarah
+```
+
+**Process blank-line-separated paragraphs:**
+
+Create a file:
+
+```bash
+cat > paragraphs.txt <<'EOF'
+Linux is an operating system.
+It is widely used on servers.
+
+AWK is a text-processing language.
+It is useful for reports.
+
+Bash is a command-line shell.
+It supports automation.
+EOF
+```
+
+Use blank lines as record separators:
+
+```bash
+awk 'BEGIN { RS = "" } { print "Paragraph:", NR; print $0 }' paragraphs.txt
+```
+
+When `RS` is the empty string, AWK treats one or more blank lines as record separators. The exact handling of leading and trailing blank lines can vary in detail by implementation.
+
+# 🗁 Output Record Separator (ORS)
+
+`ORS` defines the string AWK appends after each output record produced by `print`.
+
+By default:
+
+```awk
+ORS = "\n"
+```
+
+**Use a comma:**
+
+```bash
+awk '
+BEGIN {
+    ORS = ", "
+}
+{
+    print $2
+}
+' employees.txt
+```
+
+Output:
+
+```text
+John, Jane, Michael, Sarah, David,
+```
+
+**Use a pipe:**
+
+```bash
+awk '
+BEGIN {
+    ORS = " | "
+}
+{
+    print $2
+}
+' employees.txt
+```
+
+**Use an empty string:**
+
+```bash
+awk '
+BEGIN {
+    ORS = ""
+}
+{
+    print $2
+}
+' employees.txt
+```
+
+This concatenates the printed values without adding a separator.
+
+# 🗁 Difference Between FS and OFS
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `FS` | Input field separator | Whitespace |
+| `OFS` | Output field separator | Space |
+
+Example:
+
+```bash
+awk '
+BEGIN {
+    FS = ","
+    OFS = " | "
+}
+{
+    print $1, $2, $3
+}
+' employees.csv
+```
+
+Input:
+
+```text
+101,John,IT
+102,Jane,HR
+```
+
+Output:
+
+```text
+101 | John | IT
+102 | Jane | HR
+```
+
+# 🗁 Difference Between RS and ORS
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `RS` | Input record separator | Newline |
+| `ORS` | Output record separator | Newline |
+
+Example:
+
+```bash
+echo 'John,Jane,Michael' |
+awk '
+BEGIN {
+    RS = ","
+    ORS = "\n"
+}
+{
+    print $0
+}
+'
+```
+
+Output:
+
+```text
+John
+Jane
+Michael
+```
+
+# 🗁 Changing Fields
+
+AWK allows individual fields to be modified.
+
+**Change the second field:**
+
+```bash
+awk '{$2 = "Robert"; print}' employees.txt
+```
+
+**Change the department:**
+
+```bash
+awk '$3 == "IT" {$3 = "Engineering"; print}' employees.txt
+```
+
+**Increase salary by 10%:**
+
+```bash
+awk '{$4 = $4 * 1.10; print}' employees.txt
+```
+
+**Change multiple fields:**
+
+```bash
+awk '{
+    $2 = "Employee"
+    $3 = "General"
+    print
+}' employees.txt
+```
+
+When an assignment changes a field, AWK rebuilds the current record using the current `OFS` separator.
+
+This means the original spacing between fields is not necessarily preserved.
+
+# 🗁 Adding New Fields
+
+Assigning a value to a field number greater than `NF` creates additional fields.
+
+**Add a fifth field:**
+
+```bash
+awk '{
+    $5 = "Active"
+    print
+}' employees.txt
+```
+
+**Add a calculated field:**
+
+```bash
+awk '{
+    $5 = $4 * 12
+    print $2, $4, $5
+}' employees.txt
+```
+
+**Add a status field based on salary:**
+
+```bash
+awk '{
+    if ($4 >= 50000)
+        $5 = "High"
+    else
+        $5 = "Standard"
+
+    print $2, $4, $5
+}' employees.txt
+```
+
+# 🗁 Rebuilding the Entire Record
+
+When an individual field is modified, AWK reconstructs `$0` using `OFS`.
+
+Example:
+
+```bash
+awk '
+BEGIN {
+    OFS = ","
+}
+{
+    $2 = "Updated"
+    print $0
+}
+' employees.txt
+```
+
+The output uses commas between fields because `OFS` is set to a comma.
+
+You can also rebuild the record explicitly:
+
+```bash
+awk '
+BEGIN {
+    OFS = " | "
+}
+{
+    $0 = $1 OFS $2 OFS $3 OFS $4
+    print
+}
+' employees.txt
+```
+
+# 🗁 Calculating Field Information
+
+AWK provides useful built-in information about fields.
+
+**Count fields in each record:**
+
+```bash
+awk '{ print "Fields:", NF }' employees.txt
+```
+
+**Print the last field:**
+
+```bash
+awk '{ print $NF }' employees.txt
+```
+
+**Print the first and last fields:**
+
+```bash
+awk '{ print $1, $NF }' employees.txt
+```
+
+**Calculate the total length of a record:**
+
+```bash
+awk '{ print length($0) }' employees.txt
+```
+
+**Calculate the length of a specific field:**
+
+```bash
+awk '{ print length($2), $2 }' employees.txt
+```
+
+# 🗁 Handling Different Field Separators
+
+**Whitespace-separated data:**
+
+```bash
+awk '{ print $1, $2 }' employees.txt
+```
+
+**Comma-separated data:**
+
+```bash
+awk -F',' '{ print $1, $2 }' employees.csv
+```
+
+**Colon-separated data:**
+
+```bash
+awk -F':' '{ print $1, $3 }' /etc/passwd
+```
+
+**Tab-separated data:**
+
+```bash
+awk -F'\t' '{ print $1, $2 }' employees.tsv
+```
+
+**Multiple delimiter characters:**
+
+```bash
+awk -F'[,;:]' '{ print $1, $2 }' data.txt
+```
+
+This treats commas, semicolons, and colons as individual separators.
+
+# 🗁 Processing CSV-Like Files
+
+Create a sample CSV file:
+
+```bash
+cat > employees.csv <<'EOF'
+101,John,IT,50000
+102,Jane,HR,45000
+103,Michael,Finance,60000
+104,Sarah,IT,55000
+105,David,Marketing,48000
+EOF
+```
+
+**Extract employee names:**
+
+```bash
+awk -F',' '{ print $2 }' employees.csv
+```
+
+**Extract names and salaries:**
+
+```bash
+awk -F',' '{ print $2, $4 }' employees.csv
+```
+
+**Calculate total salary:**
+
+```bash
+awk -F',' '{ total += $4 } END { print total }' employees.csv
+```
+
+**Print a CSV header and selected fields:**
+
+```bash
+awk -F',' '
+BEGIN {
+    OFS = ","
+    print "Employee Name", "Department"
+}
+{
+    print $2, $3
+}
+' employees.csv
+```
+
+These examples assume simple comma-separated fields without embedded commas or quoted multiline values. Standard AWK field splitting does not implement the full CSV specification.
+
+# 🗁 Processing Multiple Input Files
+
+AWK can process multiple files in one invocation.
+
+**Print filename and record:**
+
+```bash
+awk '{ print FILENAME, $0 }' first.txt second.txt
+```
+
+**Print file-specific record numbers:**
+
+```bash
+awk '{ print FILENAME, FNR, $0 }' first.txt second.txt
+```
+
+**Print a separator when the input file changes:**
+
+```bash
+awk '
+FNR == 1 {
+    print "Processing:", FILENAME
+}
+{
+    print $0
+}
+' first.txt second.txt
+```
+
+**Calculate the total number of records across files:**
+
+```bash
+awk 'END { print "Total records:", NR }' first.txt second.txt
+```
+
+# 🗁 Practical Data Processing Example
+
+Create a sample sales file:
+
+```bash
+cat > sales.txt <<'EOF'
+Laptop Electronics 75000
+Mouse Accessories 1200
+Keyboard Accessories 2500
+Monitor Electronics 22000
+Printer Office 18000
+EOF
+```
+
+**Print product names:**
+
+```bash
+awk '{ print $1 }' sales.txt
+```
+
+**Print product names and prices:**
+
+```bash
+awk '{ print $1, $3 }' sales.txt
+```
+
+**Print products costing more than 20000:**
+
+```bash
+awk '$3 > 20000 { print $1, $3 }' sales.txt
+```
+
+**Calculate total sales value:**
+
+```bash
+awk '{ total += $3 } END { print "Total:", total }' sales.txt
+```
+
+**Count products by category:**
+
+```bash
+awk '{ count[$2]++ } END {
+    for (category in count)
+        print category, count[category]
+}' sales.txt
+```
+
+The order of array elements in this example is not guaranteed.
+
+# 🗁 Fields and Records Processing Workflow
+
+```mermaid
+flowchart TD
+    A["Input File or Stream"] --> B["Read a Record"]
+    B --> C["Apply RS"]
+    C --> D["Split Record Using FS"]
+    D --> E["Access Fields Using $1, $2, ..."]
+    E --> F["Process or Modify Fields"]
+    F --> G["Generate Output Using print or printf"]
+    G --> H{"More Records?"}
+    H -->|Yes| B
+    H -->|No| I["Finish"]
+```
+
+# 🗁 Common Mistakes
+
+**Using the wrong field separator**
+
+For comma-separated input, use:
+
+```bash
+awk -F',' '{ print $2 }' employees.csv
+```
+
+**Confusing `NR` and `FNR`**
+
+* `NR` counts records across all input files.
+* `FNR` resets for each input file.
+
+**Assuming `$0` preserves original spacing after modification**
+
+When AWK rebuilds a record after a field assignment, it uses `OFS`.
+
+**Confusing `NF` and `$NF`**
+
+* `NF` is the number of fields.
+* `$NF` is the value of the last field.
+
+**Assuming every record contains the same number of fields**
+
+Some records may have missing or additional fields. Validate `NF` before accessing fields when input is not guaranteed to be consistent.
+
+**Treating simple comma splitting as full CSV parsing**
+
+Quoted commas, escaped quotes, and embedded newlines require a CSV-aware parser.
+
+# 🗁 Best Practices
+
+* Understand the input record structure before selecting fields.
+* Use `FS` or `-F` to define the correct field separator.
+* Use `OFS` to control formatted output.
+* Use `NR` and `FNR` appropriately when processing multiple files.
+* Use `$NF` when the last field position may change.
+* Check `NF` when records may contain missing fields.
+* Remember that changing a field can rebuild `$0`.
+* Use `RS` and `ORS` when working with nonstandard record boundaries.
+* Use dedicated data parsers for complex CSV and structured formats.
+
+# 🗁 Practical Exercises
+
+Create the following input file:
+
+```bash
+cat > employees.txt <<'EOF'
+101 John IT 50000
+102 Jane HR 45000
+103 Michael Finance 60000
+104 Sarah IT 55000
+105 David Marketing 48000
+EOF
+```
+
+Complete these exercises:
+
+1. Print the complete record using `$0`.
+2. Print the first field from every record.
+3. Print the second and third fields.
+4. Print the last field using `$NF`.
+5. Display the number of fields using `NF`.
+6. Display each record number using `NR`.
+7. Print the first and last fields on one line.
+8. Change the output separator to a comma.
+9. Add a fifth field containing `Active`.
+10. Increase every employee's salary by 10%.
+11. Process two files and display both `NR` and `FNR`.
+12. Convert a comma-separated file into pipe-separated output.
+13. Calculate the total salary from a CSV file.
+14. Print a report showing employee names, departments, and salaries.
+15. Use a blank line as the record separator to process paragraphs.
+
+# 🗁 Summary
+
+AWK uses records and fields as the foundation of text processing.
+
+| Variable | Purpose |
+|---|---|
+| `$0` | Entire current record |
+| `$1`, `$2` | Individual fields |
+| `$NF` | Last field |
+| `NF` | Number of fields |
+| `NR` | Total input record number |
+| `FNR` | Record number in current file |
+| `FS` | Input field separator |
+| `OFS` | Output field separator |
+| `RS` | Input record separator |
+| `ORS` | Output record separator |
+
+The most important concept is understanding how AWK divides input into records and fields. Once this is clear, extracting and transforming structured text becomes straightforward.

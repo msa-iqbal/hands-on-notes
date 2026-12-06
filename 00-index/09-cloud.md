@@ -580,7 +580,6 @@ _This is a concise master table that provides easy access to various tables of c
 #### [🗁 10-CONTAINERS/03-MANAGED-KUBERNETES/](../09-cloud/10-containers/03-managed-kubernetes/)
 
 * [🗁 03-MANAGED-KUBERNETES/](../09-cloud/10-containers/03-managed-kubernetes/)
-  * [README.md](../09-cloud/10-containers/03-managed-kubernetes/README.md)
   * [01-eks.md](../09-cloud/10-containers/03-managed-kubernetes/01-eks.md)
   * [02-aks.md](../09-cloud/10-containers/03-managed-kubernetes/02-aks.md)
   * [03-gke.md](../09-cloud/10-containers/03-managed-kubernetes/03-gke.md)

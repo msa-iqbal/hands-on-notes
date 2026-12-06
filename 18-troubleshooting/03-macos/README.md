@@ -1,49 +1,211 @@
-# macOS
+# macOS Troubleshooting
 
-Practical, structured **macOS troubleshooting guides** for diagnosing boot failures, software installation, permissions, storage, networking, DNS, services, application crashes, and resource-usage problems.
+macOS troubleshooting involves identifying, diagnosing, and resolving problems affecting Apple Mac computers, including MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio, and Mac Pro.
 
-## Contents
+macOS problems can originate from hardware failures, operating system corruption, incompatible applications, incorrect configurations, storage limitations, network problems, or software updates.
 
-|#|Topic|What You'll Learn|
+This section provides practical troubleshooting procedures for diagnosing common macOS problems.
+
+# 🗁 Troubleshooting Topics
+
+The macOS troubleshooting section covers the following topics in the specified order:
+
+| File | Topic | Description |
 |---|---|---|
-|01|Boot Failure|Identify common macOS startup problems, inspect startup behavior and logs, diagnose system issues, and restore normal system startup|
-|02|Software Installation Failure|Diagnose application installation problems, package and installer errors, compatibility issues, permissions, and failed installations|
-|03|Permission Denied|Diagnose file, directory, application, and resource access problems, inspect permissions and ownership, and apply appropriate fixes|
-|04|Disk Not Detected|Diagnose missing internal or external disks, inspect Disk Utility and system information, verify device detection, and identify storage problems|
-|05|Disk Space Full|Identify storage usage, locate large files and applications, remove unnecessary data, manage system storage, and recover available disk space|
-|06|Network Not Working|Diagnose network-interface, Wi-Fi, connectivity, configuration, routing, and Internet-access problems using macOS networking tools|
-|07|DNS Not Working|Diagnose DNS-resolution failures, inspect resolver configuration, test name resolution, clear relevant caches, and restore DNS functionality|
-|08|Service Not Starting|Diagnose background-service failures, inspect service configuration and logs, identify dependencies or permission problems, and restore service operation|
-|09|Application Crash|Diagnose application crashes, inspect crash reports and logs, identify compatibility or configuration problems, and verify application recovery|
-|10|High CPU Usage|Identify processes consuming CPU, inspect system load, diagnose resource-intensive applications or services, and reduce unnecessary CPU usage|
-|11|High Memory Usage|Identify memory-consuming processes, inspect memory pressure and swap usage, diagnose excessive memory consumption, and restore normal system performance|
+| `01-boot-failure.md` | Boot Failure | Diagnose Macs that cannot start, remain stuck during startup, or display startup errors |
+| `02-software-installation-failure.md` | Software Installation Failure | Troubleshoot application installation, package, permissions, and compatibility problems |
+| `03-permission-denied.md` | Permission Denied | Diagnose file, folder, application, and system permission problems |
+| `04-disk-not-detected.md` | Disk Not Detected | Investigate internal and external storage devices that macOS cannot recognize |
+| `05-disk-space-full.md` | Disk Space Full | Identify storage consumption and safely recover disk space |
+| `06-network-not-working.md` | Network Not Working | Troubleshoot Wi-Fi, Ethernet, connectivity, and network configuration problems |
+| `07-dns-not-working.md` | DNS Not Working | Diagnose DNS resolution failures and incorrect DNS configuration |
+| `08-service-not-starting.md` | Service Not Starting | Investigate macOS background services and launch failures |
+| `09-application-crash.md` | Application Crash | Diagnose applications that unexpectedly terminate or become unresponsive |
+| `10-high-cpu-usage.md` | High CPU Usage | Identify processes consuming excessive processor resources |
+| `11-high-memory-usage.md` | High Memory Usage | Investigate memory pressure, application memory consumption, and resource exhaustion |
 
-## Structure
+# 🗁 General macOS Troubleshooting Tools
 
-The guides progress from **boot and software-installation problems → permissions and storage → networking and DNS → services and application crashes → CPU and memory usage**.
+macOS provides several built-in utilities for diagnosing system problems.
 
-The first sections focus on system startup and software installation. Boot-failure troubleshooting covers startup problems and system diagnostics, while software-installation troubleshooting addresses installer errors, compatibility, permissions, and package-related failures.
+| Tool | Purpose | How to Open |
+|---|---|---|
+| Activity Monitor | Monitor CPU, memory, energy, disk, and network usage | Applications → Utilities → Activity Monitor |
+| Disk Utility | Inspect, erase, partition, and repair supported storage volumes | Applications → Utilities → Disk Utility |
+| Console | Inspect system logs, crash reports, and diagnostic messages | Applications → Utilities → Console |
+| System Information | Inspect hardware, software, devices, and system configuration | Apple Menu → About This Mac → More Info → System Report |
+| Terminal | Execute diagnostic commands and administrative operations | Applications → Utilities → Terminal |
+| Network Utility alternatives | Diagnose network connectivity and configuration | Terminal |
+| Apple Diagnostics | Test supported Mac hardware components | Startup diagnostic procedure for the Mac model |
 
-Permission and storage guides then cover access-control and disk-related problems. These include diagnosing denied access, detecting missing disks, inspecting storage usage, and recovering available disk space.
+# 🗁 Essential macOS Diagnostic Commands
 
-Networking and DNS troubleshooting focuses on connectivity and name-resolution problems. Service troubleshooting then addresses background processes that fail to start because of configuration, dependencies, permissions, or other system conditions.
+### 🖆 Check macOS Version
 
-The final sections cover application and resource problems. Application-crash troubleshooting focuses on crash reports, logs, configuration, and recovery, while CPU and memory guides help identify processes and workloads responsible for excessive resource consumption.
+```bash
+sw_vers
+```
 
-Each troubleshooting guide follows a **problem-oriented workflow** covering symptoms, possible causes, diagnosis, solution, verification, prevention, and related issues.
+### 🖆 Display Hardware Information
 
-## Focus
+```bash
+system_profiler SPHardwareDataType
+```
 
-- macOS boot and startup problems
-- Software installation and compatibility failures
-- Permissions and access-control problems
-- Disk detection and storage management
-- Network connectivity and DNS resolution
-- Service and background-process failures
-- Application crashes and recovery
-- CPU and memory usage
-- Logs, diagnostics, root-cause analysis, and verification
+### 🖆 Check Storage Usage
 
-## Goal
+```bash
+df -h
+```
 
-> Build a practical macOS troubleshooting knowledge base that makes common startup, software, permission, storage, networking, service, resource, and application problems easier to identify, diagnose, resolve, verify, and prevent.
+### 🖆 Display Mounted Filesystems
+
+```bash
+mount
+```
+
+### 🖆 Display Running Processes
+
+```bash
+ps aux
+```
+
+### 🖆 Monitor System Activity
+
+```bash
+top
+```
+
+### 🖆 Display Network Interfaces
+
+```bash
+ifconfig
+```
+
+### 🖆 Display Network Configuration
+
+```bash
+networksetup -listallnetworkservices
+```
+
+### 🖆 Check DNS Configuration
+
+```bash
+scutil --dns
+```
+
+### 🖆 Display System Logs
+
+```bash
+log show --last 1h --style compact
+```
+
+These commands provide diagnostic information. Some operations require administrator privileges, and output can vary depending on the macOS version and hardware.
+
+# 🗁 General Troubleshooting Methodology
+
+Follow a systematic process when diagnosing macOS problems.
+
+**Step 1: Identify the Problem**
+
+Record the affected Mac model, macOS version, error message, and observed symptoms.
+
+**Step 2: Determine the Scope**
+
+Identify whether the problem affects:
+
+* One application.
+* One user account.
+* Multiple user accounts.
+* External devices.
+* Network connectivity.
+* The entire operating system.
+
+**Step 3: Collect Diagnostic Information**
+
+Use Activity Monitor, Console, System Information, Disk Utility, and Terminal as appropriate.
+
+**Step 4: Identify Recent Changes**
+
+Investigate recent:
+
+* macOS updates.
+* Application installations.
+* Configuration changes.
+* Driver or peripheral changes.
+* Hardware upgrades.
+* Security or permission changes.
+
+**Step 5: Apply a Targeted Correction**
+
+Use the least disruptive solution that addresses the identified cause.
+
+**Step 6: Verify the Result**
+
+Repeat the operation that originally failed and confirm normal system behavior.
+
+**Step 7: Document the Incident**
+
+Record the root cause, corrective action, and verification result.
+
+# 🗁 Important macOS Recovery and Maintenance Tools
+
+| Tool | Purpose |
+|---|---|
+| Safe Mode | Helps isolate problems caused by startup software and other components |
+| macOS Recovery | Provides recovery and maintenance utilities |
+| Disk Utility First Aid | Checks and repairs supported filesystem and volume problems |
+| Apple Diagnostics | Tests supported hardware components |
+| Time Machine | Restores files and supported system data from backups |
+| Software Update | Installs available macOS updates |
+| Console | Investigates system logs and diagnostic reports |
+
+Recovery procedures and startup key combinations differ between Apple silicon and Intel-based Macs. Always identify the Mac architecture before following hardware-specific instructions.
+
+# 🗁 Important Data Protection Practices
+
+Before performing significant troubleshooting:
+
+* Back up important files.
+* Verify that Time Machine backups are available when used.
+* Confirm whether important data exists only on the affected Mac.
+* Avoid erasing disks before verifying backups.
+* Record existing network and system configurations.
+* Preserve diagnostic logs when investigating recurring failures.
+* Avoid modifying protected system files unnecessarily.
+
+# 🗁 Troubleshooting Best Practices
+
+* Identify the exact macOS version and Mac architecture.
+* Use built-in diagnostic utilities before installing third-party tools.
+* Prefer Apple-supported troubleshooting procedures.
+* Review system logs before making major configuration changes.
+* Keep macOS and applications updated.
+* Maintain regular backups.
+* Avoid executing commands copied from untrusted sources.
+* Use administrator privileges only when required.
+* Protect user data during repairs and recovery operations.
+* Verify system stability after every significant correction.
+
+# 🗁 Troubleshooting Workflow
+
+```mermaid
+flowchart TD
+    A["macOS Problem Reported"] --> B["Identify Mac Model and macOS Version"]
+    B --> C["Collect Symptoms and Error Messages"]
+    C --> D["Determine Problem Scope"]
+    D --> E["Inspect Logs and System Resources"]
+    E --> F["Identify Probable Root Cause"]
+    F --> G["Apply Targeted Troubleshooting"]
+    G --> H["Verify System Operation"]
+    H --> I{"Problem Resolved?"}
+    I -->|Yes| J["Document Resolution"]
+    I -->|No| K["Perform Advanced Diagnostics"]
+    K --> F
+```
+
+# 🗁 Conclusion
+
+Effective macOS troubleshooting requires a structured diagnostic approach, appropriate use of built-in tools, and careful protection of user data.
+
+The following documents cover common macOS failures individually, beginning with boot failure and continuing through application and system resource problems.

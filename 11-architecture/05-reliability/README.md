@@ -1,100 +1,233 @@
 # Reliability
 
-Practical, structured notes for understanding and applying **reliability principles and resilience techniques** to build systems that remain available, recover from failures, tolerate faults, and operate consistently under changing conditions.
+Reliability is a fundamental quality attribute of software systems that describes their ability to perform required operations correctly and consistently over time.
 
-## Contents
+A reliable system continues delivering its expected functionality despite operational challenges such as hardware failures, software defects, network interruptions, and unexpected workloads.
 
-|#|Topic|What You'll Learn|
-|---|---|---|
-|01|Reliability Fundamentals|Reliability concepts, failure modes, reliability objectives, system behavior, and reliability principles|
-|02|Availability|Availability concepts, uptime, downtime, service availability, SLAs, and availability measurement|
-|03|Fault Tolerance|Fault-tolerant systems, failure isolation, graceful degradation, and continued operation during failures|
-|04|Redundancy|Redundant resources, duplicate components, replication, eliminating single points of failure, and resilient infrastructure|
-|05|Failover|Failover mechanisms, failure detection, traffic switching, recovery resources, and service continuity|
-|06|Health Checks|Health checks, readiness, liveness, service monitoring, failure detection, and automated recovery|
-|07|Retries|Retry strategies, transient failures, exponential backoff, jitter, retry limits, and safe retry handling|
-|08|Timeouts|Request timeouts, connection timeouts, operation limits, timeout configuration, and preventing resource exhaustion|
-|09|Circuit Breaker|Circuit-breaker states, failure thresholds, recovery detection, dependency isolation, and preventing cascading failures|
-|10|Resilience Patterns|Resilience patterns, graceful degradation, bulkheads, retries, timeouts, circuit breakers, redundancy, and failure recovery|
+Reliability is especially important in systems where failures can cause financial loss, data corruption, service disruption, or security incidents.
 
-## Structure
+Examples include:
 
-The notes progress from **reliability fundamentals → availability → fault tolerance → redundancy → failover → health checks → retries → timeouts → circuit breakers → resilience patterns**.
+* Banking and financial platforms.
+* E-commerce applications.
+* Healthcare systems.
+* Payment processing services.
+* Cloud infrastructure.
+* Communication platforms.
+* Enterprise applications.
+* Distributed systems.
 
-The first section establishes reliability concepts, failure modes, reliability objectives, and the principles used to build dependable systems. Availability then focuses on service uptime, downtime, availability measurement, and operational targets.
+# 🗁 Purpose of Reliability Engineering
 
-Fault tolerance and redundancy address how systems continue operating when components fail. Failover builds on these concepts by detecting failures and switching traffic or workloads to healthy resources.
+Reliability engineering focuses on designing, building, operating, and maintaining systems that behave predictably under normal and abnormal conditions.
 
-Health checks provide mechanisms for detecting unhealthy components and supporting automated recovery. Retries and timeouts then address transient failures and slow or unresponsive dependencies while controlling repeated requests and resource consumption.
+Its objectives include:
 
-Circuit breakers focus on isolating failing dependencies and preventing cascading failures. The final section brings these techniques together through broader resilience patterns for designing systems that can tolerate failures, degrade gracefully, recover effectively, and maintain reliable service.
+* Preventing avoidable failures.
+* Detecting failures quickly.
+* Limiting the impact of failures.
+* Recovering services efficiently.
+* Protecting data integrity.
+* Maintaining required service levels.
+* Reducing operational risk.
 
-Each topic is separated into focused notes for easier learning, reference, practical use, and expansion.
+Reliability is not achieved by assuming that failures will never happen. It is achieved by preparing systems to handle failures safely.
 
-## Focus
+# 🗁 Reliability Topics
 
-- Reliability fundamentals
-- Reliability principles
-- Reliability objectives
-- System failures
-- Failure modes
-- Service reliability
-- Reliability measurement
-- Availability
-- Uptime
-- Downtime
-- Availability measurement
-- Service-level objectives
-- Service-level agreements
-- Fault tolerance
-- Failure isolation
-- Graceful degradation
-- Continued service operation
-- Redundancy
-- Redundant resources
-- Duplicate components
-- Replication
-- Single points of failure
-- Fault-tolerant infrastructure
-- Failover
-- Failure detection
-- Traffic switching
-- Workload switching
-- Recovery resources
-- Service continuity
-- Health checks
-- Liveness checks
-- Readiness checks
-- Service health monitoring
-- Failure detection
-- Automated recovery
-- Retry strategies
-- Transient failures
-- Exponential backoff
-- Jitter
-- Retry limits
-- Safe retry handling
-- Request timeouts
-- Connection timeouts
-- Operation timeouts
-- Timeout configuration
-- Resource exhaustion prevention
-- Circuit breaker
-- Circuit-breaker states
-- Failure thresholds
-- Recovery detection
-- Dependency isolation
-- Cascading failure prevention
-- Resilience patterns
-- Bulkhead pattern
-- Graceful degradation
-- Retry pattern
-- Timeout pattern
-- Circuit-breaker pattern
-- Redundancy patterns
-- Failure recovery
-- Resilient system design
+This section covers the following concepts:
 
-## Goal
+| Topic | Description |
+|---|---|
+| Reliability Fundamentals | Core reliability concepts and engineering principles |
+| Availability | Percentage of time a service is operational |
+| Fault Tolerance | Ability to continue operating despite failures |
+| Redundancy | Maintaining additional resources for continuity |
+| Failover | Switching operations to a healthy replacement |
+| Health Checks | Monitoring component health |
+| Retries | Repeating operations after temporary failures |
+| Timeouts | Limiting how long operations can wait |
+| Circuit Breaker | Preventing repeated calls to failing dependencies |
+| Resilience Patterns | Reusable approaches for handling failures |
 
-> Build a practical reliability knowledge base that makes it easy to understand system reliability and availability, tolerate component failures, eliminate single points of failure, implement failover and health checks, handle transient failures safely, prevent cascading failures, and design resilient systems that recover effectively.
+# 🗁 Reliability vs Availability
+
+Reliability and availability are related but different concepts.
+
+**Reliability** describes the probability that a system performs its required function without failure over a specified period.
+
+**Availability** describes the proportion of time a system is operational and accessible when required.
+
+A system can experience occasional failures but still maintain high availability if it recovers quickly.
+
+For example:
+
+```text
+System A:
+
+Experiences one failure.
+Recovery takes 10 minutes.
+
+System B:
+
+Experiences several failures.
+Each recovery takes 2 seconds.
+
+Both systems have different reliability characteristics
+and potentially different availability outcomes.
+```
+
+Availability alone does not describe whether a system consistently produces correct results.
+
+# 🗁 Reliability Engineering Lifecycle
+
+Reliability engineering is an ongoing process.
+
+```mermaid id="f1a6cp"
+flowchart TD
+    A[Define Reliability Requirements] --> B[Design Reliable Architecture]
+    B --> C[Implement Failure Handling]
+    C --> D[Test Failure Scenarios]
+    D --> E[Deploy and Monitor]
+    E --> F[Analyze Incidents]
+    F --> G[Improve System Reliability]
+    G --> B
+```
+
+The lifecycle includes:
+
+1. Defining reliability requirements.
+2. Identifying potential failure modes.
+3. Designing fault-handling mechanisms.
+4. Testing normal and failure conditions.
+5. Monitoring production systems.
+6. Analyzing incidents.
+7. Improving architecture and operations.
+
+# 🗁 Reliability Design Principles
+
+Reliable systems commonly follow these principles:
+
+* Assume that components can fail.
+* Avoid unnecessary single points of failure.
+* Detect failures early.
+* Limit the impact of individual failures.
+* Recover automatically where appropriate.
+* Protect data integrity.
+* Use bounded retries and timeouts.
+* Monitor dependencies.
+* Design graceful degradation.
+* Test recovery procedures.
+* Maintain operational documentation.
+
+# 🗁 Reliability in Distributed Systems
+
+Distributed systems consist of multiple components communicating over networks.
+
+Failures can occur independently across application instances, databases, message brokers, and external services.
+
+```mermaid id="z8rq5e"
+flowchart TD
+    A[Client] --> B[API Gateway]
+
+    B --> C[User Service]
+    B --> D[Order Service]
+
+    C --> E[User Database]
+    D --> F[Order Database]
+
+    D --> G[Payment Service]
+    G --> H[External Payment Provider]
+```
+
+Potential failure scenarios include:
+
+* Network partitions.
+* Database unavailability.
+* Service crashes.
+* Request timeouts.
+* Message delivery failures.
+* Resource exhaustion.
+* Inconsistent data.
+* External provider outages.
+
+Reliable distributed architectures use monitoring, redundancy, retries, timeouts, circuit breakers, and recovery mechanisms to manage these conditions.
+
+# 🗁 Reliability Measurement
+
+Reliability should be measured using defined service and operational metrics.
+
+Common measurements include:
+
+| Metric | Purpose |
+|---|---|
+| Mean Time Between Failures (MTBF) | Average operating time between failures |
+| Mean Time To Repair (MTTR) | Average time required to restore a failed component |
+| Failure Rate | Frequency of failures |
+| Error Rate | Percentage of unsuccessful operations |
+| Availability | Percentage of time a service is operational |
+| Recovery Time | Time required to recover from a failure |
+| Data Loss | Amount of data lost during an incident |
+| Incident Frequency | Number of incidents within a period |
+
+Metrics should be evaluated against actual business and technical requirements.
+
+# 🗁 Reliability Testing
+
+Reliability testing evaluates whether a system continues to behave correctly under different operating and failure conditions.
+
+Common testing techniques include:
+
+* Load testing.
+* Stress testing.
+* Soak testing.
+* Failover testing.
+* Recovery testing.
+* Chaos engineering.
+* Backup restoration testing.
+* Dependency failure testing.
+
+Example failure-testing scenarios:
+
+```text
+Scenario 1:
+  Stop an application instance.
+  Verify traffic continues through healthy instances.
+
+Scenario 2:
+  Disconnect a database replica.
+  Verify read routing excludes the failed replica.
+
+Scenario 3:
+  Make an external service unavailable.
+  Verify timeouts and circuit breakers work correctly.
+
+Scenario 4:
+  Restart a database server.
+  Verify recovery and data integrity.
+```
+
+Testing should verify both service recovery and correctness of business operations.
+
+# 🗁 Reliability Best Practices
+
+* Define measurable reliability requirements.
+* Identify critical system dependencies.
+* Remove unnecessary single points of failure.
+* Implement health monitoring.
+* Configure suitable timeouts.
+* Use bounded retry policies.
+* Apply circuit breakers to appropriate dependencies.
+* Maintain tested backup and recovery procedures.
+* Monitor error rates and latency.
+* Practice incident response.
+* Automate repetitive recovery tasks.
+* Review incidents and implement corrective actions.
+
+# 🗁 Summary
+
+Reliability is the ability of a system to perform its required functions correctly and consistently over time.
+
+Reliability engineering focuses on preventing failures where possible, detecting problems quickly, limiting their impact, and restoring services safely.
+
+A reliable architecture combines sound design, fault-handling mechanisms, monitoring, testing, and continuous operational improvement.

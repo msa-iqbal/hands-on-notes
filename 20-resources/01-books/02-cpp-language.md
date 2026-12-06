@@ -36,9 +36,9 @@ C++ is a general-purpose, high-performance programming language developed as an 
 
 **Recommended Tools:**
 
-- **Editor**: [Visual Studio Code](https://code.visualstudio.com/) with the official [C/C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
-- **IDE**: [Code::Blocks](http://www.codeblocks.org/) — preconfigured and suitable for beginners
-- **Online Compiler**: [CodeChef IDE](https://www.codechef.com/ide) — for quick practice and testing
+* **Editor**: [Visual Studio Code](https://code.visualstudio.com/) with the official [C/C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+* **IDE**: [Code::Blocks](http://www.codeblocks.org/) — preconfigured and suitable for beginners
+* **Online Compiler**: [CodeChef IDE](https://www.codechef.com/ide) — for quick practice and testing
 
 ---
 
@@ -46,27 +46,27 @@ C++ is a general-purpose, high-performance programming language developed as an 
 
 ### Key Features of C++
 
-- **Compiled Language** – Translates source code into machine code for faster execution.
-- **Object-Oriented** – Supports classes, objects, inheritance, polymorphism, encapsulation, and abstraction.
-- **Low-Level Manipulation** – Allows direct manipulation of memory using pointers.
-- **Rich Standard Library** – Includes the Standard Template Library (STL) for data structures and algorithms.
-- **Portable** – Write once, run anywhere (on systems with the same compiler).
-- **Fast Execution** – Closer to hardware, C++ is often used in performance-critical applications.
+* **Compiled Language** – Translates source code into machine code for faster execution.
+* **Object-Oriented** – Supports classes, objects, inheritance, polymorphism, encapsulation, and abstraction.
+* **Low-Level Manipulation** – Allows direct manipulation of memory using pointers.
+* **Rich Standard Library** – Includes the Standard Template Library (STL) for data structures and algorithms.
+* **Portable** – Write once, run anywhere (on systems with the same compiler).
+* **Fast Execution** – Closer to hardware, C++ is often used in performance-critical applications.
 
 ### Why Learn C++?
 
-- Foundation for understanding programming and computer science.
-- Teaches memory management, performance tuning, and data structures.
-- Used widely in industry and competitive programming.
+* Foundation for understanding programming and computer science.
+* Teaches memory management, performance tuning, and data structures.
+* Used widely in industry and competitive programming.
 
 ### Applications of C++
 
-- **Game Development:** Unreal Engine, game engines, physics simulations.
-- **System Programming:** Operating systems, device drivers.
-- **Embedded Systems:** Firmware for electronic devices.
-- **GUI Applications:** Tools using Qt, wxWidgets
-- **Financial Systems:** High-frequency trading, banking software.
-- **Compilers & Tools:** GCC, LLVM
+* **Game Development:** Unreal Engine, game engines, physics simulations.
+* **System Programming:** Operating systems, device drivers.
+* **Embedded Systems:** Firmware for electronic devices.
+* **GUI Applications:** Tools using Qt, wxWidgets
+* **Financial Systems:** High-frequency trading, banking software.
+* **Compilers & Tools:** GCC, LLVM
 
 ### Basic Example
 
@@ -147,8 +147,8 @@ C++ inherits most of its keywords from C and introduces additional ones to suppo
 
 > [!NOTE]
 >
-> - Some older keywords (like `register`, `goto`, `volatile`) are rarely used in modern C++ code.
-> - Meanwhile, keywords like `auto`, `nullptr`, `constexpr`, `decltype`, and `template` are heavily used in modern C++.
+> * Some older keywords (like `register`, `goto`, `volatile`) are rarely used in modern C++ code.
+> * Meanwhile, keywords like `auto`, `nullptr`, `constexpr`, `decltype`, and `template` are heavily used in modern C++.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -198,14 +198,14 @@ int main() {
 
 > [!NOTE]
 >
-> - Escape sequences are used in both character literals (`'\n'`) and string literals (`"\n"`).
-> - They are crucial for:
+> * Escape sequences are used in both character literals (`'\n'`) and string literals (`"\n"`).
+> * They are crucial for:
 >
->   - Formatting output
->   - Representing invisible/special characters
->   - Handling control characters in streams
+>   * Formatting output
+>   * Representing invisible/special characters
+>   * Handling control characters in streams
 >
-> - Some escape sequences (`\a`, `\f`, etc.) may not have visible effects in all modern terminal environments.
+> * Some escape sequences (`\a`, `\f`, etc.) may not have visible effects in all modern terminal environments.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -217,9 +217,9 @@ int main() {
 
 A **variable** in C++ is a **named memory location** used to store data that can be modified during program execution.
 
-- Acts as a **storage unit** for data.
-- Must be **declared** with a data type before use.
-- Its value **can be changed** at any time during execution.
+* Acts as a **storage unit** for data.
+* Must be **declared** with a data type before use.
+* Its value **can be changed** at any time during execution.
 
 **Syntax:**
 
@@ -328,10 +328,10 @@ char grade = 'A';
 
 > [!TIP]
 >
-> - Variables store values in RAM.
-> - Use const for read-only values.
-> - Always initialize variables to avoid garbage values.
-> - Use descriptive names to improve code readability.
+> * Variables store values in RAM.
+> * Use const for read-only values.
+> * Always initialize variables to avoid garbage values.
+> * Use descriptive names to improve code readability.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -507,10 +507,10 @@ Hello, John Smith!
 
 > [!NOTE]
 >
-> - Use `getline()` to handle strings with **spaces**.
-> - `cin` ignores **leading whitespace**, but `getline()` does not.
-> - `cin >>` stops at the first whitespace character.
-> - `cout` automatically formats values (no need for `%d`, `%f`, etc.).
+> * Use `getline()` to handle strings with **spaces**.
+> * `cin` ignores **leading whitespace**, but `getline()` does not.
+> * `cin >>` stops at the first whitespace character.
+> * `cout` automatically formats values (no need for `%d`, `%f`, etc.).
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -598,8 +598,8 @@ Pointer (address of num): 0x7ffeeef4b7dc
 
 C++ **does not use** format specifiers like `%d`, `%f`, etc. Instead:
 
-- `cin >> var;` and `cout << var;` work with the variable's type.
-- It’s **type-safe**, unlike C's `printf()`/`scanf()` which rely on specifiers.
+* `cin >> var;` and `cout << var;` work with the variable's type.
+* It’s **type-safe**, unlike C's `printf()`/`scanf()` which rely on specifiers.
 
 ### Want to Format Output:?
 
@@ -631,9 +631,9 @@ Fixed with 2 decimal places: 3.14
 
 > [!NOTE]
 >
-> - C++ removes the need for format specifiers by overloading `<<` and `>>`.
-> - Type safety makes input/output less error-prone than C.
-> - You can still use `printf()` and `scanf()` in C++, but it's discouraged in modern practice.
+> * C++ removes the need for format specifiers by overloading `<<` and `>>`.
+> * Type safety makes input/output less error-prone than C.
+> * You can still use `printf()` and `scanf()` in C++, but it's discouraged in modern practice.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -719,8 +719,8 @@ Operate on binary digits.
 
 **Condition**:
 
-- Work with bit/byte
-- Work into only integer number
+* Work with bit/byte
+* Work into only integer number
 
 **Operation Steps:**
 
@@ -1290,9 +1290,9 @@ functionName(arguments);
 
 **The Function Components are -**
 
-- **Function Declaration**
-- **Function Definition**
-- **Function Call**
+* **Function Declaration**
+* **Function Definition**
+* **Function Call**
 
 **Function Declaration:**
 
@@ -1302,9 +1302,9 @@ It tells the compiler about the function's name, return type, and parameters —
 int add(int a, int b);  // Declaration
 ```
 
-- **Return type**: `int`
-- **Function name**: `add`
-- **Parameters**: `int a, int b`
+* **Return type**: `int`
+* **Function name**: `add`
+* **Parameters**: `int a, int b`
 
 _💡 Think of this as informing the compiler: "Hey! I’ll use a function like this later."_
 
@@ -1318,7 +1318,7 @@ int add(int a, int b) {
 }
 ```
 
-- This is where the logic of **addition** is implemented.
+* This is where the logic of **addition** is implemented.
 
 **Function Call:**
 
@@ -1328,8 +1328,8 @@ Used to **invoke/execute** the function and get the result.
 int result = add(3, 5);  // Function call
 ```
 
-- Passes arguments `3` and `5` to the function.
-- Stores the returned value in `result`.
+* Passes arguments `3` and `5` to the function.
+* Stores the returned value in `result`.
 
 **Full Example with All Components**
 
@@ -1501,17 +1501,17 @@ Example: `cout`, `cin`, `strlen()`, `malloc()`, etc.
 
 You don't need to define these functions, but you must include the appropriate header files. Some Common Header Files:
 
-- **`<iostream>`**: For input-output.
+* **`<iostream>`**: For input-output.
 
-  - Includes: `cout`, `cin`, `endl`
+  * Includes: `cout`, `cin`, `endl`
 
-- **`<cmath>`**: For mathematical functions.
+* **`<cmath>`**: For mathematical functions.
 
-  - Includes: `sqrt()`, `pow()`, `sin()`, `cos()`, `tan()`
+  * Includes: `sqrt()`, `pow()`, `sin()`, `cos()`, `tan()`
 
-- **`<cstring>`**: For string manipulation.
+* **`<cstring>`**: For string manipulation.
 
-  - Includes: `strlen()`, `strcpy()`, `strcmp()`, `strcat()`
+  * Includes: `strlen()`, `strcpy()`, `strcmp()`, `strcat()`
 
 **Example: `sizeof()`**
 
@@ -1846,9 +1846,9 @@ An **array** in C++ is a **collection of elements** of the same data type stored
 data_type array_name[array_size];
 ```
 
-- `data_type`: Type of elements (e.g., `int`, `float`, `char`)
-- `array_name`: Name of the array
-- `array_size`: Number of elements
+* `data_type`: Type of elements (e.g., `int`, `float`, `char`)
+* `array_name`: Name of the array
+* `array_size`: Number of elements
 
 **Example:**
 
@@ -1898,8 +1898,8 @@ Value:    10   20   30   40   50
 1. Linear / 1D Arrays
 2. Multi-Dimensional:
 
-   - 2D Array (Matrix)
-   - 3D Array
+   * 2D Array (Matrix)
+   * 3D Array
 
 ### Linear or 1D Array
 
@@ -2233,9 +2233,9 @@ A **pointer** is a variable that stores the **memory address** of another variab
 data_type *pointer_name;
 ```
 
-- `data_type` — type of data the pointer points to
-- `*` — denotes it’s a pointer
-- `pointer_name` — name of the pointer variable
+* `data_type` — type of data the pointer points to
+* `*` — denotes it’s a pointer
+* `pointer_name` — name of the pointer variable
 
 **Example (Declarations):**
 
@@ -2462,10 +2462,10 @@ Number: 5
 
 ### Why Use Pointers in C++ ?
 
-- Efficient memory access
-- Enables dynamic memory
-- Used for function callbacks
-- Crucial in data structures (linked lists, trees, etc.)
+* Efficient memory access
+* Enables dynamic memory
+* Used for function callbacks
+* Crucial in data structures (linked lists, trees, etc.)
 
 > [!CAUTION]  
 > Misuse can lead to bugs (e.g., memory leaks, dangling pointers), so use wisely.
@@ -2480,10 +2480,10 @@ Number: 5
 
 C++ is a multi-paradigm programming language that supports Object-Oriented Programming (OOP). OOP is based on the concept of **objects**, which are instances of **classes**. OOP focuses on the following principles:
 
-- **Encapsulation**: Grouping related data and functions into a single unit (class).
-- **Abstraction**: Hiding complex details and showing only the necessary parts.
-- **Inheritance**: Deriving new classes from existing ones.
-- **Polymorphism**: The ability of an object to take many forms.
+* **Encapsulation**: Grouping related data and functions into a single unit (class).
+* **Abstraction**: Hiding complex details and showing only the necessary parts.
+* **Inheritance**: Deriving new classes from existing ones.
+* **Polymorphism**: The ability of an object to take many forms.
 
 ### Classes and Objects
 
@@ -2573,8 +2573,8 @@ Employee salary: 50000
 
 ### Constructors and Destructors
 
-- **Constructor**: Special function that is called when an object is created. It initializes the object.
-- **Destructor**: Special function that is called when an object is destroyed. It is used for cleanup.
+* **Constructor**: Special function that is called when an object is created. It initializes the object.
+* **Destructor**: Special function that is called when an object is destroyed. It is used for cleanup.
 
 **Example:**
 
@@ -2832,8 +2832,8 @@ class DerivedClass : accessSpecifier BaseClass {
 };
 ```
 
-- **`accessSpecifier`** can be `public`, `protected`, or `private` (more on this below).
-- The **base class** is specified after the colon `:`.
+* **`accessSpecifier`** can be `public`, `protected`, or `private` (more on this below).
+* The **base class** is specified after the colon `:`.
 
 ### Access Specifiers in Inheritance
 
@@ -3293,9 +3293,9 @@ Dog barks
 Cat meows
 ```
 
-- The `sound()` function in the `Animal` class is a **virtual function**, which allows the derived classes (`Dog`, `Cat`) to override it.
-- When the base class pointer (`animal`) points to a `Dog` object, it calls the `Dog`'s `sound()` method.
-- Similarly, when the base class pointer points to a `Cat` object, it calls the `Cat`'s `sound()` method.
+* The `sound()` function in the `Animal` class is a **virtual function**, which allows the derived classes (`Dog`, `Cat`) to override it.
+* When the base class pointer (`animal`) points to a `Dog` object, it calls the `Dog`'s `sound()` method.
+* Similarly, when the base class pointer points to a `Cat` object, it calls the `Cat`'s `sound()` method.
 
 #### **Pure Virtual Functions and Abstract Classes**
 
@@ -3348,15 +3348,15 @@ Drawing Rectangle
 
 In this example:
 
-- `Shape` is an **abstract class** because it has a pure virtual function (`draw`).
-- The `Circle` and `Rectangle` classes provide implementations for the pure virtual function.
-- You cannot create an object of the `Shape` class directly.
+* `Shape` is an **abstract class** because it has a pure virtual function (`draw`).
+* The `Circle` and `Rectangle` classes provide implementations for the pure virtual function.
+* You cannot create an object of the `Shape` class directly.
 
 ### Advantages of Polymorphism
 
-- **Code Reusability**: With polymorphism, one function can work with objects of different types, leading to less code duplication.
-- **Maintainability**: Polymorphism makes the system easier to extend and maintain, as you can add new derived classes without modifying existing code.
-- **Flexibility**: Polymorphism allows you to write more general code that can handle new types of objects, making the program flexible.
+* **Code Reusability**: With polymorphism, one function can work with objects of different types, leading to less code duplication.
+* **Maintainability**: Polymorphism makes the system easier to extend and maintain, as you can add new derived classes without modifying existing code.
+* **Flexibility**: Polymorphism allows you to write more general code that can handle new types of objects, making the program flexible.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -3445,11 +3445,11 @@ After Withdrawal: $1200
 
 ### Advantages of Encapsulation
 
-- **Data Hiding**: Internal state is hidden from outside access.
-- **Improved Security**: Only validated changes are allowed through public methods.
-- **Modularity**: Each object manages its own state and behavior.
-- **Easy Maintenance**: Implementation changes inside the class don’t affect external code.
-- **Better Control**: You can control how data is accessed or modified via setters/getters.
+* **Data Hiding**: Internal state is hidden from outside access.
+* **Improved Security**: Only validated changes are allowed through public methods.
+* **Modularity**: Each object manages its own state and behavior.
+* **Easy Maintenance**: Implementation changes inside the class don’t affect external code.
+* **Better Control**: You can control how data is accessed or modified via setters/getters.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -3463,9 +3463,9 @@ After Withdrawal: $1200
 
 In C++, abstraction is mainly achieved through:
 
-- **Abstract Classes** (with at least one pure virtual function)
-- **Interfaces** (fully abstract classes)
-- **Access Specifiers** (`private`, `protected`, `public`) to hide implementation details
+* **Abstract Classes** (with at least one pure virtual function)
+* **Interfaces** (fully abstract classes)
+* **Access Specifiers** (`private`, `protected`, `public`) to hide implementation details
 
 **Key Concepts:**
 
@@ -3534,11 +3534,11 @@ This is a shared method in abstract class.
 
 ### Why Use Abstraction?
 
-- **Hide Complexity**: Keep implementation details hidden from the user.
-- **Improve Maintainability**: Changing internal logic doesn’t affect users.
-- **Enhance Modularity**: Work with interfaces and abstract classes.
-- **Encourage Polymorphism**: Let derived classes provide specific behaviors.
-- **Code Reusability**: Share base behaviors and override specifics.
+* **Hide Complexity**: Keep implementation details hidden from the user.
+* **Improve Maintainability**: Changing internal logic doesn’t affect users.
+* **Enhance Modularity**: Work with interfaces and abstract classes.
+* **Encourage Polymorphism**: Let derived classes provide specific behaviors.
+* **Code Reusability**: Share base behaviors and override specifics.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -3552,9 +3552,9 @@ This is a shared method in abstract class.
 
 ### Why Use Operator Overloading?
 
-- Makes custom objects behave like built-in types.
-- Enhances code clarity and usability.
-- Enables operations like addition, comparison, assignment, etc., on class objects.
+* Makes custom objects behave like built-in types.
+* Enhances code clarity and usability.
+* Enables operations like addition, comparison, assignment, etc., on class objects.
 
 **Syntax:**
 
@@ -3620,15 +3620,15 @@ int main() {
 
 ### Rules & Restrictions
 
-- At least **one operand** must be a **user-defined type**.
-- You **cannot overload**:
+* At least **one operand** must be a **user-defined type**.
+* You **cannot overload**:
 
-  - `::` (scope resolution)
-  - `.` (member access)
-  - `.*` (member pointer access)
-  - `sizeof`, `typeid`, `alignof`, etc.
+  * `::` (scope resolution)
+  * `.` (member access)
+  * `.*` (member pointer access)
+  * `sizeof`, `typeid`, `alignof`, etc.
 
-- Overloaded operators **don’t change precedence** or **associativity**.
+* Overloaded operators **don’t change precedence** or **associativity**.
 
 **Example: Overload `==` and `<<`**
 
@@ -3816,9 +3816,9 @@ First: 101, Second: Alice
 
 > [!IMPORTANT]
 >
-> - Templates are **compiled when used**, not when defined.
-> - You can provide **default types** to templates.
-> - Templates support **specialization** (custom behavior for specific types).
+> * Templates are **compiled when used**, not when defined.
+> * You can provide **default types** to templates.
+> * Templates support **specialization** (custom behavior for specific types).
 
 ### Function Template Overloading
 
@@ -3863,9 +3863,9 @@ Template function: 3.14
 
 C++ supports powerful user-defined data types that help group different kinds of data under a single name:
 
-- `struct` → Structure
-- `union` → Union
-- `enum` → Enumeration
+* `struct` → Structure
+* `union` → Union
+* `enum` → Enumeration
 
 ### Structure (`struct`)
 
@@ -3971,7 +3971,7 @@ An **enum** assigns **names to a set of integer constants** to improve code read
 enum EnumName { CONST1, CONST2, CONST3, ... };
 ```
 
-- Default: `CONST1 = 0`, `CONST2 = 1`, and so on.
+* Default: `CONST1 = 0`, `CONST2 = 1`, and so on.
 
 **Example:**
 
@@ -4090,9 +4090,9 @@ int main() {
 
 C++ has no direct `realloc()` equivalent. To resize:
 
-- Allocate new memory
-- Copy old values
-- Delete old memory
+* Allocate new memory
+* Copy old values
+* Delete old memory
 
 **Example:**
 
@@ -4244,10 +4244,10 @@ You manually **cast** a value from one type to another.
 
 3. **C++ cast operators:**
 
-   - `static_cast<type>(expression)`
-   - `dynamic_cast<type>(expression)` (for polymorphic classes)
-   - `const_cast<type>(expression)` (remove `const`)
-   - `reinterpret_cast<type>(expression)` (bitwise conversion)
+   * `static_cast<type>(expression)`
+   * `dynamic_cast<type>(expression)` (for polymorphic classes)
+   * `const_cast<type>(expression)` (remove `const`)
+   * `reinterpret_cast<type>(expression)` (bitwise conversion)
 
 **Example: C-style & Function-style Cast**
 
@@ -4324,16 +4324,16 @@ First byte of x as char: A
 
 ### Use Case
 
-- **`static_cast`** - Safe, standard conversion between types (int ↔ float, base ↔ derived)
-- **`dynamic_cast`** - Used for safe downcasting in polymorphic class hierarchies.
-- **`const_cast`** - Add/remove `const` or `volatile` qualifier
-- **`reinterpret_cast`** - Low-level reinterpretation (dangerous, for bit-level tricks)
+* **`static_cast`** - Safe, standard conversion between types (int ↔ float, base ↔ derived)
+* **`dynamic_cast`** - Used for safe downcasting in polymorphic class hierarchies.
+* **`const_cast`** - Add/remove `const` or `volatile` qualifier
+* **`reinterpret_cast`** - Low-level reinterpretation (dangerous, for bit-level tricks)
 
 > [!TIP]
 >
-> - Use `static_cast` over C-style for **clarity and type safety**.
-> - Avoid `reinterpret_cast` unless **absolutely necessary**.
-> - Avoid implicit conversions when there's **risk of precision loss or truncation**.
+> * Use `static_cast` over C-style for **clarity and type safety**.
+> * Avoid `reinterpret_cast` unless **absolutely necessary**.
+> * Avoid implicit conversions when there's **risk of precision loss or truncation**.
 
 <!-- START "Jump to Top"-->
 <p align="right">
@@ -4529,10 +4529,10 @@ int main() {
 
 Preprocessor directives in C++ are **commands for the preprocessor** that execute before the compilation phase. They are used to:
 
-- Include files
-- Define constants/macros
-- Enable conditional compilation
-- Give special instructions to the compiler
+* Include files
+* Define constants/macros
+* Enable conditional compilation
+* Give special instructions to the compiler
 
 All preprocessor directives begin with `#` and **do not end with a semicolon**.
 
@@ -4860,11 +4860,11 @@ Caught an unknown exception!
 
 > [!TIP]
 >
-> - Use exceptions for **exceptional situations** — not for regular control flow.
-> - Always catch by **reference** when using classes like `std::exception`.
-> - Prefer using **standard exceptions** (`std::runtime_error`, `std::out_of_range`, etc.).
-> - Use `noexcept` keyword to specify functions that don't throw exceptions.
-> - Clean up dynamically allocated resources using **RAII** or smart pointers.
+> * Use exceptions for **exceptional situations** — not for regular control flow.
+> * Always catch by **reference** when using classes like `std::exception`.
+> * Prefer using **standard exceptions** (`std::runtime_error`, `std::out_of_range`, etc.).
+> * Use `noexcept` keyword to specify functions that don't throw exceptions.
+> * Clean up dynamically allocated resources using **RAII** or smart pointers.
 
 <!-- START "Jump to Top"-->
 <p align="right">

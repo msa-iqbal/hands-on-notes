@@ -2,7 +2,7 @@
 
 Quick-reference **definitions for common terminology across software engineering, programming, web development, backend, frontend, databases, DevOps, cloud, networking, security, and architecture**.
 
-## Contents
+# 🗁 Contents
 
 |#|Topic|What You'll Learn|
 |---|---|---|
@@ -18,7 +18,7 @@ Quick-reference **definitions for common terminology across software engineering
 |10|Security Terms|Authentication, authorization, cryptography, vulnerabilities, threats, secure development, secrets, and security terminology|
 |11|Architecture Terms|System design, software architecture, scalability, reliability, distributed systems, microservices, messaging, and architectural patterns|
 
-## Structure
+# 🗁 Structure
 
 The glossary is organized by **technical domain** so terminology can be located quickly without mixing unrelated concepts. Each page provides concise definitions and context for terms commonly encountered throughout the repository.
 
@@ -26,19 +26,19 @@ The categories follow the major areas covered by the knowledge base, from genera
 
 These pages are intended for **quick lookup and clarification**, not deep technical explanations. Detailed concepts should remain in their appropriate primary categories, while glossary entries should provide concise definitions and useful distinctions.
 
-## Focus
+# 🗁 Focus
 
-- Software engineering terminology
-- Programming concepts and vocabulary
-- Web and browser terminology
-- Frontend and backend terminology
-- Database and data-management terms
-- DevOps and cloud terminology
-- Networking concepts and protocols
-- Security terminology
-- Software and system architecture terms
-- Concise definitions and technical distinctions
+* Software engineering terminology
+* Programming concepts and vocabulary
+* Web and browser terminology
+* Frontend and backend terminology
+* Database and data-management terms
+* DevOps and cloud terminology
+* Networking concepts and protocols
+* Security terminology
+* Software and system architecture terms
+* Concise definitions and technical distinctions
 
-## Goal
+# 🗁 Goal
 
 > Build a clear and searchable technical glossary that makes unfamiliar software-engineering terminology easy to understand and reference.
