@@ -92,7 +92,7 @@ flowchart TB
 
 ---
 
-## 📂 Repository Structure
+## 🗁 Repository Structure
 
 |   # | Category                                          | Purpose                                       |
 | --: | ------------------------------------------------- | --------------------------------------------- |
@@ -120,49 +120,11 @@ flowchart TB
 
 ---
 
-## 🗺️ Master Index
+## 🗁 Master Index
 
 **[Open the complete repository index →](./00-index/00-master.md)**
 
 The index contains the full directory tree, individual notes, and progress tracking.
-
----
-
-## 🧭 Where Should I Look?
-
-```text
-Learn a concept       → 01–15
-Reuse a small example → 16-snippets
-Follow a procedure    → 17-recipes
-Fix a problem         → 18-troubleshooting
-Quick lookup          → 19-reference
-Find resources        → 20-resources
-```
-
-### Simple rule
-
-> **Organize by purpose first, technology second.**
-
-For example:
-
-```text
-Learn PostgreSQL
-    → 06-database/postgresql/
-
-Reusable SQL
-    → 16-snippets/sql/
-
-Database procedure
-    → 17-recipes/database/
-
-Database problem
-    → 18-troubleshooting/database/
-
-Quick command/reference
-    → 19-reference/
-```
-
----
 
 ## 📝 Note Philosophy
 
@@ -180,8 +142,6 @@ Avoid unnecessary duplication.
 
 The same technology may appear in different sections when the **purpose is different**.
 
----
-
 ## 🚀 Philosophy
 
 This is not a copy of official documentation.
@@ -191,8 +151,6 @@ It is a personal **hands-on knowledge base** for things worth learning, using, f
 ```text
 Learn → Build → Debug → Fix → Document → Reuse
 ```
-
----
 
 ## 📄 License
 
