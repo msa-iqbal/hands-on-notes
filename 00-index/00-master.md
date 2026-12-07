@@ -1,15 +1,25 @@
 # MASTER TABLE OF CONTENTS
 
+*Last updated: 2026-10-11*
+
 > Central index for all hands-on notes, problem solving, references, recipes, and learning resources.
 
 | **FOUNDATION**                      | **DEVELOPMENT**                       | **SYSTEMS**                             | **REFERENCE & SUPPORT**                       |
 | ----------------------------------- | ------------------------------------- | --------------------------------------- | --------------------------------------------- |
-| [🗎 00-INDEX](./00-master-toc.md)      | [🗎 03-WEB](./03-web.md)                 | [🗎 07-OS](./07-os.md)                     | [🗎 16-SNIPPETS](./16-snippets.md)               |
+| [🗎 00-INDEX](./00-master.md)      | [🗎 03-WEB](./03-web.md)                 | [🗎 07-OS](./07-os.md)                     | [🗎 16-SNIPPETS](./16-snippets.md)               |
 | [🗎 01-CORE](./01-core.md)             | [🗎 04-FRONTEND](./04-frontend.md)       | [🗎 08-DEVOPS](./08-devops.md)             | [🗎 17-RECIPES](./17-recipes.md)                 |
 | [🗎 02-LANGUAGES](./02-languages.md)   | [🗎 05-BACKEND](./05-backend.md)         | [🗎 09-CLOUD](./09-cloud.md)               | [🗎 18-TROUBLESHOOTING](./18-troubleshooting.md) |
-| [🗎 06-DATABASE](./06-database.md)     | [🗎 10-ENGINEERING](./10-engineering.md) | [🗎 11-ARCHITECTURE](./11-architecture.md) | [🗎 19-REFERENCE](./19-reference.md)             |
+| [🗎 06-DATABASE](./06-database.md)     | [🗎 10-ENGINEERING](./10-engineering.md) | [🗎 11-ARCHITECTURE](./11-architecture.md) | [🗎 19-REFERENCE](./19.0-reference.md)             |
 | [🗎 12-ALGORITHMS](./12-algorithms.md) | [🗎 13-SECURITY](./13-security.md)       | [🗎 14-TOOLS](./14-tools.md)               | [🗎 20-RESOURCES](./20-resources.md)             |
 | [🗎 15-MOBILE](./15-mobile.md)         |                                       |                                         |                                               |
+
+---
+
+* QUICK RESOURCE LINKS — [⟨Web-URLs⟩](../20-resources/06-links/01-web.md) — [⟨Linux⟩](../20-resources/06-links/02-linux.md) — [⟨macOS⟩](../20-resources/06-links/03-mac.md) — [⟨WindowsOS⟩](../20-resources/06-links/04-windows.md) — [⟨iOS⟩](../20-resources/06-links/06-ios.md) — [⟨Android⟩](../20-resources/06-links/05-android.md)
+* QUICK COMMANDS — [⟨Linux⟩](../19-reference/01-commands/01-linux-commands.md) — [⟨Git-Github⟩](../19-reference/01-commands/02-git-commands.md)
+* QUICK SNIPPETS — [⟨VS-Code⟩](../16-snippets/03-code-editor/01-vs-code.md) — [⟨JavaScript/⟩](../16-snippets/04-javascript/) — [⟨TypeScript/⟩](../16-snippets/05-typescript/)
+* QUICK CHEAT-SHEET — [⟨Emoji-Shortcodes⟩](../19-reference/02-cheat-sheet/01-emoji-shortcodes.md)
+* QUICK KEY-SHORTCUT — [⟨Linux⟩](../19-reference/03-shortcuts/10-linux-shortcuts.md) — [⟨Vim⟩](../19-reference/03-shortcuts/04-vim-shortcuts.md) — [⟨VS-Code⟩](../19-reference/03-shortcuts/05-vscode-shortcuts.md)
 
 ---
 
@@ -24,8 +34,6 @@
 ---
 
 > **HANDS-ON NOTES** — A personal knowledge base for programming, software engineering, system administration, and continuous learning.
-
-*Last updated: 2026-10-11*
 
 #### 01-CORE/
 

@@ -6,7 +6,89 @@ A practical knowledge base for **software development, engineering, DevOps, clou
 
 This repository contains notes, snippets, recipes, troubleshooting guides, references, and useful resources collected from learning and real-world work.
 
-![Hands-on-Notes](./20-resources/05-assets/images/cover.jpeg)
+<!-- ![Hands-on-Notes](./20-resources/05-assets/images/cover.jpeg) -->
+
+```mermaid
+flowchart TB
+    A(["HANDS-ON-NOTES"])
+
+    A --> F
+    A --> D
+    A --> I
+    A --> P
+    A --> K
+
+    subgraph F["<br/> FOUNDATIONS"]
+        direction TB
+        N00["Index"]
+        N01["Core"]
+        N02["Languages"]
+        N12["Algorithms"]
+    end
+
+    subgraph D["<br/> SOFTWARE DEVELOPMENT"]
+        direction TB
+        N03["Web"]
+        N04["Frontend"]
+        N05["Backend"]
+        N06["Database"]
+        N15["Mobile"]
+    end
+
+    subgraph I["<br/> SYSTEMS & INFRASTRUCTURE"]
+        direction TB
+        N07["OS"]
+        N08["DevOps"]
+        N09["Cloud"]
+        N13["Security"]
+    end
+
+    subgraph P["<br/> ENGINEERING & TOOLING"]
+        direction TB
+        N10["Engineering"]
+        N11["Architecture"]
+        N14["Tools"]
+    end
+
+    subgraph K["<br/> KNOWLEDGE & RESOURCES"]
+        direction TB
+        N16["Snippets"]
+        N17["Recipes"]
+        N18["Troubleshooting"]
+        N19["Reference"]
+        N20["Resources"]
+    end
+
+    F --> Z
+    D --> Z
+    I --> Z
+    P --> Z
+    K --> Z
+
+    Z(["LEARN · BUILD · PRACTICE"])
+
+    classDef root fill:#071B35,stroke:#00D9FF,color:#FFFFFF,stroke-width:3px
+    classDef foundation fill:#102D24,stroke:#4ADE80,color:#D1FAE5,stroke-width:2px
+    classDef development fill:#171B3D,stroke:#818CF8,color:#E0E7FF,stroke-width:2px
+    classDef infrastructure fill:#35230E,stroke:#FBBF24,color:#FEF3C7,stroke-width:2px
+    classDef engineering fill:#092D40,stroke:#22D3EE,color:#CFFAFE,stroke-width:2px
+    classDef knowledge fill:#301746,stroke:#C084FC,color:#F3E8FF,stroke-width:2px
+    classDef finish fill:#12351F,stroke:#4ADE80,color:#FFFFFF,stroke-width:3px
+
+    class A root
+    class N00,N01,N02,N12 foundation
+    class N03,N04,N05,N06,N15 development
+    class N07,N08,N09,N13 infrastructure
+    class N10,N11,N14 engineering
+    class N16,N17,N18,N19,N20 knowledge
+    class Z finish
+
+    style F fill:#091D17,stroke:#4ADE80,stroke-width:2px
+    style D fill:#10132B,stroke:#818CF8,stroke-width:2px
+    style I fill:#251A0A,stroke:#FBBF24,stroke-width:2px
+    style P fill:#071E2B,stroke:#22D3EE,stroke-width:2px
+    style K fill:#21112E,stroke:#C084FC,stroke-width:2px
+```
 
 ---
 
