@@ -92,7 +92,7 @@ flowchart TB
 
 ---
 
-## 🗁 Repository Structure
+## Repository Structure
 
 |   # | Category                                          | Purpose                                       |
 | --: | ------------------------------------------------- | --------------------------------------------- |
@@ -120,13 +120,13 @@ flowchart TB
 
 ---
 
-## 🗁 Master Index
+## Master Index
 
 **[Open the complete repository index →](./00-index/00-master.md)**
 
 The index contains the full directory tree, individual notes, and progress tracking.
 
-## 📝 Note Philosophy
+## Note Philosophy
 
 Notes should be:
 
@@ -142,7 +142,7 @@ Avoid unnecessary duplication.
 
 The same technology may appear in different sections when the **purpose is different**.
 
-## 🚀 Philosophy
+## Philosophy
 
 This is not a copy of official documentation.
 
@@ -152,6 +152,6 @@ It is a personal **hands-on knowledge base** for things worth learning, using, f
 Learn → Build → Debug → Fix → Document → Reuse
 ```
 
-## 📄 License
+## License
 
 See the [LICENSE](./LICENSE) file for licensing information.
