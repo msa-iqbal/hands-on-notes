@@ -1313,7 +1313,7 @@ The following example combines several responsive techniques.
     </header>
 
     <main>
-        <section class="hero container" id="home">
+        <section class="hero container">
             <div class="hero-content">
                 <h1>Build Better Websites</h1>
                 <p>
@@ -1331,7 +1331,7 @@ The following example combines several responsive techniques.
             >
         </section>
 
-        <section class="services container" id="services">
+        <section class="services container">
             <h2>Our Services</h2>
 
             <div class="cards">
@@ -1353,7 +1353,7 @@ The following example combines several responsive techniques.
         </section>
     </main>
 
-    <footer class="footer" id="contact">
+    <footer class="footer">
         <p>Copyright 2026 MyWebsite</p>
     </footer>
 

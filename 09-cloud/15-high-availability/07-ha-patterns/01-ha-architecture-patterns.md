@@ -412,9 +412,9 @@ Quorum is a voting mechanism used by distributed systems to determine whether en
 
 A common majority rule is:
 
-\[
+$$
 Q = \left\lfloor \frac{N}{2} \right\rfloor + 1
-\]
+$$
 
 Where:
 
@@ -423,9 +423,9 @@ Where:
 
 For three voting members:
 
-\[
+$$
 Q = \left\lfloor \frac{3}{2} \right\rfloor + 1 = 2
-\]
+$$
 
 At least two members must participate to form a majority.
 

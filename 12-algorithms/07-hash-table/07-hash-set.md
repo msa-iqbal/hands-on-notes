@@ -450,9 +450,9 @@ The fundamental operations include:
 
 The union combines all unique elements from two sets.
 
-\[
+$$
 A \cup B
-\]
+$$
 
 Example:
 
@@ -491,9 +491,9 @@ Space complexity: O(n + m).
 
 The intersection returns elements present in both sets.
 
-\[
+$$
 A \cap B
-\]
+$$
 
 Example:
 
@@ -536,9 +536,9 @@ Space complexity: O(min(n, m)) in the worst case.
 
 The difference returns elements that exist in the first set but not in the second.
 
-\[
+$$
 A - B
-\]
+$$
 
 Example:
 
@@ -576,9 +576,9 @@ Space complexity: O(n).
 
 The symmetric difference returns elements that exist in exactly one of the two sets.
 
-\[
+$$
 A \triangle B
-\]
+$$
 
 Example:
 
@@ -622,9 +622,9 @@ Space complexity: O(n + m).
 
 A set A is a subset of B if every element in A also exists in B.
 
-\[
+$$
 A \subseteq B
-\]
+$$
 
 Example:
 
@@ -660,9 +660,9 @@ Space complexity: O(1) auxiliary space.
 
 A set A is a superset of B if A contains every element of B.
 
-\[
+$$
 A \supseteq B
-\]
+$$
 
 Example:
 

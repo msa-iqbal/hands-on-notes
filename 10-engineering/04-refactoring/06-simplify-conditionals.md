@@ -189,13 +189,13 @@ Avoid expressions that require mentally reversing multiple negations.
 
 De Morgan's laws describe how negation changes compound Boolean expressions.
 
-\[
+$$
 \neg(A \land B) = \neg A \lor \neg B
-\]
+$$
 
-\[
+$$
 \neg(A \lor B) = \neg A \land \neg B
-\]
+$$
 
 Example:
 

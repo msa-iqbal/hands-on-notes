@@ -96,7 +96,7 @@ Windows 10 and Windows 11 provide a graphical interface for creating local accou
 
 The new account should appear in the list of other users.
 
-<text id="settings-note">The exact labels and navigation may differ slightly between Windows 10 and Windows 11 builds.</text>
+The exact labels and navigation may differ slightly between Windows 10 and Windows 11 builds.
 
 # 🗁 Change an Account to Administrator Through Settings
 

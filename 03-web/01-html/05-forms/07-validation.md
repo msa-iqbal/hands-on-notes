@@ -36,7 +36,7 @@ When a user submits a form:
 
     <input
         type="text"
-        id="username"
+
         name="username"
         required
         minlength="3"
@@ -47,7 +47,7 @@ When a user submits a form:
 
     <input
         type="email"
-        id="email"
+
         name="email"
         required
     >
@@ -79,7 +79,7 @@ The user must provide a value before the form can be submitted successfully.
 
     <input
         type="text"
-        id="username"
+
         name="username"
         required
     >
@@ -143,7 +143,7 @@ HTML input types provide built-in validation for specific data formats.
 
 <input
     type="email"
-    id="email"
+
     name="email"
     required
 >
@@ -160,7 +160,7 @@ This does not verify that the email address exists or belongs to the user.
 
 <input
     type="url"
-    id="website"
+
     name="website"
     placeholder="https://example.com"
 >
@@ -175,7 +175,7 @@ The browser checks whether the entered value matches the expected URL format.
 
 <input
     type="number"
-    id="age"
+
     name="age"
     min="18"
     max="100"
@@ -254,7 +254,7 @@ They are commonly used with:
 
 <input
     type="number"
-    id="quantity"
+
     name="quantity"
     min="1"
     max="10"
@@ -270,7 +270,7 @@ The accepted value must be between 1 and 10.
 
 <input
     type="date"
-    id="birthday"
+
     name="birthday"
     min="2000-01-01"
     max="2026-12-31"
@@ -292,7 +292,7 @@ It is commonly used with numeric and date/time-related inputs.
 
 <input
     type="number"
-    id="price"
+
     name="price"
     min="0"
     max="100"
@@ -371,7 +371,7 @@ The pattern is matched against the entire value.
 
 <input
     type="text"
-    id="username"
+
     name="username"
     pattern="[A-Za-z0-9_]{3,20}"
     title="Use 3 to 20 letters, numbers, or underscores."
@@ -394,7 +394,7 @@ This pattern allows:
 
 <input
     type="tel"
-    id="phone"
+
     name="phone"
     pattern="01[3-9][0-9]{8}"
     title="Enter a valid 11-digit Bangladeshi mobile number."
@@ -423,7 +423,7 @@ For example, an email input can accept a comma-separated list of email addresses
 
 <input
     type="email"
-    id="emails"
+
     name="emails"
     multiple
 >
@@ -488,7 +488,7 @@ The `novalidate` attribute disables the browser's automatic interactive constrai
 
     <input
         type="email"
-        id="email"
+
         name="email"
         required
     >
@@ -513,7 +513,7 @@ The `formnovalidate` attribute disables interactive constraint validation for a 
 
     <input
         type="text"
-        id="title"
+
         name="title"
         required
     >
@@ -562,7 +562,7 @@ The Constraint Validation API provides JavaScript methods and properties for che
 ```html
 <input
     type="email"
-    id="email"
+
     required
 >
 
@@ -581,7 +581,7 @@ The method returns:
 ### 🖆 Checking Form Validity
 
 ```html
-<form id="registerForm">
+<form>
     <input type="text" name="username" required>
     <input type="email" name="email" required>
 
@@ -612,12 +612,12 @@ The `setCustomValidity()` method allows developers to define custom validation m
 ### 🖆 Example
 
 ```html
-<form id="passwordForm">
+<form>
     <label for="password">Password:</label>
 
     <input
         type="password"
-        id="password"
+
         name="password"
         required
     >
@@ -693,19 +693,19 @@ JavaScript can be used to implement validation rules that go beyond built-in HTM
 ### 🖆 Complete Example
 
 ```html
-<form id="registrationForm" novalidate>
+<form novalidate>
     <div>
         <label for="username">Username:</label>
 
         <input
             type="text"
-            id="username"
+
             name="username"
             required
             minlength="3"
         >
 
-        <small id="usernameError"></small>
+        <small></small>
     </div>
 
     <div>
@@ -713,12 +713,12 @@ JavaScript can be used to implement validation rules that go beyond built-in HTM
 
         <input
             type="email"
-            id="email"
+
             name="email"
             required
         >
 
-        <small id="emailError"></small>
+        <small></small>
     </div>
 
     <button type="submit">Register</button>
@@ -855,13 +855,13 @@ Use `aria-describedby` to connect an input with its help or error text.
 
 <input
     type="email"
-    id="email"
+
     name="email"
     aria-describedby="emailError"
     required
 >
 
-<p id="emailError">
+<p>
     Enter a valid email address.
 </p>
 ```
@@ -875,13 +875,13 @@ The `aria-invalid` attribute can communicate that a control currently contains a
 
 <input
     type="text"
-    id="username"
+
     name="username"
     aria-invalid="true"
     aria-describedby="usernameError"
 >
 
-<p id="usernameError">
+<p>
     Username must contain at least 3 characters.
 </p>
 ```

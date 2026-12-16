@@ -543,7 +543,7 @@ The `FormData` interface allows you to submit form fields and files.
 Example:
 
 ```html
-<form id="userForm">
+<form>
   <input name="username" placeholder="Username">
 
   <input name="email" type="email">
@@ -594,9 +594,9 @@ The Fetch API supports file uploads using `FormData`.
 HTML:
 
 ```html
-<input type="file" id="fileInput">
+<input type="file">
 
-<button id="uploadButton">Upload</button>
+<button>Upload</button>
 ```
 
 JavaScript:

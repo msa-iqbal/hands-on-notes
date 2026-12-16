@@ -141,22 +141,87 @@ Reverse proxies are widely used in web hosting, cloud infrastructure, and distri
 
 The main difference is which side of the communication the proxy represents.
 
-<box gap={3}>
-  <box border radius="lg" padding={3} gap={2}>
-    **Forward Proxy**
+### Forward Proxy
 
-    <badge color="info">Represents clients</badge>
-    <AsyncImage query="forward proxy network architecture diagram client forward proxy internet server" aspectRatio="16:9" width="100%" fit="contain"/>
-    The proxy controls and forwards requests from internal clients to external destinations.
-  </box>
-  <box border radius="lg" padding={3} gap={2}>
-    **Reverse Proxy**
+**Represents clients**
 
-    <badge color="success">Represents servers</badge>
-    <AsyncImage query="reverse proxy architecture diagram internet clients reverse proxy multiple backend servers" aspectRatio="16:9" width="100%" fit="contain"/>
-    The proxy receives external requests and forwards them to internal backend servers.
-  </box>
-</box>
+```mermaid
+flowchart LR
+    subgraph Internal_Network["Internal Network"]
+        C1["Client 1"]
+        C2["Client 2"]
+        C3["Client 3"]
+    end
+
+    FP["Forward Proxy Server"]
+
+    subgraph External_Network["External Network / Internet"]
+        W1["Website A"]
+        W2["Website B"]
+        W3["Website C"]
+    end
+
+    C1 --> FP
+    C2 --> FP
+    C3 --> FP
+
+    FP --> W1
+    FP --> W2
+    FP --> W3
+
+    style FP fill:#2563eb,color:#fff,stroke:#1d4ed8
+    style C1 fill:#16a34a,color:#fff
+    style C2 fill:#16a34a,color:#fff
+    style C3 fill:#16a34a,color:#fff
+```
+
+The proxy controls and forwards requests from internal clients to external destinations.
+
+### Reverse Proxy
+
+**Represents servers**
+
+```mermaid
+flowchart LR
+    subgraph External_Network["External Network / Internet"]
+        C1["Client 1"]
+        C2["Client 2"]
+        C3["Client 3"]
+    end
+
+    RP["Reverse Proxy Server"]
+
+    subgraph Internal_Network["Internal Network"]
+        direction TB
+        LB["Load Balancer"]
+
+        subgraph Backend_Servers["Backend Servers"]
+            S1["Web Server 1"]
+            S2["Web Server 2"]
+            S3["Application Server"]
+        end
+    end
+
+    C1 --> RP
+    C2 --> RP
+    C3 --> RP
+
+    RP --> LB
+    LB --> S1
+    LB --> S2
+    LB --> S3
+
+    style RP fill:#2563eb,color:#fff,stroke:#1d4ed8
+    style LB fill:#9333ea,color:#fff
+    style C1 fill:#16a34a,color:#fff
+    style C2 fill:#16a34a,color:#fff
+    style C3 fill:#16a34a,color:#fff
+    style S1 fill:#0891b2,color:#fff
+    style S2 fill:#0891b2,color:#fff
+    style S3 fill:#0891b2,color:#fff
+```
+
+The proxy receives external requests and forwards them to internal backend servers.
 
 # 🗁 Technical Comparison
 
@@ -248,11 +313,11 @@ The following software can be used to implement proxy services.
 
 | Software | Proxy Role | Common Use |
 | --- | --- | --- |
-| <Entity value="Squid" category="software" disambig="Caching proxy server"/> | Forward proxy | HTTP caching and access control |
-| <Entity value="Nginx" category="software" disambig="Web server and reverse proxy"/> | Reverse proxy | TLS termination, request routing, and load balancing |
-| <Entity value="HAProxy" category="software" disambig="TCP and HTTP load balancer"/> | Reverse proxy | High-performance traffic distribution |
-| <Entity value="Apache HTTP Server" category="software" disambig="Web server software"/> | Forward and reverse proxy | Proxying through its `mod_proxy` modules |
-| <Entity value="Envoy Proxy" category="software" disambig="Cloud-native proxy"/> | Primarily service and reverse proxy | Service-to-service traffic management |
+| [Squid](https://www.squid-cache.org/) | Forward proxy | HTTP caching and access control |
+| [Nginx](https://nginx.org/) | Reverse proxy | TLS termination, request routing, and load balancing |
+| [HAProxy](https://www.haproxy.org/) | Reverse proxy | High-performance traffic distribution |
+| [Apache HTTP Server](https://httpd.apache.org/) | Forward and reverse proxy | Proxying through its `mod_proxy` modules |
+| [Envoy Proxy](https://www.envoyproxy.io/) | Primarily service and reverse proxy | Service-to-service traffic management |
 
 # 🗁 Key Takeaways
 

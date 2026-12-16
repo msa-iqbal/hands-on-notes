@@ -421,19 +421,19 @@ Availability measures the proportion of time a service is operational and access
 
 A common formula is:
 
-\[
+$$
 Availability =
 \frac{Uptime}{Uptime + Downtime}
 \times 100
-\]
+$$
 
 For example, if a service operates for 720 hours and experiences 1 hour of downtime:
 
-\[
+$$
 Availability =
 \frac{720}{721}\times100
 \approx 99.86\%
-\]
+$$
 
 Availability requirements should influence redundancy, failover, and deployment design.
 

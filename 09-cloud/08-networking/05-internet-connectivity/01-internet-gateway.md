@@ -39,7 +39,7 @@ A typical internet connectivity architecture contains:
 
 Example:
 
-```text id="nrb0ak"
+```text
 VPC: 10.0.0.0/16
 
 Public Subnet: 10.0.1.0/24
@@ -60,7 +60,7 @@ If the selected route points to an Internet Gateway, traffic can use that gatewa
 
 For inbound traffic, the internet-facing destination must have a publicly reachable address or frontend, and the relevant routing and security policies must permit the connection.
 
-```mermaid id="qj2c6a"
+```mermaid
 flowchart TD
     Client["Internet Client"] --> Internet["Public Internet"]
     Internet --> IGW["Internet Gateway"]
@@ -108,7 +108,7 @@ In AWS, an Internet Gateway supports IPv4 communication using public IPv4 addres
 
 Example:
 
-```text id="cwnm9c"
+```text
 Private IPv4: 10.0.1.10
 Public IPv4:  203.0.113.10
 
@@ -134,7 +134,7 @@ A cloud workload with an assigned IPv6 address can communicate with the internet
 
 Example IPv6 default route:
 
-```text id="9df5w3"
+```text
 Destination: ::/0
 Target:      Internet Gateway
 ```
@@ -159,7 +159,7 @@ The default route directs packets for destinations outside the VPC through the I
 
 A private subnet generally does not use the Internet Gateway as its direct default route. It may use a NAT Gateway or another controlled egress service instead.
 
-```mermaid id="qgv1pf"
+```mermaid
 flowchart TD
     Internet["Internet"]
     IGW["Internet Gateway"]
@@ -182,7 +182,7 @@ Inbound internet traffic originates from an external client and targets an inter
 
 Example: a user opens a web application.
 
-```mermaid id="17jvpo"
+```mermaid
 sequenceDiagram
     participant User as Internet Client
     participant IGW as Internet Gateway
@@ -211,7 +211,7 @@ Outbound traffic originates from a cloud workload and targets an external destin
 
 For example, a public web server may download software updates from an external repository.
 
-```mermaid id="a8v3nu"
+```mermaid
 sequenceDiagram
     participant VM as Cloud VM
     participant RT as Route Table
@@ -244,7 +244,7 @@ Internet Gateways and NAT Gateways serve different networking purposes.
 
 Architecture:
 
-```mermaid id="g59h7q"
+```mermaid
 flowchart TD
     Internet["Internet"]
     IGW["Internet Gateway"]
@@ -277,13 +277,13 @@ Important characteristics:
 
 **Create an Internet Gateway**
 
-```bash id="b9pm4s"
+```bash
 aws ec2 create-internet-gateway
 ```
 
 **Attach it to a VPC**
 
-```bash id="jsd9bq"
+```bash
 aws ec2 attach-internet-gateway \
   --internet-gateway-id igw-xxxxxxxx \
   --vpc-id vpc-xxxxxxxx
@@ -291,7 +291,7 @@ aws ec2 attach-internet-gateway \
 
 **Create a default IPv4 route**
 
-```bash id="c2hd7f"
+```bash
 aws ec2 create-route \
   --route-table-id rtb-xxxxxxxx \
   --destination-cidr-block 0.0.0.0/0 \
@@ -300,20 +300,20 @@ aws ec2 create-route \
 
 **Inspect Internet Gateways**
 
-```bash id="r8gvvp"
+```bash
 aws ec2 describe-internet-gateways
 ```
 
 **Inspect VPC route tables**
 
-```bash id="hm0cxs"
+```bash
 aws ec2 describe-route-tables \
   --filters Name=vpc-id,Values=vpc-xxxxxxxx
 ```
 
 **Detach an Internet Gateway**
 
-```bash id="1u8p3n"
+```bash
 aws ec2 detach-internet-gateway \
   --internet-gateway-id igw-xxxxxxxx \
   --vpc-id vpc-xxxxxxxx
@@ -342,7 +342,7 @@ An Azure VM with a public IP address can receive internet traffic when its netwo
 
 Create a public IP address:
 
-```bash id="p8a4uy"
+```bash
 az network public-ip create \
   --resource-group rg-network \
   --name web-public-ip \
@@ -352,7 +352,7 @@ az network public-ip create \
 
 Inspect the public IP:
 
-```bash id="c8g4u9"
+```bash
 az network public-ip show \
   --resource-group rg-network \
   --name web-public-ip \
@@ -367,7 +367,7 @@ Google Cloud uses a special next-hop target called `default-internet-gateway` fo
 
 A common default route is:
 
-```text id="n95l7k"
+```text
 Destination: 0.0.0.0/0
 Next Hop:   default-internet-gateway
 ```
@@ -378,7 +378,7 @@ A VM without an external IP address can use Cloud NAT for outbound IPv4 connecti
 
 Create a default internet route if an appropriate route does not already exist:
 
-```bash id="dyqf5x"
+```bash
 gcloud compute routes create default-internet-route \
   --network=production-vpc \
   --destination-range=0.0.0.0/0 \
@@ -388,14 +388,14 @@ gcloud compute routes create default-internet-route \
 
 List routes:
 
-```bash id="5r5kjm"
+```bash
 gcloud compute routes list \
   --filter="network:production-vpc"
 ```
 
 Inspect a route:
 
-```bash id="a4m8uk"
+```bash
 gcloud compute routes describe default-internet-route
 ```
 
@@ -411,7 +411,7 @@ Only allow required application ports.
 
 Example:
 
-```text id="0g7cyg"
+```text
 TCP 443: Allow
 TCP 80:  Allow only if redirecting to HTTPS
 TCP 22:  Restrict to approved administrative sources
@@ -514,23 +514,23 @@ Test whether the hostname resolves to the expected address.
 
 Use tools such as:
 
-```bash id="h5omw4"
+```bash
 ip route
 ```
 
-```bash id="tyu0fo"
+```bash
 ping 1.1.1.1
 ```
 
-```bash id="2gq1op"
+```bash
 curl -I https://example.com
 ```
 
-```bash id="8n0t3k"
+```bash
 nslookup example.com
 ```
 
-```bash id="6j6l3z"
+```bash
 traceroute 1.1.1.1
 ```
 
@@ -586,7 +586,7 @@ Requirements:
 
 **Step 1: Define the network**
 
-```text id="k5w0at"
+```text
 VPC: 10.90.0.0/16
 
 Public Subnet:  10.90.1.0/24
@@ -599,7 +599,7 @@ Create an Internet Gateway and attach it to the VPC.
 
 **Step 3: Configure public routing**
 
-```text id="0g0hqd"
+```text
 Destination       Target
 10.90.0.0/16      Local
 0.0.0.0/0         Internet Gateway
@@ -609,7 +609,7 @@ Destination       Target
 
 For outbound IPv4 internet access, configure a NAT Gateway in a suitable public subnet.
 
-```text id="t1j5fg"
+```text
 Destination       Target
 10.90.0.0/16      Local
 0.0.0.0/0         NAT Gateway
@@ -635,7 +635,7 @@ Test:
 
 **Step 7: Draw the final architecture**
 
-```mermaid id="h0kkvg"
+```mermaid
 flowchart TD
     Internet["Public Internet"] --> IGW["Internet Gateway"]
     IGW --> PublicRT["Public Route Table"]

@@ -134,7 +134,7 @@ Document the incident and prepare corrective actions before attempting another r
 
 ### 🖆 Rollback Lifecycle Diagram
 
-```mermaid id="x9m4kf"
+```mermaid
 flowchart TD
     A[Deploy New Version] --> B[Monitor Application]
     B --> C{Release Healthy?}
@@ -546,7 +546,7 @@ kubectl describe deployment my-app
 
 ### 🖆 Kubernetes Rollback Example
 
-```mermaid id="a1k7wp"
+```mermaid
 flowchart TD
     A[Deployment v2.4.0] --> B[Deploy v2.5.0]
     B --> C[Monitor New Release]
@@ -769,7 +769,7 @@ This example demonstrates the rollback mechanism. A production implementation sh
 
 ### 🖆 Automated Rollback Decision
 
-```mermaid id="k6v2az"
+```mermaid
 flowchart TD
     A[Deploy Release] --> B[Run Health Checks]
     B --> C[Collect Metrics]

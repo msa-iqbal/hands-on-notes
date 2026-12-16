@@ -36,7 +36,7 @@ Examples include:
 
 Example:
 
-```text id="f5k2qw"
+```text
 Internet Client
       |
       | HTTPS Request
@@ -63,7 +63,7 @@ Examples include:
 
 Example:
 
-```text id="m8r3yt"
+```text
 Application Server
       |
       | HTTPS Request
@@ -93,7 +93,7 @@ For example, traffic leaving a load balancer and entering an application server 
 
 Consider a three-tier cloud application:
 
-```mermaid id="x2d5wq"
+```mermaid
 flowchart TD
     User["Internet User"]
     LB["Public Load Balancer"]
@@ -114,7 +114,7 @@ Traffic direction must always be evaluated from the perspective of the component
 
 A typical internet-facing application receives requests through a public endpoint.
 
-```mermaid id="qv7j3h"
+```mermaid
 sequenceDiagram
     participant Client as Internet Client
     participant LB as Public Load Balancer
@@ -144,7 +144,7 @@ A secure ingress architecture should:
 
 A workload may need to access external services for software updates, APIs, object storage, or other dependencies.
 
-```mermaid id="h8q6wm"
+```mermaid
 sequenceDiagram
     participant App as Cloud Application
     participant NAT as NAT Gateway
@@ -226,7 +226,7 @@ A stateful firewall tracks connection state and generally allows response traffi
 
 Example:
 
-```text id="3z1w7q"
+```text
 Outbound:
 Application → External API
 TCP 443: Allowed
@@ -261,7 +261,7 @@ Security groups are stateful virtual firewalls associated with network interface
 
 Example inbound rule:
 
-```text id="z6j7rw"
+```text
 Type: HTTPS
 Protocol: TCP
 Port: 443
@@ -270,7 +270,7 @@ Source: 0.0.0.0/0
 
 Example outbound rule:
 
-```text id="y4r8nx"
+```text
 Type: HTTPS
 Protocol: TCP
 Port: 443
@@ -279,13 +279,13 @@ Destination: Approved Network
 
 List security groups:
 
-```bash id="3x8zv1"
+```bash
 aws ec2 describe-security-groups
 ```
 
 Inspect a specific security group:
 
-```bash id="9r2b6d"
+```bash
 aws ec2 describe-security-groups \
   --group-ids sg-xxxxxxxx
 ```
@@ -298,7 +298,7 @@ They support inbound and outbound rules and use numbered rule evaluation.
 
 List network ACLs:
 
-```bash id="q5f9tm"
+```bash
 aws ec2 describe-network-acls
 ```
 
@@ -318,7 +318,7 @@ NSGs contain inbound and outbound security rules.
 
 Example inbound rule:
 
-```text id="p5j9wa"
+```text
 Name: Allow-HTTPS
 Direction: Inbound
 Protocol: TCP
@@ -329,7 +329,7 @@ Action: Allow
 
 Example outbound rule:
 
-```text id="v2n6qs"
+```text
 Name: Allow-Approved-API
 Direction: Outbound
 Protocol: TCP
@@ -340,7 +340,7 @@ Action: Allow
 
 List NSGs:
 
-```bash id="b7c3mk"
+```bash
 az network nsg list \
   --resource-group rg-network \
   --output table
@@ -348,7 +348,7 @@ az network nsg list \
 
 Inspect NSG rules:
 
-```bash id="g8x4yp"
+```bash
 az network nsg rule list \
   --resource-group rg-network \
   --nsg-name application-nsg \
@@ -381,7 +381,7 @@ Firewall rules can be configured with:
 
 Example ingress firewall rule:
 
-```bash id="h3m9vz"
+```bash
 gcloud compute firewall-rules create allow-web-ingress \
   --network=production-vpc \
   --direction=INGRESS \
@@ -393,7 +393,7 @@ gcloud compute firewall-rules create allow-web-ingress \
 
 Example egress firewall rule:
 
-```bash id="k7w2qa"
+```bash
 gcloud compute firewall-rules create allow-https-egress \
   --network=production-vpc \
   --direction=EGRESS \
@@ -405,7 +405,7 @@ gcloud compute firewall-rules create allow-https-egress \
 
 List firewall rules:
 
-```bash id="d4v8ny"
+```bash
 gcloud compute firewall-rules list \
   --filter="network:production-vpc"
 ```
@@ -420,7 +420,7 @@ Network Address Translation (NAT) allows private resources to communicate with e
 
 Example:
 
-```text id="w8q3zn"
+```text
 Private VM:
 10.0.2.10
 
@@ -433,7 +433,7 @@ External API:
 
 The NAT service translates the private source address for outbound communication.
 
-```mermaid id="p2v6xr"
+```mermaid
 flowchart TD
     PrivateVM["Private VM"]
     NAT["NAT Gateway"]
@@ -456,7 +456,7 @@ Load balancers provide a controlled entry point for internet-facing applications
 
 They receive incoming connections and distribute traffic across backend resources.
 
-```mermaid id="j7q3kw"
+```mermaid
 flowchart TD
     Users["Internet Users"] --> PublicLB["Public Load Balancer"]
     PublicLB --> WebA["Web Server A"]
@@ -484,7 +484,7 @@ Large organizations often route outbound traffic through centralized firewall in
 
 This provides consistent inspection and policy enforcement across multiple networks.
 
-```mermaid id="y6m3vb"
+```mermaid
 flowchart TD
     AppA["Production VPC"] --> Hub["Central Network Hub"]
     AppB["Development VPC"] --> Hub
@@ -633,7 +633,7 @@ Requirements:
 
 **Step 1: Define the network**
 
-```text id="q7m3xa"
+```text
 VPC: 10.100.0.0/16
 
 Public Subnet:       10.100.1.0/24
@@ -645,14 +645,14 @@ Database Subnet:     10.100.3.0/24
 
 Allow:
 
-```text id="n5k2wb"
+```text
 Internet → Load Balancer
 TCP 443
 ```
 
 Allow:
 
-```text id="v3m8qa"
+```text
 Load Balancer → Application
 TCP 8080
 ```
@@ -661,7 +661,7 @@ TCP 8080
 
 Allow:
 
-```text id="a9r4xy"
+```text
 Application Subnet → Database
 TCP 5432
 ```
@@ -692,7 +692,7 @@ Verify:
 
 **Step 7: Draw the architecture**
 
-```mermaid id="k9x2wd"
+```mermaid
 flowchart TD
     Internet["Internet"]
     LB["Public Load Balancer"]

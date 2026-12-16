@@ -114,10 +114,10 @@ Reducing unnecessary work in any stage can improve total latency.
 
 Average latency is calculated by dividing the sum of operation durations by the number of operations.
 
-\[
+$$
 Average\ Latency =
 \frac{\text{Total Request Duration}}{\text{Number of Requests}}
-\]
+$$
 
 Example:
 
@@ -129,13 +129,13 @@ Five requests take:
 * 130 ms.
 * 140 ms.
 
-\[
+$$
 Average = \frac{100+120+110+130+140}{5}
-\]
+$$
 
-\[
+$$
 Average = 120\ ms
-\]
+$$
 
 Average latency is useful, but it can hide slow requests and does not describe the complete latency distribution.
 
@@ -169,18 +169,18 @@ Throughput measures the amount of work completed per unit of time.
 
 For an API, throughput is often measured in requests per second.
 
-\[
+$$
 Throughput =
 \frac{\text{Completed Requests}}{\text{Time}}
-\]
+$$
 
 Example:
 
 If an API completes 12,000 requests in 60 seconds:
 
-\[
+$$
 Throughput = \frac{12000}{60} = 200\ requests/second
-\]
+$$
 
 Throughput can also measure:
 
@@ -760,11 +760,11 @@ Possible solutions:
 
 Cache hit ratio measures how often requested data is found in the cache.
 
-\[
+$$
 Cache\ Hit\ Ratio =
 \frac{\text{Cache Hits}}{\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 A high hit ratio is useful, but it does not automatically mean the cache is improving the overall application.
 

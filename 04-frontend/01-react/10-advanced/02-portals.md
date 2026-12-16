@@ -52,7 +52,7 @@ Example:
 ```jsx
 function App() {
   return (
-    <div id="app">
+    <div>
       <Dashboard />
     </div>
   );
@@ -210,11 +210,11 @@ Example HTML:
   </head>
 
   <body>
-    <div id="root"></div>
+    <div></div>
 
-    <div id="modal-root"></div>
+    <div></div>
 
-    <div id="toast-root"></div>
+    <div></div>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>
@@ -505,7 +505,7 @@ For a modal dialog, the appropriate semantic structure commonly includes:
   aria-modal="true"
   aria-labelledby="dialog-title"
 >
-  <h2 id="dialog-title">
+  <h2>
     Confirm Action
   </h2>
 

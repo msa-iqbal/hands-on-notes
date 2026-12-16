@@ -19,9 +19,9 @@ Common DOM modification operations include:
 Consider this HTML:
 
 ```html
-<div id="container">
-  <h1 id="heading">Original Heading</h1>
-  <p id="description">Original description.</p>
+<div>
+  <h1>Original Heading</h1>
+  <p>Original description.</p>
 </div>
 ```
 
@@ -42,7 +42,7 @@ The `textContent` property gets or sets the text content of an element and its d
 **Reading text content**
 
 ```html
-<div id="container">
+<div>
   <h1>Hello</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -91,7 +91,7 @@ The `innerText` property gets or sets the rendered text of an element.
 Example:
 
 ```html
-<div id="container">
+<div>
   <h1>Hello</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -108,7 +108,7 @@ Unlike `textContent`, `innerText` considers rendered appearance and CSS visibili
 For example:
 
 ```html
-<div id="container">
+<div>
   <p>Visible text</p>
   <p hidden>Hidden text</p>
 </div>
@@ -143,7 +143,7 @@ The `innerHTML` property gets or sets the HTML markup inside an element.
 **Reading HTML content**
 
 ```html
-<div id="container">
+<div>
   <h1>Hello</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -215,7 +215,7 @@ The `outerHTML` property gets or sets the HTML serialization of an element, incl
 **Reading outerHTML**
 
 ```html
-<div id="container">
+<div>
   <p>Hello</p>
 </div>
 ```
@@ -229,7 +229,7 @@ console.log(container.outerHTML);
 Output:
 
 ```html
-<div id="container">
+<div>
   <p>Hello</p>
 </div>
 ```
@@ -240,7 +240,7 @@ Output:
 const container = document.querySelector("#container");
 
 container.outerHTML = `
-  <section id="new-container">
+  <section>
     <h2>New Section</h2>
     <p>New content.</p>
   </section>
@@ -264,7 +264,7 @@ console.log(oldElement.isConnected); // false
 The `replaceChildren()` method replaces all existing child nodes of an element with the supplied nodes or strings.
 
 ```html
-<div id="container">
+<div>
   <h1>Old Heading</h1>
   <p>Old paragraph</p>
 </div>
@@ -309,8 +309,8 @@ parent.replaceChild(newNode, oldNode);
 Example:
 
 ```html
-<div id="container">
-  <p id="old">Old paragraph</p>
+<div>
+  <p>Old paragraph</p>
 </div>
 ```
 
@@ -341,7 +341,7 @@ const removedNode = container.replaceChild(
 The `replaceWith()` method replaces an element with one or more nodes or strings.
 
 ```html
-<div id="old-container">
+<div>
   <p>Old content</p>
 </div>
 ```
@@ -425,8 +425,8 @@ These methods are useful when inserting elements relative to an existing element
 The `remove()` method removes an element from the DOM.
 
 ```html
-<div id="container">
-  <p id="message">Hello, World!</p>
+<div>
+  <p>Hello, World!</p>
 </div>
 ```
 
@@ -486,11 +486,11 @@ Appending or inserting an existing node into another parent moves it rather than
 HTML:
 
 ```html
-<div id="first">
-  <p id="message">Hello</p>
+<div>
+  <p>Hello</p>
 </div>
 
-<div id="second"></div>
+<div></div>
 ```
 
 JavaScript:
@@ -526,7 +526,7 @@ DOM elements expose JavaScript properties that can be modified directly.
 **Changing input values**
 
 ```html
-<input id="username" type="text" value="Guest">
+<input type="text" value="Guest">
 ```
 
 ```javascript
@@ -538,7 +538,7 @@ input.value = "Muhammad";
 **Changing image sources**
 
 ```html
-<img id="logo" src="old-logo.png" alt="Logo">
+<img src="old-logo.png" alt="Logo">
 ```
 
 ```javascript
@@ -551,7 +551,7 @@ image.alt = "Updated Logo";
 **Changing link destinations**
 
 ```html
-<a id="website" href="https://example.com">Visit</a>
+<a href="https://example.com">Visit</a>
 ```
 
 ```javascript
@@ -564,7 +564,7 @@ link.textContent = "MDN Web Docs";
 **Changing checkbox state**
 
 ```html
-<input id="subscribe" type="checkbox">
+<input type="checkbox">
 ```
 
 ```javascript
@@ -636,7 +636,7 @@ HTML:
 <div class="product-manager">
   <h1>Product Manager</h1>
 
-  <div id="product-list">
+  <div>
     <article class="product" data-id="1">
       <h2>Keyboard</h2>
       <p>Price: $100</p>
@@ -650,7 +650,7 @@ HTML:
     </article>
   </div>
 
-  <button id="add-product" type="button">Add Product</button>
+  <button type="button">Add Product</button>
 </div>
 ```
 

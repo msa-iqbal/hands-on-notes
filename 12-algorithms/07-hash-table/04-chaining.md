@@ -293,9 +293,9 @@ The actual insertion cost depends on whether the implementation checks for an ex
 
 Load factor measures the average number of entries per bucket.
 
-\[
+$$
 \alpha = \frac{n}{m}
-\]
+$$
 
 Where:
 
@@ -361,9 +361,9 @@ The capacity is increased to ten.
 
 The bucket index must now be calculated using the new capacity:
 
-\[
+$$
 index = hash(key) \bmod 10
-\]
+$$
 
 Existing entries may therefore move to different buckets.
 

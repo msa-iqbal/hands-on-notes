@@ -575,7 +575,7 @@ Recommended practices:
 
 # 🗁 Practical Tagging Workflow
 
-```mermaid id="8bqf3r"
+```mermaid
 flowchart TD
     A["Source Code Commit"] --> B["CI Pipeline"]
     B --> C["Determine Release Version"]

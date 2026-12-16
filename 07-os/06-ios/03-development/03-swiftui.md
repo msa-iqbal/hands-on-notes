@@ -18,7 +18,7 @@ In an imperative interface, developers explicitly perform operations to update i
 
 In a declarative interface, developers describe the expected interface for the current state.
 
-```mermaid id="gq5n2s"
+```mermaid
 flowchart TD
     A["Application State"]
     B["SwiftUI View Description"]
@@ -1422,7 +1422,7 @@ Developers can choose an architecture according to application complexity and ma
 
 A simple application can separate data models and interface views.
 
-```mermaid id="u8h73m"
+```mermaid
 flowchart TD
     A["Model"]
     B["SwiftUI View"]
@@ -1441,7 +1441,7 @@ flowchart TD
 
 Model-View-ViewModel separates presentation logic from the interface.
 
-```mermaid id="sv4g1k"
+```mermaid
 flowchart TD
     A["SwiftUI View"]
     B["ViewModel"]
@@ -1573,7 +1573,7 @@ Efficient SwiftUI applications require careful management of view identity, stat
 
 ### 🖆 View Update Concept
 
-```mermaid id="7e4p0z"
+```mermaid
 flowchart TD
     A["State Changes"]
     B["Affected View Dependencies"]

@@ -103,7 +103,7 @@ The browser loads the generated JavaScript file rather than the original TypeScr
   <title>TypeScript Browser Example</title>
 </head>
 <body>
-  <h1 id="heading">TypeScript Application</h1>
+  <h1>TypeScript Application</h1>
 
   <script type="module" src="./dist/app.js"></script>
 </body>

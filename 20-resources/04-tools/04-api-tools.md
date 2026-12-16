@@ -48,7 +48,7 @@ API testing tools allow developers to send requests, inspect responses, validate
 
 ### 🖆 Postman
 
-<text>Postman</text> is a widely used API development and testing platform.
+**Postman** is a widely used API development and testing platform.
 
 Features:
 

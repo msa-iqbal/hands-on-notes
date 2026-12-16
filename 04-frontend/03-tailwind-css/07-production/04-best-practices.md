@@ -471,7 +471,7 @@ Use visible labels:
 </label>
 
 <input
-  id="email"
+
   type="email"
   name="email"
   autocomplete="email"

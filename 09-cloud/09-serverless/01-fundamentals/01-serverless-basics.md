@@ -318,8 +318,6 @@ Serverless containers combine container portability with managed infrastructure 
 
 **Amazon Web Services**
 
-<text> </text>
-
 | Service | Purpose |
 |---|---|
 | AWS Lambda | Function execution |

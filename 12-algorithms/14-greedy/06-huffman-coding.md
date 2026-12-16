@@ -43,15 +43,15 @@ The symbol frequencies are:
 
 A fixed-length encoding for five distinct symbols requires at least three bits per symbol because:
 
-\[
+$$
 2^2 < 5 \leq 2^3
-\]
+$$
 
 For 12 symbols, this requires:
 
-\[
+$$
 12 \times 3 = 36 \text{ bits}
-\]
+$$
 
 Huffman Coding assigns shorter codes to more frequent symbols and longer codes to less frequent symbols.
 
@@ -67,14 +67,14 @@ One possible Huffman code is:
 
 The total encoded size is:
 
-\[
+$$
 (5 \times 2) +
 (3 \times 2) +
 (2 \times 2) +
 (1 \times 3) +
 (1 \times 3)
 = 24 \text{ bits}
-\]
+$$
 
 This reduces the representation from 36 bits to 24 bits, excluding the additional information required to store or transmit the code tree.
 
@@ -717,10 +717,10 @@ Let the two least-frequent symbols be \(a\) and \(b\), with frequencies \(f(a)\)
 
 For a binary prefix-code tree, the weighted path length is:
 
-\[
+$$
 C(T) =
 \sum_{c \in S} f(c)\cdot depth(c)
-\]
+$$
 
 where:
 
@@ -738,9 +738,9 @@ The two deepest sibling leaves can therefore be assigned to the two least-freque
 
 Now combine \(a\) and \(b\) into a single temporary symbol \(z\):
 
-\[
+$$
 f(z) = f(a) + f(b)
-\]
+$$
 
 The temporary symbol represents a parent node whose children are \(a\) and \(b\).
 
@@ -748,10 +748,10 @@ Any code assigned to \(z\) can be expanded by appending one bit for \(a\) and th
 
 The cost of the expanded tree is:
 
-\[
+$$
 C(T) =
 C(T') + f(a) + f(b)
-\]
+$$
 
 where \(T'\) is the reduced tree containing \(z\).
 
@@ -784,9 +784,9 @@ The tree-building algorithm performs \(k-1\) combinations, each requiring two he
 
 Therefore:
 
-\[
+$$
 O(k\log k)
-\]
+$$
 
 is the standard time complexity for constructing the tree with a binary min-heap.
 
@@ -796,36 +796,36 @@ The auxiliary tree and heap require \(O(k)\) space. The code map and encoded out
 
 Compression ratio compares the compressed representation with the original representation.
 
-\[
+$$
 CompressionRatio =
 \frac{OriginalSize}{CompressedSize}
-\]
+$$
 
 A ratio greater than 1 indicates compression.
 
 Percentage space saved is:
 
-\[
+$$
 SpaceSaved =
 \frac{OriginalSize - CompressedSize}
 {OriginalSize}
 \times 100
-\]
+$$
 
 For the example:
 
 * Original fixed-length representation: 36 bits.
 * Huffman representation: 24 bits.
 
-\[
+$$
 CompressionRatio = \frac{36}{24} = 1.5
-\]
+$$
 
-\[
+$$
 SpaceSaved =
 \frac{36-24}{36}\times100
 = 33.33\%
-\]
+$$
 
 This comparison excludes the overhead of storing the frequency table or tree.
 

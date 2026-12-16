@@ -537,7 +537,7 @@ Typical workflow:
 7. Inspect matching documents.
 8. Expand individual events to examine their fields.
 
-<text color="secondary" size="sm">Typical Kibana Discover interface</text>
+Typical Kibana Discover interface
 
 ```text
 +--------------------------------------------------+

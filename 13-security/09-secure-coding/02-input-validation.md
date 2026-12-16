@@ -84,7 +84,7 @@ For example, browser validation can be bypassed by:
 
 Therefore, validate untrusted data on the server.
 
-```mermaid id="q2jd7s"
+```mermaid
 flowchart TD
     A[User Input] --> B[Browser Validation]
     B --> C[HTTP Request]

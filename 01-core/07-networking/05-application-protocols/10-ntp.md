@@ -272,9 +272,9 @@ Clock offset estimates the difference between the client clock and the server cl
 
 The commonly used NTPv4 offset equation is:
 
-\[
+$$
 \theta = \frac{(T_2-T_1)+(T_3-T_4)}{2}
-\]
+$$
 
 Where:
 
@@ -288,9 +288,9 @@ Where:
 
 Round-trip delay estimates the total network travel time, excluding the server's processing time.
 
-\[
+$$
 \delta = (T_4-T_1)-(T_3-T_2)
-\]
+$$
 
 ### 🖆 Calculation Example
 
@@ -305,25 +305,25 @@ T4 = 10:00:00.225
 
 Clock offset:
 
-\[
+$$
 \theta = \frac{0.120 + (-0.100)}{2}
-\]
+$$
 
-\[
+$$
 \theta = 0.010 \text{ seconds}
-\]
+$$
 
 The server clock is estimated to be 10 milliseconds ahead of the client clock.
 
 Round-trip delay:
 
-\[
+$$
 \delta = 0.225 - 0.005
-\]
+$$
 
-\[
+$$
 \delta = 0.220 \text{ seconds}
-\]
+$$
 
 The estimated network round-trip delay is 220 milliseconds.
 

@@ -407,7 +407,7 @@ Compare against the expected value instead.
 Local Storage can remember a user's theme preference.
 
 ```html
-<button id="themeToggle">
+<button>
     Toggle Theme
 </button>
 ```

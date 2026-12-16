@@ -74,22 +74,17 @@ The commonly recognized categories are:
 
 Each type has a different purpose.
 
-<text weight="semibold" color="default">Test double classification</text>
+**Test double classification**
 
-<box border radius="lg" padding={3} gap={3}>
-  <box gap={1}>
-    **Test Doubles**
-    <text color="secondary" size="xs">General category of substitute dependencies</text>
-  </box>
-  <box padding={{left:3}} gap={2}>
-    {#each [{name:"Dummy",description:"Fills a required parameter but is not used."},{name:"Stub",description:"Provides predefined responses."},{name:"Fake",description:"Provides a simplified working implementation."},{name:"Spy",description:"Records interactions for later verification."},{name:"Mock",description:"Defines expected interactions and verifies them."}] as item}
-      <box border radius="md" padding={2} gap={1}>
-        **{item.name}**
-        <text color="secondary" size="sm">{item.description}</text>
-      </box>
-    {/each}
-  </box>
-</box>
+**Test Doubles**
+
+General category of substitute dependencies.
+
+* **Dummy:** Fills a required parameter but is not used.
+* **Stub:** Provides predefined responses.
+* **Fake:** Provides a simplified working implementation.
+* **Spy:** Records interactions for later verification.
+* **Mock:** Defines expected interactions and verifies them.
 
 These categories describe different testing roles. In practice, some test frameworks combine several behaviors in one object.
 

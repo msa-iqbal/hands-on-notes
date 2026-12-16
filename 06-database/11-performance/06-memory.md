@@ -192,12 +192,12 @@ Read from Memory
 
 A simplified hit ratio:
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{\text{Cache Hits}}
 {\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 A higher hit ratio can indicate effective caching.
 

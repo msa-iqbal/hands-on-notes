@@ -97,9 +97,9 @@ The sender must respect both:
 
 A simplified representation is:
 
-\[
+$$
 \text{Effective Send Window}=\min(RWND,CWND)
-\]
+$$
 
 Where:
 
@@ -117,9 +117,9 @@ Congestion Window (CWND) = 32 KB
 
 Calculation:
 
-\[
+$$
 \min(64,32)=32\text{ KB}
-\]
+$$
 
 The sender can have approximately 32 KB of outstanding data, subject to TCP sequence-space and transmission rules.
 
@@ -241,9 +241,9 @@ TCP cautiously increases its sending capacity when acknowledgments indicate succ
 
 The simplified additive-increase behavior can be expressed as:
 
-\[
+$$
 CWND_{new}=CWND_{old}+MSS
-\]
+$$
 
 This formula represents approximate growth per RTT, not an update performed once for every individual ACK.
 
@@ -432,9 +432,9 @@ When an RTO expires:
 
 Classic TCP congestion-control behavior typically sets:
 
-\[
+$$
 SSTHRESH=\max\left(\frac{FlightSize}{2},2\times MSS\right)
-\]
+$$
 
 The congestion window is then reduced to the loss-recovery starting point, commonly one MSS in the classic algorithm.
 
@@ -502,9 +502,9 @@ Unlike traditional Reno's linear congestion avoidance, CUBIC adjusts its growth 
 
 Its growth behavior is commonly represented as:
 
-\[
+$$
 W(t)=C(t-K)^3+W_{max}
-\]
+$$
 
 Where:
 
@@ -628,9 +628,9 @@ Both mechanisms limit TCP transmission, but their responsibilities are different
 
 The sender must respect both limits:
 
-\[
+$$
 \text{Effective Send Window}=\min(RWND,CWND)
-\]
+$$
 
 Example:
 
@@ -917,9 +917,9 @@ CWND = 48 KB
 
 Calculate:
 
-\[
+$$
 \min(128,48)=48\text{ KB}
-\]
+$$
 
 The congestion window is the limiting factor.
 
@@ -982,9 +982,9 @@ Convert bandwidth:
 
 Calculate:
 
-\[
+$$
 BDP=125 \times 0.05
-\]
+$$
 
 Expected result:
 

@@ -967,17 +967,17 @@ Examples:
 
 Example availability SLI:
 
-\[
+$$
 Availability =
 \frac{Successful\ Requests}{Total\ Valid\ Requests}
 \times 100
-\]
+$$
 
 If 99,500 out of 100,000 valid requests succeed:
 
-\[
+$$
 Availability = \frac{99,500}{100,000}\times100 = 99.5\%
-\]
+$$
 
 ### 🖆 Service-Level Objectives
 
@@ -1000,21 +1000,21 @@ An error budget represents the amount of unreliability permitted by an SLO.
 
 For a 99.9% availability objective:
 
-\[
+$$
 Error\ Budget = 100\% - 99.9\% = 0.1\%
-\]
+$$
 
 For a 30-day period:
 
-\[
+$$
 30 \times 24 \times 60 = 43,200\ minutes
-\]
+$$
 
 The theoretical downtime allowance is:
 
-\[
+$$
 43,200 \times 0.001 = 43.2\ minutes
-\]
+$$
 
 This calculation assumes the SLO is based on availability over the entire time window. Request-based SLOs require request-count calculations instead.
 

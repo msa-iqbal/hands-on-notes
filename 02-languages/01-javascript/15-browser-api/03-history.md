@@ -402,7 +402,7 @@ Example:
   <a href="/contact" data-link>Contact</a>
 </nav>
 
-<main id="app"></main>
+<main></main>
 
 <script>
   const app = document.querySelector("#app");
@@ -477,7 +477,7 @@ This example demonstrates navigation between application views without reloading
   <button data-page="contact">Contact</button>
 </nav>
 
-<h2 id="pageTitle"></h2>
+<h2></h2>
 
 <script>
   const pageTitle = document.querySelector("#pageTitle");

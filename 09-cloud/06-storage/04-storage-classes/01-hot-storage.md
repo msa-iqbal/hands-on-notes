@@ -35,7 +35,7 @@ The exact names, availability, minimum storage duration, retrieval charges, and 
 
 ### 🖆 Storage Class Selection
 
-```mermaid id="h1x3tz"
+```mermaid
 flowchart TD
     A["Evaluate Data"] --> B{"Frequently Accessed?"}
     B -->|Yes| C["Hot Storage"]
@@ -295,7 +295,7 @@ A common application architecture uses hot object storage to serve frequently re
 
 ### 🖆 Application Integration
 
-```mermaid id="f9r6kl"
+```mermaid
 flowchart TB
     User["User"]
     CDN["Content Delivery Network"]
@@ -401,7 +401,7 @@ Move objects to cooler tiers when their access frequency decreases.
 
 Example lifecycle:
 
-```mermaid id="i9v6ac"
+```mermaid
 flowchart TD
     A["New Object"] --> B["Hot Storage"]
     B --> C{"Access Frequency"}

@@ -26,7 +26,7 @@ HTML elements can have one or multiple CSS classes.
 Example:
 
 ```html
-<div id="container" class="box active highlighted">
+<div class="box active highlighted">
   Hello World
 </div>
 ```
@@ -57,7 +57,7 @@ The `className` property gets or sets the complete value of an element's `class`
 Example:
 
 ```html
-<div id="container" class="box active"></div>
+<div class="box active"></div>
 ```
 
 ```javascript
@@ -105,7 +105,7 @@ The `classList` property returns a live `DOMTokenList` representing an element's
 Example:
 
 ```html
-<div id="container" class="box active"></div>
+<div class="box active"></div>
 ```
 
 ```javascript
@@ -305,7 +305,7 @@ The `style` property provides access to an element's inline CSS declarations.
 Example:
 
 ```html
-<p id="message">Hello World</p>
+<p>Hello World</p>
 ```
 
 ```javascript
@@ -322,7 +322,7 @@ The resulting inline styles are equivalent to:
 
 ```html
 <p
-  id="message"
+
   style="
     color: blue;
     background-color: lightgray;
@@ -422,7 +422,7 @@ You can read inline CSS declarations using the `style` property.
 Example:
 
 ```html
-<p id="message" style="color: red; font-size: 20px;">
+<p style="color: red; font-size: 20px;">
   Hello World
 </p>
 ```
@@ -459,7 +459,7 @@ Example:
 HTML:
 
 ```html
-<p id="message" class="message">
+<p class="message">
   Hello World
 </p>
 ```
@@ -675,12 +675,12 @@ CSS classes are particularly useful for implementing themes.
 HTML:
 
 ```html
-<div id="app">
+<div>
   <h1>Theme Example</h1>
 
   <p>Switch between light and dark themes.</p>
 
-  <button id="theme-toggle">Toggle Theme</button>
+  <button>Toggle Theme</button>
 </div>
 ```
 
@@ -721,12 +721,12 @@ The button switches the theme by adding or removing a CSS class.
 HTML:
 
 ```html
-<div id="card" class="card">
+<div class="card">
   <h2>JavaScript</h2>
 
   <p>Learn DOM manipulation.</p>
 
-  <button id="highlight">Highlight</button>
+  <button>Highlight</button>
 </div>
 ```
 
@@ -767,10 +767,10 @@ HTML:
 
 ```html
 <div class="progress-container">
-  <div id="progress-bar"></div>
+  <div></div>
 </div>
 
-<button id="increase">Increase Progress</button>
+<button>Increase Progress</button>
 ```
 
 CSS:

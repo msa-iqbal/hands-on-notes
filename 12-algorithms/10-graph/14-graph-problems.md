@@ -85,9 +85,9 @@ Advantages:
 
 Space complexity:
 
-\[
+$$
 O(V^2)
-\]
+$$
 
 **Edge List**
 
@@ -154,9 +154,9 @@ function bfs<T>(
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 **Depth-First Search**
 
@@ -193,9 +193,9 @@ function dfs<T>(
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 Both implementations visit only the vertices reachable from the starting vertex.
 
@@ -279,9 +279,9 @@ The isolated vertex `5` is also counted as a component.
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 # 🗁 Cycle Detection Problems
 
@@ -332,9 +332,9 @@ function hasUndirectedCycle(
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 This implementation assumes a simple undirected graph without parallel edges or self-loops.
 
@@ -363,9 +363,9 @@ The implementation requires the previously introduced `DisjointSetUnion<T>` clas
 
 Complexity:
 
-\[
+$$
 O(V+E\alpha(V))
-\]
+$$
 
 **Directed Graph Cycle Detection**
 
@@ -419,9 +419,9 @@ function hasDirectedCycle(
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 # 🗁 Shortest Path Problems
 
@@ -489,9 +489,9 @@ function shortestPathBFS(
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 **Weighted Shortest Path**
 
@@ -567,9 +567,9 @@ The algorithm checks every connected component, including isolated vertices.
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 # 🗁 Topological Sorting Problems
 
@@ -577,9 +577,9 @@ Topological sorting produces a linear ordering of vertices in a Directed Acyclic
 
 For every directed edge:
 
-\[
+$$
 u \rightarrow v
-\]
+$$
 
 Vertex `u` must appear before vertex `v` in the ordering.
 
@@ -650,9 +650,9 @@ If the result contains fewer vertices than the graph, the graph contains a direc
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 For this implementation, all vertices must be present as keys in the adjacency map, including vertices with no outgoing edges.
 
@@ -671,9 +671,9 @@ Two primary algorithms are used:
 
 Typical complexity:
 
-\[
+$$
 O(E\log V)
-\]
+$$
 
 **Kruskal's Algorithm**
 
@@ -683,9 +683,9 @@ O(E\log V)
 
 Typical complexity:
 
-\[
+$$
 O(E\log E)
-\]
+$$
 
 Both algorithms are suitable for constructing a Minimum Spanning Tree.
 
@@ -727,9 +727,9 @@ Two common algorithms are:
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 **Tarjan's Algorithm**
 
@@ -737,9 +737,9 @@ Uses DFS discovery times and low-link values to identify SCCs in a single DFS tr
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 These algorithms are useful in dependency analysis, compiler design, and directed network analysis.
 
@@ -797,9 +797,9 @@ The Map prevents infinite recursion when the graph contains cycles and ensures t
 
 Complexity:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 # 🗁 Grid-Based Graph Problems
 
@@ -887,9 +887,9 @@ function countIslands(grid: string[][]): number {
 
 Complexity:
 
-\[
+$$
 O(R \times C)
-\]
+$$
 
 Where:
 

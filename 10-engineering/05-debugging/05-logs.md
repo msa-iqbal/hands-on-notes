@@ -407,10 +407,10 @@ Common features include:
 
 Popular JavaScript and Node.js logging libraries include:
 
-* <Entity value="Pino" category="software" disambig="Node.js structured logging library"/>.
-* <Entity value="Winston" category="software" disambig="JavaScript logging library"/>.
-* <Entity value="Bunyan" category="software" disambig="Node.js structured JSON logging library"/>.
-* <Entity value="Log4js" category="software" disambig="JavaScript logging framework"/>.
+* [Pino](https://getpino.io/)
+* [Winston](https://github.com/winstonjs/winston)
+* [Bunyan](https://github.com/trentm/node-bunyan)
+* [Log4js](https://log4js-node.github.io/log4js-node/)
 
 ### 🖆 Pino Example
 
@@ -769,10 +769,10 @@ Centralized logging collects records from multiple applications and services in 
 
 Examples include:
 
-* <Entity value="Elastic Stack" category="software" disambig="Centralized log search, analytics, and visualization platform"/>.
-* <Entity value="Grafana Loki" category="software" disambig="Log aggregation system"/>.
-* <Entity value="Datadog" category="software" disambig="Cloud monitoring and observability platform"/>.
-* <Entity value="Splunk" category="software" disambig="Enterprise log analytics and security platform"/>.
+* [Elastic Stack](https://www.elastic.co/elastic-stack)
+* [Grafana Loki](https://grafana.com/oss/loki/)
+* [Datadog](https://www.datadoghq.com/)
+* [Splunk](https://www.splunk.com/)
 
 A centralized logging architecture:
 

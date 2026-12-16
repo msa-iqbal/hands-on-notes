@@ -212,13 +212,13 @@ document.querySelector("#skills").appendChild(fragment);
 HTML:
 
 ```html
-<ul id="skills"></ul>
+<ul></ul>
 ```
 
 The resulting document contains:
 
 ```html
-<ul id="skills">
+<ul>
   <li>HTML</li>
   <li>CSS</li>
   <li>JavaScript</li>
@@ -341,7 +341,7 @@ parent.insertBefore(newNode, referenceNode);
 Example:
 
 ```html
-<ul id="languages">
+<ul>
   <li>CSS</li>
   <li>JavaScript</li>
 </ul>
@@ -361,7 +361,7 @@ list.insertBefore(newItem, referenceItem);
 The resulting list:
 
 ```html
-<ul id="languages">
+<ul>
   <li>HTML</li>
   <li>CSS</li>
   <li>JavaScript</li>
@@ -398,7 +398,7 @@ It supports four positions:
 Example:
 
 ```html
-<div id="container">
+<div>
   <p>Existing content</p>
 </div>
 ```
@@ -530,7 +530,7 @@ The `deep` argument determines whether descendant nodes are copied.
 Example HTML:
 
 ```html
-<div id="card">
+<div>
   <h2>Product</h2>
   <p>Product description</p>
 </div>
@@ -578,11 +578,11 @@ Appending an existing node does not create a duplicate. It moves the node from i
 HTML:
 
 ```html
-<div id="first">
-  <p id="message">Hello</p>
+<div>
+  <p>Hello</p>
 </div>
 
-<div id="second"></div>
+<div></div>
 ```
 
 JavaScript:
@@ -696,7 +696,7 @@ const users = [
 HTML:
 
 ```html
-<div id="user-list"></div>
+<div></div>
 ```
 
 JavaScript:
@@ -741,14 +741,14 @@ HTML:
   <h1>Todo List</h1>
 
   <input
-    id="todo-input"
+
     type="text"
     placeholder="Enter a task"
   >
 
-  <button id="add-todo">Add Task</button>
+  <button>Add Task</button>
 
-  <ul id="todo-list"></ul>
+  <ul></ul>
 </div>
 ```
 
@@ -813,14 +813,14 @@ Its content is stored in a `DocumentFragment` and can be cloned when needed.
 HTML:
 
 ```html
-<template id="product-template">
+<template>
   <article class="product">
     <h2 class="product-name"></h2>
     <p class="product-price"></p>
   </article>
 </template>
 
-<div id="products"></div>
+<div></div>
 ```
 
 JavaScript:

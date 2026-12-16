@@ -50,7 +50,7 @@ The general process is:
 5. The authorization server issues a token with the granted permissions.
 6. The resource server checks the token and applies authorization policies.
 
-```mermaid id="w4m7je"
+```mermaid
 sequenceDiagram
     participant C as OAuth Client
     participant U as Resource Owner
@@ -220,7 +220,7 @@ Consent is not the same as authentication. Authentication establishes who the us
 
 # 🗁 Consent Flow
 
-```mermaid id="5t8j2v"
+```mermaid
 flowchart TD
     A[Client requests authorization] --> B[Authorization server evaluates request]
     B --> C{Consent required?}

@@ -20,15 +20,15 @@ A disjoint-set structure maintains a collection of sets where:
 
 For example, consider six elements:
 
-\[
+$$
 S = \{1,2,3,4,5,6\}
-\]
+$$
 
 Initially, every element belongs to its own set:
 
-\[
+$$
 \{1\}, \{2\}, \{3\}, \{4\}, \{5\}, \{6\}
-\]
+$$
 
 After performing:
 
@@ -40,9 +40,9 @@ union(4, 5);
 
 The collection becomes:
 
-\[
+$$
 \{1,2,3\}, \{4,5\}, \{6\}
-\]
+$$
 
 The structure can determine whether two elements belong to the same set without traversing every element.
 
@@ -326,9 +326,9 @@ The resulting set contains 8 elements.
 
 The root's size is updated:
 
-\[
+$$
 size(A) = size(A) + size(B)
-\]
+$$
 
 Union by Size is an alternative to Union by Rank. Both can achieve nearly constant amortized operation costs when combined with path compression.
 
@@ -528,9 +528,9 @@ console.log(dsu.union("A", "C"));
 
 The resulting sets are:
 
-\[
+$$
 \{A,B,C\}, \{D,E\}
-\]
+$$
 
 The `connected` operation compares representatives.
 
@@ -631,9 +631,9 @@ function kruskal<T>(
 
 For a connected graph, Kruskal's algorithm selects exactly:
 
-\[
+$$
 V - 1
-\]
+$$
 
 edges.
 
@@ -648,9 +648,9 @@ Let:
 
 With path compression and union by rank, the amortized complexity per operation is:
 
-\[
+$$
 O(\alpha(V))
-\]
+$$
 
 Here, \(\alpha(V)\) is the inverse Ackermann function, which grows extremely slowly.
 
@@ -666,17 +666,17 @@ For practical input sizes, it is effectively constant.
 
 **Time Complexity**
 
-\[
+$$
 O(V + M\alpha(V))
-\]
+$$
 
 Including initialization and a sequence of operations.
 
 **Space Complexity**
 
-\[
+$$
 O(V)
-\]
+$$
 
 The parent and rank maps store one entry per element.
 

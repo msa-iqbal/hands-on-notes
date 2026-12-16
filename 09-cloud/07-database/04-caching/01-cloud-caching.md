@@ -16,7 +16,7 @@ For example, an e-commerce application may retrieve product information from a d
 
 Without caching:
 
-```mermaid id="6n52fd"
+```mermaid
 flowchart TD
     A[Client Request] --> B[Application]
     B --> C[Database]
@@ -26,7 +26,7 @@ flowchart TD
 
 With caching:
 
-```mermaid id="1j4qkn"
+```mermaid
 flowchart TD
     A[Client Request] --> B[Application]
     B --> C{Cache Hit?}
@@ -84,7 +84,7 @@ Each layer has different expiration, invalidation, consistency, and security con
 
 A cloud application can combine multiple caching layers.
 
-```mermaid id="l3q2we"
+```mermaid
 flowchart TB
     A[User] --> B[Browser Cache]
     B --> C[CDN]
@@ -105,11 +105,11 @@ The primary database remains the authoritative source for persistent records.
 
 Cache effectiveness is often measured using the cache hit ratio.
 
-\[
+$$
 Hit\ Ratio =
 \frac{Cache\ Hits}{Cache\ Hits + Cache\ Misses}
 \times 100
-\]
+$$
 
 Example:
 
@@ -131,7 +131,7 @@ Cache-aside is one of the most common application caching strategies.
 
 The application checks the cache first. If the data is missing, it retrieves the data from the database and stores the result in the cache.
 
-```mermaid id="e9o4x7"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -190,7 +190,7 @@ Disadvantages:
 
 In read-through caching, the cache layer is responsible for retrieving missing data from the underlying data source.
 
-```mermaid id="0m9gxy"
+```mermaid
 flowchart TD
     A[Application] --> B[Read-Through Cache]
     B --> C{Data Available?}
@@ -208,7 +208,7 @@ This pattern can simplify application logic when the caching platform or library
 
 Write-through caching updates the cache as part of the write operation.
 
-```mermaid id="4zbrpq"
+```mermaid
 flowchart TD
     A[Application Write] --> B[Cache Layer]
     B --> C[Database]
@@ -234,7 +234,7 @@ Write-through does not automatically guarantee atomic consistency between indepe
 
 Write-behind caching updates the cache first and persists changes to the database asynchronously.
 
-```mermaid id="0jplmu"
+```mermaid
 flowchart TD
     A[Application Write] --> B[Cache]
     B --> C[Return Response]
@@ -346,7 +346,7 @@ A cache stampede occurs when many requests simultaneously experience a cache mis
 
 All requests then query the database, potentially overwhelming it.
 
-```mermaid id="t73ms4"
+```mermaid
 flowchart TD
     A[Cache Entry Expires] --> B[Many Concurrent Requests]
     B --> C[Simultaneous Cache Misses]
@@ -432,7 +432,7 @@ Do not treat a cache as the authoritative source for financial or security-sensi
 
 A distributed cache is shared across multiple application instances.
 
-```mermaid id="xwqv2h"
+```mermaid
 flowchart TB
     A[Load Balancer] --> B[Application 1]
     A --> C[Application 2]
@@ -552,7 +552,7 @@ A Content Delivery Network (CDN) caches content at geographically distributed ed
 
 When a user requests a resource, the CDN may serve it from a nearby edge cache rather than retrieving it from the origin server.
 
-```mermaid id="8t6xv3"
+```mermaid
 flowchart TB
     A[User] --> B[Nearest CDN Edge]
     B --> C{Cached Content?}

@@ -12,9 +12,9 @@ A problem has overlapping subproblems when its recursive decomposition repeatedl
 
 Consider the Fibonacci recurrence:
 
-\[
+$$
 F(n) = F(n-1) + F(n-2)
-\]
+$$
 
 To calculate `F(5)`, the algorithm calculates `F(4)` and `F(3)`. However, calculating `F(4)` also requires `F(3)`.
 
@@ -46,19 +46,19 @@ A recursive algorithm breaks a problem into smaller instances of itself.
 
 For example:
 
-\[
+$$
 F(5) = F(4) + F(3)
-\]
+$$
 
 Expanding the recursive calls:
 
-\[
+$$
 F(4) = F(3) + F(2)
-\]
+$$
 
-\[
+$$
 F(3) = F(2) + F(1)
-\]
+$$
 
 The same subproblems appear through different recursive paths.
 
@@ -207,13 +207,13 @@ Tabulation avoids recursive calls by calculating states iteratively.
 
 For Fibonacci, the smallest states are calculated first:
 
-\[
+$$
 DP[0] = 0
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 Then each subsequent state is computed using the previous two states.
 
@@ -255,29 +255,29 @@ Tabulation is particularly useful when the dependency order is straightforward a
 
 A useful way to analyze a DP algorithm is:
 
-\[
+$$
 Time = NumberOfStates \times WorkPerState
-\]
+$$
 
 Suppose a problem has `n + 1` distinct states and each state requires constant work.
 
 Then:
 
-\[
+$$
 O(n) \times O(1) = O(n)
-\]
+$$
 
 For a two-dimensional problem with `n × m` states:
 
-\[
+$$
 O(nm)
-\]
+$$
 
 If each state examines up to `k` possible transitions:
 
-\[
+$$
 O(nmk)
-\]
+$$
 
 This analysis explains why dynamic programming can be efficient even when the original recursive implementation has an exponential number of calls.
 
@@ -291,9 +291,9 @@ Determine the number of distinct ways to reach the top.
 
 Define:
 
-\[
+$$
 DP[n] = \text{number of ways to reach step } n
-\]
+$$
 
 To reach step `n`, the final move must come from either:
 
@@ -302,19 +302,19 @@ To reach step `n`, the final move must come from either:
 
 Therefore:
 
-\[
+$$
 DP[n] = DP[n-1] + DP[n-2]
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 The implementation using memoization is:
 
@@ -369,16 +369,16 @@ The goal is to reach the position immediately beyond the last array element with
 
 Define:
 
-\[
+$$
 DP[i] = \text{minimum cost to reach position } i
-\]
+$$
 
 For positions within the array:
 
-\[
+$$
 DP[i] =
 cost[i] + \min(DP[i-1], DP[i-2])
-\]
+$$
 
 The final position is beyond the array, so its cost is zero.
 

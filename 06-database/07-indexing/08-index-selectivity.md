@@ -54,20 +54,20 @@ The first query is generally a stronger candidate for an index lookup than the s
 
 A common definition is:
 
-\[
+$$
 \text{Selectivity} =
 \frac{\text{Matching Rows}}{\text{Total Rows}}
-\]
+$$
 
 Example:
 
 * Total rows: 100,000
 * Matching rows: 500
 
-\[
+$$
 \text{Selectivity} =
 \frac{500}{100000} = 0.005
-\]
+$$
 
 The selectivity is `0.005`, or `0.5%`.
 
@@ -642,9 +642,9 @@ Suppose:
 
 Under independence:
 
-\[
+$$
 0.001 \times 0.05 = 0.00005
-\]
+$$
 
 The combined selectivity is approximately `0.005%`.
 

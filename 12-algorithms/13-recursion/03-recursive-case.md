@@ -15,21 +15,21 @@ Consider calculating the sum of all integers from one to `n`.
 
 The mathematical definition is:
 
-\[
+$$
 S(n) =
 \begin{cases}
 0 & n = 0 \\
 n + S(n-1) & n > 0
 \end{cases}
-\]
+$$
 
 The base case is \(S(0)=0\).
 
 The recursive case is:
 
-\[
+$$
 S(n)=n+S(n-1)
-\]
+$$
 
 The problem becomes smaller because the function calculates the sum up to `n - 1` instead of solving the entire problem again.
 
@@ -82,9 +82,9 @@ function countdown(n: number): void {
 
 The input decreases with every call:
 
-\[
+$$
 n \rightarrow n-1 \rightarrow n-2
-\]
+$$
 
 This is a clear reduction strategy.
 
@@ -118,21 +118,21 @@ Some recursive algorithms must combine the results returned by smaller subproble
 
 In factorial:
 
-\[
+$$
 n! = n \times (n-1)!
-\]
+$$
 
 In array summation:
 
-\[
+$$
 S(i) = A[i] + S(i+1)
-\]
+$$
 
 In tree traversal:
 
-\[
+$$
 count(node) = 1 + count(left) + count(right)
-\]
+$$
 
 The combining operation depends on the problem being solved.
 
@@ -419,9 +419,9 @@ When a recursive function creates multiple recursive calls, its execution can be
 
 Consider:
 
-\[
+$$
 T(n)=2T(n/2)+O(n)
-\]
+$$
 
 This describes an algorithm that:
 
@@ -453,9 +453,9 @@ The recursion depth is O(log n), and the total work across each level is O(n).
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 Recursion trees are useful for understanding the cost of algorithms with multiple recursive calls.
 
@@ -540,9 +540,9 @@ Prove that the function returns the correct result for its simplest input.
 
 For the sum of integers:
 
-\[
+$$
 S(0)=0
-\]
+$$
 
 The implementation must return zero for an input of zero.
 
@@ -552,29 +552,29 @@ Assume the function correctly solves a smaller problem.
 
 For the sum function, assume:
 
-\[
+$$
 S(n-1)=1+2+\cdots+(n-1)
-\]
+$$
 
 ### 🖆 Inductive Step
 
 The recursive case calculates:
 
-\[
+$$
 S(n)=n+S(n-1)
-\]
+$$
 
 Substituting the inductive hypothesis:
 
-\[
+$$
 S(n)=n+(1+2+\cdots+(n-1))
-\]
+$$
 
 Therefore:
 
-\[
+$$
 S(n)=1+2+\cdots+n
-\]
+$$
 
 The recursive case is correct if the smaller problem is correct.
 
@@ -650,9 +650,9 @@ A recursive call may solve the wrong smaller problem.
 
 For example, calculating factorial requires:
 
-\[
+$$
 n \times factorial(n-1)
-\]
+$$
 
 Calling `factorial(n - 2)` would skip values and produce incorrect results for the intended factorial definition.
 

@@ -447,9 +447,9 @@ Cyclomatic complexity measures the number of linearly independent execution path
 
 A simplified formula is:
 
-\[
+$$
 M = E - N + 2P
-\]
+$$
 
 Where:
 
@@ -460,9 +460,9 @@ Where:
 
 For a single connected function:
 
-\[
+$$
 M = E - N + 2
-\]
+$$
 
 A function with more independent paths generally requires more test cases to exercise those paths.
 
@@ -859,11 +859,11 @@ It should be treated as an indicator, not an objective measurement of the true c
 
 Defect density can be expressed as:
 
-\[
+$$
 \text{Defect Density} =
 \frac{\text{Number of Defects}}
 {\text{Software Size}}
-\]
+$$
 
 The software size may be measured in thousands of lines of code or another consistent unit.
 

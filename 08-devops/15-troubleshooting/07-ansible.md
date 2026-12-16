@@ -31,7 +31,7 @@ A systematic troubleshooting approach identifies the failing task, examines Ansi
 
 Ansible generally operates through a control node that connects to managed nodes and executes automation tasks.
 
-```mermaid id="b7nq4v"
+```mermaid
 flowchart TD
     A["Ansible Control Node"] --> B["Read Inventory"]
     B --> C["Load Playbook"]
@@ -1284,7 +1284,7 @@ Avoid displaying passwords, private keys, tokens, or other sensitive variable va
 
 # 🗁 Troubleshooting Workflow
 
-```mermaid id="g5b8ny"
+```mermaid
 flowchart TD
     A["Ansible Execution Fails"] --> B["Identify Failed Host and Task"]
     B --> C["Inspect Ansible Output"]

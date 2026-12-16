@@ -237,9 +237,9 @@ Exponential backoff increases the delay between successive attempts.
 
 A common formula is:
 
-\[
+$$
 D_n = \min(D_{max}, D_{base} \times 2^{n-1})
-\]
+$$
 
 Where:
 
@@ -284,9 +284,9 @@ Jitter introduces randomness into retry delays to spread requests over time.
 
 A full-jitter strategy can use:
 
-\[
+$$
 D_n = random(0, \min(D_{max}, D_{base} \times 2^{n-1}))
-\]
+$$
 
 Example:
 

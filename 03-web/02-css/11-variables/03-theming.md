@@ -159,7 +159,7 @@ HTML:
       <h1>Theme Example</h1>
       <p>Switch between light and dark themes.</p>
 
-      <button id="theme-toggle">Toggle Theme</button>
+      <button>Toggle Theme</button>
     </main>
 
     <script src="app.js"></script>
@@ -362,7 +362,7 @@ HTML:
 ```html
 <label for="theme-select">Choose Theme:</label>
 
-<select id="theme-select">
+<select>
   <option value="system">System</option>
   <option value="light">Light</option>
   <option value="dark">Dark</option>

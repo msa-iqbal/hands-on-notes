@@ -82,7 +82,7 @@ It behaves similarly to clicking the browser's Back button.
 Example:
 
 ```html
-<button id="backButton">Go Back</button>
+<button>Go Back</button>
 
 <script>
   document
@@ -349,7 +349,7 @@ Example:
   <button data-route="/contact">Contact</button>
 </nav>
 
-<main id="app"></main>
+<main></main>
 
 <script>
   const app = document.getElementById("app");

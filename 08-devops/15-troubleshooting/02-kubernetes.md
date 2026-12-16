@@ -24,7 +24,7 @@ The main objectives include:
 
 Kubernetes troubleshooting involves several interconnected components.
 
-```mermaid id="q3w8na"
+```mermaid
 flowchart TD
     A[kubectl] --> B[Kubernetes API Server]
     B --> C[Control Plane]
@@ -53,7 +53,7 @@ Understanding these components helps narrow down where a failure originates.
 
 Use a structured diagnostic process:
 
-```mermaid id="h7p4mq"
+```mermaid
 flowchart TD
     A[Problem Detected] --> B[Check Cluster Status]
     B --> C[Inspect Nodes]

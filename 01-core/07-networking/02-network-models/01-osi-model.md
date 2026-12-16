@@ -120,10 +120,6 @@ The layers cooperate to deliver data from a source application to a destination 
 
 # 🗁 Application Layer
 
-<text>
-
-</text>
-
 The Application layer is Layer 7, the topmost layer of the OSI model.
 
 It provides network communication services to application software.

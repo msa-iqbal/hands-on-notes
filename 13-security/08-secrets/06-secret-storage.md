@@ -505,7 +505,7 @@ Cloud providers offer managed services for centralized secret storage.
 
 **AWS Secrets Manager**
 
-<text color="secondary" size="sm">Managed secret storage, access policies, auditing integrations, and rotation capabilities.</text>
+Managed secret storage, access policies, auditing integrations, and rotation capabilities.
 
 Typical use cases:
 
@@ -518,7 +518,7 @@ Documentation: <https://docs.aws.amazon.com/secretsmanager/>
 
 **Azure Key Vault**
 
-<text color="secondary" size="sm">Managed storage for secrets, cryptographic keys, and certificates.</text>
+Managed storage for secrets, cryptographic keys, and certificates.
 
 Typical use cases:
 
@@ -531,7 +531,7 @@ Documentation: <https://learn.microsoft.com/azure/key-vault/>
 
 **Google Cloud Secret Manager**
 
-<text color="secondary" size="sm">Centralized secret storage with versioning, access control, and audit integration.</text>
+Centralized secret storage with versioning, access control, and audit integration.
 
 Typical use cases:
 
@@ -544,7 +544,7 @@ Documentation: <https://cloud.google.com/secret-manager/docs>
 
 **HashiCorp Vault**
 
-<text color="secondary" size="sm">A centralized secrets platform supporting static and dynamic secrets, policies, and integrations.</text>
+A centralized secrets platform supporting static and dynamic secrets, policies, and integrations.
 
 Typical use cases:
 

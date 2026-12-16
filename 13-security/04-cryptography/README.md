@@ -99,7 +99,7 @@ For example, encryption alone does not necessarily guarantee message integrity o
 
 Different cryptographic mechanisms solve different problems.
 
-<text weight="semibold">Encryption</text>
+**Encryption**
 
 Encryption protects confidentiality by transforming readable information into ciphertext.
 
@@ -117,7 +117,7 @@ Typical uses:
 * Securing network communication.
 * Protecting sensitive configuration values.
 
-<text weight="semibold">Hashing</text>
+**Hashing**
 
 Hashing transforms input data into a fixed-length digest.
 
@@ -136,7 +136,7 @@ Typical uses:
 
 A cryptographic hash is designed to be computationally infeasible to reverse, but hashing is not encryption and does not provide confidentiality.
 
-<text weight="semibold">Message Authentication Code (MAC)</text>
+**Message Authentication Code (MAC)**
 
 A MAC verifies message integrity and authenticity using a shared secret key.
 
@@ -156,7 +156,7 @@ Typical uses:
 * Verifying message integrity.
 * Authenticating data exchanged between trusted systems.
 
-<text weight="semibold">Digital Signatures</text>
+**Digital Signatures**
 
 Digital signatures use asymmetric cryptography to provide message integrity and origin authentication.
 

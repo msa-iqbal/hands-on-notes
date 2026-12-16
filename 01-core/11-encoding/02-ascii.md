@@ -40,9 +40,9 @@ ASCII uses seven bits per character.
 
 The number of possible combinations is:
 
-\[
+$$
 2^7 = 128
-\]
+$$
 
 Therefore, ASCII supports values from 0 to 127.
 
@@ -459,9 +459,9 @@ The term **Extended ASCII** commonly refers to 8-bit character encodings that us
 
 An 8-bit byte provides:
 
-\[
+$$
 2^8 = 256
-\]
+$$
 
 possible values.
 

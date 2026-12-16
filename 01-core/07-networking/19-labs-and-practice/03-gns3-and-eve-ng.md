@@ -20,7 +20,7 @@ They are useful for practicing:
 
 # 🗁 Understanding GNS3
 
-<text>**GNS3 (Graphical Network Simulator-3)**</text> is a network emulation platform that allows you to design and run virtual network topologies.
+**GNS3 (Graphical Network Simulator-3)** is a network emulation platform that allows you to design and run virtual network topologies.
 
 It supports different types of devices and execution environments.
 
@@ -44,7 +44,7 @@ Official documentation:
 
 # 🗁 Understanding EVE-NG
 
-<text>**EVE-NG (Emulated Virtual Environment Next Generation)**</text> is a network emulation platform designed to run virtual networking appliances in interconnected lab topologies.
+**EVE-NG (Emulated Virtual Environment Next Generation)** is a network emulation platform designed to run virtual networking appliances in interconnected lab topologies.
 
 It provides a web-based interface for creating and managing network labs.
 

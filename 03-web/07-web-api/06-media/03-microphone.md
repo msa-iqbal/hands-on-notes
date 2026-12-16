@@ -328,7 +328,7 @@ recorder.addEventListener("stop", () => {
 The resulting audio can be played using an HTML audio element.
 
 ```html
-<audio id="audioPlayer" controls></audio>
+<audio controls></audio>
 ```
 
 ```javascript
@@ -632,10 +632,10 @@ HTML:
 
 ```html
 <div>
-  <button id="start">Start Recording</button>
-  <button id="stop" disabled>Stop Recording</button>
+  <button>Start Recording</button>
+  <button disabled>Stop Recording</button>
 
-  <audio id="player" controls></audio>
+  <audio controls></audio>
 </div>
 ```
 

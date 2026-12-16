@@ -226,24 +226,24 @@ A simplified RBAC model can be represented using:
 
 The assignment relationships are:
 
-\[
+$$
 UA \subseteq U \times R
-\]
+$$
 
-\[
+$$
 PA \subseteq R \times P
-\]
+$$
 
 A user is authorized for a permission when the user has an applicable assigned role that contains that permission.
 
-\[
+$$
 Authorized(u,p)
 \iff
 \exists r \in R:
 (u,r) \in UA
 \land
 (r,p) \in PA
-\]
+$$
 
 This is a simplified model. Real implementations may also evaluate role activation, hierarchy, scope, constraints, and contextual conditions.
 

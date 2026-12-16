@@ -694,7 +694,7 @@ Selects the element whose ID matches the URL fragment.
 ```html
 <a href="#about">About</a>
 
-<section id="about">
+<section>
     About section
 </section>
 ```
@@ -1020,7 +1020,7 @@ dialog::backdrop {
 Example HTML:
 
 ```html
-<dialog id="my-dialog">
+<dialog>
     <h2>Confirmation</h2>
     <p>Are you sure?</p>
     <button>Close</button>

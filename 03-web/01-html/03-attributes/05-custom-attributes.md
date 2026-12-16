@@ -96,7 +96,7 @@ The `data-*` convention is the standard HTML mechanism for attaching custom data
 
 ```html
 <div
-  id="user-profile"
+
   data-user-id="101"
   data-role="admin"
   data-account-status="active"

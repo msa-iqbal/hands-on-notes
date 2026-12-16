@@ -134,9 +134,9 @@ A hash function transforms a key into a numerical hash value.
 
 A simplified hash table can convert this hash value into a valid array index using modulo:
 
-\[
+$$
 index = hash(key) \bmod capacity
-\]
+$$
 
 For example:
 
@@ -190,9 +190,9 @@ flowchart TD
 
 For integer keys, a simple hash function can use modulo:
 
-\[
+$$
 hash(key) = key \bmod capacity
-\]
+$$
 
 Example:
 
@@ -260,9 +260,9 @@ The following keys are inserted:
 
 Using:
 
-\[
+$$
 index = key \bmod 10
-\]
+$$
 
 The calculated indexes are:
 
@@ -352,13 +352,13 @@ A **Hash Collision** occurs when two different keys map to the same bucket index
 
 For example:
 
-\[
+$$
 hash(12) = 12 \bmod 10 = 2
-\]
+$$
 
-\[
+$$
 hash(22) = 22 \bmod 10 = 2
-\]
+$$
 
 Both keys map to index `2`.
 
@@ -413,9 +413,9 @@ The **Load Factor** measures how full a hash table is.
 
 It is calculated by dividing the number of stored entries by the table capacity.
 
-\[
+$$
 \alpha = \frac{n}{m}
-\]
+$$
 
 Where:
 
@@ -434,9 +434,9 @@ Table Capacity    = 10
 
 Then:
 
-\[
+$$
 \alpha = \frac{7}{10} = 0.7
-\]
+$$
 
 The load factor is `0.7`, or `70%`.
 
@@ -558,15 +558,15 @@ The hash table requires storage for its buckets or slots and its entries.
 
 Typical space complexity:
 
-\[
+$$
 O(n + m)
-\]
+$$
 
 For implementations where capacity grows proportionally to the number of entries, this is commonly expressed as:
 
-\[
+$$
 O(n)
-\]
+$$
 
 # 🗁 Hash Tables in TypeScript
 
@@ -690,15 +690,15 @@ console.log(
 
 Time complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Expected auxiliary space complexity:
 
-\[
+$$
 O(u)
-\]
+$$
 
 Where \(u\) is the number of distinct values.
 
@@ -729,15 +729,15 @@ console.log(hasDuplicates([1, 2, 3, 2]));
 
 Expected time complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Auxiliary space complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 ### 🖆 Caching
 

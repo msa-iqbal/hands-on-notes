@@ -49,7 +49,7 @@ VPN troubleshooting should follow the communication path from the underlying net
 
 Use a consistent troubleshooting sequence.
 
-```mermaid id="8g4k9z"
+```mermaid
 flowchart TD
     A["VPN Communication Problem"] --> B["Check Physical and IP Connectivity"]
     B --> C{"VPN Endpoints Reachable?"}

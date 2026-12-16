@@ -319,7 +319,7 @@ Example:
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -362,7 +362,7 @@ Example:
 
 <input
   type="text"
-  id="username"
+
   name="username"
   autocomplete="username"
 >

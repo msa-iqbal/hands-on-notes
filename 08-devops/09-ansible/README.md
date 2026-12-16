@@ -49,7 +49,33 @@ Ansible automates the entire process through reusable playbooks.
 
 Ansible commonly uses a control node to manage multiple remote hosts.
 
-<AsyncImage query="Ansible automation architecture control node managed nodes SSH diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Ansible Control Node"] --> B["Inventory"]
+    A --> C["Playbooks"]
+    A --> D["Modules"]
+
+    B --> E["Managed Nodes"]
+    C --> F["Task Execution"]
+    D --> F
+
+    F --> G["SSH Connection"]
+    G --> H["Linux Managed Nodes"]
+    G --> I["Unix Managed Nodes"]
+    G --> J["Network Devices"]
+
+    H --> K["Execute Tasks"]
+    I --> K
+    J --> K
+
+    K --> L["Configuration Management"]
+    K --> M["Application Deployment"]
+    K --> N["System Automation"]
+
+    L --> O["Automation Results"]
+    M --> O
+    N --> O
+```
 
 The main architectural components are:
 

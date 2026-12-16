@@ -185,7 +185,7 @@ Execution sequence:
 * Condition is checked again.
 * The process repeats until the condition becomes `false`.
 
-<CodeBlock language="mermaid" editable>
+```mermaid
 flowchart TD
     A([Start]) --> B[Initialize loop variable]
     B --> C{Condition true?}
@@ -193,7 +193,7 @@ flowchart TD
     D --> E[Execute increment]
     E --> C
     C -->|No| F([End])
-</CodeBlock>
+```
 
 # 🗁 Iterating Over Arrays
 

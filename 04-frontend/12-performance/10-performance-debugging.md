@@ -702,7 +702,7 @@ function onRender(
 export default function App() {
   return (
     <Profiler
-      id="Dashboard"
+
       onRender={onRender}
     >
       <Dashboard />

@@ -697,7 +697,7 @@ export function LoginForm({
       </label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -1222,7 +1222,7 @@ it("renders an accessible search input", () => {
       Search products
     </label>,
     <input
-      id="search"
+
       type="search"
     />,
   );

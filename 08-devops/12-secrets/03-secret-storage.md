@@ -225,13 +225,7 @@ Common examples include:
 
 These services typically provide encryption, access policies, audit capabilities, versioning, and integration with cloud identity systems.
 
-<text> </text>
-
 # 🗁 AWS Secrets Manager
-
-<text> </text>
-
-<text> </text>
 
 AWS Secrets Manager stores and manages sensitive values such as database credentials, API keys, and service credentials.
 

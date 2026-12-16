@@ -365,10 +365,10 @@ It is commonly used with modal dialogs and fullscreen elements.
 Example:
 
 ```html
-<dialog id="my-dialog">
+<dialog>
   <h2>Confirmation</h2>
   <p>Do you want to continue?</p>
-  <button id="close-dialog">Close</button>
+  <button>Close</button>
 </dialog>
 ```
 

@@ -28,14 +28,14 @@ Interpolation Search estimates the target position using:
 
 The estimated position is calculated using:
 
-\[
+$$
 pos=low+
 \left(
 \frac{target-A[low]}
 {A[high]-A[low]}
 \right)
 (high-low)
-\]
+$$
 
 Where:
 
@@ -71,16 +71,16 @@ The initial boundaries are:
 
 The estimated position is:
 
-\[
+$$
 pos=0+
 \left(
 \frac{80-10}{90-10}
 \right)(8)
-\]
+$$
 
-\[
+$$
 pos=7
-\]
+$$
 
 The algorithm checks index `7` and finds the target immediately.
 
@@ -173,26 +173,26 @@ const target = 70;
 
 Initial values:
 
-\[
+$$
 low=0,\quad high=8
-\]
+$$
 
-\[
+$$
 A[low]=10,\quad A[high]=90
-\]
+$$
 
 Calculate the estimated position:
 
-\[
+$$
 pos=0+
 \left(
 \frac{70-10}{90-10}
 \right)(8)
-\]
+$$
 
-\[
+$$
 pos=6
-\]
+$$
 
 The value at index `6` is `70`, so the algorithm returns `6`.
 
@@ -214,25 +214,25 @@ const target = 30;
 
 The initial estimated position is:
 
-\[
+$$
 pos=
 0+
 \left(
 \frac{30-10}{80-10}
 \right)(8)
-\]
+$$
 
-\[
+$$
 pos=\lfloor 2.2857\rfloor=2
-\]
+$$
 
 The value at index `2` is `15`, which is smaller than the target.
 
 Update:
 
-\[
+$$
 low=3
-\]
+$$
 
 The new interval is:
 
@@ -242,45 +242,45 @@ The new interval is:
 
 The next estimated position is calculated using the updated boundaries.
 
-\[
+$$
 pos=
 3+
 \left(
 \frac{30-20}{80-20}
 \right)(8-3)
-\]
+$$
 
-\[
+$$
 pos=3
-\]
+$$
 
 The value at index `3` is `20`, still smaller than the target.
 
 Update:
 
-\[
+$$
 low=4
-\]
+$$
 
 The next estimate is:
 
-\[
+$$
 pos=
 4+
 \left(
 \frac{30-25}{80-25}
 \right)(8-4)
-\]
+$$
 
-\[
+$$
 pos=4
-\]
+$$
 
 The value at index `4` is `25`, so the lower boundary advances again.
 
-\[
+$$
 low=5
-\]
+$$
 
 Now both boundaries point to index `5`, whose value is `30`. The algorithm finds the target.
 
@@ -288,9 +288,9 @@ Now both boundaries point to index `5`, whose value is `30`. The algorithm finds
 
 Division by zero occurs if:
 
-\[
+$$
 A[low]=A[high]
-\]
+$$
 
 This can happen when the remaining interval contains identical values.
 
@@ -446,17 +446,17 @@ Let \(n\) represent the number of elements.
 
 The first estimated position contains the target.
 
-\[
+$$
 T(n)=O(1)
-\]
+$$
 
 **Expected Case**
 
 For sorted data with approximately uniform distribution, the expected time complexity is:
 
-\[
+$$
 T(n)=O(\log\log n)
-\]
+$$
 
 This is better than Binary Search's \(O(\log n)\) under the relevant distribution assumptions.
 
@@ -466,17 +466,17 @@ When values are distributed unevenly, interpolation estimates can be consistentl
 
 In an unfavorable distribution, the algorithm may reduce the search interval by only one element per iteration.
 
-\[
+$$
 T(n)=O(n)
-\]
+$$
 
 **Space Complexity**
 
 The iterative implementation uses a constant number of variables.
 
-\[
+$$
 S(n)=O(1)
-\]
+$$
 
 # 🗁 Why Distribution Matters
 

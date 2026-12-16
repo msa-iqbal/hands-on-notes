@@ -24,7 +24,7 @@ For example, a volume can be mounted at:
 
 An application can then read and write files in that directory.
 
-```mermaid id="m2v7x1"
+```mermaid
 flowchart TD
     A["Kubernetes Pod"] --> B["Container"]
     A --> C["Volume"]
@@ -116,7 +116,7 @@ For example:
 * Persistent storage can outlive the Pod that uses it.
 * ConfigMap and Secret volumes reflect their respective configuration resources, subject to update and mounting behavior.
 
-```mermaid id="q7n3pf"
+```mermaid
 flowchart TD
     A["Pod Scheduled"] --> B["Volume Created or Attached"]
     B --> C["Container Mounts Volume"]

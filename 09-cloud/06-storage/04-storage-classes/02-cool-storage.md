@@ -58,7 +58,7 @@ The appropriate tier depends on the total cost of storing and retrieving the dat
 
 A common design stores newly created objects in hot storage and transitions older objects into a cool tier.
 
-```mermaid id="m0x8ay"
+```mermaid
 flowchart TD
     App["Application"] --> Upload["Upload Object"]
     Upload --> Hot["Hot Storage"]
@@ -298,14 +298,14 @@ Deleting or transitioning an object before that duration ends may result in an e
 
 A simplified cost model is:
 
-\[
+$$
 C_{total} =
 C_{storage} +
 C_{retrieval} +
 C_{requests} +
 C_{transfer} +
 C_{early\ deletion}
-\]
+$$
 
 The actual billing model differs by provider and storage class.
 
@@ -352,7 +352,7 @@ Lifecycle policies automatically move objects between storage classes according 
 
 Example lifecycle:
 
-```mermaid id="j8p7qz"
+```mermaid
 flowchart TD
     A["Object Created"] --> B["Hot Storage"]
     B --> C["After 30 Days"]

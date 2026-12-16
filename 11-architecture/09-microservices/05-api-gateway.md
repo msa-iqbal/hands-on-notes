@@ -659,7 +659,7 @@ Running multiple instances helps avoid a single gateway process becoming a singl
 
 # 🗁 Popular API Gateway Technologies
 
-<text color="secondary" size="sm">Examples of commonly used technologies and platforms.</text>
+**Examples of commonly used technologies and platforms.**
 
 | Technology | Characteristics |
 |---|---|

@@ -63,20 +63,20 @@ If the approved RPO is 5 minutes, it does not.
 
 RPO can be measured as the time difference between the disaster occurrence and the latest recoverable data point.
 
-\[
+$$
 \text{Actual RPO} =
 \text{Disaster Time} -
 \text{Latest Recoverable Data Time}
-\]
+$$
 
 Example:
 
 * Disaster time: 14:00.
 * Latest recoverable data: 13:50.
 
-\[
+$$
 14{:}00 - 13{:}50 = 10 \text{ minutes}
-\]
+$$
 
 Actual RPO is 10 minutes.
 

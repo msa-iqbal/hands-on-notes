@@ -620,9 +620,9 @@ It calculates Euler's number raised to the specified power.
 
 Mathematically:
 
-\[
+$$
 EXP(x) = e^x
-\]
+$$
 
 Syntax:
 
@@ -708,9 +708,9 @@ Result:
 
 This calculates:
 
-\[
+$$
 \log_2(8) = 3
-\]
+$$
 
 **LN() vs LOG()**
 

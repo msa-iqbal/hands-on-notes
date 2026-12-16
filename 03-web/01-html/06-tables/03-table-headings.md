@@ -302,9 +302,9 @@ For complex tables with multiple levels of headings, the `id` and `headers` attr
 <table>
   <thead>
     <tr>
-      <th id="product">Product</th>
-      <th id="price">Price</th>
-      <th id="stock">Stock</th>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Stock</th>
     </tr>
   </thead>
 

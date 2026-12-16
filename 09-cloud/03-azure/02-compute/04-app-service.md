@@ -20,7 +20,7 @@ Azure App Service provides a managed application hosting environment.
 
 Developers deploy application code or containers, configure application settings, and manage application behavior while Azure handles much of the underlying infrastructure.
 
-```mermaid id="q5p1ha"
+```mermaid
 flowchart TB
     Developer["Developer"]
     CI["CI/CD Pipeline"]
@@ -73,7 +73,7 @@ It determines:
 
 Multiple App Service applications can share the same App Service Plan.
 
-```mermaid id="0c2w8e"
+```mermaid
 flowchart TB
     Plan["App Service Plan"]
     Web1["Web App 1"]
@@ -173,7 +173,7 @@ Mobile clients communicate with backend APIs over HTTPS.
 
 Azure App Service supports several deployment approaches.
 
-```mermaid id="d62t4m"
+```mermaid
 flowchart TD
     Developer["Developer"]
     Git["Git Repository"]
@@ -208,13 +208,13 @@ For production systems, CI/CD pipelines are generally preferable to manual deplo
 
 Authenticate using Azure CLI:
 
-```bash id="j7c0pe"
+```bash
 az login
 ```
 
 Create a resource group:
 
-```bash id="l3r4na"
+```bash
 az group create \
   --name rg-appservice-lab \
   --location eastus
@@ -222,7 +222,7 @@ az group create \
 
 Create a Linux App Service Plan:
 
-```bash id="p0e7hm"
+```bash
 az appservice plan create \
   --resource-group rg-appservice-lab \
   --name asp-web-lab \
@@ -233,7 +233,7 @@ az appservice plan create \
 
 Inspect the plan:
 
-```bash id="4t9xkp"
+```bash
 az appservice plan show \
   --resource-group rg-appservice-lab \
   --name asp-web-lab \
@@ -244,7 +244,7 @@ az appservice plan show \
 
 Create a Node.js Web App:
 
-```bash id="q2x7vf"
+```bash
 az webapp create \
   --resource-group rg-appservice-lab \
   --plan asp-web-lab \
@@ -258,7 +258,7 @@ The runtime must be supported by the selected operating system and App Service e
 
 Inspect the Web App:
 
-```bash id="a3m9kd"
+```bash
 az webapp show \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -267,7 +267,7 @@ az webapp show \
 
 Retrieve the default hostname:
 
-```bash id="x5w2bc"
+```bash
 az webapp show \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -277,7 +277,7 @@ az webapp show \
 
 The application is generally accessible through:
 
-```text id="r7m3yn"
+```text
 https://APP_NAME.azurewebsites.net
 ```
 
@@ -287,14 +287,14 @@ Azure App Service supports deployment through ZIP packages and CI/CD systems.
 
 For example, package a Node.js application:
 
-```bash id="v9x2jd"
+```bash
 zip -r app.zip . \
   -x "node_modules/*" ".git/*"
 ```
 
 Deploy the package:
 
-```bash id="c6k4qp"
+```bash
 az webapp deploy \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -314,7 +314,7 @@ Application settings are exposed to the application as environment variables.
 
 Set an application setting:
 
-```bash id="h8f2wm"
+```bash
 az webapp config appsettings set \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -323,7 +323,7 @@ az webapp config appsettings set \
 
 Add another setting:
 
-```bash id="z4n6bk"
+```bash
 az webapp config appsettings set \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -332,7 +332,7 @@ az webapp config appsettings set \
 
 List application settings:
 
-```bash id="p1q7vx"
+```bash
 az webapp config appsettings list \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -408,7 +408,7 @@ For example:
 
 A common workflow is to deploy a new version to a staging slot, validate it, and then swap it with production.
 
-```mermaid id="z6q2vk"
+```mermaid
 flowchart TD
     Developer["Developer"]
     Deployment["Deploy New Version"]
@@ -446,7 +446,7 @@ Scale out changes the number of application instances.
 
 For example:
 
-```text id="k4w8mj"
+```text
 Current instances: 2
 Target instances: 4
 ```
@@ -469,7 +469,7 @@ Possible scaling metrics include:
 
 A simplified policy might be:
 
-```text id="n2v5hc"
+```text
 Minimum instances: 2
 Maximum instances: 8
 
@@ -492,7 +492,7 @@ For example, an application can use a managed identity to access Azure Key Vault
 
 Enable a system-assigned identity:
 
-```bash id="e1x9wp"
+```bash
 az webapp identity assign \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345
@@ -500,7 +500,7 @@ az webapp identity assign \
 
 Inspect the identity:
 
-```bash id="u5m2fz"
+```bash
 az webapp identity show \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -520,7 +520,7 @@ Common integrations include:
 * Azure Database for MySQL.
 * Azure Cosmos DB.
 
-```mermaid id="h4k9qd"
+```mermaid
 flowchart TB
     Users["Application Users"]
     App["Azure App Service"]
@@ -590,7 +590,7 @@ A useful monitoring workflow is:
 
 Inspect Web App status:
 
-```bash id="w6t2pn"
+```bash
 az webapp show \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345 \
@@ -600,7 +600,7 @@ az webapp show \
 
 Inspect application logs:
 
-```bash id="b3r7mx"
+```bash
 az webapp log tail \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345
@@ -608,7 +608,7 @@ az webapp log tail \
 
 Review deployment history:
 
-```bash id="f9k2qd"
+```bash
 az webapp log deployment list \
   --resource-group rg-appservice-lab \
   --name unique-webapp-name-12345
@@ -620,7 +620,7 @@ az webapp log deployment list \
 
 **Step 1: Create a resource group**
 
-```bash id="j2p7xc"
+```bash
 az group create \
   --name rg-appservice-practice \
   --location eastus
@@ -628,7 +628,7 @@ az group create \
 
 **Step 2: Create an App Service Plan**
 
-```bash id="m5v8qn"
+```bash
 az appservice plan create \
   --resource-group rg-appservice-practice \
   --name asp-practice \
@@ -641,7 +641,7 @@ az appservice plan create \
 
 Replace the application name with a globally unique name.
 
-```bash id="c8w3kf"
+```bash
 az webapp create \
   --resource-group rg-appservice-practice \
   --plan asp-practice \
@@ -651,7 +651,7 @@ az webapp create \
 
 **Step 4: Configure application settings**
 
-```bash id="q1n6vd"
+```bash
 az webapp config appsettings set \
   --resource-group rg-appservice-practice \
   --name unique-practice-app-12345 \
@@ -660,7 +660,7 @@ az webapp config appsettings set \
 
 **Step 5: Retrieve the application URL**
 
-```bash id="t4z9hx"
+```bash
 az webapp show \
   --resource-group rg-appservice-practice \
   --name unique-practice-app-12345 \
@@ -670,7 +670,7 @@ az webapp show \
 
 **Step 6: Enable managed identity**
 
-```bash id="v7p2mw"
+```bash
 az webapp identity assign \
   --resource-group rg-appservice-practice \
   --name unique-practice-app-12345
@@ -678,7 +678,7 @@ az webapp identity assign \
 
 **Step 7: Inspect application status**
 
-```bash id="x3k8qn"
+```bash
 az webapp show \
   --resource-group rg-appservice-practice \
   --name unique-practice-app-12345 \
@@ -687,7 +687,7 @@ az webapp show \
 
 **Step 8: Delete the lab resources**
 
-```bash id="z6m1vf"
+```bash
 az group delete \
   --name rg-appservice-practice \
   --yes \

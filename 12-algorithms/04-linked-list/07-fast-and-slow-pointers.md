@@ -366,35 +366,35 @@ At the collision point, the fast pointer has traveled twice as far as the slow p
 
 Therefore:
 
-\[
+$$
 2(a+b) = a+b+kL
-\]
+$$
 
 where `k` is the number of complete additional cycle lengths traveled by the fast pointer.
 
 Simplifying:
 
-\[
+$$
 a+b = kL
-\]
+$$
 
 Therefore:
 
-\[
+$$
 a = kL-b
-\]
+$$
 
 Since:
 
-\[
+$$
 L=b+c
-\]
+$$
 
 we get:
 
-\[
+$$
 a=(k-1)L+c
-\]
+$$
 
 This means that the distance from the head to the cycle entrance is equivalent to the distance from the collision point to the cycle entrance, modulo complete cycle lengths.
 

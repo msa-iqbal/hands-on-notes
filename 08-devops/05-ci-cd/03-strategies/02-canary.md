@@ -272,13 +272,13 @@ Canary analysis evaluates whether the new release is healthy enough to receive a
 
 Error rate measures the percentage of failed requests.
 
-\[
+$$
 \text{Error Rate}
 =
 
 \frac{\text{Failed Requests}}{\text{Total Requests}}
 \times 100
-\]
+$$
 
 Example:
 

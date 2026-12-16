@@ -91,7 +91,7 @@ Route distance is not the same as OSPF cost or BGP path selection attributes.
 
 Build a topology with two routers and two client networks.
 
-<escape>```text
+```text
        LAN-A                         LAN-B
    192.168.10.0/24               192.168.20.0/24
           |                             |
@@ -104,7 +104,7 @@ Build a topology with two routers and two client networks.
           | 10.0.12.1/30 10.0.12.2/30 |
           |                             |
 
-```</escape>
+```
 
 ### 🖆 IP Addressing Plan
 
@@ -119,8 +119,8 @@ Build a topology with two routers and two client networks.
 
 Default gateways:
 
-- PC-A: `192.168.10.1`
-- PC-B: `192.168.20.1`
+* PC-A: `192.168.10.1`
+* PC-B: `192.168.20.1`
 
 The point-to-point network is `10.0.12.0/30`.
 

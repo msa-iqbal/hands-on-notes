@@ -27,7 +27,7 @@ A reverse proxy sits between clients and backend servers.
 
 It accepts client requests and forwards them to internal application servers.
 
-```mermaid id="a9j2fk"
+```mermaid
 flowchart LR
     A["Client"] --> B["NGINX Reverse Proxy"]
     B --> C["Backend Application"]
@@ -70,7 +70,7 @@ Both proxy types forward network requests, but they operate from different persp
 
 Architecture comparison:
 
-```mermaid id="6f9c20"
+```mermaid
 flowchart TD
     subgraph Forward["Forward Proxy"]
         A["Client"] --> B["Forward Proxy"]
@@ -137,7 +137,7 @@ server {
 
 The request flow:
 
-```mermaid id="xg5z4m"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant N as NGINX
@@ -358,7 +358,7 @@ server {
 
 Architecture:
 
-```mermaid id="v2z8cw"
+```mermaid
 flowchart TD
     A["Client"] --> B["NGINX"]
     B -->|" / "| C["Frontend :3000"]

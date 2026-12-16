@@ -24,9 +24,9 @@ One longest increasing subsequence is:
 
 Its length is:
 
-\[
+$$
 LIS = 4
-\]
+$$
 
 Another valid increasing subsequence is:
 
@@ -53,9 +53,9 @@ There are two common variants.
 
 Every next element must be greater than the previous element.
 
-\[
+$$
 a_i < a_j
-\]
+$$
 
 For example:
 
@@ -67,9 +67,9 @@ For example:
 
 Every next element must be greater than or equal to the previous element.
 
-\[
+$$
 a_i \leq a_j
-\]
+$$
 
 For example:
 
@@ -83,27 +83,27 @@ The standard LIS problem uses strictly increasing order.
 
 Given an array:
 
-\[
+$$
 A = [a_0, a_1, \ldots, a_{n-1}]
-\]
+$$
 
 Find the maximum length of a subsequence:
 
-\[
+$$
 a_{i_1} < a_{i_2} < \cdots < a_{i_k}
-\]
+$$
 
 subject to:
 
-\[
+$$
 i_1 < i_2 < \cdots < i_k
-\]
+$$
 
 The objective is:
 
-\[
+$$
 \max k
-\]
+$$
 
 An empty array has an LIS length of zero.
 
@@ -111,11 +111,11 @@ An empty array has an LIS length of zero.
 
 Define:
 
-\[
+$$
 DP[i] =
 \text{length of the longest strictly increasing subsequence
 ending exactly at index } i
-\]
+$$
 
 Each state represents an increasing subsequence that must include `A[i]` as its final element.
 
@@ -127,9 +127,9 @@ Every individual element forms an increasing subsequence of length one.
 
 Therefore:
 
-\[
+$$
 DP[i] = 1
-\]
+$$
 
 for every valid index.
 
@@ -137,38 +137,38 @@ for every valid index.
 
 For each index `i`, examine all earlier indices `j`:
 
-\[
+$$
 0 \leq j < i
-\]
+$$
 
 If:
 
-\[
+$$
 A[j] < A[i]
-\]
+$$
 
 then the subsequence ending at `j` can be extended by `A[i]`.
 
 The transition is:
 
-\[
+$$
 DP[i] = \max(DP[i], DP[j] + 1)
-\]
+$$
 
 The complete recurrence is:
 
-\[
+$$
 DP[i] =
 1 + \max_{\substack{0 \leq j < i\\A[j] < A[i]}} DP[j]
-\]
+$$
 
 If no previous element is smaller, the result remains one.
 
 The final answer is:
 
-\[
+$$
 LIS = \max_{0 \leq i < n} DP[i]
-\]
+$$
 
 # 🗁 Dynamic Programming Visualization
 
@@ -274,9 +274,9 @@ DP = [1, 1, 1, 2, 2, 3, 4, 4]
 
 The maximum value is:
 
-\[
+$$
 \max(DP) = 4
-\]
+$$
 
 # 🗁 Reconstructing the Longest Increasing Subsequence
 
@@ -384,9 +384,9 @@ The predecessor array makes it possible to reconstruct one optimal subsequence.
 
 The quadratic solution can be improved to:
 
-\[
+$$
 O(n \log n)
-\]
+$$
 
 using binary search.
 
@@ -441,9 +441,9 @@ For strictly increasing LIS, use lower-bound binary search.
 
 Lower bound returns the first position where:
 
-\[
+$$
 tails[position] \geq currentValue
-\]
+$$
 
 Implementation:
 
@@ -517,9 +517,9 @@ Appending is possible only when the new value extends every existing length.
 
 This maintains the invariant:
 
-\[
+$$
 tails[0] < tails[1] < \cdots < tails[k-1]
-\]
+$$
 
 Therefore, binary search can locate the correct replacement position.
 
@@ -619,23 +619,23 @@ The non-decreasing variant permits equal adjacent values.
 
 The condition changes from:
 
-\[
+$$
 A[j] < A[i]
-\]
+$$
 
 to:
 
-\[
+$$
 A[j] \leq A[i]
-\]
+$$
 
 In the binary-search approach, use upper bound instead of lower bound.
 
 Upper bound finds the first position where:
 
-\[
+$$
 tails[position] > currentValue
-\]
+$$
 
 Implementation:
 
@@ -707,9 +707,9 @@ The idea is:
 
 For strictly increasing LIS:
 
-\[
+$$
 DP[i] = 1 + \max_{value < A[i]} DP[value]
-\]
+$$
 
 A Fenwick Tree supports prefix maximum queries and updates in \(O(\log n)\).
 

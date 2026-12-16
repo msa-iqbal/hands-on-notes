@@ -22,7 +22,20 @@ Every HTML element is represented as a rectangular box consisting of four areas:
 
 The total dimensions of an element depend on how these areas are calculated.
 
-<AsyncImage query="CSS box model content padding border margin labeled educational diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["CSS Box Model"] --> B["Margin"]
+    B --> C["Border"]
+    C --> D["Padding"]
+    D --> E["Content"]
+
+    E --> F["Text, Images, or Other Elements"]
+
+    B --> G["Outer Space"]
+    C --> H["Border Around Element"]
+    D --> I["Inner Space"]
+    E --> J["Actual Content Area"]
+```
 
 # 🗁 The content-box Model
 

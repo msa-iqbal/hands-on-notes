@@ -118,7 +118,7 @@ Example:
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -272,7 +272,7 @@ For example, an application may provide a normal server-rendered search form and
 
   <input
     type="search"
-    id="search"
+
     name="q"
   >
 
@@ -281,7 +281,7 @@ For example, an application may provide a normal server-rendered search form and
   </button>
 </form>
 
-<ul id="suggestions" aria-live="polite"></ul>
+<ul aria-live="polite"></ul>
 ```
 
 JavaScript enhancement:

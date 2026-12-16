@@ -263,17 +263,17 @@ For basic GRE over IPv4, the additional overhead is normally:
 
 If the underlying network has an MTU of `1500` bytes:
 
-\[
+$$
 1500 - 24 = 1476
-\]
+$$
 
 The resulting GRE tunnel MTU is typically `1476` bytes, assuming no optional GRE fields or additional encapsulation.
 
 For GRE over IPv6, the outer IPv6 header is 40 bytes:
 
-\[
+$$
 1500 - 40 - 4 = 1456
-\]
+$$
 
 Additional encapsulation, such as IPsec, increases overhead further.
 

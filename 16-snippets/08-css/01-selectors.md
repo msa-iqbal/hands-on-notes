@@ -179,7 +179,7 @@ The selector begins with a hash (`#`).
 HTML:
 
 ```html
-<header id="main-header">
+<header>
     <h1>My Website</h1>
 </header>
 ```
@@ -723,7 +723,7 @@ Examples:
 **Specificity example**
 
 ```html
-<p id="message" class="notice">
+<p class="notice">
     Hello CSS
 </p>
 ```

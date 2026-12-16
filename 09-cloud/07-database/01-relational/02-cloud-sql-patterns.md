@@ -28,7 +28,7 @@ After completing this document, you should understand:
 
 The simplest application architecture connects directly to a managed database endpoint.
 
-```mermaid id="csp001"
+```mermaid
 flowchart TD
     A[Client Request] --> B[Application Server]
     B --> C[Database Driver]
@@ -73,7 +73,7 @@ However, direct connections can become difficult to manage when an application h
 
 Production databases should generally communicate with applications through private network paths when public access is unnecessary.
 
-```mermaid id="csp002"
+```mermaid
 flowchart TD
     A[Internet] --> B[Public Load Balancer]
     B --> C[Application Tier]
@@ -102,7 +102,7 @@ Opening a new connection for every HTTP request introduces unnecessary overhead 
 
 Connection pooling maintains a controlled set of reusable database connections.
 
-```mermaid id="csp003"
+```mermaid
 flowchart TD
     A[Application Requests] --> B[Connection Pool]
     B --> C[Connection 1]
@@ -159,7 +159,7 @@ A database proxy sits between applications and the database.
 
 It can provide connection management, connection multiplexing, authentication integration, and other service-specific capabilities.
 
-```mermaid id="csp004"
+```mermaid
 flowchart TD
     A[Application Instance 1] --> D[Database Proxy]
     B[Application Instance 2] --> D
@@ -199,7 +199,7 @@ A primary database handles the authoritative write workload.
 
 Applications send insert, update, and delete operations to the primary database.
 
-```mermaid id="csp005"
+```mermaid
 flowchart TD
     A[Application] --> B[Database Endpoint]
     B --> C[Primary Database]
@@ -223,7 +223,7 @@ Applications should not assume that every managed relational service has the sam
 
 Read replicas receive replicated data from a primary database and serve eligible read operations.
 
-```mermaid id="csp006"
+```mermaid
 flowchart TD
     A[Application] --> B[Write Operations]
     B --> C[Primary Database]
@@ -336,7 +336,7 @@ The replica may not have received the latest change.
 
 Example:
 
-```mermaid id="csp007"
+```mermaid
 sequenceDiagram
     participant App as Application
     participant P as Primary Database
@@ -447,7 +447,7 @@ This example assumes the application validates the amount and account identifier
 
 In a microservices architecture, each service can own its database.
 
-```mermaid id="csp008"
+```mermaid
 flowchart TD
     A[API Gateway] --> B[User Service]
     A --> C[Order Service]
@@ -511,7 +511,7 @@ database
 
 Each tenant receives an independent database.
 
-```mermaid id="csp009"
+```mermaid
 flowchart TD
     A[Multi-Tenant Application] --> B[Database Router]
     B --> C[Tenant A Database]
@@ -533,7 +533,7 @@ For shared-schema designs, tenant isolation must be enforced consistently in app
 
 Caching stores frequently accessed data in a faster storage layer to reduce database workload.
 
-```mermaid id="csp010"
+```mermaid
 flowchart TD
     A[Application Request] --> B[Cache Lookup]
     B --> C{Cache Hit?}
@@ -592,7 +592,7 @@ A useful retry strategy includes:
 * Query timeout.
 * Circuit breaking where appropriate.
 
-```mermaid id="csp011"
+```mermaid
 flowchart TD
     A[Database Request] --> B[Execute Operation]
     B --> C{Successful?}
@@ -657,7 +657,7 @@ database/
 
 A migration process:
 
-```mermaid id="csp012"
+```mermaid
 flowchart TD
     A[Developer Creates Migration] --> B[Code Review]
     B --> C[Automated Tests]
@@ -684,7 +684,7 @@ Avoid combining destructive schema changes with application releases that still 
 
 High-availability database services can promote a standby or replica after a primary failure.
 
-```mermaid id="csp013"
+```mermaid
 sequenceDiagram
     participant App as Application
     participant EP as Database Endpoint
@@ -721,7 +721,7 @@ Database recovery should be designed before production deployment.
 
 A practical protection architecture combines automated backups, transaction-log recovery where supported, and independent backup copies.
 
-```mermaid id="csp014"
+```mermaid
 flowchart TD
     A[Production Database] --> B[Automated Backups]
     A --> C[Transaction Logs]
@@ -780,7 +780,7 @@ Record important administrative and data access events.
 
 Use suitable tenant isolation and row-level access controls.
 
-```mermaid id="csp015"
+```mermaid
 flowchart TD
     A[Application Identity] --> B[Authentication]
     B --> C[Network Authorization]

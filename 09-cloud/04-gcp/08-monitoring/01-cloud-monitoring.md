@@ -546,17 +546,17 @@ Examples include:
 
 Example availability calculation:
 
-\[
+$$
 Availability =
 \frac{Successful\ Requests}{Total\ Requests}
 \times 100
-\]
+$$
 
 If an application processes 99,000 successful requests out of 100,000 total requests:
 
-\[
+$$
 Availability = \frac{99,000}{100,000}\times100 = 99\%
-\]
+$$
 
 SLIs provide measurable evidence of service behavior.
 
@@ -601,15 +601,15 @@ An error budget represents the amount of unreliability allowed under an SLO.
 
 For an availability target of 99.9%:
 
-\[
+$$
 Error\ Budget = 100\% - 99.9\% = 0.1\%
-\]
+$$
 
 For a 30-day period:
 
-\[
+$$
 30 \times 24 \times 60 \times 0.001 = 43.2\ minutes
-\]
+$$
 
 The approximate downtime budget is 43.2 minutes during the 30-day measurement window.
 

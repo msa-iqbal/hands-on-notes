@@ -747,9 +747,9 @@ Example:
 
 The increase from October to November is:
 
-\[
+$$
 \frac{2500-2000}{2000}\times100 = 25\%
-\]
+$$
 
 This indicates a 25% increase in expenditure.
 
@@ -757,16 +757,16 @@ This indicates a 25% increase in expenditure.
 
 Cost distribution shows the percentage of total expenditure represented by each category.
 
-\[
+$$
 \text{Cost Percentage} =
 \frac{\text{Category Cost}}{\text{Total Cost}} \times 100
-\]
+$$
 
 If compute costs $600 and total expenditure is $1,200:
 
-\[
+$$
 \frac{600}{1200}\times100 = 50\%
-\]
+$$
 
 Compute represents 50% of total expenditure.
 

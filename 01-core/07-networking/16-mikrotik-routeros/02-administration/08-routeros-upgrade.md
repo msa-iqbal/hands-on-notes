@@ -146,7 +146,7 @@ Follow these steps:
 9. Wait for the router to download and install the update.
 10. Reconnect after the router reboots.
 
-<text>WinBox menu names and layout may differ slightly between RouterOS releases.</text>
+WinBox menu names and layout may differ slightly between RouterOS releases.
 
 # 🗁 Upgrading RouterOS Through WebFig
 

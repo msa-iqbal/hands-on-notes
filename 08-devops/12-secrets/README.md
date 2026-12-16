@@ -588,7 +588,33 @@ Where supported, use ephemeral values and write-only resource arguments to reduc
 
 HashiCorp Vault is a secrets-management platform designed to securely store, access, and manage sensitive information.
 
-<AsyncImage query="HashiCorp Vault secrets management architecture interface logo" aspectRatio="16:9" width="100%" maxHeight={180} fit="contain"/>
+```mermaid
+flowchart TD
+    A["Applications and Users"] --> B["HashiCorp Vault"]
+
+    B --> C["Authentication"]
+    C --> D["Identity Verification"]
+    D --> E["Authorization Policies"]
+
+    E --> F["Secrets Management"]
+
+    F --> G["Static Secrets"]
+    F --> H["Dynamic Secrets"]
+    F --> I["Encryption as a Service"]
+    F --> J["PKI Certificates"]
+
+    G --> K["Secure Secret Storage"]
+    H --> L["Generate Temporary Credentials"]
+    I --> M["Encrypt and Decrypt Data"]
+    J --> N["Issue and Manage Certificates"]
+
+    K --> O["Auditing and Access Control"]
+    L --> O
+    M --> O
+    N --> O
+
+    O --> P["Secure Application Infrastructure"]
+```
 
 Important Vault capabilities include:
 
@@ -619,21 +645,90 @@ Vault can integrate with applications, infrastructure automation, and container 
 
 Cloud providers offer managed secret-management services.
 
-<text weight="semibold">AWS Secrets Manager</text>
+AWS Secrets Manager
 
-<AsyncImage query="AWS Secrets Manager official service logo" aspectRatio="16:9" width="100%" maxHeight={100} fit="contain"/>
+```mermaid
+flowchart TD
+    A["Applications and Services"] --> B["AWS Secrets Manager"]
+
+    B --> C["Create and Store Secrets"]
+    B --> D["Retrieve Secrets"]
+    B --> E["Rotate Secrets"]
+    B --> F["Control Access"]
+
+    C --> G["Database Credentials"]
+    C --> H["API Keys"]
+    C --> I["Application Passwords"]
+
+    D --> J["AWS SDK or API"]
+    E --> K["Automatic or Lambda-Based Rotation"]
+    F --> L["IAM Policies"]
+
+    G --> M["Encrypted Secret Storage"]
+    H --> M
+    I --> M
+
+    J --> N["Secure Application Access"]
+    K --> M
+    L --> M
+```
 
 Provides centralized secret storage, retrieval, versioning, and rotation integrations.
 
-<text weight="semibold">Azure Key Vault</text>
+Azure Key Vault
 
-<AsyncImage query="Microsoft Azure Key Vault official logo" aspectRatio="16:9" width="100%" maxHeight={100} fit="contain"/>
+```mermaid
+flowchart TD
+    A["Applications and Azure Services"] --> B["Azure Key Vault"]
+
+    B --> C["Secrets"]
+    B --> D["Cryptographic Keys"]
+    B --> E["Digital Certificates"]
+
+    C --> F["Store Passwords and API Keys"]
+    D --> G["Encryption and Decryption"]
+    E --> H["Certificate Lifecycle Management"]
+
+    B --> I["Microsoft Entra ID Authentication"]
+    I --> J["Azure RBAC and Access Policies"]
+
+    J --> K["Access Control"]
+    F --> L["Secure Cloud Resources"]
+    G --> L
+    H --> L
+    K --> L
+```
 
 Provides secure management of secrets, keys, and certificates.
 
-<text weight="semibold">Google Cloud Secret Manager</text>
+Google Cloud Secret Manager
 
-<AsyncImage query="Google Cloud Secret Manager official product logo" aspectRatio="16:9" width="100%" maxHeight={100} fit="contain"/>
+```mermaid
+flowchart TD
+    A["Applications and Google Cloud Services"] --> B["Google Cloud Secret Manager"]
+
+    B --> C["Create Secrets"]
+    B --> D["Store Secret Versions"]
+    B --> E["Access Secrets"]
+    B --> F["Manage Secret Lifecycle"]
+
+    C --> G["API Keys"]
+    C --> H["Database Credentials"]
+    C --> I["Application Passwords"]
+
+    G --> J["Encrypted Secret Storage"]
+    H --> J
+    I --> J
+
+    D --> K["Version Management"]
+    E --> L["IAM Access Control"]
+    F --> M["Expiration and Rotation"]
+
+    J --> N["Secure Application Configuration"]
+    K --> N
+    L --> N
+    M --> N
+```
 
 Provides centralized secret storage, version management, access control, and auditing.
 

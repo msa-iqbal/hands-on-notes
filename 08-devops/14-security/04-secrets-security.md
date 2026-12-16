@@ -65,7 +65,7 @@ Secrets should therefore be treated as high-value assets throughout their lifecy
 
 Secrets management covers the entire lifecycle of a secret.
 
-```mermaid id="w7m3qx"
+```mermaid
 flowchart TD
     G[Generate Secret] --> S[Secure Storage]
     S --> D[Secure Distribution]
@@ -340,7 +340,7 @@ Secret scanning should be integrated into automated development workflows.
 
 A typical process:
 
-```mermaid id="h3p8vm"
+```mermaid
 flowchart TD
     C[Code Commit] --> S[Secret Scanner]
     S --> D{Secret Found?}
@@ -458,7 +458,7 @@ A safe rotation process generally involves:
 6. Monitor for authentication failures.
 7. Record the rotation event.
 
-```mermaid id="d2x6kp"
+```mermaid
 sequenceDiagram
     participant A as Administrator
     participant S as Secret Manager
@@ -481,7 +481,7 @@ A staged rotation strategy can reduce disruption.
 
 For example, a database may support multiple valid credentials during a transition.
 
-```mermaid id="y8w4qn"
+```mermaid
 flowchart TD
     A[Old Credential Active] --> B[Create New Credential]
     B --> C[Allow Both Credentials]
@@ -526,7 +526,7 @@ For example, HashiCorp Vault can generate database credentials through a configu
 
 A simplified workflow:
 
-```mermaid id="q5v8mx"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant V as Vault
@@ -603,7 +603,7 @@ A data encryption key (DEK) encrypts the actual secret or data.
 
 A key encryption key (KEK) protects the DEK.
 
-```mermaid id="m4v7zk"
+```mermaid
 flowchart TD
     S[Plaintext Secret] --> E[Encrypt Using DEK]
     D[Data Encryption Key] --> E
@@ -772,7 +772,7 @@ Applications should separate secret retrieval from business logic.
 
 A common architecture is:
 
-```mermaid id="r6x2cn"
+```mermaid
 flowchart TD
     A[Application] --> I[Workload Identity]
     I --> S[Secret Manager]
@@ -823,7 +823,7 @@ A practical response process:
 9. Issue replacement credentials securely.
 10. Document the incident and improve preventive controls.
 
-```mermaid id="v8q2ms"
+```mermaid
 flowchart TD
     A[Secret Exposure Detected] --> B[Identify Credential]
     B --> C[Assess Scope]

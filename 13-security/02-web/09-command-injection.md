@@ -51,7 +51,7 @@ A vulnerability occurs when untrusted input is incorporated into a command in a 
 
 An application executes a predefined operation using trusted arguments.
 
-```mermaid id="w1n8ua"
+```mermaid
 flowchart TD
     A["User Input"] --> B["Application Validation"]
     B --> C["Trusted Operation"]
@@ -63,7 +63,7 @@ flowchart TD
 
 An application constructs a shell command using untrusted input.
 
-```mermaid id="n6ty8m"
+```mermaid
 flowchart TD
     A["User Input"] --> B["Unsafe Command Construction"]
     B --> C["Shell Interpretation"]
@@ -606,7 +606,7 @@ For streaming APIs such as `spawn()`, consume output streams safely and enforce 
 
 A secure process execution design should separate user input, operation selection, validation, and process execution.
 
-```mermaid id="m2u9ep"
+```mermaid
 flowchart TD
     A["Authenticated Request"] --> B["Authorization"]
     B --> C["Validate Operation"]

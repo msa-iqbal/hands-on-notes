@@ -58,7 +58,7 @@ Without adequate monitoring, failures may remain unnoticed until users report pr
 
 A typical monitoring architecture collects telemetry from cloud resources and sends it to centralized monitoring services.
 
-```mermaid id="z7g2wp"
+```mermaid
 flowchart TD
     subgraph Sources["Telemetry Sources"]
         VM[Virtual Machines]
@@ -183,7 +183,7 @@ Examples:
 
 # 🗁 Monitoring Data Flow
 
-```mermaid id="3m5h0f"
+```mermaid
 flowchart LR
     Application[Application or Infrastructure]
     Telemetry[Telemetry Generation]
@@ -226,7 +226,7 @@ Cloud monitoring can be organized into several operational areas.
 
 A monitoring system follows a continuous operational lifecycle.
 
-```mermaid id="j6p4qk"
+```mermaid
 flowchart TD
     Define[Define Monitoring Objectives]
     Instrument[Instrument Resources]
@@ -311,8 +311,6 @@ Using all three signals provides a more complete understanding of distributed sy
 # 🗁 Cloud Monitoring Platforms
 
 Major cloud providers offer integrated monitoring services.
-
-<text></text>
 
 | Provider | Primary Monitoring Platform | Related Services |
 |---|---|---|

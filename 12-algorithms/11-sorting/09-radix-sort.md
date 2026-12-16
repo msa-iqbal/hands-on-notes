@@ -15,9 +15,9 @@ Radix Sort is particularly useful for:
 
 Its time complexity is commonly expressed as:
 
-\[
+$$
 O(d(n+b))
-\]
+$$
 
 Where:
 
@@ -145,11 +145,11 @@ For a decimal integer, the digit at a particular position can be extracted using
 
 The general formula is:
 
-\[
+$$
 digit =
 \left\lfloor\frac{number}{place}\right\rfloor
 \bmod 10
-\]
+$$
 
 Where:
 
@@ -190,9 +190,9 @@ Counting Sort is a natural choice because each digit belongs to a small, fixed r
 
 For decimal numbers, the possible digit values are:
 
-\[
+$$
 0,1,2,3,4,5,6,7,8,9
-\]
+$$
 
 The counting array therefore contains only ten positions.
 
@@ -542,17 +542,17 @@ For example:
 
 For base \(b\), the digit extraction formula becomes:
 
-\[
+$$
 digit =
 \left\lfloor\frac{number}{place}\right\rfloor
 \bmod b
-\]
+$$
 
 The number of possible digit values is:
 
-\[
+$$
 0 \le digit < b
-\]
+$$
 
 A larger base reduces the number of passes but increases the number of buckets required for each pass.
 
@@ -634,17 +634,17 @@ Each digit pass performs:
 
 Therefore, each pass requires:
 
-\[
+$$
 O(n+b)
-\]
+$$
 
 The algorithm processes \(d\) digit positions.
 
 Total time complexity:
 
-\[
+$$
 O(d(n+b))
-\]
+$$
 
 For decimal Radix Sort, \(b=10\).
 
@@ -659,9 +659,9 @@ The implementation uses:
 
 Therefore:
 
-\[
+$$
 O(n+b)
-\]
+$$
 
 # 🗁 Complexity Summary
 

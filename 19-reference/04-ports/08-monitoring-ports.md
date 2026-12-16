@@ -59,7 +59,7 @@ Port assignments may differ by software version, deployment method, and configur
 
 # 🗁 Prometheus
 
-<escape></escape>Prometheus is an open-source monitoring and alerting toolkit designed for collecting and querying time-series metrics.
+Prometheus is an open-source monitoring and alerting toolkit designed for collecting and querying time-series metrics.
 
 | Port | Transport | Purpose |
 |---:|---|---|

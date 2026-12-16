@@ -472,17 +472,17 @@ Memory metrics may require an installed agent or application-level instrumentati
 
 Request rate measures how many requests an application receives during a time interval.
 
-\[
+$$
 RPS = \frac{Total\ Requests}{Time\ in\ Seconds}
-\]
+$$
 
 Example:
 
 An application receives 12,000 requests in 60 seconds.
 
-\[
+$$
 RPS = \frac{12000}{60} = 200
-\]
+$$
 
 The average request rate is 200 requests per second.
 
@@ -526,17 +526,17 @@ Assume:
 
 Estimated instance count:
 
-\[
+$$
 N = \frac{Required\ Throughput}{Instance\ Capacity \times Target\ Utilization}
-\]
+$$
 
-\[
+$$
 N = \frac{500}{100 \times 0.70}
-\]
+$$
 
-\[
+$$
 N \approx 7.14
-\]
+$$
 
 Round up to 8 instances.
 
@@ -974,9 +974,9 @@ Calculate the required instance count.
 
 Use:
 
-\[
+$$
 N = \frac{Required\ Throughput}{Instance\ Capacity \times Target\ Utilization}
-\]
+$$
 
 Determine the minimum number of instances needed to meet the target.
 

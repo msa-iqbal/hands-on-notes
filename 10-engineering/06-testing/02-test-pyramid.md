@@ -353,40 +353,13 @@ There is no universal percentage that applies to every project.
 
 A team might use the following illustrative distribution:
 
-<text color="secondary" size="xs" weight="medium">ILLUSTRATIVE TEST DISTRIBUTION</text>
+**ILLUSTRATIVE TEST DISTRIBUTION**
 
-<box border radius="lg" padding={3} gap={3}>
-  <box gap={1}>
-    <row align="center" justify="between">
-      **Unit tests**
-      <title size="xl" color="success" tabularNums>70%</title>
-    </row>
-    <box background="surface-tertiary" height="12px" radius="full" clip>
-      <box background="#26965D" width="70%" height="12px" radius="full"/>
-    </box>
-    <text color="secondary" size="xs">Fast, isolated logic verification</text>
-  </box>
-  <box gap={1}>
-    <row align="center" justify="between">
-      **Integration tests**
-      <title size="xl" color="warning" tabularNums>20%</title>
-    </row>
-    <box background="surface-tertiary" height="12px" radius="full" clip>
-      <box background="#D69A32" width="20%" height="12px" radius="full"/>
-    </box>
-    <text color="secondary" size="xs">Component and service interactions</text>
-  </box>
-  <box gap={1}>
-    <row align="center" justify="between">
-      **End-to-end tests**
-      <title size="xl" color="info" tabularNums>10%</title>
-    </row>
-    <box background="surface-tertiary" height="12px" radius="full" clip>
-      <box background="#3986C8" width="10%" height="12px" radius="full"/>
-    </box>
-    <text color="secondary" size="xs">Critical complete workflows</text>
-  </box>
-</box>
+| Test Type | Distribution | Purpose |
+| --- | ---: | --- |
+| **Unit tests** | 70% | Fast, isolated logic verification |
+| **Integration tests** | 20% | Component and service interactions |
+| **End-to-end tests** | 10% | Critical complete workflows |
 
 These percentages are a planning example, not a testing standard. Actual distribution should reflect system architecture, risk, and testing costs.
 

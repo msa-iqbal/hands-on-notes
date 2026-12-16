@@ -137,13 +137,9 @@ Two widely used choices in modern frontend development are Playwright and Cypres
 
 # 🗁 Understanding Playwright
 
-<text></text>
+**Recommended for modern browser automation**
 
-<badge color="success">Recommended for modern browser automation</badge>
-
-<text></text>
-
-<Entity value="Playwright" category="software" disambig="Microsoft browser automation and end-to-end testing framework"/> is an open-source browser automation framework.
+**Playwright** is an open-source browser automation framework.
 
 It supports:
 
@@ -1357,7 +1353,7 @@ Automated accessibility scans identify many common problems but do not replace m
 
 # 🗁 Understanding Cypress
 
-<Entity value="Cypress" category="software" disambig="JavaScript end-to-end and component testing framework"/> is another popular browser testing framework.
+[Cypress](https://www.cypress.io/) is another popular browser testing framework.
 
 Official documentation: <https://docs.cypress.io/>
 

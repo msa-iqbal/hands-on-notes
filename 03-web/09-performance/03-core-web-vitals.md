@@ -42,7 +42,24 @@ Core Web Vitals are also used as part of Google's page experience considerations
 
 # 🗁 The Three Core Web Vitals
 
-<AsyncImage query="Google Core Web Vitals LCP INP CLS infographic three performance metrics" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Core Web Vitals"] --> B["LCP"]
+    A --> C["INP"]
+    A --> D["CLS"]
+
+    B --> E["Largest Contentful Paint"]
+    C --> F["Interaction to Next Paint"]
+    D --> G["Cumulative Layout Shift"]
+
+    E --> H["Loading Performance"]
+    F --> I["Interactivity"]
+    G --> J["Visual Stability"]
+
+    H --> K["User Experience"]
+    I --> K
+    J --> K
+```
 
 | Metric | Measures | Good Threshold |
 | --- | --- | --- |
@@ -70,7 +87,23 @@ Common LCP elements include:
 * Background images loaded through CSS.
 * Large text blocks.
 
-<AsyncImage query="Largest Contentful Paint browser performance timeline hero image rendered diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["User Navigates to Web Page"] --> B["Browser Requests HTML"]
+    B --> C["HTML Parsing"]
+    C --> D["Load CSS, JavaScript, and Images"]
+    D --> E["Render Page Content"]
+
+    E --> F["Identify Largest Contentful Element"]
+    F --> G["LCP Element Rendered"]
+
+    G --> H["Measure LCP Time"]
+    H --> I{"LCP Performance"}
+
+    I -->|≤ 2.5 seconds| J["Good"]
+    I -->|2.5–4 seconds| K["Needs Improvement"]
+    I -->|> 4 seconds| L["Poor"]
+```
 
 **LCP thresholds**
 
@@ -115,7 +148,20 @@ It evaluates the latency of interactions such as:
 * Opening menus.
 * Interacting with navigation elements.
 
-<AsyncImage query="Interaction to Next Paint INP input processing presentation delay browser timeline diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["User Interaction"] --> B["Input Delay"]
+    B --> C["Event Processing"]
+    C --> D["Presentation Delay"]
+    D --> E["Next Visual Frame Rendered"]
+
+    E --> F["Measure Interaction to Next Paint"]
+    F --> G{"INP Performance"}
+
+    G -->|≤ 200 ms| H["Good"]
+    G -->|200–500 ms| I["Needs Improvement"]
+    G -->|> 500 ms| J["Poor"]
+```
 
 INP evaluates the delay between an interaction and the next visual update presented by the browser.
 
@@ -161,7 +207,29 @@ CLS measures unexpected visual layout shifts during a page's lifecycle.
 
 A layout shift occurs when a visible element changes its position between rendered frames without an expected user interaction causing the change.
 
-<AsyncImage query="Cumulative Layout Shift CLS webpage image loading content jumping before after diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Web Page Rendering"] --> B["Content Elements Displayed"]
+    B --> C["Dynamic Content Loads"]
+
+    C --> D{"Unexpected Layout Movement?"}
+
+    D -->|Yes| E["Element Positions Change"]
+    D -->|No| F["Layout Remains Stable"]
+
+    E --> G["Calculate Layout Shift Score"]
+    F --> H["No Layout Shift Contribution"]
+
+    G --> I["Accumulate Layout Shift Scores"]
+    H --> I
+
+    I --> J["Final CLS Score"]
+    J --> K{"CLS Performance"}
+
+    K -->|≤ 0.1| L["Good"]
+    K -->|0.1–0.25| M["Needs Improvement"]
+    K -->|> 0.25| N["Poor"]
+```
 
 Examples include:
 

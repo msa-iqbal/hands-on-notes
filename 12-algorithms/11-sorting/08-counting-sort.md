@@ -14,9 +14,9 @@ Counting Sort is particularly efficient when:
 
 Its typical time complexity is:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 Where:
 
@@ -168,9 +168,9 @@ To support negative values, shift each value by the minimum input value.
 
 The index formula is:
 
-\[
+$$
 index = value-min
-\]
+$$
 
 Example:
 
@@ -180,21 +180,21 @@ const numbers = [-3, -1, -3, 2, 0];
 
 Minimum:
 
-\[
+$$
 min=-3
-\]
+$$
 
 Maximum:
 
-\[
+$$
 max=2
-\]
+$$
 
 Range:
 
-\[
+$$
 k=2-(-3)+1=6
-\]
+$$
 
 The mapping becomes:
 
@@ -459,9 +459,9 @@ This is extremely inefficient for only two input elements.
 
 The complexity depends on both input size and value range:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 A large \(k\) can make Counting Sort impractical even when \(n\) is small.
 
@@ -478,33 +478,33 @@ Let:
 
 Every input element is processed once.
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Counting Array Initialization**
 
 The counting array contains \(k\) positions.
 
-\[
+$$
 O(k)
-\]
+$$
 
 **Cumulative Count Construction**
 
 The cumulative-count implementation traverses the counting array once.
 
-\[
+$$
 O(k)
-\]
+$$
 
 **Output Reconstruction**
 
 The frequency-based implementation writes every element once.
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 The stable implementation also traverses the input and output arrays once.
 
@@ -512,23 +512,23 @@ The stable implementation also traverses the input and output arrays once.
 
 For either implementation:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 **Auxiliary Space**
 
 The frequency-based version uses a counting array of size \(k\) and an output array of size \(n\).
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 If the frequency-based version reconstructs directly into the input array, its additional space can be reduced to:
 
-\[
+$$
 O(k)
-\]
+$$
 
 # 🗁 Complexity Summary
 

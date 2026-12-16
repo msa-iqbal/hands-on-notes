@@ -386,7 +386,7 @@ The browser communicates with its application backend using a secure session coo
 
 The backend communicates with the authorization server and resource APIs using the appropriate tokens.
 
-```mermaid id="m0rrc7"
+```mermaid
 flowchart TD
     A[Browser] -->|Session Cookie| B[BFF Server]
     B -->|Access Token| C[Resource API]

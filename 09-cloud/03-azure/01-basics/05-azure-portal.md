@@ -83,7 +83,34 @@ After authentication, the portal displays the services and resources available t
 
 The Azure Portal provides several navigation and management areas.
 
-<AsyncImage query="Microsoft Azure portal home dashboard interface navigation menu resource groups screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Microsoft Azure Portal"] --> B["Azure Portal Dashboard"]
+
+    B --> C["Resource Groups"]
+    B --> D["Virtual Machines"]
+    B --> E["Storage Accounts"]
+    B --> F["Networking"]
+    B --> G["Microsoft Entra ID"]
+    B --> H["Key Vault"]
+    B --> I["Monitor"]
+
+    C --> J["Organize Azure Resources"]
+    D --> K["Manage Virtual Infrastructure"]
+    E --> L["Manage Cloud Storage"]
+    F --> M["Configure Network Services"]
+    G --> N["Manage Identities and Access"]
+    H --> O["Manage Secrets and Keys"]
+    I --> P["Monitor Resource Health"]
+
+    J --> Q["Azure Cloud Resource Management"]
+    K --> Q
+    L --> Q
+    M --> Q
+    N --> Q
+    O --> Q
+    P --> Q
+```
 
 Important interface components include:
 
@@ -315,7 +342,43 @@ Tags:
 
 Virtual Machines can be created through a graphical configuration wizard.
 
-<AsyncImage query="Microsoft Azure portal create virtual machine configuration wizard screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Azure Portal"] --> B["Create Virtual Machine"]
+
+    B --> C["Basics"]
+    B --> D["Disks"]
+    B --> E["Networking"]
+    B --> F["Management"]
+    B --> G["Monitoring"]
+    B --> H["Advanced"]
+
+    C --> I["Subscription and Resource Group"]
+    C --> J["VM Name and Region"]
+    C --> K["Image and VM Size"]
+    C --> L["Administrator Account"]
+
+    D --> M["OS and Data Disks"]
+    E --> N["Virtual Network and Subnet"]
+    E --> O["Public IP and Network Security Group"]
+    F --> P["Identity and Auto-Shutdown"]
+    G --> Q["Boot Diagnostics"]
+    H --> R["Extensions and Custom Data"]
+
+    I --> S["Review and Validate"]
+    J --> S
+    K --> S
+    L --> S
+    M --> S
+    N --> S
+    O --> S
+    P --> S
+    Q --> S
+    R --> S
+
+    S --> T["Create Virtual Machine"]
+    T --> U["Running Azure VM"]
+```
 
 General workflow:
 
@@ -456,7 +519,32 @@ It supports:
 * Azure CLI using Bash.
 * Azure PowerShell.
 
-<AsyncImage query="Microsoft Azure portal Cloud Shell terminal Bash interface screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Microsoft Azure Portal"] --> B["Azure Cloud Shell"]
+
+    B --> C["Bash"]
+    B --> D["PowerShell"]
+
+    C --> E["Azure CLI"]
+    D --> F["Azure PowerShell"]
+
+    E --> G["Manage Azure Resources"]
+    F --> G
+
+    G --> H["Virtual Machines"]
+    G --> I["Storage Accounts"]
+    G --> J["Virtual Networks"]
+    G --> K["Resource Groups"]
+
+    H --> L["Cloud Resource Automation"]
+    I --> L
+    J --> L
+    K --> L
+
+    B --> M["Persistent Cloud Storage"]
+    B --> N["Preauthenticated Azure Session"]
+```
 
 Cloud Shell provides a convenient way to execute commands without installing Azure CLI or Azure PowerShell locally.
 

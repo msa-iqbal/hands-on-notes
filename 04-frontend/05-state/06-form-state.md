@@ -350,7 +350,7 @@ function EmailField() {
       </label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -362,7 +362,7 @@ function EmailField() {
       />
 
       {touched && error && (
-        <p id="email-error">
+        <p>
           {error}
         </p>
       )}
@@ -1270,14 +1270,14 @@ function AccessibleEmailField() {
       </label>
 
       <input
-        id="email"
+
         name="email"
         type="email"
         aria-invalid="true"
         aria-describedby="email-error"
       />
 
-      <p id="email-error" role="alert">
+      <p role="alert">
         {error}
       </p>
     </div>

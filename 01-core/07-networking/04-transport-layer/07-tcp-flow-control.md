@@ -355,9 +355,9 @@ The TCP Window field is 16 bits wide.
 
 Its original maximum representable value is:
 
-\[
+$$
 2^{16}-1=65,535
-\]
+$$
 
 Therefore, without window scaling, the maximum advertised window is:
 
@@ -369,12 +369,12 @@ Therefore, without window scaling, the maximum advertised window is:
 
 When TCP window scaling is negotiated, the effective advertised window is calculated as:
 
-\[
+$$
 \text{Effective Window}
 =
 
 \text{Window Field} \times 2^{\text{Scale Factor}}
-\]
+$$
 
 Example:
 
@@ -385,17 +385,17 @@ Window Scale     = 7
 
 Calculation:
 
-\[
+$$
 65,535 \times 2^7
-\]
+$$
 
-\[
+$$
 65,535 \times 128
-\]
+$$
 
-\[
+$$
 = 8,388,480 \text{ bytes}
-\]
+$$
 
 The effective window is approximately 8 MB.
 
@@ -506,25 +506,25 @@ RTT       = 100 ms
 
 The Bandwidth-Delay Product is:
 
-\[
+$$
 BDP = Bandwidth \times RTT
-\]
+$$
 
 Convert bandwidth:
 
-\[
+$$
 1\text{ Gbps}=125,000,000\text{ bytes/s}
-\]
+$$
 
 Calculate:
 
-\[
+$$
 BDP=125,000,000 \times 0.1
-\]
+$$
 
-\[
+$$
 BDP=12,500,000\text{ bytes}
-\]
+$$
 
 Approximately 12.5 MB of data must be in flight to fully utilize this link under ideal conditions.
 
@@ -589,9 +589,9 @@ A sender must respect both the receiver's advertised window and its congestion w
 
 A simplified representation is:
 
-\[
+$$
 \text{Send Window}=\min(RWND,CWND)
-\]
+$$
 
 Where:
 
@@ -887,9 +887,9 @@ Window Scale     = 5
 
 Calculate:
 
-\[
+$$
 32768 \times 2^5
-\]
+$$
 
 Expected result:
 
@@ -908,9 +908,9 @@ CWND = 64 KB
 
 Calculate:
 
-\[
+$$
 \min(128,64)=64\text{ KB}
-\]
+$$
 
 The congestion window is the limiting factor.
 
@@ -932,9 +932,9 @@ Convert:
 
 Calculate:
 
-\[
+$$
 BDP=62.5 \times 0.04
-\]
+$$
 
 Expected result:
 

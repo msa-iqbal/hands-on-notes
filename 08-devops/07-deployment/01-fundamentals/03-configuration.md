@@ -667,7 +667,7 @@ Applications should receive only the secrets they need.
 
 A deployment system can retrieve secrets from a secrets manager and provide them to an application at runtime.
 
-```mermaid id="9f8u2z"
+```mermaid
 flowchart TD
     A[Deployment Pipeline] --> B[Authenticate]
     B --> C[Secrets Manager]

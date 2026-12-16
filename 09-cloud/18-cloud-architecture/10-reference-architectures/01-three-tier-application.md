@@ -452,9 +452,9 @@ The total connection capacity must account for all application instances.
 
 For example, if five application instances each have a maximum pool size of 20:
 
-\[
+$$
 5 \times 20 = 100
-\]
+$$
 
 The application may attempt to establish up to 100 database connections.
 

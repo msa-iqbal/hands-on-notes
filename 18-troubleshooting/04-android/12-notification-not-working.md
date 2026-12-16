@@ -51,7 +51,7 @@ Android notifications involve application-level and system-level components.
 
 ### 🖆 Notification Delivery Flow
 
-```mermaid id="ntf01"
+```mermaid
 flowchart TD
     A["Application event occurs"] --> B{"Local or remote notification?"}
     B -->|Local| C["Application creates notification"]
@@ -1098,7 +1098,7 @@ Avoid logging authentication credentials or sensitive message content.
 
 # 🗁 Notification Troubleshooting Workflow
 
-```mermaid id="ntf02"
+```mermaid
 flowchart TD
     A["Notification is not working"] --> B["Identify affected applications"]
     B --> C{"One application or all applications?"}

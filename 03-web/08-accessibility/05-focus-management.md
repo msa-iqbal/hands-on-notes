@@ -219,15 +219,15 @@ A modal dialog generally needs the following behavior:
 The HTML `<dialog>` element provides built-in modal behavior through `showModal()`.
 
 ```html
-<button id="open-dialog">Open Dialog</button>
+<button>Open Dialog</button>
 
-<dialog id="confirm-dialog" aria-labelledby="dialog-title">
-  <h2 id="dialog-title">Confirm Action</h2>
+<dialog aria-labelledby="dialog-title">
+  <h2>Confirm Action</h2>
 
   <p>Are you sure you want to continue?</p>
 
-  <button id="confirm-action">Confirm</button>
-  <button id="close-dialog">Cancel</button>
+  <button>Confirm</button>
+  <button>Cancel</button>
 </dialog>
 ```
 
@@ -259,16 +259,16 @@ For more complex dialogs, explicitly choose the initial focus target according t
 For example:
 
 ```html
-<dialog id="edit-dialog" aria-labelledby="edit-title">
-  <h2 id="edit-title">Edit Profile</h2>
+<dialog aria-labelledby="edit-title">
+  <h2>Edit Profile</h2>
 
   <label>
     Name
-    <input id="profile-name" type="text">
+    <input type="text">
   </label>
 
-  <button id="save-profile">Save</button>
-  <button id="cancel-edit">Cancel</button>
+  <button>Save</button>
+  <button>Cancel</button>
 </dialog>
 ```
 
@@ -455,7 +455,7 @@ When form submission fails, users need to understand what went wrong.
 A validation summary can receive focus so users can immediately review the errors.
 
 ```html
-<div id="error-summary" tabindex="-1">
+<div tabindex="-1">
   <h2>There are errors in your form</h2>
 
   <ul>
@@ -466,7 +466,7 @@ A validation summary can receive focus so users can immediately review the error
 </div>
 
 <label for="email">Email</label>
-<input id="email" type="email" aria-invalid="true">
+<input type="email" aria-invalid="true">
 ```
 
 ```javascript
@@ -482,7 +482,7 @@ For forms with multiple errors, provide links from the summary to the correspond
 Use live regions when content needs to be announced without interrupting the user's current interaction.
 
 ```html
-<div aria-live="polite" id="status-message"></div>
+<div aria-live="polite"></div>
 ```
 
 ```javascript
@@ -536,7 +536,7 @@ Example:
 ```html
 <div role="tablist" aria-label="Account settings">
   <button
-    id="profile-tab"
+
     role="tab"
     aria-selected="true"
     aria-controls="profile-panel"
@@ -546,7 +546,7 @@ Example:
   </button>
 
   <button
-    id="security-tab"
+
     role="tab"
     aria-selected="false"
     aria-controls="security-panel"
@@ -557,7 +557,7 @@ Example:
 </div>
 
 <section
-  id="profile-panel"
+
   role="tabpanel"
   aria-labelledby="profile-tab"
   tabindex="0"
@@ -581,13 +581,13 @@ Native buttons provide the expected keyboard interaction without requiring custo
   <button
     aria-expanded="false"
     aria-controls="faq-panel"
-    id="faq-button"
+
   >
     What is focus management?
   </button>
 </h3>
 
-<div id="faq-panel" hidden>
+<div hidden>
   Focus management controls where keyboard focus moves during interaction.
 </div>
 ```
@@ -666,7 +666,7 @@ Removing a focused element can leave focus in an unexpected location.
 For example, consider a list where each item has a Delete button.
 
 ```html
-<ul id="task-list">
+<ul>
   <li>
     <span>Complete documentation</span>
     <button>Delete</button>

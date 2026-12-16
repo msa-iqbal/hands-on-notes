@@ -1177,9 +1177,9 @@ Property-based testing generates many inputs and checks whether a general proper
 
 For example, an addition function should satisfy the commutative property:
 
-\[
+$$
 a + b = b + a
-\]
+$$
 
 A library such as `fast-check` can generate test inputs automatically.
 

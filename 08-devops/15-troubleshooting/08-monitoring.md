@@ -142,7 +142,7 @@ These commands help distinguish application failures, network failures, service 
 
 # 🗁 Troubleshooting Prometheus
 
-<text>Prometheus</text> is a monitoring and alerting toolkit that collects metrics from configured targets and stores them as time-series data.
+Prometheus is a monitoring and alerting toolkit that collects metrics from configured targets and stores them as time-series data.
 
 Common Prometheus problems include:
 
@@ -630,7 +630,7 @@ Do not manually delete active TSDB files to free space. Use supported retention 
 
 # 🗁 Troubleshooting Grafana
 
-<text>Grafana</text> provides dashboards and visualization for monitoring data.
+Grafana provides dashboards and visualization for monitoring data.
 
 Common Grafana problems include:
 

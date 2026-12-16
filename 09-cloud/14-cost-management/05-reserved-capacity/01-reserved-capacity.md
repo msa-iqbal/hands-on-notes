@@ -530,13 +530,13 @@ Suppose an organization has the following stable monthly compute expenditure:
 
 Assume the organization determines that 75% of this consumption is stable.
 
-\[
+$$
 \text{Stable Baseline} = 1200 \times 0.75
-\]
+$$
 
-\[
+$$
 = \$900
-\]
+$$
 
 A commitment may be evaluated against this $900 monthly baseline, subject to the actual product eligibility and pricing rules.
 
@@ -548,36 +548,36 @@ The remaining consumption should retain suitable flexibility.
 
 The basic savings calculation is:
 
-\[
+$$
 \text{Savings} =
 \text{On-Demand Cost} -
 \text{Committed Cost}
-\]
+$$
 
 Example:
 
 * On-demand cost: $1,000.
 * Equivalent committed cost: $700.
 
-\[
+$$
 1000 - 700 = \$300
-\]
+$$
 
 Estimated savings: $300.
 
 ### 🖆 Savings Percentage
 
-\[
+$$
 \text{Savings Percentage} =
 \frac{\text{On-Demand Cost} - \text{Committed Cost}}
 {\text{On-Demand Cost}} \times 100
-\]
+$$
 
 Using the previous example:
 
-\[
+$$
 \frac{1000-700}{1000}\times100 = 30\%
-\]
+$$
 
 Estimated savings percentage: 30%.
 
@@ -585,20 +585,20 @@ Estimated savings percentage: 30%.
 
 Commitment utilization measures how much of the purchased commitment is actually used.
 
-\[
+$$
 \text{Utilization} =
 \frac{\text{Used Commitment}}
 {\text{Purchased Commitment}} \times 100
-\]
+$$
 
 Example:
 
 * Purchased commitment: $1,000.
 * Used commitment: $850.
 
-\[
+$$
 \frac{850}{1000}\times100 = 85\%
-\]
+$$
 
 Utilization: 85%.
 
@@ -608,20 +608,20 @@ Low utilization may indicate an oversized commitment.
 
 Coverage measures how much eligible usage receives the commitment benefit.
 
-\[
+$$
 \text{Coverage} =
 \frac{\text{Eligible Usage Covered}}
 {\text{Total Eligible Usage}} \times 100
-\]
+$$
 
 Example:
 
 * Total eligible usage: $2,000.
 * Usage covered by commitment: $1,500.
 
-\[
+$$
 \frac{1500}{2000}\times100 = 75\%
-\]
+$$
 
 Coverage: 75%.
 
@@ -640,21 +640,21 @@ Suppose:
 
 The total committed expenditure is:
 
-\[
+$$
 70 \times 12 = \$840
-\]
+$$
 
 The equivalent on-demand expenditure is:
 
-\[
+$$
 100 \times 12 = \$1200
-\]
+$$
 
 Potential savings:
 
-\[
+$$
 1200 - 840 = \$360
-\]
+$$
 
 This simplified calculation assumes the workload consumes the commitment fully and that the prices remain unchanged.
 

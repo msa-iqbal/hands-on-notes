@@ -166,9 +166,9 @@ A full binary tree with:
 
 Always satisfies:
 
-\[
+$$
 n_0 = n_2 + 1
-\]
+$$
 
 This property is useful when analyzing the structure of full binary trees.
 
@@ -220,21 +220,21 @@ For a perfect binary tree with height \(h\), measured in edges:
 
 Total number of nodes:
 
-\[
+$$
 N = 2^{h+1} - 1
-\]
+$$
 
 Number of leaf nodes:
 
-\[
+$$
 L = 2^h
-\]
+$$
 
 Number of internal nodes:
 
-\[
+$$
 I = 2^h - 1
-\]
+$$
 
 For example, a perfect binary tree with height `2` contains:
 
@@ -252,9 +252,9 @@ For example, AVL trees require the height difference between the left and right 
 
 A balanced tree generally maintains a height of:
 
-\[
+$$
 O(\log n)
-\]
+$$
 
 This helps prevent operations from degrading into linear-time behavior in data structures that rely on tree height.
 
@@ -296,9 +296,9 @@ flowchart TD
 
 In a skewed tree containing \(n\) nodes, the height can reach:
 
-\[
+$$
 h = n - 1
-\]
+$$
 
 This can cause operations that depend on tree height to degrade to O(n).
 
@@ -308,35 +308,35 @@ Assuming the root is at depth zero:
 
 **Maximum nodes at a given depth:**
 
-\[
+$$
 N_d = 2^d
-\]
+$$
 
 **Maximum nodes in a binary tree of height h:**
 
-\[
+$$
 N_{\max} = 2^{h+1} - 1
-\]
+$$
 
 **Minimum nodes required for a binary tree of height h:**
 
-\[
+$$
 N_{\min} = h + 1
-\]
+$$
 
 This minimum occurs in a completely skewed tree.
 
 **Maximum height for a binary tree containing n nodes:**
 
-\[
+$$
 h_{\max} = n - 1
-\]
+$$
 
 **Minimum possible height for n nodes:**
 
-\[
+$$
 h_{\min} = \lceil \log_2(n+1) \rceil - 1
-\]
+$$
 
 These properties help determine the structural limits of binary trees.
 

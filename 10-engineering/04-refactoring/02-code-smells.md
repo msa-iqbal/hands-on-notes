@@ -714,7 +714,7 @@ Comments remain valuable when they explain:
 
 # 🗁 Code Smell Detection Workflow
 
-```mermaid id="xj7z3w"
+```mermaid
 flowchart TD
     A["Inspect Existing Code"] --> B["Identify Suspicious Patterns"]
     B --> C["Evaluate Maintainability Impact"]

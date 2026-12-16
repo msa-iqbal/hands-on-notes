@@ -83,7 +83,7 @@ The `break` statement immediately exits the nearest enclosing loop.
 
 Execution continues with the statement following that loop.
 
-<CodeBlock language="mermaid" editable>
+```mermaid
 flowchart TD
     A([Start]) --> B[Execute loop]
     B --> C{Break condition?}
@@ -92,7 +92,7 @@ flowchart TD
     C -->|Yes| E[Exit loop immediately]
     E --> F[Execute next statement]
     F --> G([End])
-</CodeBlock>
+```
 
 **Example**
 

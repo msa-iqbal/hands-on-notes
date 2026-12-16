@@ -55,39 +55,137 @@ Several display managers are commonly used across Linux distributions.
 | LXDM | LXDE | Lightweight display manager |
 | greetd | Various compositors | Flexible login manager with configurable greeters |
 
-# 🗁 GDM
+# 🗁 GDM — GNOME Display Manager
 
-<text weight="medium">GNOME Display Manager</text>
+**GDM (GNOME Display Manager)** is the graphical login manager used by GNOME. It provides the graphical login screen, authenticates users, and starts their selected desktop session.
 
-<AsyncImage query="GNOME GDM Ubuntu graphical login screen screenshot" aspectRatio="16:9" width="100%"/>
+### 🖆 GDM Architecture
 
-**GDM** is the display manager developed for the GNOME desktop environment.
+```mermaid
+flowchart TD
+    A["Computer Starts"] --> B["Linux Kernel"]
+    B --> C["systemd"]
+    C --> D["GDM Service"]
+    D --> E["Graphical Login Screen"]
 
-It is commonly used by Ubuntu's default GNOME desktop.
+    E --> F["User Enters Credentials"]
+    F --> G["Authentication via PAM"]
 
-Features include:
+    G -->|Successful| H["Start User Session"]
+    G -->|Failed| I["Show Login Error"]
 
-* GNOME session integration.
-* Graphical user authentication.
-* Session selection.
-* Wayland and X11 session support where available.
-* Integration with GNOME's graphical login experience.
+    I --> E
 
-Check its service status:
+    H --> J["GNOME Session"]
+    J --> K["GNOME Shell"]
+    K --> L["Desktop Environment"]
+
+    style D fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style E fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+### 🖆 GDM Login Workflow
+
+```mermaid
+sequenceDiagram
+    participant OS as Linux OS
+    participant GDM as GDM
+    participant PAM as PAM Authentication
+    participant User as User
+    participant GNOME as GNOME Session
+
+    OS->>GDM: Start GDM service
+    GDM->>User: Display graphical login screen
+    User->>GDM: Enter username and password
+    GDM->>PAM: Authenticate credentials
+
+    alt Authentication successful
+        PAM-->>GDM: Authentication accepted
+        GDM->>GNOME: Start user session
+        GNOME-->>User: Display GNOME desktop
+    else Authentication failed
+        PAM-->>GDM: Authentication rejected
+        GDM-->>User: Display login error
+    end
+```
+
+### 🖆 Main Components
+
+| Component      | Responsibility                                         |
+| -------------- | ------------------------------------------------------ |
+| GDM            | Manages the graphical login screen                     |
+| PAM            | Handles authentication                                 |
+| systemd        | Starts and manages the GDM service                     |
+| GNOME Session  | Starts the user's desktop session                      |
+| GNOME Shell    | Provides the desktop interface                         |
+| Wayland / Xorg | Display server protocols used by the graphical session |
+
+### 🖆 Useful GDM Commands
+
+Check GDM service status:
 
 ```bash
 systemctl status gdm3
 ```
 
-On Ubuntu, the service is commonly named `gdm3`.
+Restart GDM:
 
-# 🗁 SDDM
+```bash
+sudo systemctl restart gdm3
+```
 
-<text weight="medium">Simple Desktop Display Manager</text>
+Enable GDM at startup:
 
-<AsyncImage query="KDE Plasma SDDM graphical login screen theme" aspectRatio="16:9" width="100%"/>
+```bash
+sudo systemctl enable gdm3
+```
+
+Check the default graphical target:
+
+```bash
+systemctl get-default
+```
+
+View GDM logs:
+
+```bash
+journalctl -u gdm3
+```
+
+### 🖆 GDM vs GNOME Shell
+
+| GDM                             | GNOME Shell                           |
+| ------------------------------- | ------------------------------------- |
+| Handles graphical login         | Provides the desktop interface        |
+| Authenticates users through PAM | Manages windows, panels and overview  |
+| Starts desktop sessions         | Runs inside an active desktop session |
+| Runs before user login          | Runs after the session starts         |
+
+**GDM is the login manager, not the desktop environment.** It gets the user into a graphical session; GNOME Shell provides the desktop experience after login.
+
+# 🗁 SDDM — Simple Desktop Display Manager
+
+**SDDM (Simple Desktop Display Manager)** is a modern graphical display manager commonly associated with KDE Plasma.
 
 **SDDM** is a modern display manager commonly associated with KDE Plasma.
+
+### 🖆 SDDM Architecture
+
+```mermaid
+flowchart TD
+    A["Linux System Startup"] --> B["systemd"]
+    B --> C["SDDM Service"]
+    C --> D["Graphical Login Screen"]
+    D --> E["User Authentication"]
+    E --> F["Desktop Session Selection"]
+    F --> G["Start Selected Session"]
+    G --> H["KDE Plasma or Another Desktop"]
+
+    style C fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 Features include:
 
@@ -103,15 +201,29 @@ Check its service status:
 systemctl status sddm
 ```
 
-# 🗁 LightDM
+# 🗁 LightDM — Light Display Manager
 
-<text weight="medium">Light Display Manager</text>
-
-<AsyncImage query="LightDM Slick Greeter Linux login screen" aspectRatio="16:9" width="100%"/>
-
-**LightDM** is a lightweight and flexible display manager.
+**LightDM (Light Display Manager)** is a lightweight and flexible graphical display manager used by several desktop environments and Linux distributions.
 
 It is used by several desktop environments and Linux distributions.
+
+```mermaid
+flowchart TD
+    A["Linux System Startup"] --> B["systemd"]
+    B --> C["LightDM Service"]
+    C --> D["Greeter Interface"]
+    D --> E["User Authentication"]
+    E --> F["Desktop Session Selection"]
+    F --> G["Start Selected Session"]
+    G --> H["Desktop Environment"]
+
+    C --> I["Greeter Implementation"]
+    I --> D
+
+    style C fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 Features include:
 

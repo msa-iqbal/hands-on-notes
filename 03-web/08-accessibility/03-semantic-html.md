@@ -383,12 +383,12 @@ The browser provides built-in interaction and keyboard support.
 The `<dialog>` element represents a dialog box or other interactive component.
 
 ```html
-<dialog id="confirm-dialog">
+<dialog>
   <h2>Confirm Action</h2>
 
   <p>Do you want to continue?</p>
 
-  <button type="button" id="close-dialog">
+  <button type="button">
     Close
   </button>
 </dialog>
@@ -421,7 +421,7 @@ The `<label>` element identifies a form control.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -454,9 +454,9 @@ The `<output>` element represents the result of a calculation or user action.
 
 ```html
 <form oninput="result.value = Number(a.value) + Number(b.value)">
-  <input type="number" id="a" value="10">
+  <input type="number" value="10">
   +
-  <input type="number" id="b" value="20">
+  <input type="number" value="20">
   =
   <output name="result" for="a b">30</output>
 </form>
@@ -647,7 +647,7 @@ For example:
   Toggle Menu
 </button>
 
-<nav id="menu" hidden>
+<nav hidden>
   <a href="/">Home</a>
   <a href="/about">About</a>
 </nav>

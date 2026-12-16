@@ -307,7 +307,7 @@ Different technologies support different protocols and messaging capabilities.
 
 Several technologies provide messaging infrastructure.
 
-<text weight="semibold">RabbitMQ</text>
+**RabbitMQ**
 
 A message broker commonly used for traditional message queuing and routing.
 
@@ -320,7 +320,7 @@ Key features:
 * Consumer prefetch.
 * Message acknowledgments and dead-letter handling.
 
-<text weight="semibold">Apache Kafka</text>
+**Apache Kafka**
 
 A distributed event-streaming platform designed for durable, scalable event storage and consumption.
 
@@ -333,15 +333,15 @@ Key features:
 * Offset management.
 * High-throughput event streaming.
 
-<text weight="semibold">Apache ActiveMQ</text>
+**Apache ActiveMQ**
 
 A message broker supporting enterprise messaging use cases and protocols.
 
-<text weight="semibold">NATS</text>
+**NATS**
 
 A lightweight messaging system used for distributed communication and event-driven applications.
 
-<text weight="semibold">Amazon SQS</text>
+**Amazon SQS**
 
 A managed message queuing service that provides standard and FIFO queue options.
 

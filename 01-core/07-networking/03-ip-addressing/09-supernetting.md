@@ -41,9 +41,9 @@ Each network contains 256 IPv4 addresses.
 
 Together, they contain:
 
-\[
+$$
 4 \times 256 = 1024
-\]
+$$
 
 IPv4 addresses.
 
@@ -128,9 +128,9 @@ Each network has a `/24` prefix.
 
 Combining four equally sized, aligned networks requires reducing the prefix by two bits:
 
-\[
+$$
 24 - 2 = 22
-\]
+$$
 
 The resulting prefix is `/22`.
 
@@ -206,9 +206,9 @@ The following formulas help calculate an aggregate prefix.
 
 When combining equally sized networks:
 
-\[
+$$
 N = 2^s
-\]
+$$
 
 Where:
 
@@ -217,9 +217,9 @@ Where:
 
 ### 🖆 Aggregate Prefix Length
 
-\[
+$$
 P_{\text{aggregate}} = P_{\text{original}} - s
-\]
+$$
 
 Where:
 
@@ -228,15 +228,15 @@ Where:
 
 ### 🖆 Total Addresses
 
-\[
+$$
 \text{Total Addresses} = 2^h
-\]
+$$
 
 Where:
 
-\[
+$$
 h = 32 - P_{\text{aggregate}}
-\]
+$$
 
 ### 🖆 Example
 
@@ -244,27 +244,27 @@ Combine four `/24` networks.
 
 Number of networks:
 
-\[
+$$
 4 = 2^2
-\]
+$$
 
 Bits removed:
 
-\[
+$$
 s = 2
-\]
+$$
 
 Aggregate prefix:
 
-\[
+$$
 24 - 2 = 22
-\]
+$$
 
 Total addresses:
 
-\[
+$$
 2^{32-22} = 2^{10} = 1024
-\]
+$$
 
 The resulting prefix is `/22`.
 
@@ -364,17 +364,17 @@ We want to combine these networks into one aggregate.
 
 There are four networks.
 
-\[
+$$
 4 = 2^2
-\]
+$$
 
 Two bits must be removed from the original prefix.
 
 ### 🖆 Calculate the Aggregate Prefix
 
-\[
+$$
 24 - 2 = 22
-\]
+$$
 
 The aggregate prefix is:
 
@@ -392,9 +392,9 @@ The aggregate prefix is:
 
 The third octet mask is `252`.
 
-\[
+$$
 256 - 252 = 4
-\]
+$$
 
 Valid `/22` boundaries occur in multiples of four.
 
@@ -417,9 +417,9 @@ Broadcast Address: 192.168.3.255
 
 The aggregate contains:
 
-\[
+$$
 2^{32-22} = 1024
-\]
+$$
 
 IPv4 addresses.
 
@@ -442,17 +442,17 @@ We want to combine eight networks.
 
 ### 🖆 Calculate the Bits to Remove
 
-\[
+$$
 8 = 2^3
-\]
+$$
 
 Remove three bits from the original prefix.
 
 ### 🖆 Calculate the New Prefix
 
-\[
+$$
 24 - 3 = 21
-\]
+$$
 
 The aggregate prefix is `/21`.
 
@@ -464,9 +464,9 @@ The aggregate prefix is `/21`.
 
 ### 🖆 Verify the Boundary
 
-\[
+$$
 256 - 248 = 8
-\]
+$$
 
 The third octet must begin at a multiple of eight.
 
@@ -500,15 +500,15 @@ We want to combine two adjacent networks.
 
 ### 🖆 Calculate the Aggregate Prefix
 
-\[
+$$
 2 = 2^1
-\]
+$$
 
 Remove one bit:
 
-\[
+$$
 24 - 1 = 23
-\]
+$$
 
 The resulting prefix is `/23`.
 
@@ -522,9 +522,9 @@ The resulting prefix is `/23`.
 
 The third octet mask is `254`.
 
-\[
+$$
 256 - 254 = 2
-\]
+$$
 
 Valid `/23` boundaries occur at even values in the third octet.
 

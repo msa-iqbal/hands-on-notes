@@ -267,7 +267,7 @@ Follow these steps:
 
 After creation, the project becomes available in the project selector.
 
-<escape>![Google Cloud project creation interface]</escape>
+![Google Cloud project creation interface]
 
 # 🗁 Creating a Project Using Google Cloud CLI
 

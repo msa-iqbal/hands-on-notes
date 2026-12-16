@@ -192,7 +192,7 @@ The `document` object provides several methods for finding elements.
 Selects an element by its ID.
 
 ```html
-<h1 id="heading">Welcome</h1>
+<h1>Welcome</h1>
 ```
 
 ```javascript
@@ -459,8 +459,8 @@ This pattern ensures initialization runs whether the document is still loading o
 The `document.activeElement` property returns the element currently receiving keyboard focus.
 
 ```html
-<input id="username" type="text">
-<button id="submit">Submit</button>
+<input type="text">
+<button>Submit</button>
 ```
 
 ```javascript
@@ -554,15 +554,15 @@ The following example displays useful information about the current document.
 HTML:
 
 ```html
-<div id="document-info">
+<div>
   <h1>Document Information</h1>
 
-  <p>Title: <span id="title"></span></p>
-  <p>URL: <span id="url"></span></p>
-  <p>Character Set: <span id="charset"></span></p>
-  <p>Content Type: <span id="content-type"></span></p>
-  <p>Ready State: <span id="ready-state"></span></p>
-  <p>Visibility: <span id="visibility"></span></p>
+  <p>Title: <span></span></p>
+  <p>URL: <span></span></p>
+  <p>Character Set: <span></span></p>
+  <p>Content Type: <span></span></p>
+  <p>Ready State: <span></span></p>
+  <p>Visibility: <span></span></p>
 </div>
 
 <script src="app.js" defer></script>

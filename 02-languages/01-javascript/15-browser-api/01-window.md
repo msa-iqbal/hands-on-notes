@@ -488,7 +488,7 @@ This is useful when JavaScript behavior needs to respond to responsive breakpoin
 The `getComputedStyle()` method returns an object containing the resolved CSS styles of an element.
 
 ```html
-<div id="box" class="box">Hello</div>
+<div class="box">Hello</div>
 ```
 
 ```javascript
@@ -714,10 +714,10 @@ This example displays the current viewport dimensions and updates them whenever 
 <div>
   <h2>Window Information</h2>
 
-  <p>Width: <span id="width"></span></p>
-  <p>Height: <span id="height"></span></p>
-  <p>Device Pixel Ratio: <span id="pixelRatio"></span></p>
-  <p>Secure Context: <span id="secure"></span></p>
+  <p>Width: <span></span></p>
+  <p>Height: <span></span></p>
+  <p>Device Pixel Ratio: <span></span></p>
+  <p>Secure Context: <span></span></p>
 </div>
 
 <script>

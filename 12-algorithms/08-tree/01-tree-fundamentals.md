@@ -26,9 +26,9 @@ A tree is a connected, acyclic graph.
 
 In graph terminology, a tree can be represented as:
 
-\[
+$$
 T = (V, E)
-\]
+$$
 
 Where:
 
@@ -37,9 +37,9 @@ Where:
 
 A tree with \(n\) vertices contains exactly:
 
-\[
+$$
 |E| = |V| - 1
-\]
+$$
 
 This property is fundamental to tree structures.
 
@@ -248,17 +248,17 @@ flowchart TD
 
 For node F:
 
-\[
+$$
 Depth(F) = 3
-\]
+$$
 
 ### 🖆 Level
 
 A common convention defines the level of a node as:
 
-\[
+$$
 Level(v) = Depth(v) + 1
-\]
+$$
 
 Under this convention:
 
@@ -296,9 +296,9 @@ The height of a non-empty rooted tree is the height of its root.
 
 It is also the maximum depth of any node.
 
-\[
+$$
 Height(T) = \max_{v \in V} Depth(v)
-\]
+$$
 
 For an empty tree, implementations commonly define height as `-1` when height is measured in edges.
 
@@ -348,9 +348,9 @@ The maximum number of nodes at one level is three.
 
 Therefore:
 
-\[
+$$
 Width(T) = 3
-\]
+$$
 
 # 🗁 Fundamental Tree Properties
 
@@ -360,9 +360,9 @@ Tree structures have several important mathematical properties.
 
 A tree with `n` nodes has exactly:
 
-\[
+$$
 E = n - 1
-\]
+$$
 
 Example:
 
@@ -476,15 +476,15 @@ A perfect binary tree has:
 
 For a perfect binary tree of height `h`, measured in edges:
 
-\[
+$$
 Nodes = 2^{h+1} - 1
-\]
+$$
 
 The number of leaf nodes is:
 
-\[
+$$
 Leaves = 2^h
-\]
+$$
 
 ### 🖆 Balanced Binary Tree
 
@@ -558,17 +558,17 @@ A complete binary tree can be stored in an array.
 
 For a zero-based array index `i`:
 
-\[
+$$
 Left(i) = 2i + 1
-\]
+$$
 
-\[
+$$
 Right(i) = 2i + 2
-\]
+$$
 
-\[
+$$
 Parent(i) = \left\lfloor \frac{i-1}{2} \right\rfloor
-\]
+$$
 
 Example:
 

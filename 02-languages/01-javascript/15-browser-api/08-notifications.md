@@ -344,7 +344,7 @@ This example demonstrates requesting permission and displaying a notification af
 HTML:
 
 ```html
-<button id="notifyButton">
+<button>
   Enable Notifications
 </button>
 ```

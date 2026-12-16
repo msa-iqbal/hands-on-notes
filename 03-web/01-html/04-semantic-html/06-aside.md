@@ -373,7 +373,7 @@ You can also use `aria-labelledby` to reference an existing heading.
 
 ```html
 <aside aria-labelledby="resources-heading">
-  <h2 id="resources-heading">Additional Resources</h2>
+  <h2>Additional Resources</h2>
 
   <a href="/documentation">Documentation</a>
 </aside>

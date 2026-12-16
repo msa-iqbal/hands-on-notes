@@ -728,7 +728,7 @@ The `XCUIApplication` object represents the application being tested.
 
 The general UI testing workflow:
 
-```mermaid id="i7g0k5"
+```mermaid
 flowchart TD
     A[Start UI Test] --> B[Launch Application]
     B --> C[Locate UI Elements]
@@ -1298,7 +1298,7 @@ Continuous Integration (CI) automatically builds and tests application changes.
 
 A typical iOS CI workflow:
 
-```mermaid id="8ev5f9"
+```mermaid
 flowchart TD
     A[Developer Pushes Code] --> B[Version Control Repository]
     B --> C[CI Pipeline Starts]
@@ -1401,7 +1401,7 @@ It supports:
 
 Typical workflow:
 
-```mermaid id="o6y8x1"
+```mermaid
 flowchart TD
     A[Build Application] --> B[Archive in Xcode]
     B --> C[Upload to App Store Connect]

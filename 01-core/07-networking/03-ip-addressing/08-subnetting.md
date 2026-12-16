@@ -165,27 +165,27 @@ New Prefix:       /26
 
 The new prefix is calculated as:
 
-\[
+$$
 24 + 2 = 26
-\]
+$$
 
 The number of subnets created is:
 
-\[
+$$
 2^2 = 4
-\]
+$$
 
 The remaining host bits are:
 
-\[
+$$
 32 - 26 = 6
-\]
+$$
 
 Each subnet contains:
 
-\[
+$$
 2^6 = 64
-\]
+$$
 
 total IPv4 addresses.
 
@@ -256,9 +256,9 @@ The number of borrowed bits determines how many subnets can be created.
 
 ### 🖆 Subnet Calculation
 
-\[
+$$
 \text{Number of Subnets} = 2^s
-\]
+$$
 
 Where:
 
@@ -266,9 +266,9 @@ Where:
 
 ### 🖆 Host Calculation
 
-\[
+$$
 \text{Total Addresses per Subnet} = 2^h
-\]
+$$
 
 Where:
 
@@ -276,9 +276,9 @@ Where:
 
 For conventional IPv4 subnets:
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
 The network and directed broadcast addresses are excluded.
 
@@ -311,41 +311,41 @@ The following formulas are fundamental to subnetting calculations.
 
 ### 🖆 Number of Subnets
 
-\[
+$$
 \text{Subnets} = 2^s
-\]
+$$
 
 Where \(s\) is the number of borrowed bits.
 
 ### 🖆 Total Addresses
 
-\[
+$$
 \text{Total Addresses} = 2^h
-\]
+$$
 
 Where \(h\) is the number of host bits.
 
 ### 🖆 Conventional Usable Hosts
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
 This formula applies to conventional IPv4 subnets where the network and broadcast addresses are reserved.
 
 ### 🖆 New Prefix Length
 
-\[
+$$
 \text{New Prefix} = \text{Original Prefix} + s
-\]
+$$
 
 Where \(s\) is the number of borrowed host bits.
 
 ### 🖆 Remaining Host Bits
 
-\[
+$$
 h = 32 - p
-\]
+$$
 
 Where \(p\) is the new prefix length.
 
@@ -353,9 +353,9 @@ Where \(p\) is the new prefix length.
 
 For the octet containing the subnet boundary:
 
-\[
+$$
 \text{Block Size} = 256 - \text{Mask Octet}
-\]
+$$
 
 For example, a `/26` subnet has the mask:
 
@@ -365,9 +365,9 @@ For example, a `/26` subnet has the mask:
 
 Therefore:
 
-\[
+$$
 256 - 192 = 64
-\]
+$$
 
 Each subnet contains 64 addresses.
 
@@ -409,9 +409,9 @@ It is especially useful when subnetting within an octet.
 
 ### 🖆 Block Size Formula
 
-\[
+$$
 \text{Block Size} = 256 - \text{Subnet Mask Octet}
-\]
+$$
 
 For a `/26` prefix:
 
@@ -421,9 +421,9 @@ Subnet Mask: 255.255.255.192
 
 Calculate:
 
-\[
+$$
 256 - 192 = 64
-\]
+$$
 
 The subnet boundaries are:
 
@@ -471,21 +471,21 @@ Suppose we need four equal subnets.
 
 We need four subnets.
 
-\[
+$$
 2^s = 4
-\]
+$$
 
-\[
+$$
 s = 2
-\]
+$$
 
 Borrow two host bits.
 
 ### 🖆 Calculate the New Prefix
 
-\[
+$$
 24 + 2 = 26
-\]
+$$
 
 The new prefix is `/26`.
 
@@ -497,9 +497,9 @@ The new prefix is `/26`.
 
 ### 🖆 Calculate the Block Size
 
-\[
+$$
 256 - 192 = 64
-\]
+$$
 
 ### 🖆 Identify Subnet Boundaries
 
@@ -547,21 +547,21 @@ Suppose we need 16 equal subnets.
 
 ### 🖆 Calculate Borrowed Bits
 
-\[
+$$
 2^s = 16
-\]
+$$
 
-\[
+$$
 s = 4
-\]
+$$
 
 We need to borrow four host bits.
 
 ### 🖆 Calculate the New Prefix
 
-\[
+$$
 16 + 4 = 20
-\]
+$$
 
 New prefix:
 
@@ -579,9 +579,9 @@ Subnet mask:
 
 The subnet boundary is in the third octet.
 
-\[
+$$
 256 - 240 = 16
-\]
+$$
 
 Therefore, subnet boundaries increase by 16 in the third octet.
 
@@ -626,17 +626,17 @@ Broadcast Address: 172.16.31.255
 
 Each `/20` subnet contains:
 
-\[
+$$
 2^{12} = 4096
-\]
+$$
 
 total addresses.
 
 Conventional usable hosts:
 
-\[
+$$
 4096 - 2 = 4094
-\]
+$$
 
 # 🗁 Subnetting a /26 Network
 
@@ -654,17 +654,17 @@ Suppose we need to divide it into two equal subnets.
 
 We need two subnets:
 
-\[
+$$
 2^1 = 2
-\]
+$$
 
 Borrow one additional host bit.
 
 ### 🖆 Calculate the New Prefix
 
-\[
+$$
 26 + 1 = 27
-\]
+$$
 
 New prefix:
 
@@ -680,9 +680,9 @@ Subnet mask:
 
 ### 🖆 Calculate Block Size
 
-\[
+$$
 256 - 224 = 32
-\]
+$$
 
 ### 🖆 Resulting Subnets
 
@@ -703,15 +703,15 @@ In this situation, select the smallest subnet that provides enough usable addres
 
 For a conventional IPv4 subnet, find the smallest number of host bits satisfying:
 
-\[
+$$
 2^h - 2 \geq \text{Required Hosts}
-\]
+$$
 
 Then calculate:
 
-\[
+$$
 p = 32 - h
-\]
+$$
 
 Where:
 
@@ -724,15 +724,15 @@ Suppose a department requires 50 host addresses.
 
 Find the smallest suitable host-bit count:
 
-\[
+$$
 2^5 - 2 = 30
-\]
+$$
 
 30 is insufficient.
 
-\[
+$$
 2^6 - 2 = 62
-\]
+$$
 
 62 is sufficient.
 
@@ -773,17 +773,17 @@ In this situation, determine how many bits must be borrowed.
 
 ### 🖆 Subnet Requirement Formula
 
-\[
+$$
 2^s \geq \text{Required Subnets}
-\]
+$$
 
 Where \(s\) is the number of borrowed bits.
 
 The new prefix is:
 
-\[
+$$
 p_{\text{new}} = p_{\text{original}} + s
-\]
+$$
 
 ### 🖆 Example: Eight Subnets
 
@@ -796,17 +796,17 @@ Required Subnets: 8
 
 Calculate borrowed bits:
 
-\[
+$$
 2^3 = 8
-\]
+$$
 
 Borrow three bits.
 
 New prefix:
 
-\[
+$$
 24 + 3 = 27
-\]
+$$
 
 Result:
 
@@ -842,9 +842,9 @@ The subnet boundary is in the third octet.
 
 Block size:
 
-\[
+$$
 256 - 254 = 2
-\]
+$$
 
 Therefore, subnet boundaries increase by two in the third octet.
 
@@ -858,17 +858,17 @@ Therefore, subnet boundaries increase by two in the third octet.
 
 Each `/23` subnet contains:
 
-\[
+$$
 2^9 = 512
-\]
+$$
 
 total addresses.
 
 Conventional usable hosts:
 
-\[
+$$
 512 - 2 = 510
-\]
+$$
 
 ### 🖆 Example: /21
 
@@ -886,9 +886,9 @@ Subnet mask:
 
 Block size:
 
-\[
+$$
 256 - 248 = 8
-\]
+$$
 
 Subnet boundaries in the third octet:
 
@@ -902,9 +902,9 @@ Subnet boundaries in the third octet:
 
 Each subnet contains:
 
-\[
+$$
 2^{11} = 2048
-\]
+$$
 
 total addresses and 2046 conventional usable host addresses.
 
@@ -1122,23 +1122,23 @@ Borrowed bits determine the number of subnets.
 
 Always calculate:
 
-\[
+$$
 2^s \geq \text{Required Subnets}
-\]
+$$
 
 ### 🖆 Calculating the Wrong Host Capacity
 
 The number of remaining host bits determines the address capacity.
 
-\[
+$$
 2^h
-\]
+$$
 
 For conventional subnets:
 
-\[
+$$
 2^h - 2
-\]
+$$
 
 ### 🖆 Ignoring Subnet Boundaries
 

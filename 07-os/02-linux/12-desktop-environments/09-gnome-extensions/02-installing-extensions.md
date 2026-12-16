@@ -36,8 +36,6 @@ An extension must support your GNOME Shell version and should be compatible with
 
 # 🗁 Method 1: Installing extensions using Extension Manager
 
-<text></text>
-
 Extension Manager is a graphical application that allows you to browse, install, update, enable, disable, and remove GNOME Shell extensions.
 
 It is one of the easiest methods for managing extensions on Ubuntu.
@@ -81,15 +79,11 @@ flatpak run com.mattjakeman.ExtensionManager
 6. Select Install.
 7. Enable the extension if it is not activated automatically.
 
-<text></text>
-
 After installation, the extension should appear in the Installed section.
 
 You can manage its activation and preferences from there.
 
 # 🗁 Method 2: Installing extensions from the GNOME Extensions website
-
-<text></text>
 
 The official GNOME Extensions website provides an online catalog of extensions.
 

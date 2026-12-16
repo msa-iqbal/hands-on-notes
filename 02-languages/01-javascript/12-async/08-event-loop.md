@@ -47,7 +47,7 @@ A simplified JavaScript runtime consists of:
 * Microtask Queue.
 * Event Loop.
 
-<escape>```text
+```text
               JavaScript Runtime
        ┌─────────────────────────────┐
        │                             │
@@ -80,7 +80,7 @@ A simplified JavaScript runtime consists of:
        │                             │
        └─────────────────────────────┘
 
-```</escape>
+```
 
 This is a conceptual model. The exact runtime architecture differs between browsers and server-side JavaScript environments.
 
@@ -305,7 +305,7 @@ In a simplified browser model, it repeatedly:
 
 A simplified representation:
 
-<escape>```text
+```text
               ┌──────────────────┐
               │   Call Stack     │
               │                 │
@@ -337,7 +337,7 @@ A simplified representation:
                        │
                        └───────↺
 
-```</escape>
+```
 
 This diagram is simplified. Browser rendering is not guaranteed after every task, and the Event Loop also follows runtime-specific scheduling rules.
 

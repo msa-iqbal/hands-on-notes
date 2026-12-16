@@ -205,19 +205,18 @@ PCC is covered in detail in the next topic.
 
 Consider a MikroTik router connected to two ISPs.
 
-<box border radius="lg" padding={3} gap={2}>
-  **Dual-WAN Network**
-  ```text
-  LAN:   192.168.10.0/24
+### Dual-WAN Network
 
-  WAN 1: ISP 1
-  WAN 2: ISP 2
+```text
+LAN:   192.168.10.0/24
 
-  Router: MikroTik RouterOS v7
+WAN 1: ISP 1
+WAN 2: ISP 2
 
-  ```
-  <AsyncImage query="MikroTik dual WAN load balancing network topology diagram two ISP connections LAN clients router" aspectRatio="16:9" width="100%" fit="contain"/>
-</box>
+Router: MikroTik RouterOS v7
+```
+
+**Note:** Replace `dual-wan-network-topology.png` with the actual image path in your documentation.
 
 The router receives traffic from the LAN and distributes new connections across the two WAN links.
 
@@ -372,7 +371,7 @@ Inspect tracked connections:
 /ip firewall connection print
 ```
 
-<badge color="warning">Important configuration considerations</badge>
+**⚠️ Important configuration considerations**
 
 This is a basic LAN-originated traffic example, not a complete production-ready dual-WAN configuration.
 

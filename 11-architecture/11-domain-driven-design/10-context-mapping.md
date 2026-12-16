@@ -50,7 +50,7 @@ Each context represents an independent domain model boundary.
 
 Connections describe how contexts interact.
 
-```mermaid id="x8v4k2"
+```mermaid
 flowchart LR
     A[Sales Context] --> B[Inventory Context]
     A --> C[Accounting Context]
@@ -76,7 +76,7 @@ The context that consumes or depends on the upstream context.
 
 For example:
 
-```mermaid id="6w7h4s"
+```mermaid
 flowchart LR
     A[Inventory Context] --> B[Sales Context]
 
@@ -106,7 +106,7 @@ It may contain:
 
 For example, Sales and Accounting may share a common definition of a currency value.
 
-```mermaid id="8p4h6x"
+```mermaid
 flowchart TD
     A[Sales Context] --> C[Shared Kernel]
     B[Accounting Context] --> C
@@ -133,7 +133,7 @@ For example:
 * Sales consumes those capabilities.
 * Sales communicates the information and operations it requires.
 
-```mermaid id="f3x7qd"
+```mermaid
 flowchart LR
     A[Inventory Supplier] --> B[Sales Customer]
     B --> C[Requirements]
@@ -190,7 +190,7 @@ interface PaymentResult {
 }
 ```
 
-```mermaid id="h8p5sv"
+```mermaid
 flowchart LR
     A[External Payment Context] --> B[Anti-Corruption Layer]
     B --> C[Internal Payment Context]
@@ -339,7 +339,7 @@ Sales sends shipment requests to Shipping through a published integration contra
 
 Inventory communicates fulfillment readiness to Shipping.
 
-```mermaid id="9r5m2c"
+```mermaid
 flowchart TD
     A[Sales Context]
     B[Inventory Context]
@@ -384,7 +384,7 @@ A modular monolith can use Context Mapping to define dependencies between intern
 
 Each module maintains its own domain model and communicates through explicit interfaces.
 
-```mermaid id="j4t9pv"
+```mermaid
 flowchart TD
     A[Application]
 
@@ -406,7 +406,7 @@ In a microservices architecture, Context Mapping helps define service integratio
 
 Each service can own its domain model and communicate through APIs or asynchronous messages.
 
-```mermaid id="s8x3nf"
+```mermaid
 flowchart LR
     A[Sales Service] -->|API| B[Inventory Service]
     A -->|Event| C[Accounting Service]

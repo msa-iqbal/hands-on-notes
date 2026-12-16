@@ -38,7 +38,7 @@ Signals allow operating systems and applications to:
 
 ### 🖆 Signal Delivery Overview
 
-```mermaid id="x7f3ra"
+```mermaid
 flowchart TD
     A["Signal Source"] --> B["Generate Signal"]
     B --> C["Kernel Signal Handling"]
@@ -94,7 +94,7 @@ It is commonly generated when a user presses `Ctrl+C` in a terminal.
 
 Example:
 
-```bash id="j3o5lc"
+```bash
 sleep 300
 ```
 
@@ -114,13 +114,13 @@ It gives the target process an opportunity to perform cleanup before exiting.
 
 Example:
 
-```bash id="z9p2wq"
+```bash
 kill -TERM 1234
 ```
 
 Equivalent shorthand:
 
-```bash id="p8w1vf"
+```bash
 kill 1234
 ```
 
@@ -132,13 +132,13 @@ It cannot be caught, blocked, or ignored by the target process.
 
 Example:
 
-```bash id="d5r7mx"
+```bash
 kill -KILL 1234
 ```
 
 Equivalent shorthand:
 
-```bash id="m4k2yj"
+```bash
 kill -9 1234
 ```
 
@@ -152,7 +152,7 @@ It cannot be caught, blocked, or ignored.
 
 Example:
 
-```bash id="b7n4ks"
+```bash
 kill -STOP 1234
 ```
 
@@ -162,7 +162,7 @@ kill -STOP 1234
 
 Example:
 
-```bash id="f2c8hv"
+```bash
 kill -CONT 1234
 ```
 
@@ -174,7 +174,7 @@ Many server applications also use it as a convention to reload configuration.
 
 Example:
 
-```bash id="q5m8vz"
+```bash
 kill -HUP 1234
 ```
 
@@ -204,7 +204,7 @@ Applications use handlers to implement custom signal behavior.
 
 Example in C:
 
-```c id="h8v3qt"
+```c
 #include <stdio.h>
 #include <signal.h>
 #include <unistd.h>
@@ -234,7 +234,7 @@ A process can configure certain signals to be ignored.
 
 Example:
 
-```c id="x4w6pj"
+```c
 #include <signal.h>
 #include <unistd.h>
 
@@ -283,7 +283,7 @@ A process can send a signal to another process using system calls such as:
 
 Example:
 
-```c id="q1n7vc"
+```c
 #include <signal.h>
 #include <unistd.h>
 

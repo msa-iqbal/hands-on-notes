@@ -286,21 +286,21 @@ Otherwise, a full synchronization may be necessary.
 
 A practical starting estimate is:
 
-\[
+$$
 \text{Backlog Size} =
 \text{Replication Throughput}
 \times
 \text{Expected Disconnection Duration}
-\]
+$$
 
 Example:
 
 * Average replication stream: 2 MB/s
 * Expected disconnection: 30 seconds
 
-\[
+$$
 2 \times 30 = 60\text{ MB}
-\]
+$$
 
 A backlog of approximately 60 MB would be a starting estimate before adding an operational safety margin.
 

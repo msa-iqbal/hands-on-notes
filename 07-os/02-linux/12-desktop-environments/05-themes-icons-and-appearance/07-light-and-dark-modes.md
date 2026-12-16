@@ -60,7 +60,7 @@ To change the desktop appearance:
 4. Select **Light** or **Dark**.
 5. Observe the desktop and compatible application interfaces.
 
-<escape>Depending on the Ubuntu and GNOME version, the exact labels and available appearance options may differ.</escape>
+Depending on the Ubuntu and GNOME version, the exact labels and available appearance options may differ.
 
 ### 🖆 Understanding the Appearance Options
 

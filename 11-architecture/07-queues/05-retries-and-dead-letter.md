@@ -138,9 +138,9 @@ Exponential backoff increases the delay between consecutive retry attempts.
 
 A common formula is:
 
-\[
+$$
 D_n = \min(D_{\max}, D_0 \times 2^{n-1})
-\]
+$$
 
 Where:
 
@@ -182,9 +182,9 @@ Without jitter, many consumers may retry simultaneously after an outage, creatin
 
 A full-jitter strategy can use:
 
-\[
+$$
 D_n = \operatorname{random}(0,\min(D_{\max},D_0 \times 2^{n-1}))
-\]
+$$
 
 Example:
 

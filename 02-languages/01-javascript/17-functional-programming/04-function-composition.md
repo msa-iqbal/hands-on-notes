@@ -62,25 +62,25 @@ Mathematically, composition is represented using the symbol `∘`.
 
 If:
 
-\[
+$$
 f(x) = x + 10
-\]
+$$
 
-\[
+$$
 g(x) = x \times 2
-\]
+$$
 
 Then:
 
-\[
+$$
 (g \circ f)(x) = g(f(x))
-\]
+$$
 
 For an input of `5`:
 
-\[
+$$
 g(f(5)) = g(15) = 30
-\]
+$$
 
 The rightmost function executes first.
 

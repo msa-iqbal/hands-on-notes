@@ -107,7 +107,7 @@ function UsernameInput() {
       </label>
 
       <input
-        id="username"
+
         type="text"
         value={username}
         onChange={handleChange}
@@ -168,7 +168,7 @@ function CountrySelector() {
       </label>
 
       <select
-        id="country"
+
         value={country}
         onChange={(event) => setCountry(event.target.value)}
       >
@@ -631,7 +631,7 @@ function AccountForm() {
       </label>
 
       <select
-        id="accountType"
+
         value={accountType}
         onChange={(event) => setAccountType(event.target.value)}
       >

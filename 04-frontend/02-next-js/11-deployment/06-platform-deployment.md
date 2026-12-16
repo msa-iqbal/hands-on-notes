@@ -61,7 +61,7 @@ Several platforms support Next.js applications.
 
 **<u>Vercel</u>**
 
-<text>Vercel is the platform created by the company behind Next.js. It provides native Next.js deployment integration and a streamlined development workflow.</text>
+Vercel is the platform created by the company behind Next.js. It provides native Next.js deployment integration and a streamlined development workflow.
 
 Common features:
 

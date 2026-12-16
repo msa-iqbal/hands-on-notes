@@ -311,15 +311,15 @@ In a full-mesh architecture, every participating network has a direct connection
 
 For \(n\) networks, the number of required point-to-point connections is:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 For example, five networks require:
 
-\[
+$$
 \frac{5(5-1)}{2}=10
-\]
+$$
 
 connections.
 

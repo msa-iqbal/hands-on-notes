@@ -374,10 +374,10 @@ The following example demonstrates how browser JavaScript interacts with the bro
 
   <h1>Browser Information</h1>
 
-  <p id="browser-width"></p>
-  <p id="browser-height"></p>
-  <p id="browser-language"></p>
-  <p id="current-url"></p>
+  <p></p>
+  <p></p>
+  <p></p>
+  <p></p>
 
   <script src="./script.js"></script>
 </body>

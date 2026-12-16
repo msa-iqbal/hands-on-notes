@@ -22,95 +22,159 @@ Important differences include:
 
 # 🗁 Overview of Popular Desktop Environments
 
-<box gap={3}>
-  <row align=start gap={3}>
-    <AsyncImage query="GNOME Ubuntu desktop environment overview screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **GNOME**
+Linux provides several desktop environments, each offering a different interface, customization options, and resource requirements.
 
-      Modern, streamlined desktop focused on simplicity, consistency, and workflow integration.
-      <text color="secondary" size="xs">Commonly used by Ubuntu and Fedora Workstation.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="KDE Plasma Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **KDE Plasma**
+### 🖆 Desktop Environment Overview
 
-      Highly customizable desktop with extensive settings, widgets, and visual effects.
-      <text color="secondary" size="xs">Commonly used by Kubuntu and KDE neon.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="XFCE Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **Xfce**
+```mermaid
+flowchart TD
+    A["Linux Desktop Environments"]
 
-      Lightweight and traditional desktop designed for efficiency and stability.
-      <text color="secondary" size="xs">Commonly used by Xubuntu.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="Linux Mint Cinnamon desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **Cinnamon**
+    A --> B["GNOME"]
+    A --> C["KDE Plasma"]
+    A --> D["Xfce"]
+    A --> E["Cinnamon"]
+    A --> F["MATE"]
+    A --> G["LXQt"]
+    A --> H["Budgie"]
+    A --> I["COSMIC"]
 
-      Traditional desktop layout with a familiar panel, menu, and system tray.
-      <text color="secondary" size="xs">Commonly used by Linux Mint.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="MATE Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **MATE**
+    B --> B1["Modern and streamlined"]
+    C --> C1["Highly customizable"]
+    D --> D1["Lightweight and efficient"]
+    E --> E1["Traditional desktop layout"]
+    F --> F1["Classic GNOME 2 experience"]
+    G --> G1["Lightweight Qt-based desktop"]
+    H --> H1["Modern and clean interface"]
+    I --> I1["Rust-based modern desktop"]
+```
 
-      Traditional desktop experience that continues the classic GNOME 2 design philosophy.
-      <text color="secondary" size="xs">Commonly used by Ubuntu MATE.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="LXQt Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **LXQt**
+### 🖆 GNOME
 
-      Lightweight Qt-based desktop focused on low resource consumption.
-      <text color="secondary" size="xs">Commonly used by Lubuntu.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="Budgie Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **Budgie**
+**GNOME** is a modern desktop environment focused on simplicity, consistency, and workflow integration.
 
-      Modern desktop with a clean interface, panel, and integrated Raven sidebar.
-      <text color="secondary" size="xs">Used by Ubuntu Budgie and other distributions.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="COSMIC Linux desktop environment System76 screenshot" aspectRatio="5:4" maxWidth="116px"/>
-    <box flex="1" gap={1}>
-      **COSMIC**
+* Modern and streamlined interface.
+* Activities overview and virtual workspaces.
+* Integrated system settings and applications.
+* Commonly used by Ubuntu and Fedora Workstation.
 
-      Modern desktop environment developed by System76, with a Rust-based desktop stack.
-      <text color="secondary" size="xs">Used by Pop!_OS and available to other distributions.</text>
-    </box>
-  </row>
-</box>
+### 🖆 KDE Plasma
+
+**KDE Plasma** is a highly customizable desktop environment with extensive settings, widgets, and visual effects.
+
+* Extensive desktop customization.
+* Flexible panels and widgets.
+* Powerful system settings.
+* Commonly used by Kubuntu and KDE neon.
+
+### 🖆 Xfce
+
+**Xfce** is a lightweight and traditional desktop environment designed for efficiency and stability.
+
+* Low resource consumption.
+* Traditional desktop layout.
+* Stable and responsive performance.
+* Commonly used by Xubuntu.
+
+### 🖆 Cinnamon
+
+**Cinnamon** is a traditional desktop environment with a familiar panel, menu, and system tray.
+
+* Familiar desktop layout.
+* Traditional application menu.
+* Customizable panels and applets.
+* Commonly used by Linux Mint.
+
+### 🖆 MATE
+
+**MATE** is a traditional desktop environment that continues the classic GNOME 2 design philosophy.
+
+* Classic desktop experience.
+* Traditional menus and panels.
+* Lightweight and straightforward interface.
+* Commonly used by Ubuntu MATE.
+
+### 🖆 LXQt
+
+**LXQt** is a lightweight, Qt-based desktop environment focused on low resource consumption.
+
+* Lightweight desktop components.
+* Qt-based architecture.
+* Low memory and CPU usage.
+* Commonly used by Lubuntu.
+
+### 🖆 Budgie
+
+**Budgie** is a modern desktop environment with a clean interface, panel, and integrated Raven sidebar.
+
+* Clean and modern interface.
+* Integrated Raven sidebar.
+* Customizable panels and applets.
+* Used by Ubuntu Budgie and other distributions.
+
+### 🖆 COSMIC
+
+**COSMIC** is a modern desktop environment developed by System76, featuring a Rust-based desktop stack.
+
+* Rust-based desktop architecture.
+* Modern and customizable interface.
+* Tiling and floating window workflows.
+* Used by Pop!_OS and available to other distributions.
+
+### 🖆 Desktop Environment Comparison
+
+| Desktop Environment | Primary Focus | Common Distribution |
+|---|---|---|
+| GNOME | Simplicity and workflow | Ubuntu, Fedora |
+| KDE Plasma | Customization | Kubuntu, KDE neon |
+| Xfce | Lightweight performance | Xubuntu |
+| Cinnamon | Traditional desktop | Linux Mint |
+| MATE | Classic desktop experience | Ubuntu MATE |
+| LXQt | Low resource consumption | Lubuntu |
+| Budgie | Modern and clean interface | Ubuntu Budgie |
+| COSMIC | Modern Rust-based desktop | Pop!_OS |
+
+### 🖆 Key Concept
+
+A Linux desktop environment provides the graphical interface users interact with, including panels, menus, window management, settings, and desktop applications. Different desktop environments offer different approaches to usability, customization, and resource consumption.
 
 # 🗁 GNOME
-
-<AsyncImageGroup query={["GNOME 48 desktop overview Linux screenshot","GNOME Activities overview application grid screenshot","GNOME desktop settings application screenshot"]} aspectRatio="5:4" layout="carousel"/>
 
 **GNOME** is a modern desktop environment designed around a streamlined and integrated user experience.
 
 It uses a distinctive Activities Overview, application grid, workspace workflow, and system interface.
+
+```mermaid
+flowchart TD
+    A["GNOME Desktop Environment"]
+
+    A --> B["GNOME Shell"]
+    A --> C["GNOME Applications"]
+    A --> D["GNOME Settings"]
+    A --> E["GNOME Core Services"]
+
+    B --> F["Activities Overview"]
+    B --> G["Application Grid"]
+    B --> H["Top Bar and System Menu"]
+    B --> I["Window Management"]
+
+    C --> J["Files"]
+    C --> K["Terminal"]
+    C --> L["Text Editor"]
+    C --> M["Software"]
+
+    D --> N["Display Settings"]
+    D --> O["Appearance"]
+    D --> P["Network and Sound"]
+
+    E --> Q["GNOME Session"]
+    E --> R["GSettings and dconf"]
+    E --> S["D-Bus Services"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style C fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 Key characteristics:
 
@@ -137,11 +201,52 @@ GNOME is a good choice for users who prefer a polished desktop with a consistent
 
 # 🗁 KDE Plasma
 
-<AsyncImageGroup query={["KDE Plasma 6 desktop default layout screenshot","KDE Plasma desktop widgets customization screenshot","KDE Plasma system settings application screenshot"]} aspectRatio="5:4" layout="carousel"/>
-
 **KDE Plasma** is a feature-rich desktop environment known for its flexibility and extensive customization options.
 
 It supports traditional desktop layouts, panels, widgets, virtual desktops, advanced window management, and configurable visual effects.
+
+```mermaid
+flowchart TD
+    A["KDE Plasma Desktop Environment"]
+
+    A --> B["Plasma Session"]
+    A --> C["Plasma Shell"]
+    A --> D["KDE Applications"]
+    A --> E["System Settings"]
+    A --> F["KDE Frameworks and Services"]
+
+    B --> B1["Session Management"]
+    B --> B2["User Environment"]
+
+    C --> C1["Desktop and Panels"]
+    C --> C2["Application Launcher"]
+    C --> C3["Widgets and Plasmoids"]
+    C --> C4["Window Management"]
+    C --> C5["Virtual Desktops"]
+
+    D --> D1["Dolphin File Manager"]
+    D --> D2["Konsole Terminal"]
+    D --> D3["Kate Text Editor"]
+    D --> D4["Discover Software Center"]
+
+    E --> E1["Appearance and Themes"]
+    E --> E2["Display and Monitor"]
+    E --> E3["Network and Connectivity"]
+    E --> E4["Hardware and Power"]
+
+    F --> F1["KDE Frameworks"]
+    F --> F2["KConfig"]
+    F --> F3["KIO"]
+    F --> F4["D-Bus Services"]
+
+    C --> G["KWin Window Manager and Compositor"]
+    G --> H["Wayland / X11 Display Session"]
+    H --> I["Linux Desktop Display"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style G fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 Key characteristics:
 
@@ -168,11 +273,51 @@ KDE Plasma is particularly suitable for users who want control over desktop appe
 
 # 🗁 Xfce
 
-<AsyncImageGroup query={["Xfce Linux desktop default panel screenshot","Xfce desktop settings manager screenshot","Xfce Thunar file manager screenshot"]} aspectRatio="5:4" layout="carousel"/>
-
 **Xfce** is a lightweight desktop environment designed to provide a traditional and responsive graphical experience.
 
 It focuses on simplicity, modularity, and efficient resource usage.
+
+```mermaid
+flowchart TD
+    A["Xfce Desktop Environment"]
+
+    A --> B["Xfce Session"]
+    A --> C["Xfce Desktop"]
+    A --> D["Xfce Applications"]
+    A --> E["Xfce Settings"]
+    A --> F["Xfce Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["Xfce Panel"]
+    C --> C2["Desktop Manager"]
+    C --> C3["Window Manager"]
+    C --> C4["Workspace Management"]
+    C --> C5["Panel Plugins"]
+
+    D --> D1["Thunar File Manager"]
+    D --> D2["Mousepad Text Editor"]
+    D --> D3["Xfce Terminal"]
+    D --> D4["Ristretto Image Viewer"]
+
+    E --> E1["Appearance Settings"]
+    E --> E2["Display Settings"]
+    E --> E3["Keyboard and Mouse"]
+    E --> E4["Window Manager Settings"]
+
+    F --> F1["xfconf Configuration System"]
+    F --> F2["xfce4-session"]
+    F --> F3["xfwm4 Window Manager"]
+    F --> F4["xfce4-panel"]
+
+    C --> G["X11 / Wayland Compatibility Layer"]
+    G --> H["Linux Desktop Display"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style F fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 Key characteristics:
 
@@ -198,7 +343,43 @@ Xfce is suitable for older computers, virtual machines, lightweight workstations
 
 # 🗁 Cinnamon
 
-<AsyncImageGroup query={["Linux Mint Cinnamon desktop default screenshot","Cinnamon desktop menu and panel screenshot","Cinnamon desktop system settings screenshot"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["Cinnamon Desktop Environment"]
+
+    A --> B["Cinnamon Session"]
+    A --> C["Cinnamon Shell"]
+    A --> D["Cinnamon Applications"]
+    A --> E["Cinnamon Settings"]
+    A --> F["Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["Desktop and Panels"]
+    C --> C2["Application Menu"]
+    C --> C3["Window Management"]
+    C --> C4["Applets and Desklets"]
+    C --> C5["Workspaces"]
+
+    D --> D1["Nemo File Manager"]
+    D --> D2["Terminal"]
+    D --> D3["Text Editor"]
+    D --> D4["System Applications"]
+
+    E --> E1["Themes and Appearance"]
+    E --> E2["Display Settings"]
+    E --> E3["Keyboard and Mouse"]
+    E --> E4["Network and Power"]
+
+    F --> F1["Muffin Window Manager"]
+    F --> F2["Cinnamon Settings Daemon"]
+    F --> F3["Cinnamon Extensions"]
+
+    C --> G["Muffin Window Manager and Compositor"]
+    G --> H["Display Server (Primarily X11)"]
+    H --> I["Linux Desktop"]
+```
 
 **Cinnamon** is a desktop environment developed primarily by the Linux Mint project.
 
@@ -227,7 +408,43 @@ Cinnamon is a good option for users transitioning from Windows or anyone who pre
 
 # 🗁 MATE
 
-<AsyncImageGroup query={["Ubuntu MATE desktop environment screenshot","MATE desktop panel menu screenshot","MATE Control Center desktop settings screenshot"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["MATE Desktop Environment"]
+
+    A --> B["MATE Session"]
+    A --> C["MATE Desktop"]
+    A --> D["MATE Applications"]
+    A --> E["MATE Control Center"]
+    A --> F["Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["MATE Panel"]
+    C --> C2["Application Menu"]
+    C --> C3["Window Management"]
+    C --> C4["Workspaces"]
+    C --> C5["Desktop Icons"]
+
+    D --> D1["Caja File Manager"]
+    D --> D2["MATE Terminal"]
+    D --> D3["Pluma Text Editor"]
+    D --> D4["Eye of MATE Image Viewer"]
+
+    E --> E1["Appearance and Themes"]
+    E --> E2["Display Settings"]
+    E --> E3["Keyboard and Mouse"]
+    E --> E4["Network and Power"]
+
+    F --> F1["Marco Window Manager"]
+    F --> F2["MATE Settings Daemon"]
+    F --> F3["MATE Libraries"]
+
+    C --> G["Marco Window Manager and Compositor"]
+    G --> H["Display Server (Primarily X11)"]
+    H --> I["Linux Desktop"]
+```
 
 **MATE** continues the traditional GNOME 2 desktop experience.
 
@@ -256,11 +473,48 @@ MATE is suitable for users who prefer a classic desktop interface without the wo
 
 # 🗁 LXQt
 
-<AsyncImageGroup query={["LXQt desktop environment Linux screenshot","LXQt desktop panel and application menu screenshot","LXQt configuration center screenshot"]} aspectRatio="5:4" layout="carousel"/>
-
 **LXQt** is a lightweight desktop environment built primarily with Qt technologies.
 
 It is designed for systems where low resource consumption and responsiveness are important.
+
+```mermaid
+flowchart TD
+    A["LXQt Desktop Environment"]
+
+    A --> B["LXQt Session"]
+    A --> C["LXQt Desktop"]
+    A --> D["LXQt Applications"]
+    A --> E["LXQt Configuration Center"]
+    A --> F["Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["LXQt Panel"]
+    C --> C2["Application Menu"]
+    C --> C3["Desktop Management"]
+    C --> C4["Window Management"]
+    C --> C5["Workspaces"]
+
+    D --> D1["PCManFM-Qt File Manager"]
+    D --> D2["QTerminal"]
+    D --> D3["FeatherPad Text Editor"]
+    D --> D4["LXImage-Qt Image Viewer"]
+
+    E --> E1["Appearance Settings"]
+    E --> E2["Display Settings"]
+    E --> E3["Keyboard and Mouse"]
+    E --> E4["Session Settings"]
+
+    F --> F1["LXQt Panel"]
+    F --> F2["LXQt Runner"]
+    F --> F3["LXQt Settings Daemon"]
+    F --> F4["Qt Framework"]
+
+    C --> G["External Window Manager"]
+    G --> H["Display Server (X11 or Wayland, Depending on Configuration)"]
+    H --> I["Linux Desktop"]
+```
 
 Key characteristics:
 
@@ -285,11 +539,48 @@ LXQt is a practical choice for lightweight Linux installations and resource-cons
 
 # 🗁 Budgie
 
-<AsyncImageGroup query={["Budgie desktop environment Linux screenshot","Budgie Raven sidebar screenshot","Budgie desktop settings screenshot"]} aspectRatio="5:4" layout="carousel"/>
-
 **Budgie** is a modern desktop environment focused on simplicity and visual consistency.
 
 It provides a conventional desktop layout with a panel, application menu, notification handling, and the Raven sidebar.
+
+```mermaid
+flowchart TD
+    A["Budgie Desktop Environment"]
+
+    A --> B["Budgie Session"]
+    A --> C["Budgie Desktop Shell"]
+    A --> D["Budgie Applications"]
+    A --> E["Budgie Desktop Settings"]
+    A --> F["Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["Budgie Panel"]
+    C --> C2["Application Menu"]
+    C --> C3["Raven Sidebar"]
+    C --> C4["Notifications"]
+    C --> C5["Workspaces"]
+
+    D --> D1["Files Manager"]
+    D --> D2["Terminal"]
+    D --> D3["Text Editor"]
+    D --> D4["System Applications"]
+
+    E --> E1["Themes and Appearance"]
+    E --> E2["Panel Configuration"]
+    E --> E3["Display Settings"]
+    E --> E4["Notifications and Desktop"]
+
+    F --> F1["Budgie Panel"]
+    F --> F2["Raven"]
+    F --> F3["Budgie Daemon"]
+    F --> F4["GTK and GNOME Libraries"]
+
+    C --> G["Window Manager and Compositor"]
+    G --> H["Display Server (X11 or Wayland, Depending on Version and Configuration)"]
+    H --> I["Linux Desktop"]
+```
 
 Key characteristics:
 
@@ -304,11 +595,48 @@ Budgie is suitable for users who want a clean desktop without the extensive comp
 
 # 🗁 COSMIC
 
-<AsyncImageGroup query={["System76 COSMIC desktop environment desktop screenshot","COSMIC desktop application launcher screenshot","COSMIC desktop tiling window management screenshot"]} aspectRatio="5:4" layout="carousel"/>
-
 **COSMIC** is a desktop environment developed by System76.
 
 It is built around a modern desktop architecture and uses Rust for much of its implementation.
+
+```mermaid
+flowchart TD
+    A["COSMIC Desktop Environment"]
+
+    A --> B["COSMIC Session"]
+    A --> C["COSMIC Desktop Shell"]
+    A --> D["COSMIC Applications"]
+    A --> E["COSMIC Settings"]
+    A --> F["Core Components"]
+
+    B --> B1["Session Management"]
+    B --> B2["Startup Applications"]
+
+    C --> C1["COSMIC Panel"]
+    C --> C2["Application Launcher"]
+    C --> C3["Workspaces"]
+    C --> C4["Window Tiling"]
+    C --> C5["Notifications"]
+
+    D --> D1["COSMIC Files"]
+    D --> D2["COSMIC Terminal"]
+    D --> D3["COSMIC Text Editor"]
+    D --> D4["COSMIC Store"]
+
+    E --> E1["Appearance and Themes"]
+    E --> E2["Display Settings"]
+    E --> E3["Keyboard and Shortcuts"]
+    E --> E4["Desktop and Window Management"]
+
+    F --> F1["cosmic-comp"]
+    F --> F2["COSMIC Panel"]
+    F --> F3["COSMIC Settings Daemon"]
+    F --> F4["libcosmic UI Toolkit"]
+
+    C --> G["COSMIC Compositor"]
+    G --> H["Wayland Display Protocol"]
+    H --> I["Linux Desktop"]
+```
 
 Key characteristics:
 

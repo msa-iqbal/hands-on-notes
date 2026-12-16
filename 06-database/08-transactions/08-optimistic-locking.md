@@ -64,7 +64,7 @@ Optimistic locking generally follows these steps:
 * Increment the version when the update succeeds.
 * Handle the conflict when no row is updated.
 
-<text weight="semibold" size="sm">Optimistic locking lifecycle</text>
+Optimistic locking lifecycle
 
 ```text
 Read record and version
@@ -267,7 +267,7 @@ Consider an administrative application where two users edit the same product.
 
 Both users load the product at version `5`.
 
-<text weight="semibold" size="sm">Concurrent editing scenario</text>
+Concurrent editing scenario
 
 ```text
 User A                         User B

@@ -246,7 +246,7 @@ Consider:
 
 # 🗁 Trivy
 
-<text> </text>Trivy is an open-source security scanner that can inspect container images, filesystems, repositories, and other software artifacts.
+Trivy is an open-source security scanner that can inspect container images, filesystems, repositories, and other software artifacts.
 
 Scan an image:
 

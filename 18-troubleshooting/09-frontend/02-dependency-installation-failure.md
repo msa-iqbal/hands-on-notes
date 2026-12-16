@@ -56,7 +56,7 @@ Common symptoms include:
 
 A typical frontend dependency installation process works as follows:
 
-```mermaid id="u1br5d"
+```mermaid
 flowchart TD
     A["Project Directory"] --> B["Read package.json"]
     B --> C["Read Lockfile"]

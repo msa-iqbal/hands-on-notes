@@ -544,17 +544,17 @@ Given a list of points on a two-dimensional plane, return the K points closest t
 
 The Euclidean distance is:
 
-\[
+$$
 d = \sqrt{x^2+y^2}
-\]
+$$
 
 For comparison, the square root is unnecessary because it does not change the ordering.
 
 Use squared distance:
 
-\[
+$$
 d^2 = x^2+y^2
-\]
+$$
 
 Example:
 

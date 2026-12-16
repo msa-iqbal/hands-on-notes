@@ -100,7 +100,29 @@ Many bundlers provide development servers, automatic rebuilding, and Hot Module 
 
 A typical bundling process follows several stages.
 
-<AsyncImage query="JavaScript module bundler build pipeline entry point dependency graph loaders plugins output bundle technical diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Application Entry Point"] --> B["Module Bundler"]
+
+    B --> C["Dependency Resolution"]
+    C --> D["Build Dependency Graph"]
+
+    D --> E["Loaders / Transformers"]
+    E --> F["Plugins"]
+
+    F --> G["Code Processing"]
+    G --> H["Optimization"]
+    H --> I["Code Splitting"]
+
+    I --> J["Bundle Generation"]
+    J --> K["JavaScript Bundles"]
+    J --> L["CSS Assets"]
+    J --> M["Images and Fonts"]
+
+    K --> N["Production Build Output"]
+    L --> N
+    M --> N
+```
 
 **Entry point**
 
@@ -196,11 +218,39 @@ The bundler uses this graph to determine which modules are required and how they
 
 Several bundlers are widely used in the JavaScript ecosystem.
 
-<AsyncImageGroup query={["Webpack JavaScript bundler logo","Vite JavaScript build tool logo","Rollup JavaScript bundler logo","esbuild JavaScript bundler logo","Parcel JavaScript bundler logo"]} aspectRatio="5:3" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["JavaScript / TypeScript Source Code"] --> B["Build Tools"]
+
+    B --> C["Webpack"]
+    B --> D["Vite"]
+    B --> E["Rollup"]
+    B --> F["esbuild"]
+    B --> G["Parcel"]
+
+    C --> H["Module Bundling"]
+    D --> I["Development Server & Build"]
+    E --> J["Optimized Library Bundling"]
+    F --> K["Fast Bundling & Transformation"]
+    G --> L["Zero-Configuration Bundling"]
+
+    H --> M["Production Assets"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
 
 **Webpack**
 
-<text color="secondary" size="sm">Highly configurable module bundler</text>
+*Highly configurable module bundler*
+
+**Other JavaScript Build Tools:**
+
+* Vite
+* Rollup
+* esbuild
+* Parcel
 
 Webpack is a powerful module bundler with a mature ecosystem of loaders and plugins.
 
@@ -224,7 +274,7 @@ Documentation: <https://webpack.js.org/>
 
 **Vite**
 
-<text color="secondary" size="sm">Modern frontend development and build tool</text>
+*Modern frontend development and build tool*
 
 Vite provides a fast development experience using native browser ES modules during development and Rollup-based production bundling.
 
@@ -250,7 +300,7 @@ Documentation: <https://vite.dev/>
 
 **Rollup**
 
-<text color="secondary" size="sm">JavaScript module bundler focused on optimized output</text>
+*JavaScript module bundler focused on optimized output*
 
 Rollup is particularly popular for building JavaScript libraries.
 
@@ -272,7 +322,7 @@ Documentation: <https://rollupjs.org/>
 
 **esbuild**
 
-<text color="secondary" size="sm">High-performance JavaScript bundler and transformer</text>
+*High-performance JavaScript bundler and transformer*
 
 esbuild is written in Go and focuses on extremely fast JavaScript and TypeScript processing.
 
@@ -295,7 +345,7 @@ Documentation: <https://esbuild.github.io/>
 
 **Parcel**
 
-<text color="secondary" size="sm">Zero-configuration application bundler</text>
+*Zero-configuration application bundler*
 
 Parcel aims to provide a simple development experience with automatic asset processing.
 

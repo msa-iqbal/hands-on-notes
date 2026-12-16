@@ -150,9 +150,9 @@ Entropy measures the unpredictability of a randomly generated identifier.
 
 For a uniformly random identifier containing \(n\) bits:
 
-\[
+$$
 P(\text{one guess}) = \frac{1}{2^n}
-\]
+$$
 
 A larger entropy value makes guessing significantly more difficult.
 

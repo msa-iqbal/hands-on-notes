@@ -14,7 +14,7 @@ Docker architecture is based on communication between the Docker client and Dock
 
 The Docker client sends commands through the Docker Engine API. The daemon processes those requests and manages Docker resources.
 
-<text weight="medium">High-level Docker architecture</text>
+High-level Docker architecture
 
 ```mermaid
 flowchart TD

@@ -183,7 +183,7 @@ HTML:
 ```html
 <div class="form-group">
   <label for="email">Email</label>
-  <input type="email" id="email">
+  <input type="email">
 </div>
 ```
 
@@ -554,7 +554,7 @@ HTML:
 ```html
 <a href="#features">View Features</a>
 
-<section id="features">
+<section>
   <h2>Features</h2>
   <p>Our product features.</p>
 </section>
@@ -954,7 +954,7 @@ For example, a checkbox can be placed into an indeterminate state through JavaSc
 HTML:
 
 ```html
-<input type="checkbox" id="select-all">
+<input type="checkbox">
 ```
 
 JavaScript:

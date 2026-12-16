@@ -550,15 +550,15 @@ requires storage through the byte containing offset `1,000,000`, even if all int
 
 The required number of bytes is:
 
-\[
+$$
 \text{Bytes} = \left\lfloor \frac{\text{Maximum offset}}{8} \right\rfloor + 1
-\]
+$$
 
 For offset `1,000,000`:
 
-\[
+$$
 \text{Bytes} = 125001
-\]
+$$
 
 This is an important design consideration.
 

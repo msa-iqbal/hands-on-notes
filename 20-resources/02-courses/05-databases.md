@@ -516,7 +516,7 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 CREATE TABLE employees (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -539,7 +539,7 @@ SELECT
 FROM employees
 WHERE salary > 50000
 ORDER BY salary DESC;
-\`\`\`
+```
 
 Recommended resources:
 
@@ -566,14 +566,14 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 SELECT
     employees.name,
     departments.department_name
 FROM employees
 INNER JOIN departments
     ON employees.department_id = departments.id;
-\`\`\`
+```
 
 Recommended resource:
 
@@ -599,7 +599,7 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 WITH department_summary AS (
     SELECT
         department_id,
@@ -612,7 +612,7 @@ SELECT
     average_salary
 FROM department_summary
 WHERE average_salary > 50000;
-\`\`\`
+```
 
 ### 🖆 SQL Aggregate and Window Functions
 
@@ -674,7 +674,7 @@ Important concepts:
 
 Example database relationship:
 
-\`\`\`mermaid
+```mermaid
 erDiagram
     CUSTOMERS ||--o{ ORDERS : places
     ORDERS ||--|{ ORDER_ITEMS : contains
@@ -706,7 +706,7 @@ erDiagram
         varchar name
         numeric price
     }
-\`\`\`
+```
 
 Recommended resources:
 
@@ -759,14 +759,14 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 CREATE TABLE products (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
     price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)
 );
-\`\`\`
+```
 
 ### 🖆 Database Indexing
 
@@ -822,7 +822,7 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 BEGIN;
 
 UPDATE accounts
@@ -834,7 +834,7 @@ SET balance = balance + 500
 WHERE id = 2;
 
 COMMIT;
-\`\`\`
+```
 
 A production implementation should also validate account existence, available funds, transaction ownership, and other business constraints before committing.
 
@@ -881,7 +881,7 @@ Important concepts:
 
 Example:
 
-\`\`\`sql
+```sql
 CREATE VIEW active_customers AS
 SELECT
     id,
@@ -889,7 +889,7 @@ SELECT
     email
 FROM customers
 WHERE status = 'active';
-\`\`\`
+```
 
 ### 🖆 Stored Procedures, Functions, and Triggers
 
@@ -1022,7 +1022,7 @@ Important concepts:
 
 Example:
 
-\`\`\`javascript
+```javascript
 db.products.insertOne({
     name: "Mechanical Keyboard",
     price: 75,
@@ -1034,7 +1034,7 @@ db.products.find({
     category: "Accessories",
     price: { $lt: 100 }
 });
-\`\`\`
+```
 
 Recommended resources:
 

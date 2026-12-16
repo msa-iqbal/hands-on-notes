@@ -49,7 +49,7 @@ function UsernameForm() {
       <label htmlFor="username">Username</label>
 
       <input
-        id="username"
+
         name="username"
         type="text"
         defaultValue="guest"
@@ -101,7 +101,7 @@ function ProfileForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         name="name"
         type="text"
         defaultValue="Muhammad"
@@ -110,7 +110,7 @@ function ProfileForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         name="email"
         type="email"
         defaultValue="user@example.com"
@@ -212,7 +212,7 @@ function UsernameForm() {
       <label htmlFor="username">Username</label>
 
       <input
-        id="username"
+
         name="username"
         type="text"
         ref={usernameRef}
@@ -268,7 +268,7 @@ function RegistrationForm() {
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
       <input
-        id="name"
+
         name="name"
         ref={nameRef}
         required
@@ -276,7 +276,7 @@ function RegistrationForm() {
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         ref={emailRef}
@@ -285,7 +285,7 @@ function RegistrationForm() {
 
       <label htmlFor="password">Password</label>
       <input
-        id="password"
+
         name="password"
         type="password"
         ref={passwordRef}
@@ -332,14 +332,14 @@ function ContactForm() {
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
       <input
-        id="name"
+
         name="name"
         required
       />
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         required
@@ -347,7 +347,7 @@ function ContactForm() {
 
       <label htmlFor="message">Message</label>
       <textarea
-        id="message"
+
         name="message"
         required
       />
@@ -593,7 +593,7 @@ function CountryForm() {
       <label htmlFor="country">Country</label>
 
       <select
-        id="country"
+
         name="country"
         defaultValue="bd"
       >
@@ -615,7 +615,7 @@ function TechnologyForm() {
       <label htmlFor="technologies">Technologies</label>
 
       <select
-        id="technologies"
+
         name="technologies"
         multiple
         defaultValue={["react", "typescript"]}
@@ -646,7 +646,7 @@ function MessageForm() {
       <label htmlFor="message">Message</label>
 
       <textarea
-        id="message"
+
         name="message"
         defaultValue="Hello!"
         rows={5}
@@ -689,7 +689,7 @@ function FileUploadForm() {
       <label htmlFor="document">Choose Document</label>
 
       <input
-        id="document"
+
         name="document"
         type="file"
         accept=".pdf,.doc,.docx"
@@ -776,14 +776,14 @@ function ContactForm() {
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
       <input
-        id="name"
+
         name="name"
         required
       />
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         required
@@ -791,7 +791,7 @@ function ContactForm() {
 
       <label htmlFor="message">Message</label>
       <textarea
-        id="message"
+
         name="message"
         required
       />
@@ -837,7 +837,7 @@ function RegistrationForm() {
       <label htmlFor="username">Username</label>
 
       <input
-        id="username"
+
         name="username"
         minLength={3}
         maxLength={20}
@@ -847,7 +847,7 @@ function RegistrationForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         name="email"
         type="email"
         required
@@ -920,7 +920,7 @@ function ProfileForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         name="name"
         defaultValue="Muhammad"
       />
@@ -928,7 +928,7 @@ function ProfileForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         name="email"
         type="email"
         defaultValue="user@example.com"
@@ -995,7 +995,7 @@ function FeedbackForm() {
       <label htmlFor="feedback">Your Feedback</label>
 
       <textarea
-        id="feedback"
+
         name="feedback"
         required
       />
@@ -1040,11 +1040,11 @@ function ContactForm() {
   return (
     <form action={submitContactForm}>
       <label htmlFor="name">Name</label>
-      <input id="name" name="name" required />
+      <input name="name" required />
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         required
@@ -1052,7 +1052,7 @@ function ContactForm() {
 
       <label htmlFor="message">Message</label>
       <textarea
-        id="message"
+
         name="message"
         required
       />
@@ -1109,7 +1109,7 @@ Use `defaultValue` when the DOM manages its current value.
 Incorrect:
 
 ```tsx
-<input type="text" id="username" />
+<input type="text" />
 ```
 
 Better:
@@ -1117,7 +1117,7 @@ Better:
 ```tsx
 <input
   type="text"
-  id="username"
+
   name="username"
 />
 ```

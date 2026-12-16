@@ -218,10 +218,10 @@ It estimates the number of requests in the current rolling window by weighting t
 
 The calculation is:
 
-\[
+$$
 C = C_{\text{current}} +
 C_{\text{previous}} \times (1-P)
-\]
+$$
 
 Where:
 
@@ -240,13 +240,13 @@ Elapsed Current Window: 25%
 
 The estimated count is:
 
-\[
+$$
 C = 40 + 100 \times (1 - 0.25)
-\]
+$$
 
-\[
+$$
 C = 115
-\]
+$$
 
 A configured limit of 120 would permit another request.
 

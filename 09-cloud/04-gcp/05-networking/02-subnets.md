@@ -173,9 +173,9 @@ IPv4 addresses contain 32 bits.
 
 The number of addresses in a CIDR block is:
 
-\[
+$$
 2^{32-\text{prefix length}}
-\]
+$$
 
 Examples:
 

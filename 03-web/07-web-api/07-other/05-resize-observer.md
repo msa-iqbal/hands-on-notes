@@ -68,7 +68,7 @@ const observer = new ResizeObserver((entries) => {
 Use the `observe()` method to start observing an element.
 
 ```html
-<div id="card">
+<div>
   Resize this card
 </div>
 ```
@@ -416,8 +416,8 @@ For purely visual styling, CSS container queries are often preferable. Resize Ob
 Charts often need to adapt when their container changes dimensions.
 
 ```html
-<div id="chart-container">
-  <canvas id="chart"></canvas>
+<div>
+  <canvas></canvas>
 </div>
 ```
 

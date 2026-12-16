@@ -490,7 +490,7 @@ To match a literal caret:
 To match a literal closing bracket:
 
 ```regex
-[\]]
+[$$]
 ```
 
 Escaping rules can vary slightly between Regex flavors, so test patterns in the target engine.

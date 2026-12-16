@@ -404,14 +404,14 @@ Migration planning must consider both one-time migration costs and ongoing cloud
 
 A simple cost model is:
 
-\[
+$$
 C_{\text{total}} =
 C_{\text{compute}} +
 C_{\text{storage}} +
 C_{\text{network}} +
 C_{\text{database}} +
 C_{\text{operations}}
-\]
+$$
 
 A more complete financial model should also include one-time migration expenses, licensing, support, and temporary coexistence costs.
 

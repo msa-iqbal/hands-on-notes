@@ -344,12 +344,12 @@ Session Storage is useful for preserving progress in a multi-step form.
 HTML:
 
 ```html
-<form id="registrationForm">
+<form>
   <label for="name">Name</label>
-  <input id="name" name="name">
+  <input name="name">
 
   <label for="email">Email</label>
-  <input id="email" name="email">
+  <input name="email">
 
   <button type="submit">Save Progress</button>
 </form>

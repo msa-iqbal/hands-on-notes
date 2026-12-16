@@ -150,7 +150,7 @@ The client and server negotiate the TLS version during the handshake.
 
 A simplified negotiation process:
 
-```mermaid id="6y3n0p"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -174,7 +174,7 @@ TLS 1.3 reduces the number of handshake round trips compared with a typical full
 
 A simplified full TLS 1.3 handshake:
 
-```mermaid id="6cz2rp"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -248,7 +248,7 @@ In TLS, forward secrecy is commonly achieved through ephemeral Diffie-Hellman ke
 
 For example:
 
-```mermaid id="p7f4he"
+```mermaid
 flowchart TD
     A["Long-Term Authentication Key"] --> B["Authenticate Handshake"]
     C["Ephemeral Client Key"] --> D["Ephemeral Key Agreement"]

@@ -271,28 +271,25 @@ A stack can be implemented using an array, but an array is not inherently a stac
 
 Stacks and queues are both linear data structures, but their removal order differs.
 
-<grid columns={2} gap={3}>
-  <grid-item>
-    **Stack — LIFO**
+**Stack — LIFO (Last In, First Out)**
 
-    <box border radius="lg" padding={2} gap={1}>
-      <box background="surface-tertiary" radius="sm" padding={2} align="center">30 — Removed first</box>
-      <box background="surface-secondary" radius="sm" padding={2} align="center">20</box>
-      <box background="surface-secondary" radius="sm" padding={2} align="center">10 — Added first</box>
-      <caption>Insertion and removal at the same end</caption>
-    </box>
-  </grid-item>
-  <grid-item>
-    **Queue — FIFO**
+| Order | Element | Operation |
+| ---: | --- | --- |
+| 1 | 30 | Removed first |
+| 2 | 20 | — |
+| 3 | 10 | Added first |
 
-    <box border radius="lg" padding={2} gap={1}>
-      <box background="surface-secondary" radius="sm" padding={2} align="center">10 — Removed first</box>
-      <box background="surface-secondary" radius="sm" padding={2} align="center">20</box>
-      <box background="surface-tertiary" radius="sm" padding={2} align="center">30 — Added last</box>
-      <caption>Insertion and removal at opposite ends</caption>
-    </box>
-  </grid-item>
-</grid>
+Insertion and removal occur at the same end (top).
+
+**Queue — FIFO (First In, First Out)**
+
+| Order | Element | Operation |
+| ---: | --- | --- |
+| 1 | 10 | Removed first |
+| 2 | 20 | — |
+| 3 | 30 | Added last |
+
+Insertion and removal occur at opposite ends.
 
 | Property | Stack | Queue |
 |---|---|---|

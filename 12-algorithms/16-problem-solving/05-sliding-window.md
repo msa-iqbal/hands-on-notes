@@ -983,9 +983,9 @@ A good sliding-window implementation maintains only the information necessary to
 
 For a fixed-size window, the number of valid starting positions is:
 
-\[
+$$
 n-k+1
-\]
+$$
 
 The final valid window must not be skipped.
 

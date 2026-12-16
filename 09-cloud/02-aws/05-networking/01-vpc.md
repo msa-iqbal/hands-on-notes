@@ -189,9 +189,9 @@ Common CIDR examples:
 
 The number of IPv4 addresses in a CIDR block is:
 
-\[
+$$
 2^{32-p}
-\]
+$$
 
 Where:
 
@@ -206,9 +206,9 @@ For example:
 
 The number of addresses is:
 
-\[
+$$
 2^{32-24}=256
-\]
+$$
 
 In an AWS IPv4 subnet, AWS reserves five addresses from the subnet's IPv4 range, so a `/24` subnet provides 251 assignable IPv4 addresses.
 

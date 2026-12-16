@@ -428,9 +428,9 @@ The path does not necessarily pass through the root.
 
 For each node, the longest path passing through that node is:
 
-\[
+$$
 diameterThroughNode = leftHeight + rightHeight
-\]
+$$
 
 Calculate the height of each subtree while maintaining the maximum diameter.
 
@@ -592,9 +592,9 @@ A binary tree is height-balanced when the heights of the left and right subtrees
 
 The condition is:
 
-\[
+$$
 |height(left)-height(right)| \leq 1
-\]
+$$
 
 A straightforward solution recalculates heights repeatedly and can take O(n²) time.
 

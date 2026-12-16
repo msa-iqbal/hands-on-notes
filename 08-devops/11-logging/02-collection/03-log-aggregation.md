@@ -171,7 +171,7 @@ Engineers search records, build dashboards, investigate incidents, and configure
 
 Several tools can participate in log aggregation architectures.
 
-**<escape>ELK</escape> Stack**
+**ELK Stack**
 
 The ELK Stack consists of:
 
@@ -520,9 +520,9 @@ Estimate event rates, average event sizes, retention duration, and replication o
 
 For example, approximate daily raw log volume can be calculated as:
 
-\[
+$$
 V = R \times S \times 86,400
-\]
+$$
 
 Where:
 
@@ -532,13 +532,13 @@ Where:
 
 If a system generates 500 events per second and each event averages 1 KB:
 
-\[
+$$
 V = 500 \times 1024 \times 86,400
-\]
+$$
 
-\[
+$$
 V = 44,236,800,000 \text{ bytes/day}
-\]
+$$
 
 That is approximately 44.2 GB per day using decimal gigabytes, before compression, indexing, and replication overhead.
 

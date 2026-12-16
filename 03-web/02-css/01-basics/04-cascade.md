@@ -21,7 +21,7 @@ The cascade resolves these conflicts and determines the final computed styles.
 Consider the following HTML:
 
 ```html
-<h1 class="title" id="heading">Hello CSS</h1>
+<h1 class="title">Hello CSS</h1>
 ```
 
 And the following CSS:
@@ -289,7 +289,7 @@ p {
 ```
 
 ```html
-<p class="text" id="message">Hello World</p>
+<p class="text">Hello World</p>
 ```
 
 The text becomes red because `#message` has greater specificity.
@@ -468,7 +468,7 @@ The secondary button uses the value from the earlier applicable layer rather tha
 Consider the following HTML:
 
 ```html
-<div id="app">
+<div>
   <p class="message">Understanding CSS Cascade</p>
 </div>
 ```

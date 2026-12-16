@@ -366,9 +366,9 @@ A `/48` allocation contains 16 bits available for creating `/64` subnets.
 
 Therefore, it provides:
 
-\[
+$$
 2^{64-48}=65,536
-\]
+$$
 
 possible `/64` subnets.
 

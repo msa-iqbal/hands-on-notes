@@ -52,7 +52,7 @@ Channel availability depends on the regulatory domain and device configuration.
 
 Channels 1, 6, and 11 are commonly used for 20 MHz deployments in regions where all three are available.
 
-```mermaid id="x3w9va"
+```mermaid
 flowchart TD
     A["2.4 GHz Wi-Fi Band"]
     A --> B["Channel 1 - 2412 MHz"]
@@ -150,7 +150,7 @@ For example:
 * 160 MHz = 8 × 20 MHz
 * 320 MHz = 16 × 20 MHz
 
-```mermaid id="m9x3cq"
+```mermaid
 flowchart TD
     A["20 MHz Channel"]
     B["40 MHz Channel"]

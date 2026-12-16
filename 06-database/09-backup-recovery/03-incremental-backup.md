@@ -630,9 +630,9 @@ Example:
 
 Total backup storage:
 
-\[
+$$
 100 + 5 + 3 + 4 + 6 = 118\text{ GB}
-\]
+$$
 
 This example assumes that each backup stores a non-overlapping set of changes.
 
@@ -1424,9 +1424,9 @@ Example:
 
 Total backup storage:
 
-\[
+$$
 100 + 5 + 3 + 4 + 6 = 118\text{ GB}
-\]
+$$
 
 This example assumes that each backup stores a non-overlapping set of changes.
 

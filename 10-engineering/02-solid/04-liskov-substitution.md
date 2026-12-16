@@ -574,7 +574,7 @@ Two concepts may be related in the real world without being behaviorally substit
 
 Use this workflow when reviewing inheritance or interface implementations.
 
-```mermaid id="p8s1xq"
+```mermaid
 flowchart TD
     A["Identify an Abstraction"] --> B["Document Its Behavioral Contract"]
     B --> C["Inspect Each Implementation"]

@@ -479,7 +479,7 @@ function LoginForm() {
       </label>
 
       <input
-        id="email"
+
         value={values.email}
         onChange={(event) =>
           setValues((previous) => ({
@@ -499,7 +499,7 @@ function LoginForm() {
       </label>
 
       <input
-        id="password"
+
         type="password"
         value={values.password}
         onChange={(event) =>
@@ -785,7 +785,7 @@ function AccountForm() {
       </label>
 
       <select
-        id="accountType"
+
         value={accountType}
         onChange={(event) =>
           setAccountType(event.target.value)
@@ -807,7 +807,7 @@ function AccountForm() {
           </label>
 
           <input
-            id="company"
+
             name="company"
             required
           />
@@ -869,7 +869,7 @@ function LocationForm() {
       </label>
 
       <select
-        id="country"
+
         value={country}
         onChange={(event) =>
           handleCountryChange(event.target.value as Country)
@@ -887,7 +887,7 @@ function LocationForm() {
       </label>
 
       <select
-        id="city"
+
         value={city}
         onChange={(event) =>
           setCity(event.target.value)
@@ -1001,7 +1001,7 @@ function MultiStepForm() {
           </label>
 
           <input
-            id="name"
+
             value={values.name}
             onChange={(event) =>
               updateField("name", event.target.value)
@@ -1017,7 +1017,7 @@ function MultiStepForm() {
           </label>
 
           <input
-            id="email"
+
             type="email"
             value={values.email}
             onChange={(event) =>
@@ -1034,7 +1034,7 @@ function MultiStepForm() {
           </label>
 
           <input
-            id="password"
+
             type="password"
             value={values.password}
             onChange={(event) =>
@@ -1412,7 +1412,7 @@ function LoginForm() {
       </label>
 
       <input
-        id="email"
+
         type="email"
         {...register("email", {
           required: "Email is required.",
@@ -1428,7 +1428,7 @@ function LoginForm() {
       </label>
 
       <input
-        id="password"
+
         type="password"
         {...register("password", {
           required: "Password is required.",
@@ -1484,14 +1484,14 @@ Example:
   </label>
 
   <input
-    id="email"
+
     name="email"
     type="email"
     aria-invalid="true"
     aria-describedby="email-error"
   />
 
-  <p id="email-error">
+  <p>
     Enter a valid email address.
   </p>
 </fieldset>

@@ -74,9 +74,9 @@ The same smaller problem appears repeatedly while solving the original problem.
 
 For example:
 
-\[
+$$
 F(5) = F(4) + F(3)
-\]
+$$
 
 Both `F(4)` and `F(3)` eventually require calculations involving `F(2)` and `F(1)`.
 
@@ -88,10 +88,10 @@ For example, suppose the minimum cost to reach position `n` depends on the minim
 
 The recurrence may be:
 
-\[
+$$
 DP[n] = cost[n] +
 \min(DP[n-1], DP[n-2])
-\]
+$$
 
 The optimal result for the current position depends on optimal results for previous positions.
 
@@ -107,19 +107,19 @@ Consider the number of ways to climb a staircase when each move can climb either
 
 The recurrence is:
 
-\[
+$$
 ways(n) = ways(n-1) + ways(n-2)
-\]
+$$
 
 Base cases:
 
-\[
+$$
 ways(0) = 1
-\]
+$$
 
-\[
+$$
 ways(1) = 1
-\]
+$$
 
 The recursive implementation is:
 
@@ -154,29 +154,29 @@ Determine what information uniquely identifies a subproblem.
 
 For the staircase problem:
 
-\[
+$$
 DP[i] = \text{number of ways to reach step } i
-\]
+$$
 
 **Define the transition**
 
 Determine how the current state depends on previous states.
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 **Define the base cases**
 
 Identify states whose answers are already known.
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 **Choose a computation strategy**
 
@@ -191,9 +191,9 @@ Identify which state represents the original problem.
 
 For the staircase problem:
 
-\[
+$$
 Answer = DP[n]
-\]
+$$
 
 # 🗁 State Representation
 
@@ -220,16 +220,16 @@ A recurrence relation expresses a state in terms of smaller states.
 
 For example, the Fibonacci recurrence is:
 
-\[
+$$
 DP[n] = DP[n-1] + DP[n-2]
-\]
+$$
 
 The minimum-cost staircase recurrence is:
 
-\[
+$$
 DP[n] = cost[n] +
 \min(DP[n-1], DP[n-2])
-\]
+$$
 
 A recurrence generally needs three elements:
 

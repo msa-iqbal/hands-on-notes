@@ -235,15 +235,15 @@ Complete the following table.
 
 Use the formula:
 
-\[
+$$
 \text{Host Bits} = 32 - \text{Prefix Length}
-\]
+$$
 
 For conventional IPv4 subnets with network and broadcast addresses reserved:
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
 Where \(h\) is the number of host bits.
 
@@ -273,21 +273,21 @@ Suppose you need to divide it into four equal-sized subnets.
 
 Borrow two host bits:
 
-\[
+$$
 2^2 = 4
-\]
+$$
 
 New prefix:
 
-\[
+$$
 /24 + 2 = /26
-\]
+$$
 
 Each subnet contains:
 
-\[
+$$
 2^{6} = 64
-\]
+$$
 
 Total addresses, with 62 traditional usable host addresses.
 
@@ -331,15 +331,15 @@ Solution:
 
 Borrow three bits:
 
-\[
+$$
 2^3 = 8
-\]
+$$
 
 New prefix:
 
-\[
+$$
 /24 + 3 = /27
-\]
+$$
 
 Subnet mask:
 
@@ -492,9 +492,9 @@ Solution:
 
 Four `/24` networks can be aggregated into one `/22` because:
 
-\[
+$$
 4 \times 256 = 1024
-\]
+$$
 
 The resulting network is:
 
@@ -1034,9 +1034,9 @@ The network address identifies the subnet, while the IPv4 broadcast address repr
 
 A `/26` contains six host bits:
 
-\[
+$$
 2^6 - 2 = 62
-\]
+$$
 
 **What is the difference between subnetting and supernetting?**
 
@@ -1069,59 +1069,6 @@ No. IPv6 uses multicast instead of broadcast.
 `fe80::/10`.
 
 # 🗁 Knowledge Assessment
-
-Use the following questions to evaluate your understanding.
-
-{@body const questions = [{q:"How many bits are in an IPv4 address?",o:["16 bits","32 bits","64 bits","128 bits"],a:1,e:"IPv4 addresses contain 32 bits, divided into four 8-bit octets."},{q:"What is the subnet mask for /26?",o:["255.255.255.0","255.255.255.128","255.255.255.192","255.255.255.224"],a:2,e:"A /26 prefix contains 26 network bits and has the mask 255.255.255.192."},{q:"How many traditional usable host addresses are available in a /27 subnet?",o:["14","30","32","62"],a:1,e:"A /27 has five host bits: 2⁵ − 2 = 30 traditional usable addresses."},{q:"Which address is an IPv4 loopback address?",o:["192.168.1.1","169.254.1.1","127.0.0.1","10.0.0.1"],a:2,e:"127.0.0.1 belongs to the IPv4 loopback range 127.0.0.0/8."},{q:"Which range is used for IPv4 link-local addressing?",o:["10.0.0.0/8","172.16.0.0/12","169.254.0.0/16","192.168.0.0/16"],a:2,e:"IPv4 link-local addressing uses 169.254.0.0/16."},{q:"Which prefix represents the IPv4 default route?",o:["127.0.0.0/8","0.0.0.0/0","255.255.255.255/32","192.168.1.0/24"],a:1,e:"0.0.0.0/0 matches all IPv4 destinations when no more specific route applies."},{q:"Which address is the IPv6 loopback address?",o:["fe80::1","ff02::1","::1","2001:db8::1"],a:2,e:"The IPv6 loopback address is ::1/128."},{q:"Which IPv6 range is used for link-local addressing?",o:["2000::/3","fc00::/7","fe80::/10","ff00::/8"],a:2,e:"IPv6 link-local addresses belong to fe80::/10."},{q:"Which protocol is used for IPv4-to-MAC address resolution on a local network?",o:["DNS","ARP","DHCP","ICMP"],a:1,e:"ARP resolves an IPv4 address to a link-layer address on a local network."},{q:"What is the purpose of VLSM?",o:["Encrypt IP packets","Assign different subnet sizes according to requirements","Replace IPv6","Convert public addresses into private addresses"],a:1,e:"VLSM allows subnet allocations of different sizes to use address space efficiently."}]}
-{@body const [answers,setAnswers] = DIL.useState({})}
-{@body const [submitted,setSubmitted] = DIL.useState(false)}
-{@body const score = questions.filter((q,i)=>answers[i]===String(q.a)).length}
-<box border radius="lg" padding={3} gap={3}>
-  <row align="center" justify="between">
-    **IP Addressing Quiz**
-    <badge color="info">{Object.keys(answers).length}/{questions.length} answered</badge>
-  </row>
-  <box background="surface-tertiary" radius="full" height="6px" clip>
-    <box background="surface-inverted" height="6px" radius="full" width={`${Object.keys(answers).length/questions.length*100}%`}/>
-  </box>
-  {#each questions as q,i}
-    <box gap={2}>
-      **{i+1}. {q.q}**
-      <radio-group direction="col" value={answers[i]??""} disabled={submitted} onChange={v=>setAnswers(old=>({...old,[i]:v}))}>
-        {#each q.o as option,j}
-          <radio value={String(j)}>{option}</radio>
-        {/each}
-      </radio-group>
-      {#if submitted}
-        <box background="surface-secondary" padding={2} radius="md" gap={1}>
-          <row align="center" gap={2}>
-            {#if answers[i]===String(q.a)}
-              <icon name="check-circle" color="success"/>
-              <text color="success" weight="semibold" size="sm">Correct</text>
-            {:else}
-              <icon name="x-circle" color="danger"/>
-              <text color="danger" weight="semibold" size="sm">Incorrect — {q.o[q.a]}</text>
-            {/if}
-          </row>
-          <text size="sm">{q.e}</text>
-        </box>
-      {/if}
-    </box>
-    {#if i!==questions.length-1}
-      <divider color="subtle"/>
-    {/if}
-  {/each}
-  {#if submitted}
-    <box background="surface-secondary" radius="lg" padding={3} gap={1}>
-      <title size="2xl" tabularNums>{score}/{questions.length}</title>
-      **{score===10?"Excellent work!":score>=7?"Good understanding!":score>=5?"Keep practicing.":"Review the concepts and try again."}**
-      <text color="secondary" size="sm">Your score is {Math.round(score/questions.length*100)}%.</text>
-    </box>
-    <button block onClick={()=>{setAnswers({});setSubmitted(false)}}>Retry quiz</button>
-  {:else}
-    <button block disabled={Object.keys(answers).length!==questions.length} onClick={()=>setSubmitted(true)}>Submit answers</button>
-  {/if}
-</box>
 
 # 🗁 Summary
 

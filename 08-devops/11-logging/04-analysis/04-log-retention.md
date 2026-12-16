@@ -94,7 +94,7 @@ Not every logging architecture requires all storage tiers.
 
 Log storage tiers balance search performance and storage cost.
 
-<text weight="semibold">Hot Storage</text>
+Hot Storage
 
 Hot storage contains recent logs that require frequent searching and fast access.
 
@@ -105,7 +105,7 @@ Characteristics:
 * Suitable for active troubleshooting.
 * Often backed by high-performance disks.
 
-<text weight="semibold">Warm Storage</text>
+Warm Storage
 
 Warm storage contains older logs that are still regularly accessed but do not require the fastest search performance.
 
@@ -116,7 +116,7 @@ Characteristics:
 * Suitable for historical investigations.
 * May use less expensive storage resources.
 
-<text weight="semibold">Cold Storage</text>
+Cold Storage
 
 Cold storage contains older records that are rarely accessed but must remain available.
 
@@ -198,21 +198,21 @@ Log retention planning requires estimating daily log volume and total storage re
 
 A basic calculation is:
 
-\[
+$$
 \text{Storage Required} =
 \text{Daily Log Volume}
 \times
 \text{Retention Days}
-\]
+$$
 
 Example:
 
 * Daily log volume: 5 GB
 * Retention period: 30 days
 
-\[
+$$
 5 \times 30 = 150\text{ GB}
-\]
+$$
 
 The estimated raw storage requirement is 150 GB.
 
@@ -220,9 +220,9 @@ Actual storage consumption can differ because of compression, indexing, replicat
 
 A more practical planning model is:
 
-\[
+$$
 S = V \times D \times R \times O
-\]
+$$
 
 Where:
 
@@ -239,13 +239,13 @@ For example, assuming:
 * Replication factor: 2.
 * Overhead multiplier: 1.3.
 
-\[
+$$
 S = 5 \times 30 \times 2 \times 1.3
-\]
+$$
 
-\[
+$$
 S = 390\text{ GB}
-\]
+$$
 
 This is a planning estimate. Compression and indexing characteristics should be measured using actual workloads.
 

@@ -590,7 +590,7 @@ import { useState } from "react";
 function Modal({ onClose }) {
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <h2 id="modal-title">Confirmation</h2>
+      <h2>Confirmation</h2>
 
       <p>Are you sure you want to continue?</p>
 

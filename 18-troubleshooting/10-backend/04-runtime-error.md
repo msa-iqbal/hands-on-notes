@@ -37,7 +37,7 @@ The objective is to reproduce the failure, identify the exact execution path, de
 
 A runtime error generally occurs while the application executes an operation.
 
-```mermaid id="qz1f6d"
+```mermaid
 flowchart TD
     A["Application Running"] --> B["Receive Request or Execute Task"]
     B --> C["Execute Application Logic"]

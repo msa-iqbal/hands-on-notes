@@ -104,7 +104,7 @@ The migration system checks this history to determine which changes still need t
 
 ### 🖆 Migration Lifecycle
 
-```mermaid id="w84s1c"
+```mermaid
 flowchart TD
     A[Create Migration] --> B[Review Migration]
     B --> C[Test in Development]
@@ -406,7 +406,7 @@ DROP COLUMN full_name;
 
 ### 🖆 Expand-and-Contract Workflow
 
-```mermaid id="b05a2g"
+```mermaid
 flowchart TD
     A[Existing Database Schema] --> B[Expand Schema]
     B --> C[Deploy Compatible Application]
@@ -802,7 +802,7 @@ Example XML changeset:
       http://www.liquibase.org/xml/ns/dbchangelog
       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
 
-    <changeSet id="001" author="developer">
+    <changeSet author="developer">
         <createTable tableName="users">
             <column name="id" type="BIGINT" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
@@ -835,7 +835,7 @@ The pipeline should validate migrations before production execution.
 
 ### 🖆 CI/CD Migration Workflow
 
-```mermaid id="h8n2qw"
+```mermaid
 flowchart TD
     A[Developer Creates Migration] --> B[Commit to Version Control]
     B --> C[CI Pipeline Starts]

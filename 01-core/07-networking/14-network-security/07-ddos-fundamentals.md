@@ -46,7 +46,7 @@ A typical DDoS attack involves several stages.
 * Network capacity, connection tables, or application resources become exhausted.
 * Legitimate users experience slow responses, connection failures, or complete service unavailability.
 
-```mermaid id="z8h4kp"
+```mermaid
 flowchart TD
     A["Attacker"] --> B["Botnet Controller"]
     B --> C["Compromised Device 1"]
@@ -127,7 +127,7 @@ The server may maintain many incomplete connection states, consuming resources.
 
 Normal TCP handshake:
 
-```text id="kq3f6m"
+```text
 Client                  Server
   |                        |
   |------ SYN ------------>|

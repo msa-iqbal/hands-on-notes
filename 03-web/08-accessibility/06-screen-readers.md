@@ -187,7 +187,7 @@ Use explicit labels whenever possible.
 </label>
 
 <input
-  id="email"
+
   name="email"
   type="email"
 >
@@ -439,14 +439,14 @@ Provide clear instructions and associate error messages with their controls.
 </label>
 
 <input
-  id="username"
+
   name="username"
   type="text"
   aria-invalid="true"
   aria-describedby="username-error"
 >
 
-<p id="username-error">
+<p>
   Username must contain at least four characters.
 </p>
 ```
@@ -481,7 +481,7 @@ For example, a button with an expanded state:
   Show Details
 </button>
 
-<div id="details-panel" hidden>
+<div hidden>
   Additional information appears here.
 </div>
 ```
@@ -520,7 +520,7 @@ The `aria-live` attribute controls how changes should be announced.
 **Polite announcements**
 
 ```html
-<div aria-live="polite" id="status">
+<div aria-live="polite">
 </div>
 ```
 
@@ -537,7 +537,7 @@ status.textContent = "Your profile has been updated.";
 **Assertive announcements**
 
 ```html
-<div aria-live="assertive" id="urgent-status">
+<div aria-live="assertive">
 </div>
 ```
 

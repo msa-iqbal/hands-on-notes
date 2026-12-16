@@ -12,9 +12,9 @@ They can represent networks, dependencies, routes, relationships, and many other
 
 A Graph is formally represented as:
 
-\[
+$$
 G = (V, E)
-\]
+$$
 
 Where:
 
@@ -220,9 +220,9 @@ A simple undirected Graph is complete when every pair of distinct vertices is co
 
 For a complete undirected Graph with \(V\) vertices, the number of edges is:
 
-\[
+$$
 E = \frac{V(V-1)}{2}
-\]
+$$
 
 **Bipartite Graph**
 

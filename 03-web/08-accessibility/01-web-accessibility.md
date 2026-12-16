@@ -288,7 +288,7 @@ Example:
 
     <input
       type="email"
-      id="email"
+
       name="email"
       required
     >

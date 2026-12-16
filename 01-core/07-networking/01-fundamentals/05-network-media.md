@@ -73,7 +73,24 @@ The twisting reduces electromagnetic interference and crosstalk between adjacent
 
 Twisted pair cable is widely used in Ethernet networks.
 
-<AsyncImage query="twisted pair Ethernet cable cutaway showing four color coded copper twisted pairs RJ45 connector" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Ethernet Cable"] --> B["Four Twisted Copper Pairs"]
+
+    B --> C["Pair 1: Orange / White-Orange"]
+    B --> D["Pair 2: Green / White-Green"]
+    B --> E["Pair 3: Blue / White-Blue"]
+    B --> F["Pair 4: Brown / White-Brown"]
+
+    A --> G["RJ45 Connector (8P8C)"]
+    G --> H["8 Copper Contacts"]
+    H --> I["Ethernet Network Port"]
+
+    C --> J["Electrical Signal Transmission"]
+    D --> J
+    E --> J
+    F --> J
+```
 
 ### 🖆 Cable Structure
 
@@ -174,7 +191,26 @@ The actual limits depend on the Ethernet standard and cabling specifications.
 
 Ethernet twisted-pair cables commonly use an 8-position modular connector, often called RJ45 in everyday networking terminology.
 
-<AsyncImage query="RJ45 8P8C Ethernet connector transparent view with eight copper contacts" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["RJ45 (8P8C) Connector"] --> B["8 Contact Positions"]
+    B --> C["Pin 1"]
+    B --> D["Pin 2"]
+    B --> E["Pin 3"]
+    B --> F["Pin 4"]
+    B --> G["Pin 5"]
+    B --> H["Pin 6"]
+    B --> I["Pin 7"]
+    B --> J["Pin 8"]
+
+    A --> K["Eight Copper Contacts"]
+    A --> L["Eight Insulated Conductors"]
+    A --> M["Plastic Connector Housing"]
+
+    K --> N["Electrical Connection"]
+    L --> N
+    N --> O["Ethernet Network Port"]
+```
 
 The connector provides eight contact positions for the cable conductors.
 
@@ -244,7 +280,18 @@ Coaxial cable is a copper-based transmission medium consisting of a central cond
 
 The central conductor and surrounding shield share a common axis, which gives coaxial cable its name.
 
-<AsyncImage query="coaxial cable cutaway cross section center conductor dielectric insulation braided shielding outer jacket" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Coaxial Cable"] --> B["Center Conductor"]
+    A --> C["Dielectric Insulator"]
+    A --> D["Metallic Shielding"]
+    A --> E["Outer Protective Jacket"]
+
+    B --> F["Carries Electrical Signals"]
+    C --> G["Maintains Conductor Separation"]
+    D --> H["Reduces Electromagnetic Interference"]
+    E --> I["Protects Internal Components"]
+```
 
 ### 🖆 Structure of Coaxial Cable
 
@@ -315,7 +362,20 @@ It consists of thin optical fibers made from glass or plastic.
 
 Fiber-optic technology is widely used in high-speed networking, ISP infrastructure, telecommunications, and data centers.
 
-<AsyncImage query="fiber optic cable cutaway showing optical core cladding buffer strength members outer jacket" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Fiber Optic Cable"] --> B["Optical Core"]
+    A --> C["Cladding"]
+    A --> D["Buffer Coating"]
+    A --> E["Strength Members"]
+    A --> F["Outer Jacket"]
+
+    B --> G["Carries Light Signals"]
+    C --> H["Keeps Light Inside the Core"]
+    D --> I["Protects the Optical Fiber"]
+    E --> J["Provides Tensile Strength"]
+    F --> K["Protects Against Physical and Environmental Damage"]
+```
 
 ### 🖆 Structure of Fiber Optic Cable
 
@@ -362,7 +422,20 @@ Characteristics:
 * Commonly uses laser-based optical transmitters.
 * Widely used in ISP and telecommunications infrastructure.
 
-<AsyncImage query="single mode fiber optic cable yellow jacket close up" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Single-Mode Fiber Optic Cable"] --> B["Optical Transmitter"]
+    B --> C["Laser Light Source"]
+    C --> D["Single-Mode Optical Fiber"]
+
+    D --> E["Small Core: Approximately 9 µm"]
+    D --> F["Single Propagation Mode"]
+    D --> G["Long-Distance Signal Transmission"]
+
+    G --> H["Optical Receiver"]
+    H --> I["Photodetector"]
+    I --> J["Electrical Data Signal"]
+```
 
 Common applications:
 
@@ -385,7 +458,20 @@ Characteristics:
 * Typically uses VCSEL-based optical transceivers for many Ethernet applications.
 * Modal dispersion limits its effective distance and bandwidth.
 
-<AsyncImage query="multimode fiber optic cable aqua OM3 jacket close up" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Multimode Fiber Optic Cable"] --> B["Optical Transmitter"]
+    B --> C["LED or VCSEL Light Source"]
+    C --> D["Multimode Optical Fiber"]
+
+    D --> E["Larger Core: 50 µm or 62.5 µm"]
+    D --> F["Multiple Light Propagation Modes"]
+    D --> G["Shorter-Distance Transmission"]
+
+    G --> H["Optical Receiver"]
+    H --> I["Photodetector"]
+    I --> J["Electrical Data Signal"]
+```
 
 Common applications:
 
@@ -446,7 +532,25 @@ A bayonet-style connector used in some legacy installations.
 
 A threaded connector used in certain optical communication and measurement systems.
 
-<AsyncImage query="LC SC ST FC fiber optic connector types comparison" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Fiber Optic Connectors"] --> B["LC Connector"]
+    A --> C["SC Connector"]
+    A --> D["ST Connector"]
+    A --> E["FC Connector"]
+
+    B --> F["Small Form Factor"]
+    B --> G["Push-Pull Latch"]
+
+    C --> H["Square Connector"]
+    C --> I["Push-Pull Coupling"]
+
+    D --> J["Bayonet Coupling"]
+    D --> K["Twist-Lock Mechanism"]
+
+    E --> L["Threaded Coupling"]
+    E --> M["Screw-On Mechanism"]
+```
 
 ### 🖆 Fiber Transceivers
 
@@ -501,7 +605,24 @@ Wireless media transmits information through electromagnetic waves instead of us
 
 Wireless communication is widely used in mobile networks, Wi-Fi, satellite systems, and point-to-point radio links.
 
-<AsyncImage query="wireless networking radio waves WiFi access point communication illustration" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Internet"] --> B["Wireless Router / Access Point"]
+    B --> C["Radio Frequency Signals"]
+
+    C --> D["Wi-Fi Laptop"]
+    C --> E["Wi-Fi Smartphone"]
+    C --> F["Wi-Fi Tablet"]
+    C --> G["Wireless Printer"]
+
+    D --> H["Wireless Data Communication"]
+    E --> H
+    F --> H
+    G --> H
+
+    H --> B
+    B --> A
+```
 
 ### 🖆 Radio Waves
 

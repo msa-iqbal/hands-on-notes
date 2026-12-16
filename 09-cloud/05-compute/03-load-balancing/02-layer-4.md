@@ -64,7 +64,7 @@ The OSI model contains seven layers.
 
 Layer 4 is the transport layer.
 
-```mermaid id="l4osi01"
+```mermaid
 flowchart TD
     A["Layer 7 - Application"] --> B["Layer 6 - Presentation"]
     B --> C["Layer 5 - Session"]
@@ -85,7 +85,7 @@ It relies on Layer 3 IP addressing and Layer 2 network forwarding to move packet
 
 A typical Layer 4 load balancer receives a client connection and selects a backend server.
 
-```mermaid id="l4flow01"
+```mermaid
 flowchart TD
     A["Client Connection"] --> B["Layer 4 Load Balancer"]
     B --> C["Read IP and Port Information"]
@@ -116,7 +116,7 @@ TCP is a connection-oriented transport protocol.
 
 Before application data is exchanged, TCP establishes a connection using the three-way handshake.
 
-```mermaid id="l4tcp01"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant L as Load Balancer
@@ -286,7 +286,7 @@ However, it can hide the original client IP from backend servers unless the orig
 
 Direct Server Return (DSR) is a load balancing architecture in which the request passes through the load balancer, but the backend server sends the response directly to the client.
 
-```mermaid id="l4dsr01"
+```mermaid
 flowchart TD
     A["Client"] -->|"Request"| B["Load Balancer"]
     B -->|"Forward Request"| C["Backend Server"]
@@ -316,7 +316,7 @@ Layer 4 load balancers can use different traffic-forwarding architectures.
 
 The load balancer terminates the client-side connection and establishes a separate connection to the backend.
 
-```mermaid id="l4proxy01"
+```mermaid
 flowchart LR
     A["Client"] -->|"Connection 1"| B["Load Balancer"]
     B -->|"Connection 2"| C["Backend"]
@@ -431,7 +431,7 @@ It is important during:
 
 For example:
 
-```mermaid id="l4drain01"
+```mermaid
 flowchart TD
     A["Backend Selected for Removal"] --> B["Stop Accepting New Connections"]
     B --> C["Allow Existing Connections"]

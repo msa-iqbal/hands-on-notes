@@ -13,7 +13,7 @@ The `<select>` element defines a selection control.
 ```html
 <label for="country">Choose your country:</label>
 
-<select id="country" name="country">
+<select name="country">
     <option value="bd">Bangladesh</option>
     <option value="us">United States</option>
     <option value="uk">United Kingdom</option>
@@ -138,7 +138,7 @@ Requires the user to select a valid option before submitting the form.
 <form>
     <label for="department">Department:</label>
 
-    <select id="department" name="department" required>
+    <select name="department" required>
         <option value="">Choose a department</option>
         <option value="development">Development</option>
         <option value="design">Design</option>
@@ -171,7 +171,7 @@ Use the `label` attribute to describe each group.
 ```html
 <label for="car">Choose a car:</label>
 
-<select id="car" name="car">
+<select name="car">
     <optgroup label="Japanese Cars">
         <option value="toyota">Toyota</option>
         <option value="honda">Honda</option>
@@ -213,7 +213,7 @@ Instead, use an initial `<option>` with an empty value.
 ```html
 <label for="country">Country:</label>
 
-<select id="country" name="country" required>
+<select name="country" required>
     <option value="" selected disabled>
         Select your country
     </option>
@@ -257,7 +257,7 @@ Use the `multiple` attribute to allow multiple selections.
 ```html
 <label for="skills">Select your skills:</label>
 
-<select id="skills" name="skills" multiple size="5">
+<select name="skills" multiple size="5">
     <option value="html">HTML</option>
     <option value="css">CSS</option>
     <option value="javascript">JavaScript</option>
@@ -288,7 +288,7 @@ A select control must have a `name` attribute to contribute its selected value t
 <form action="/register" method="GET">
     <label for="country">Country:</label>
 
-    <select id="country" name="country">
+    <select name="country">
         <option value="bd">Bangladesh</option>
         <option value="us">United States</option>
         <option value="uk">United Kingdom</option>
@@ -310,7 +310,7 @@ If Bangladesh is selected, the browser submits:
 <form action="/register" method="GET">
     <label for="skills">Skills:</label>
 
-    <select id="skills" name="skills" multiple>
+    <select name="skills" multiple>
         <option value="html" selected>HTML</option>
         <option value="css" selected>CSS</option>
         <option value="javascript">JavaScript</option>
@@ -331,7 +331,7 @@ On the server, these values should be handled as a collection rather than assumi
 ### 🖆 Reading Multiple Values with FormData
 
 ```html
-<form id="skillsForm">
+<form>
     <select name="skills" multiple>
         <option value="html" selected>HTML</option>
         <option value="css" selected>CSS</option>
@@ -367,7 +367,7 @@ JavaScript provides properties and events for reading and updating select contro
 Use the `value` property.
 
 ```html
-<select id="country">
+<select>
     <option value="bd">Bangladesh</option>
     <option value="us">United States</option>
     <option value="uk">United Kingdom</option>
@@ -385,7 +385,7 @@ Use the `value` property.
 The `change` event fires when the user changes the selected option.
 
 ```html
-<select id="language">
+<select>
     <option value="en">English</option>
     <option value="bn">Bangla</option>
     <option value="fr">French</option>
@@ -405,7 +405,7 @@ The `change` event fires when the user changes the selected option.
 Use the `selectedOptions` property.
 
 ```html
-<select id="skills" multiple>
+<select multiple>
     <option value="html" selected>HTML</option>
     <option value="css" selected>CSS</option>
     <option value="javascript">JavaScript</option>
@@ -459,7 +459,7 @@ Both `<select>` and `<datalist>` provide options to users, but they serve differ
 ```html
 <label for="browser">Choose a browser:</label>
 
-<select id="browser" name="browser">
+<select name="browser">
     <option value="chrome">Chrome</option>
     <option value="firefox">Firefox</option>
     <option value="edge">Edge</option>
@@ -475,12 +475,12 @@ Users choose from the available options.
 
 <input
     type="text"
-    id="browserName"
+
     name="browserName"
     list="browsers"
 >
 
-<datalist id="browsers">
+<datalist>
     <option value="Chrome">
     <option value="Firefox">
     <option value="Edge">
@@ -507,7 +507,7 @@ Select controls can be styled using CSS.
 ```html
 <label for="country">Country:</label>
 
-<select id="country" name="country" class="country-select">
+<select name="country" class="country-select">
     <option value="bd">Bangladesh</option>
     <option value="us">United States</option>
     <option value="uk">United Kingdom</option>
@@ -555,7 +555,7 @@ Associate every select control with a meaningful `<label>`.
 ```html
 <label for="country">Select your country:</label>
 
-<select id="country" name="country">
+<select name="country">
     <option value="bd">Bangladesh</option>
     <option value="us">United States</option>
 </select>
@@ -569,7 +569,7 @@ Associate every select control with a meaningful `<label>`.
 
     <label for="language">Preferred language:</label>
 
-    <select id="language" name="language">
+    <select name="language">
         <option value="en">English</option>
         <option value="bn">Bangla</option>
     </select>
@@ -617,7 +617,7 @@ Native select controls support keyboard interaction. Avoid replacing them with c
 Incorrect:
 
 ```html
-<select id="country">
+<select>
     <option value="bd">Bangladesh</option>
 </select>
 ```
@@ -627,7 +627,7 @@ The selected value will not be included in normal form submission because the co
 Correct:
 
 ```html
-<select id="country" name="country">
+<select name="country">
     <option value="bd">Bangladesh</option>
 </select>
 ```
@@ -647,7 +647,7 @@ Correct:
 ```html
 <label for="country">Country:</label>
 
-<select id="country" name="country">
+<select name="country">
     <option value="bd">Bangladesh</option>
 </select>
 ```

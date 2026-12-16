@@ -235,9 +235,9 @@ Primary C
 
 The majority is:
 
-\[
+$$
 \left\lfloor \frac{3}{2} \right\rfloor + 1 = 2
-\]
+$$
 
 At least two primary votes are needed.
 
@@ -585,13 +585,11 @@ Primary A
     v
 Replica A
 
-
 During Failover:
 
 Primary A (Failed)
 
 Replica A (Promoted)
-
 
 After Recovery:
 

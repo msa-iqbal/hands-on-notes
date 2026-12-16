@@ -449,19 +449,19 @@ Array indices begin at zero.
 
 For an array of length `n`:
 
-\[
+$$
 firstIndex=0
-\]
+$$
 
-\[
+$$
 lastIndex=n-1
-\]
+$$
 
 The valid index range is:
 
-\[
+$$
 0\leq index<n
-\]
+$$
 
 An empty array has no valid index.
 
@@ -493,25 +493,25 @@ Algorithm implementations commonly use two interval conventions.
 
 Inclusive interval:
 
-\[
+$$
 [left,right]
-\]
+$$
 
 The interval includes both endpoints.
 
 Half-open interval:
 
-\[
+$$
 [left,right)
-\]
+$$
 
 The interval includes `left` but excludes `right`.
 
 Half-open intervals are particularly useful because their length is:
 
-\[
+$$
 right-left
-\]
+$$
 
 For example:
 
@@ -533,15 +533,15 @@ Always document which interval convention an algorithm uses.
 
 A half-open interval is empty when:
 
-\[
+$$
 left=right
-\]
+$$
 
 An inclusive interval is empty when:
 
-\[
+$$
 left>right
-\]
+$$
 
 These conditions appear frequently in:
 
@@ -703,9 +703,9 @@ A heap may contain duplicate priorities or values.
 
 For a min-heap, the heap property permits equal parent and child values:
 
-\[
+$$
 parent\leq child
-\]
+$$
 
 Do not use strict comparisons when the heap invariant allows equality.
 
@@ -913,9 +913,9 @@ An algorithm may be correct for small inputs but impractical for large ones.
 
 Consider:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 For `n = 10,000`, the algorithm may perform roughly 100 million pairwise operations.
 

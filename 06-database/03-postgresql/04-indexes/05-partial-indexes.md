@@ -55,7 +55,27 @@ This index contains entries only for rows whose status is `pending`.
 
 Rows with `completed`, `cancelled`, or other statuses are excluded.
 
-<AsyncImage query="database partial index diagram subset of table rows indexed versus full index" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Database Table: users"]
+
+    A --> B["All Table Rows"]
+
+    B --> C["Rows Matching Condition"]
+    B --> D["Rows Not Matching Condition"]
+
+    C --> E["Partial Index"]
+    D --> F["Not Included in Index"]
+
+    E --> G["Indexed Records"]
+    G --> H["Faster Matching Queries"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#d1fae5,stroke:#059669,color:#064e3b
+    style D fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style E fill:#fef3c7,stroke:#d97706,color:#78350f
+    style F fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+```
 
 # 🗁 Create a Partial Index
 

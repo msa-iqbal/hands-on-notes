@@ -327,10 +327,10 @@ This filters parent documents before expanding their arrays.
 
 The number of generated documents can be approximated by:
 
-\[
+$$
 N_{\text{output}} =
 \sum_{i=1}^{N_{\text{input}}} A_i
-\]
+$$
 
 Where:
 
@@ -822,21 +822,21 @@ Consider:
 
 A useful diagnostic ratio is:
 
-\[
+$$
 \text{Keys Examined Ratio}
 =
 
 \frac{\text{totalKeysExamined}}{\text{nReturned}}
-\]
+$$
 
 And:
 
-\[
+$$
 \text{Documents Examined Ratio}
 =
 
 \frac{\text{totalDocsExamined}}{\text{nReturned}}
-\]
+$$
 
 These ratios are useful indicators, not universal performance targets.
 

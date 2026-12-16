@@ -22,7 +22,7 @@ Given a weighted Graph and a source vertex, it calculates the shortest known dis
 
 Consider:
 
-```mermaid id="d8f3ka"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|2| C((C))
@@ -45,7 +45,7 @@ Starting from A, the shortest distances are:
 
 For example, the shortest path from A to B is:
 
-```text id="n3m9qv"
+```text
 A → C → B
 ```
 
@@ -89,7 +89,7 @@ The predecessor of each vertex is initially undefined.
 
 Example:
 
-```text id="k8n4fr"
+```text
 Source = A
 
 Distance:
@@ -145,7 +145,7 @@ $$
 
 Example:
 
-```text id="y42vps"
+```text
 Current distances:
 
 A = 0
@@ -187,7 +187,7 @@ The queue prioritizes the smallest distance.
 
 Example:
 
-```text id="9qz3xd"
+```text
 Priority Queue:
 
 [
@@ -211,7 +211,7 @@ The priority queue avoids repeatedly scanning every vertex to find the smallest 
 7. Insert improved distances into the priority queue.
 8. Repeat until the queue becomes empty.
 
-```mermaid id="s3cx8n"
+```mermaid
 flowchart TD
     A([Start]) --> B["Initialize distances to infinity"]
     B --> C["Set source distance to zero"]
@@ -234,7 +234,7 @@ flowchart TD
 
 Consider the following weighted Graph:
 
-```mermaid id="m3x5qd"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|2| C((C))
@@ -247,7 +247,7 @@ graph LR
 
 Source vertex:
 
-```text id="7wr2nq"
+```text
 A
 ```
 
@@ -280,7 +280,7 @@ Updated distances:
 
 Priority queue:
 
-```text id="n4h3gs"
+```text
 C(2), B(4)
 ```
 

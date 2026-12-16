@@ -111,9 +111,9 @@ The VNI identifies a specific VXLAN network segment.
 
 VXLAN uses a 24-bit VNI.
 
-\[
+$$
 2^{24} = 16,777,216
-\]
+$$
 
 Therefore, VXLAN supports approximately 16 million logical network identifiers.
 
@@ -278,9 +278,9 @@ The additional overhead is 50 bytes when counting the outer Ethernet header and 
 
 If the underlay IP MTU is `1500` bytes, the maximum inner IP packet size is typically:
 
-\[
+$$
 1500 - 20 - 8 - 8 - 14 = 1450
-\]
+$$
 
 This calculation assumes a 1500-byte underlay IP MTU, an untagged inner Ethernet frame, and standard IPv4 and VXLAN headers.
 

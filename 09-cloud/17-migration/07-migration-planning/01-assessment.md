@@ -461,9 +461,9 @@ Consider:
 
 For a basic estimate:
 
-\[
+$$
 T = \frac{D \times 8}{B}
-\]
+$$
 
 Where:
 

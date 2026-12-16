@@ -109,7 +109,7 @@ Welcome
 
 The Call Stack changes as follows:
 
-<text>Initial execution</text>
+Initial execution
 
 ```text
 |------------------|
@@ -117,7 +117,7 @@ The Call Stack changes as follows:
 |------------------|
 ```
 
-<text>When `welcome()` is called</text>
+When `welcome()` is called
 
 ```text
 |------------------|
@@ -127,7 +127,7 @@ The Call Stack changes as follows:
 |------------------|
 ```
 
-<text>When `greet()` is called</text>
+When `greet()` is called
 
 ```text
 |------------------|
@@ -139,7 +139,7 @@ The Call Stack changes as follows:
 |------------------|
 ```
 
-<text>When `greet()` finishes</text>
+When `greet()` finishes
 
 ```text
 |------------------|
@@ -149,7 +149,7 @@ The Call Stack changes as follows:
 |------------------|
 ```
 
-<text>When `welcome()` finishes</text>
+When `welcome()` finishes
 
 ```text
 |------------------|

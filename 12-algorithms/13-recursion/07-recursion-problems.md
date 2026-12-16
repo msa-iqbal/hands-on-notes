@@ -12,13 +12,13 @@ This document brings together common recursion problems and their TypeScript imp
 
 The factorial of a non-negative integer is the product of all positive integers up to that number.
 
-\[
+$$
 n! =
 \begin{cases}
 1 & n=0 \\
 n \times (n-1)! & n>0
 \end{cases}
-\]
+$$
 
 Implementation:
 
@@ -65,14 +65,14 @@ console.log(factorialBigInt(20)); // 2432902008176640000n
 
 The Fibonacci sequence is defined as:
 
-\[
+$$
 F(n) =
 \begin{cases}
 0 & n=0 \\
 1 & n=1 \\
 F(n-1)+F(n-2) & n>1
 \end{cases}
-\]
+$$
 
 Implementation:
 
@@ -107,13 +107,13 @@ The implementation recalculates overlapping subproblems. Memoization or dynamic 
 
 Calculate the sum of integers from one through `n`.
 
-\[
+$$
 S(n)=
 \begin{cases}
 0 & n=0 \\
 n+S(n-1) & n>0
 \end{cases}
-\]
+$$
 
 ```typescript
 function sumNaturalNumbers(n: number): number {
@@ -167,9 +167,9 @@ A more efficient approach uses exponentiation by squaring, which reduces the num
 
 The Euclidean algorithm calculates the greatest common divisor using:
 
-\[
+$$
 gcd(a,b)=gcd(b,a\bmod b)
-\]
+$$
 
 ```typescript
 function gcd(a: number, b: number): number {
@@ -516,14 +516,14 @@ The input must be sorted.
 
 Calculate a power using repeated squaring.
 
-\[
+$$
 x^n =
 \begin{cases}
 1 & n=0 \\
 (x^{n/2})^2 & n \text{ is even} \\
 x(x^{\lfloor n/2 \rfloor})^2 & n \text{ is odd}
 \end{cases}
-\]
+$$
 
 ```typescript
 function fastPower(base: number, exponent: number): number {
@@ -959,9 +959,9 @@ The algorithm prunes invalid prefixes by only adding a closing parenthesis when 
 
 The number of valid combinations is the Catalan number:
 
-\[
+$$
 C_n=\frac{1}{n+1}\binom{2n}{n}
-\]
+$$
 
 The output itself contains O(n × Cₙ) characters.
 
@@ -1152,15 +1152,15 @@ Express how the current problem depends on smaller problems.
 
 For example:
 
-\[
+$$
 S(n)=n+S(n-1)
-\]
+$$
 
 Or:
 
-\[
+$$
 T(n)=2T(n/2)+O(n)
-\]
+$$
 
 ### 🖆 Combine Results or Update State
 

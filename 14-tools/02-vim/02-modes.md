@@ -48,7 +48,7 @@ This separation allows Vim to provide powerful editing operations without requir
 
 ### 🖆 Mode Transition Overview
 
-```mermaid id="m4j8qs"
+```mermaid
 flowchart TD
     A[Start Vim] --> B[Normal Mode]
     B -->|i, a, o| C[Insert Mode]
@@ -769,7 +769,7 @@ Workflow:
 
 ### 🖆 Mode Switching Sequence
 
-```mermaid id="r9u0cx"
+```mermaid
 sequenceDiagram
     participant U as Developer
     participant V as Vim

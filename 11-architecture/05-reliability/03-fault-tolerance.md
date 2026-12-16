@@ -153,7 +153,7 @@ Common techniques include:
 * Queue limits.
 * Controlled error propagation.
 
-```mermaid id="3pxx2k"
+```mermaid
 flowchart TD
     A["External Service Failure"] --> B["Dependency Boundary"]
     B --> C["Failure Detected"]
@@ -215,7 +215,7 @@ Isolation can be implemented using:
 * Queue boundaries.
 * Dependency-specific execution limits.
 
-```mermaid id="jj3yca"
+```mermaid
 flowchart TD
     A["Application Platform"] --> B["Product Service"]
     A --> C["Payment Service"]
@@ -254,7 +254,7 @@ A fault-tolerant architecture is designed so that the failure of a component doe
 
 Consider an application with multiple instances behind a load balancer.
 
-```mermaid id="c9xg6f"
+```mermaid
 flowchart TD
     A["Client Requests"] --> B["Load Balancer"]
     B --> C["Application Instance A"]
@@ -294,7 +294,7 @@ In an active-active architecture, multiple instances operate simultaneously and 
 
 If one instance fails, the remaining instances can continue handling requests.
 
-```mermaid id="8e5w3x"
+```mermaid
 flowchart TD
     A["Incoming Requests"] --> B["Load Balancer"]
     B --> C["Active Instance A"]
@@ -324,7 +324,7 @@ Challenges:
 
 In an active-passive architecture, one component handles normal operations while another remains available as a standby.
 
-```mermaid id="u8nhid"
+```mermaid
 flowchart TD
     A["Client Requests"] --> B["Active Instance"]
     C["Standby Instance"]
@@ -374,7 +374,7 @@ A network partition occurs when groups of distributed components cannot communic
 
 For example, two application nodes may both remain operational while their communication link becomes unavailable.
 
-```mermaid id="s2h4je"
+```mermaid
 flowchart TD
     A["Distributed System"] --> B["Node Group A"]
     A --> C["Network Partition"]
@@ -447,7 +447,7 @@ For example, an e-commerce application may:
 * Preserve shopping cart state.
 * Clearly communicate that checkout is temporarily unavailable.
 
-```mermaid id="d6wm4y"
+```mermaid
 flowchart TD
     A["Normal System Operation"] --> B["Recommendation Service Fails"]
     B --> C["Detect Optional Dependency Failure"]

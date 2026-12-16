@@ -200,9 +200,9 @@ This returns zero when no matching salaries exist.
 
 The formula is:
 
-\[
+$$
 \text{Average} = \frac{\text{Sum of values}}{\text{Number of non-NULL values}}
-\]
+$$
 
 Example:
 

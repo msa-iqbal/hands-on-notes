@@ -50,7 +50,30 @@ open -a "Activity Monitor"
 
 Activity Monitor provides a process list and several resource-monitoring tabs.
 
-<AsyncImage query="macOS Activity Monitor application window CPU tab process list screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Activity Monitor"] --> B["System Monitoring"]
+
+    B --> C["CPU Usage"]
+    B --> D["Memory Usage"]
+    B --> E["Energy Usage"]
+    B --> F["Disk Activity"]
+    B --> G["Network Activity"]
+
+    C --> H["Process List"]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I["Process Name"]
+    H --> J["Resource Consumption"]
+    H --> K["Process Details"]
+
+    I --> L["Identify Resource-Intensive Processes"]
+    J --> L
+    K --> L
+```
 
 The main interface includes:
 
@@ -130,7 +153,30 @@ Modern applications frequently use multiple processes to isolate responsibilitie
 
 The CPU tab displays processor utilization for running processes.
 
-<AsyncImage query="macOS Activity Monitor CPU tab screenshot CPU usage graph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS Activity Monitor"] --> B["CPU Tab"]
+
+    B --> C["CPU Usage Graph"]
+    B --> D["Process List"]
+
+    C --> E["System CPU Usage"]
+    C --> F["User CPU Usage"]
+    C --> G["Idle CPU Capacity"]
+
+    D --> H["Process Name"]
+    D --> I["% CPU"]
+    D --> J["CPU Time"]
+    D --> K["Threads"]
+
+    E --> L["Monitor CPU Performance"]
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+```
 
 Important columns include:
 
@@ -194,7 +240,31 @@ The history graph is useful when investigating performance problems that occur i
 
 The Memory tab displays process memory usage and overall memory pressure.
 
-<AsyncImage query="macOS Activity Monitor Memory tab screenshot memory pressure graph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS Activity Monitor"] --> B["Memory Tab"]
+
+    B --> C["Memory Pressure Graph"]
+    B --> D["Physical Memory"]
+    B --> E["Memory Used"]
+    B --> F["Cached Files"]
+    B --> G["Swap Used"]
+
+    B --> H["Process Memory Usage"]
+
+    H --> I["Process Name"]
+    H --> J["Memory Consumption"]
+    H --> K["Compressed Memory"]
+
+    C --> L["Monitor Memory Performance"]
+    D --> L
+    E --> L
+    F --> L
+    G --> L
+    I --> L
+    J --> L
+    K --> L
+```
 
 Important columns include:
 
@@ -215,7 +285,25 @@ Memory Pressure is a key indicator of system memory health.
 
 It reflects how effectively macOS can satisfy memory demands.
 
-<AsyncImage query="macOS Activity Monitor memory pressure green yellow red graph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Activity Monitor"] --> B["Memory Pressure Graph"]
+
+    B --> C["Green"]
+    B --> D["Yellow"]
+    B --> E["Red"]
+
+    C --> F["Memory Resources Available"]
+    D --> G["Increasing Memory Pressure"]
+    E --> H["High Memory Pressure"]
+
+    F --> I["System Memory Performance"]
+    G --> I
+    H --> J["Potential Performance Degradation"]
+
+    I --> K["Monitor Memory Usage"]
+    J --> K
+```
 
 The graph commonly uses three colors:
 
@@ -266,7 +354,33 @@ A memory leak is a condition in which an application retains memory it no longer
 
 The Energy tab displays application energy consumption.
 
-<AsyncImage query="macOS Activity Monitor Energy tab screenshot energy impact" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS Activity Monitor"] --> B["Energy Tab"]
+
+    B --> C["Energy Impact"]
+    B --> D["12 hr Power"]
+    B --> E["App Nap"]
+    B --> F["Preventing Sleep"]
+    B --> G["Graphics Card"]
+
+    B --> H["Process List"]
+
+    H --> I["Application Name"]
+    H --> J["Energy Consumption"]
+    H --> K["Background Activity"]
+
+    C --> L["Monitor Energy Usage"]
+    D --> L
+    E --> L
+    F --> L
+    G --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M["Identify High Energy Consumers"]
+```
 
 Important columns include:
 
@@ -311,7 +425,31 @@ Applications performing certain background activities may not qualify for App Na
 
 The Disk tab displays process-level disk activity.
 
-<AsyncImage query="macOS Activity Monitor Disk tab screenshot bytes read written" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS Activity Monitor"] --> B["Disk Tab"]
+
+    B --> C["Disk Reads"]
+    B --> D["Disk Writes"]
+    B --> E["Bytes Read"]
+    B --> F["Bytes Written"]
+
+    B --> G["Process List"]
+
+    G --> H["Process Name"]
+    G --> I["Bytes Read"]
+    G --> J["Bytes Written"]
+
+    C --> K["Monitor Disk Activity"]
+    D --> K
+    E --> K
+    F --> K
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Identify Disk-Intensive Processes"]
+```
 
 Important columns include:
 
@@ -351,7 +489,31 @@ High disk activity is not necessarily a problem. Investigate whether it correspo
 
 The Network tab displays process-level network activity.
 
-<AsyncImage query="macOS Activity Monitor Network tab screenshot packets bytes sent received" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS Activity Monitor"] --> B["Network Tab"]
+
+    B --> C["Data Received"]
+    B --> D["Data Sent"]
+    B --> E["Packets Received"]
+    B --> F["Packets Sent"]
+
+    B --> G["Process List"]
+
+    G --> H["Process Name"]
+    G --> I["Bytes Received"]
+    G --> J["Bytes Sent"]
+
+    C --> K["Monitor Network Activity"]
+    D --> K
+    E --> K
+    F --> K
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Identify Network-Intensive Processes"]
+```
 
 Important columns include:
 
@@ -438,7 +600,25 @@ To force quit an application:
 4. Click the Stop button.
 5. Choose Quit or Force Quit.
 
-<AsyncImage query="macOS Activity Monitor stop process quit force quit dialog screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Activity Monitor"] --> B["Select Process"]
+    B --> C["Click Stop Button"]
+
+    C --> D{"Choose Action"}
+
+    D --> E["Quit"]
+    D --> F["Force Quit"]
+
+    E --> G["Request Normal Process Termination"]
+    F --> H["Immediately Terminate Process"]
+
+    G --> I{"Process Exits?"}
+    I -->|Yes| J["Process Stopped"]
+    I -->|No| K["Consider Force Quit"]
+
+    H --> J
+```
 
 The options have different behavior:
 

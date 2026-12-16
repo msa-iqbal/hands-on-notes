@@ -1048,9 +1048,9 @@ Estimate:
 
 A simplified storage estimate:
 
-\[
+$$
 S = \sum_{i=1}^{n} B_i + L + M
-\]
+$$
 
 Where:
 

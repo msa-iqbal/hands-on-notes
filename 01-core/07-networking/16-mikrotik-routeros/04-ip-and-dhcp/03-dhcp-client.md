@@ -175,7 +175,7 @@ DHCP commonly uses the DORA process:
 * Request
 * Acknowledgment
 
-<escape>DHCP client-server communication:</escape>
+DHCP client-server communication:
 
 ```text
        DHCP Client                 DHCP Server

@@ -163,11 +163,11 @@ Disabled controls generally:
 ### 🖆 Enabling and Disabling with JavaScript
 
 ```html
-<button id="submit-button" disabled>
+<button disabled>
   Submit
 </button>
 
-<button id="enable-button">
+<button>
   Enable Submit
 </button>
 
@@ -211,9 +211,9 @@ The checkbox and the first radio button are initially checked.
 ### 🖆 Checking and Unchecking with JavaScript
 
 ```html
-<input type="checkbox" id="subscribe" checked>
+<input type="checkbox" checked>
 
-<button id="toggle-button">
+<button>
   Toggle Subscription
 </button>
 
@@ -240,7 +240,7 @@ The `required` attribute makes a form control mandatory before a form can be sub
   <label for="username">Username</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   >
@@ -300,7 +300,7 @@ The `multiple` attribute allows users to select or provide multiple values where
 ```html
 <label for="skills">Select Your Skills</label>
 
-<select id="skills" name="skills" multiple>
+<select name="skills" multiple>
   <option value="html">HTML</option>
   <option value="css">CSS</option>
   <option value="javascript">JavaScript</option>
@@ -317,7 +317,7 @@ Users can select multiple options.
 
 <input
   type="file"
-  id="documents"
+
   name="documents"
   multiple
 >
@@ -355,7 +355,7 @@ The `autofocus` attribute requests that an element receive focus automatically w
 
   <input
     type="email"
-    id="email"
+
     name="email"
     autofocus
   >
@@ -381,11 +381,11 @@ The `hidden` attribute indicates that an element is not currently relevant and s
 You can also control it with JavaScript.
 
 ```html
-<p id="message" hidden>
+<p hidden>
   Welcome back!
 </p>
 
-<button id="show-button">
+<button>
   Show Message
 </button>
 
@@ -630,12 +630,12 @@ The following example demonstrates several boolean attributes and JavaScript sta
 
   <h1>Registration Form</h1>
 
-  <form id="registration-form">
+  <form>
 
     <label for="username">Username</label>
     <input
       type="text"
-      id="username"
+
       name="username"
       required
       autofocus
@@ -646,7 +646,7 @@ The following example demonstrates several boolean attributes and JavaScript sta
     <label for="email">Email</label>
     <input
       type="email"
-      id="email"
+
       name="email"
       required
     >
@@ -656,7 +656,7 @@ The following example demonstrates several boolean attributes and JavaScript sta
     <label>
       <input
         type="checkbox"
-        id="terms"
+
         name="terms"
         required
       >
@@ -665,7 +665,7 @@ The following example demonstrates several boolean attributes and JavaScript sta
 
     <br><br>
 
-    <button type="submit" id="submit-button" disabled>
+    <button type="submit" disabled>
       Submit
     </button>
 
@@ -673,7 +673,7 @@ The following example demonstrates several boolean attributes and JavaScript sta
 
   <br>
 
-  <button id="enable-button">
+  <button>
     Enable Submit Button
   </button>
 

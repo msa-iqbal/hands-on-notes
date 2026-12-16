@@ -1091,16 +1091,16 @@ Assume an application currently receives 100 requests per second and is expected
 
 If one instance reliably handles 100 requests per second under the required latency target, a simple initial estimate is:
 
-\[
+$$
 \text{Required Instances} =
 \frac{\text{Target Throughput}}
 {\text{Throughput per Instance}}
-\]
+$$
 
-\[
+$$
 \text{Required Instances} =
 \frac{500}{100} = 5
-\]
+$$
 
 This is only an initial estimate. Production capacity planning must account for redundancy, uneven traffic, resource contention, autoscaling delays, and shared dependencies.
 

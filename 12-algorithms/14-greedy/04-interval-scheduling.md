@@ -59,17 +59,17 @@ Two common interval conventions are:
 
 **Closed interval:** Both endpoints are included.
 
-\[
+$$
 [a,b]
-\]
+$$
 
 For example, `[2, 5]` includes both 2 and 5. Two closed intervals that share an endpoint overlap.
 
 **Half-open interval:** The start is included, but the end is excluded.
 
-\[
+$$
 [a,b)
-\]
+$$
 
 For example, `[2, 5)` includes 2 but excludes 5. An interval ending at 5 can be followed immediately by another interval starting at 5.
 
@@ -77,19 +77,19 @@ Most scheduling examples in this document use half-open intervals.
 
 Two half-open intervals overlap when:
 
-\[
+$$
 a.start < b.end
 \quad \text{and} \quad
 b.start < a.end
-\]
+$$
 
 They are compatible when:
 
-\[
+$$
 a.end \leq b.start
 \quad \text{or} \quad
 b.end \leq a.start
-\]
+$$
 
 The endpoint convention must remain consistent throughout an implementation. Mixing closed and half-open rules can produce incorrect scheduling results.
 
@@ -222,9 +222,9 @@ For each interval:
 
 For half-open intervals, a resource is available when:
 
-\[
+$$
 resource.end \leq interval.start
-\]
+$$
 
 The heap always exposes the resource that becomes available first.
 
@@ -511,9 +511,9 @@ For each interval \(i\), define \(p(i)\) as the index of the last interval that 
 
 If no compatible predecessor exists:
 
-\[
+$$
 p(i) = -1
-\]
+$$
 
 The predecessor can be found using binary search over the sorted finishing times.
 
@@ -528,19 +528,19 @@ There are two choices for the current interval:
 
 Using one-based DP indexing:
 
-\[
+$$
 OPT(i) =
 \max\left(
 OPT(i-1),
 w_i + OPT(p(i))
 \right)
-\]
+$$
 
 The base case is:
 
-\[
+$$
 OPT(0) = 0
-\]
+$$
 
 When no predecessor exists, the include option uses the base value \(OPT(0)\).
 

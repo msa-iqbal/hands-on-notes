@@ -158,7 +158,7 @@ A typical cloud secrets management architecture includes:
 * Secret storage.
 * Audit logging.
 
-```mermaid id="q6h2sz"
+```mermaid
 flowchart TD
     App[Application]
     Identity[Workload Identity]
@@ -193,7 +193,7 @@ A typical workflow:
 8. The application uses the value without exposing it unnecessarily.
 9. Access and management events are recorded.
 
-```mermaid id="v7c1mp"
+```mermaid
 sequenceDiagram
     participant App as Application
     participant IAM as Identity Service
@@ -220,7 +220,7 @@ Instead of storing credentials separately in multiple application configuration 
 
 Example architecture:
 
-```mermaid id="a3d9vx"
+```mermaid
 flowchart TD
     SecretManager[Central Secrets Manager]
     AppA[Application A]
@@ -360,7 +360,7 @@ A typical database password rotation workflow:
 
 The order of operations depends on whether the database or application supports overlapping credentials and version-based rotation.
 
-```mermaid id="m6u1fk"
+```mermaid
 flowchart TD
     Current[Current Credential]
     Generate[Generate New Credential]
@@ -577,7 +577,7 @@ Recommended practices:
 
 # 🗁 CI/CD Secret Injection Architecture
 
-```mermaid id="c8u3qw"
+```mermaid
 flowchart TD
     Developer[Developer]
     Repository[Source Repository]
@@ -709,7 +709,7 @@ Examples include:
 
 Typical architecture:
 
-```mermaid id="l3z7nm"
+```mermaid
 flowchart TD
     CloudSM[Cloud Secret Manager]
     Identity[Workload Identity]
@@ -1267,7 +1267,7 @@ Recommended response:
 9. Document the incident.
 10. Improve preventive controls.
 
-```mermaid id="a7f5pk"
+```mermaid
 flowchart TD
     Detect[Detect Secret Exposure]
     Identify[Identify Affected Credential]

@@ -65,17 +65,17 @@ The time required to place all packet bits onto a communication link.
 
 It depends on packet size and link bandwidth.
 
-\[
+$$
 \text{Transmission Delay} =
 \frac{\text{Packet Size (bits)}}{\text{Link Rate (bits/s)}}
-\]
+$$
 
 For example, transmitting a 1,500-byte packet over a 100 Mbps link:
 
-\[
+$$
 \frac{1500 \times 8}{100,000,000}
 =0.00012\text{ seconds}
-\]
+$$
 
 This equals 0.12 milliseconds.
 
@@ -85,10 +85,10 @@ The time required for a signal to travel through the physical medium.
 
 It depends on the distance and propagation speed of the signal.
 
-\[
+$$
 \text{Propagation Delay} =
 \frac{\text{Distance}}{\text{Propagation Speed}}
-\]
+$$
 
 Propagation delay is particularly important for long-distance fiber, satellite, and undersea cable connections.
 
@@ -154,15 +154,15 @@ Packet loss occurs when transmitted packets fail to reach their intended destina
 
 For example, if a sender transmits 100 packets but only 95 responses are received:
 
-\[
+$$
 \text{Packet Loss} =
 \frac{\text{Lost Packets}}{\text{Sent Packets}}
 \times100
-\]
+$$
 
-\[
+$$
 \frac{100-95}{100}\times100=5\%
-\]
+$$
 
 The measured packet loss is 5%.
 

@@ -202,7 +202,7 @@ Important FinOps principles include:
 
 The FinOps lifecycle is commonly organized into three phases.
 
-<text color="secondary" weight="medium" size="sm">Inform → Optimize → Operate</text>
+**Inform → Optimize → Operate**
 
 ```mermaid
 flowchart TD

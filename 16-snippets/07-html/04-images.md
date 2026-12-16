@@ -279,9 +279,9 @@ This is useful when an image is cropped using `object-fit: cover` and the import
 
 An image's aspect ratio describes the relationship between its width and height.
 
-\[
+$$
 \text{Aspect Ratio} = \frac{\text{Width}}{\text{Height}}
-\]
+$$
 
 Common aspect ratios:
 
@@ -746,7 +746,7 @@ An SVG can also be embedded directly into HTML:
     role="img"
     aria-labelledby="logo-title"
 >
-    <title id="logo-title">Example Logo</title>
+    <title>Example Logo</title>
 
     <rect
         x="10"
@@ -767,7 +767,7 @@ An SVG can also be embedded directly into HTML:
         font-size="20"
     >
         Example
-    </text>
+
 </svg>
 ```
 

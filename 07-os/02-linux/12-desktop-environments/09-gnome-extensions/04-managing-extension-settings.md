@@ -326,7 +326,7 @@ Example schema definition:
 
 ```xml
 <schemalist>
-  <schema id="org.example.extension" path="/org/example/extension/">
+  <schema path="/org/example/extension/">
     <key name="show-indicator" type="b">
       <default>true</default>
       <summary>Show indicator</summary>

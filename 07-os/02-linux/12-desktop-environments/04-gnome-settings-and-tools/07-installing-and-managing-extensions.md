@@ -184,7 +184,6 @@ Common search terms include:
 * Workspace Indicator.
 * Just Perfection.
 
-<text></text>
 
 ### 🖆 Evaluate an Extension
 

@@ -19,7 +19,22 @@ When a browser loads a webpage, it performs several related operations:
 * Paints visual elements.
 * Composites layers into the final displayed page.
 
-<AsyncImage query="browser critical rendering path DOM CSSOM render tree layout paint compositing technical diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["HTML Document"] --> B["HTML Parsing"]
+    B --> C["DOM Tree"]
+
+    D["CSS Stylesheets"] --> E["CSS Parsing"]
+    E --> F["CSSOM Tree"]
+
+    C --> G["Render Tree Construction"]
+    F --> G
+
+    G --> H["Layout"]
+    H --> I["Paint"]
+    I --> J["Compositing"]
+    J --> K["Rendered Web Page"]
+```
 
 A simplified representation:
 

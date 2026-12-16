@@ -436,8 +436,8 @@ project/
     <title>Dynamic Import</title>
 </head>
 <body>
-    <button id="homeButton">Home</button>
-    <button id="settingsButton">Settings</button>
+    <button>Home</button>
+    <button>Settings</button>
 
     <script type="module" src="./main.js"></script>
 </body>

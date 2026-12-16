@@ -44,7 +44,7 @@ An attacker positioned on the communication path may be able to inspect or modif
 
 TLS establishes a protected channel to reduce these risks.
 
-```mermaid id="q6r9pu"
+```mermaid
 flowchart TD
     A["Client Application"] --> B["TLS Handshake"]
     B --> C["Authenticate Server"]
@@ -79,7 +79,7 @@ TLS is positioned between application protocols and the underlying transport mec
 
 For traditional HTTPS over TCP:
 
-```mermaid id="c5g4sa"
+```mermaid
 flowchart TD
     A["Application Layer"] --> B["HTTP"]
     B --> C["TLS"]
@@ -122,7 +122,7 @@ A simplified TLS 1.3 handshake follows this sequence:
 7. Both parties exchange Finished messages.
 8. Protected application communication begins.
 
-```mermaid id="h8v2mx"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -169,7 +169,7 @@ Examples:
 
 The TLS handshake establishes shared secrets, and the TLS key schedule derives traffic keys from them.
 
-```mermaid id="t3n7wp"
+```mermaid
 flowchart TD
     A["Asymmetric Authentication and Key Agreement"] --> B["Shared Secret Material"]
     B --> C["TLS Key Schedule"]
@@ -259,7 +259,7 @@ It provides a secure channel between a client and a server.
 
 The browser typically validates the server certificate before sending sensitive application data.
 
-```mermaid id="w7k2bn"
+```mermaid
 sequenceDiagram
     participant B as Browser
     participant S as Web Server

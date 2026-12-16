@@ -30,7 +30,7 @@ Examples of software commonly deployed using DaemonSets include Fluent Bit, Prom
 
 A DaemonSet manages a Pod instance on each eligible node.
 
-```mermaid id="d4m8nx"
+```mermaid
 flowchart TB
     DS["DaemonSet"]
 
@@ -45,7 +45,7 @@ flowchart TB
 
 If a new eligible worker node joins the cluster, the DaemonSet controller creates another Pod automatically.
 
-```mermaid id="k7x3pa"
+```mermaid
 flowchart TD
     A["New Node Joins Cluster"] --> B["DaemonSet Controller Detects Node"]
     B --> C{"Node Eligible?"}
@@ -79,7 +79,7 @@ A DaemonSet is defined using the `apps/v1` API.
 
 Example:
 
-```yaml id="j8q3mv"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 
@@ -109,25 +109,25 @@ Save the configuration as `daemonset.yaml`.
 
 Create the DaemonSet:
 
-```bash id="w2n6fk"
+```bash
 kubectl apply -f daemonset.yaml
 ```
 
 Check its status:
 
-```bash id="c5v9rx"
+```bash
 kubectl get daemonsets
 ```
 
 List its Pods:
 
-```bash id="m7p3za"
+```bash
 kubectl get pods -o wide
 ```
 
 Inspect the DaemonSet:
 
-```bash id="q4x8nb"
+```bash
 kubectl describe daemonset nginx-daemonset
 ```
 
@@ -165,7 +165,7 @@ For example, a monitoring agent may need to run only on Linux nodes.
 
 Example:
 
-```yaml id="z9k4pw"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 
@@ -200,19 +200,19 @@ The DaemonSet schedules Pods only on nodes matching the specified selector, subj
 
 Inspect node labels:
 
-```bash id="b3w7nf"
+```bash
 kubectl get nodes --show-labels
 ```
 
 Add a custom label:
 
-```bash id="n6x2mv"
+```bash
 kubectl label node worker-1 node-role=monitoring
 ```
 
 Use that label in a DaemonSet:
 
-```yaml id="f4j8qa"
+```yaml
 nodeSelector:
   node-role: monitoring
 ```
@@ -228,7 +228,7 @@ It supports:
 
 Example:
 
-```yaml id="x7m3kc"
+```yaml
 spec:
   template:
     spec:
@@ -259,7 +259,7 @@ Additional tolerations can be configured manually.
 
 Example:
 
-```yaml id="a5q9wd"
+```yaml
 spec:
   template:
     spec:
@@ -272,7 +272,7 @@ spec:
 
 This allows the Pod to tolerate the matching taint:
 
-```bash id="v3k8mf"
+```bash
 kubectl taint nodes worker-1 \
   dedicated=infrastructure:NoSchedule
 ```
@@ -301,13 +301,13 @@ The actual number of Pods depends on eligible nodes and scheduling conditions.
 
 Inspect node placement:
 
-```bash id="k2w6nv"
+```bash
 kubectl get pods -o wide
 ```
 
 Inspect the DaemonSet:
 
-```bash id="p8f4zx"
+```bash
 kubectl describe daemonset nginx-daemonset
 ```
 
@@ -327,7 +327,7 @@ Updates existing Pods only after they are manually deleted.
 
 Example:
 
-```yaml id="u6m2ra"
+```yaml
 spec:
   updateStrategy:
     type: RollingUpdate
@@ -341,7 +341,7 @@ RollingUpdate gradually replaces existing DaemonSet Pods.
 
 Example:
 
-```yaml id="g4x8qv"
+```yaml
 spec:
   updateStrategy:
     type: RollingUpdate
@@ -363,7 +363,7 @@ The default `maxSurge` is zero.
 
 A simplified update process:
 
-```mermaid id="w8n2fk"
+```mermaid
 flowchart TD
     A["Old DaemonSet Pods Running"] --> B["Select Node for Update"]
     B --> C["Replace Pod"]
@@ -381,7 +381,7 @@ The OnDelete strategy does not automatically replace existing Pods when the Pod 
 
 Example:
 
-```yaml id="r5q9xm"
+```yaml
 spec:
   updateStrategy:
     type: OnDelete
@@ -389,7 +389,7 @@ spec:
 
 After updating the manifest, manually delete an existing Pod:
 
-```bash id="c8m3nv"
+```bash
 kubectl delete pod <pod-name>
 ```
 
@@ -403,26 +403,26 @@ A DaemonSet can be updated by changing the container image.
 
 Example:
 
-```bash id="j3w7ka"
+```bash
 kubectl set image daemonset/nginx-daemonset \
   nginx=nginx:1.27
 ```
 
 Check the rollout:
 
-```bash id="v6n2pc"
+```bash
 kubectl rollout status daemonset/nginx-daemonset
 ```
 
 Inspect the DaemonSet:
 
-```bash id="z9m4xf"
+```bash
 kubectl describe daemonset nginx-daemonset
 ```
 
 List its Pods:
 
-```bash id="q5k8wd"
+```bash
 kubectl get pods -o wide
 ```
 
@@ -434,25 +434,25 @@ DaemonSets maintain revision history through ControllerRevision objects.
 
 Inspect rollout history:
 
-```bash id="b7x3mq"
+```bash
 kubectl rollout history daemonset/nginx-daemonset
 ```
 
 Inspect a particular revision:
 
-```bash id="n4w8cz"
+```bash
 kubectl rollout history daemonset/nginx-daemonset --revision=2
 ```
 
 Roll back to a previous revision:
 
-```bash id="p2f6vk"
+```bash
 kubectl rollout undo daemonset/nginx-daemonset
 ```
 
 Check the rollout:
 
-```bash id="x5j9ra"
+```bash
 kubectl rollout status daemonset/nginx-daemonset
 ```
 
@@ -466,7 +466,7 @@ Resource requests and limits should therefore be selected carefully.
 
 Example:
 
-```yaml id="m8q2xf"
+```yaml
 spec:
   template:
     spec:
@@ -511,7 +511,7 @@ Kubernetes supports host-related configuration through fields such as:
 
 Example using a hostPath volume:
 
-```yaml id="t7m4nx"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 
@@ -562,7 +562,7 @@ Some node-level networking components require host networking.
 
 Example:
 
-```yaml id="c9v3ka"
+```yaml
 spec:
   template:
     spec:
@@ -587,7 +587,7 @@ A DaemonSet manages its Pods within the namespace where it is created.
 
 Create a DaemonSet in a specific namespace:
 
-```yaml id="f6k2wb"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 
@@ -618,13 +618,13 @@ spec:
 
 List DaemonSets:
 
-```bash id="a3n7xq"
+```bash
 kubectl get daemonsets -n monitoring
 ```
 
 List DaemonSets across namespaces:
 
-```bash id="r8m5vd"
+```bash
 kubectl get daemonsets -A
 ```
 
@@ -648,13 +648,13 @@ Common kubectl commands:
 
 Example:
 
-```bash id="w4j9cf"
+```bash
 kubectl get ds -A
 ```
 
 Inspect a DaemonSet:
 
-```bash id="q7m2zn"
+```bash
 kubectl describe ds monitoring-agent -n monitoring
 ```
 
@@ -677,43 +677,43 @@ Common problems:
 
 **List DaemonSets**
 
-```bash id="n5x8qa"
+```bash
 kubectl get daemonsets -A
 ```
 
 **Inspect a DaemonSet**
 
-```bash id="m3v7kw"
+```bash
 kubectl describe daemonset nginx-daemonset
 ```
 
 **Inspect node placement**
 
-```bash id="z6p2fd"
+```bash
 kubectl get pods -o wide
 ```
 
 **Inspect node labels**
 
-```bash id="c8w4mn"
+```bash
 kubectl get nodes --show-labels
 ```
 
 **Inspect Pod details**
 
-```bash id="f2q9vx"
+```bash
 kubectl describe pod <pod-name>
 ```
 
 **Check application logs**
 
-```bash id="a7m3kp"
+```bash
 kubectl logs <pod-name>
 ```
 
 **Inspect namespace events**
 
-```bash id="v9x5wc"
+```bash
 kubectl get events --sort-by=.metadata.creationTimestamp
 ```
 
@@ -744,7 +744,7 @@ Create a DaemonSet that runs a simple agent on every eligible worker node.
 
 **Step 1: Create a namespace**
 
-```bash id="k4m8xf"
+```bash
 kubectl create namespace daemonset-lab
 ```
 
@@ -752,7 +752,7 @@ kubectl create namespace daemonset-lab
 
 Save the following configuration as `agent-daemonset.yaml`.
 
-```yaml id="b7q3nv"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 
@@ -801,19 +801,19 @@ spec:
 
 **Step 3: Apply the manifest**
 
-```bash id="p2v6km"
+```bash
 kubectl apply -f agent-daemonset.yaml
 ```
 
 **Step 4: Inspect the DaemonSet**
 
-```bash id="x9w3fa"
+```bash
 kubectl get daemonsets -n daemonset-lab
 ```
 
 **Step 5: Inspect Pod placement**
 
-```bash id="m5q8nd"
+```bash
 kubectl get pods -n daemonset-lab -o wide
 ```
 
@@ -821,7 +821,7 @@ Each eligible node should have a corresponding Pod.
 
 **Step 6: Inspect node information**
 
-```bash id="c7f2va"
+```bash
 kubectl get nodes
 ```
 
@@ -829,13 +829,13 @@ Compare the number of eligible nodes with the DaemonSet's desired and ready Pod 
 
 **Step 7: Inspect logs**
 
-```bash id="r4n9bx"
+```bash
 kubectl logs -l app=node-agent -n daemonset-lab
 ```
 
 **Step 8: Update the container image**
 
-```bash id="j8m3qd"
+```bash
 kubectl set image daemonset/node-agent \
   agent=busybox:1.37 \
   -n daemonset-lab
@@ -843,20 +843,20 @@ kubectl set image daemonset/node-agent \
 
 **Step 9: Monitor the rollout**
 
-```bash id="w6p2zk"
+```bash
 kubectl rollout status daemonset/node-agent \
   -n daemonset-lab
 ```
 
 **Step 10: Inspect the final state**
 
-```bash id="f3x7mv"
+```bash
 kubectl get daemonsets,pods -n daemonset-lab -o wide
 ```
 
 **Step 11: Clean up**
 
-```bash id="q9k4wc"
+```bash
 kubectl delete namespace daemonset-lab
 ```
 

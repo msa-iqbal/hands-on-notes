@@ -408,7 +408,7 @@ $$
 
 ### 🖆 Availability Targets
 
-<text color="secondary" size="xs">Illustrative annual downtime for a 365-day year.</text>
+Illustrative annual downtime for a 365-day year.
 
 | Availability | Approximate Annual Downtime |
 |---|---:|
@@ -673,7 +673,7 @@ Example:
 | Answers | How quickly must service return? | How much recent data can be lost? |
 | Example | 60 minutes | 5 minutes |
 
-```mermaid id="6pnm1v"
+```mermaid
 flowchart TD
     A["System Failure"] --> B["Detect Incident"]
     B --> C["Initiate Recovery"]
@@ -945,7 +945,7 @@ Consider an e-commerce platform expected to support customers, administrators, a
 
 ### 🖆 Example Architecture
 
-```mermaid id="n47u7k"
+```mermaid
 flowchart TD
     A["Customers"] --> B["Load Balancer"]
     B --> C["API Gateway"]

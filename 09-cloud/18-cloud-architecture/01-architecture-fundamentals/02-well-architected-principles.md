@@ -608,15 +608,15 @@ Assume a cloud workload has these estimated monthly costs:
 
 Total cost:
 
-\[
+$$
 C_{total} = \sum_{i=1}^{n} C_i
-\]
+$$
 
 For this example:
 
-\[
+$$
 C_{total} = 120 + 90 + 25 + 35 + 15 = 285
-\]
+$$
 
 These are illustrative values, not provider pricing.
 

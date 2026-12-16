@@ -719,9 +719,9 @@ B C
 
 The number of pairs is:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 **Complexity:**
 

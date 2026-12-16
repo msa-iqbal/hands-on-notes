@@ -74,7 +74,7 @@ In a right-to-left horizontal writing mode:
 * `inline-start`: Right.
 * `inline-end`: Left.
 
-<text>Typical horizontal writing mode:</text>
+Typical horizontal writing mode:
 
 ```text
 Left-to-Right (LTR)

@@ -97,12 +97,12 @@ HTML:
 ```html
 <input
   type="text"
-  id="copyInput"
+
   value="https://example.com"
 />
 
-<button id="copyButton">Copy URL</button>
-<p id="copyStatus"></p>
+<button>Copy URL</button>
+<p></p>
 ```
 
 JavaScript:
@@ -155,9 +155,9 @@ Clipboard reading is more restricted than writing in many browser environments. 
 HTML:
 
 ```html
-<textarea id="pasteInput" placeholder="Paste content here"></textarea>
+<textarea placeholder="Paste content here"></textarea>
 
-<button id="pasteButton">Paste</button>
+<button>Paste</button>
 ```
 
 JavaScript:
@@ -419,16 +419,16 @@ HTML:
 ```html
 <div>
   <input
-    id="apiKey"
+
     type="password"
     value="example-secret-api-key"
     readonly
   />
 
-  <button id="toggleKey">Show</button>
-  <button id="copyKey">Copy API Key</button>
+  <button>Show</button>
+  <button>Copy API Key</button>
 
-  <p id="status"></p>
+  <p></p>
 </div>
 ```
 

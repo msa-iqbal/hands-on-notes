@@ -23,7 +23,7 @@ It can control:
 
 For example, a backend application may accept connections only from frontend Pods.
 
-```mermaid id="8j2q3f"
+```mermaid
 flowchart TD
     A["Frontend Pods"] -->|"TCP 8080: Allowed"| B["Backend Pods"]
     C["External Untrusted Pod"] -->|"TCP 8080: Blocked"| B
@@ -632,7 +632,7 @@ For a connection between two isolated Pods:
 * The source Pod's egress policies must allow the outgoing connection.
 * The destination Pod's ingress policies must allow the incoming connection.
 
-```mermaid id="9m5l1p"
+```mermaid
 flowchart TD
     A["Source Pod"] --> B{"Egress Allowed?"}
     B -->|"No"| C["Connection Blocked"]

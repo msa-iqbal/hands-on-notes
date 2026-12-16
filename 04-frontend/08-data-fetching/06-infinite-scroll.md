@@ -164,7 +164,7 @@ function Feed() {
       <article>Post 2</article>
       <article>Post 3</article>
 
-      <div id="sentinel" />
+      <div />
     </div>
   );
 }
@@ -901,11 +901,11 @@ function ScrollContainer() {
   return (
     <div
       className="h-96 overflow-y-auto"
-      id="feed-container"
+
     >
       <article>Post 1</article>
       <article>Post 2</article>
-      <div id="sentinel" />
+      <div />
     </div>
   );
 }

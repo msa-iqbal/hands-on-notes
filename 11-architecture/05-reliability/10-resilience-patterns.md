@@ -188,9 +188,9 @@ Exponential backoff increases the waiting period between retry attempts.
 
 A common formula is:
 
-\[
+$$
 D_n = \min(D_{\max}, D_0 \times 2^n)
-\]
+$$
 
 Where:
 
@@ -248,7 +248,7 @@ When failures exceed a configured threshold, the circuit opens and rejects reque
 
 After a recovery interval, it allows limited test requests.
 
-```mermaid id="e5f3kg"
+```mermaid
 stateDiagram-v2
     [*] --> Closed
     Closed --> Open: Failure threshold reached
@@ -275,7 +275,7 @@ In software systems, bulkheads can isolate:
 
 Example architecture:
 
-```mermaid id="a8j2rm"
+```mermaid
 flowchart TD
     A["Application"] --> B["Resource Isolation"]
     B --> C["Payment Worker Pool"]
@@ -326,7 +326,7 @@ Load shedding can prioritize requests based on:
 * User classification.
 * Service health.
 
-```mermaid id="p9r5wd"
+```mermaid
 flowchart TD
     A["Incoming Requests"] --> B["Load Evaluation"]
     B --> C{"Capacity Available?"}
@@ -373,7 +373,7 @@ Common failover scenarios include:
 * Active network path to backup network path.
 * Primary service region to secondary region.
 
-```mermaid id="m3k8vx"
+```mermaid
 flowchart TD
     A["Application"] --> B["Primary Service"]
     B --> C{"Primary Healthy?"}
@@ -423,7 +423,7 @@ For example, an e-commerce application may continue allowing users to:
 
 Meanwhile, recommendation services or product reviews may be temporarily unavailable.
 
-```mermaid id="q2n6fc"
+```mermaid
 flowchart TD
     A["E-Commerce Application"] --> B["Core Features"]
     A --> C["Optional Features"]
@@ -443,7 +443,7 @@ A queue helps absorb temporary traffic spikes and decouple producers from consum
 
 Example:
 
-```mermaid id="c7w4nk"
+```mermaid
 flowchart LR
     A["Producer"] --> B["Message Queue"]
     B --> C["Consumer"]
@@ -476,7 +476,7 @@ The client may retry because it cannot determine whether the payment succeeded.
 
 An idempotency key allows the service to recognize the repeated request and avoid charging the customer twice.
 
-```mermaid id="v4h9ds"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant A as API
@@ -511,7 +511,7 @@ A suitable design may include:
 * Idempotency to prevent duplicate payments.
 * Monitoring to detect and investigate failures.
 
-```mermaid id="k6w3pz"
+```mermaid
 flowchart TD
     A["Payment Request"] --> B["Rate Limiter"]
     B --> C["Bulkhead"]
@@ -568,7 +568,7 @@ A resilient microservices architecture may combine:
 * Redundant service instances.
 * Distributed tracing for failure investigation.
 
-```mermaid id="x5m2qr"
+```mermaid
 flowchart TD
     A["Client"] --> B["API Gateway"]
     B --> C["Order Service"]

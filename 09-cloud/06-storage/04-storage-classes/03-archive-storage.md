@@ -391,7 +391,7 @@ Archive storage reduces the cost of retaining data, but the total cost includes 
 
 A simplified model is:
 
-\[
+$$
 C_{total} =
 C_{storage} +
 C_{retrieval} +
@@ -399,7 +399,7 @@ C_{requests} +
 C_{transfer} +
 C_{early\ deletion} +
 C_{temporary\ storage}
-\]
+$$
 
 Depending on the provider, additional costs may include:
 

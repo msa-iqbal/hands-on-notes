@@ -67,7 +67,7 @@ The exposed key must be revoked or replaced.
 
 A typical rotation process includes several stages.
 
-```mermaid id="0u6jof"
+```mermaid
 flowchart TD
     A[Identify Secret] --> B[Generate Replacement]
     B --> C[Store New Version]
@@ -173,7 +173,7 @@ The correct strategy depends on whether the system supports multiple simultaneou
 
 The old credential is replaced directly.
 
-```mermaid id="v1d7ca"
+```mermaid
 flowchart TD
     A[Old Credential Active] --> B[Replace Credential]
     B --> C[Application Uses New Credential]
@@ -186,7 +186,7 @@ This strategy is simple but may cause downtime if the application and target ser
 
 The system temporarily accepts both old and new credentials.
 
-```mermaid id="j19p2c"
+```mermaid
 flowchart TD
     A[Old Credential Active] --> B[Create New Credential]
     B --> C[Old and New Both Active]
@@ -202,7 +202,7 @@ This approach is useful for database accounts, API keys, and other credentials t
 
 Two credential versions are maintained during a controlled transition.
 
-```mermaid id="n2m8wp"
+```mermaid
 flowchart TD
     A[Blue Credential Active] --> B[Create Green Credential]
     B --> C[Deploy Consumers with Green]
@@ -273,7 +273,7 @@ API key rotation should account for all applications and integrations that use t
 
 A typical process:
 
-```mermaid id="j91a3k"
+```mermaid
 sequenceDiagram
     participant A as Administrator
     participant P as API Provider
@@ -327,7 +327,7 @@ Encryption-key rotation is more complicated than changing an API password becaus
 
 A common strategy is envelope encryption.
 
-```mermaid id="f1gq26"
+```mermaid
 flowchart TD
     A[Plaintext Data] --> B[Generate Data Encryption Key]
     B --> C[Encrypt Data]
@@ -412,7 +412,7 @@ A secret manager can automate much of the rotation lifecycle.
 
 A general architecture:
 
-```mermaid id="j5h60p"
+```mermaid
 flowchart TD
     A[Rotation Scheduler] --> B[Secret Manager]
     B --> C[Generate New Credential]
@@ -528,7 +528,7 @@ Rotation can fail because of:
 
 A secure rotation workflow should have clear failure behavior.
 
-```mermaid id="q0h38k"
+```mermaid
 flowchart TD
     A[Start Rotation] --> B[Generate Replacement]
     B --> C[Update Target Service]

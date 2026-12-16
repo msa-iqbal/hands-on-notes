@@ -75,32 +75,71 @@ The traditional three pillars are:
 * Metrics.
 * Traces.
 
-<box gap={3}>
-  <row align=start gap={3}>
-    <AsyncImage query="software engineering structured application logs terminal monitoring screen" aspectRatio="5:4" maxWidth="104px"/>
-    <box flex="1" gap={1}>
-      **Logs**
+### 🖆 Logs
 
-      Record individual events and provide detailed information about what happened.
-    </box>
-  </row>
-  <row align=start gap={3}>
-    <AsyncImage query="Prometheus Grafana monitoring metrics dashboard charts" aspectRatio="5:4" maxWidth="104px"/>
-    <box flex="1" gap={1}>
-      **Metrics**
+Record individual events and provide detailed information about what happened.
 
-      Measure numerical system behavior over time, such as request rate, error rate, and latency.
-    </box>
-  </row>
-  <row align=start gap={3}>
-    <AsyncImage query="distributed tracing waterfall spans microservices architecture visualization" aspectRatio="5:4" maxWidth="104px"/>
-    <box flex="1" gap={1}>
-      **Traces**
+```mermaid
+flowchart TD
+    A["Application or System"] --> B["Generate Events"]
+    B --> C["Log Records"]
+    C --> D["Timestamp and Log Level"]
+    D --> E["Event Details"]
+    E --> F["Log Storage"]
+    F --> G["Log Analysis and Monitoring"]
+    G --> H["Troubleshooting and Auditing"]
+```
 
-      Show how an individual request travels through multiple services and operations.
-    </box>
-  </row>
-</box>
+### 🖆 Metrics
+
+Measure numerical system behavior over time, such as request rate, error rate, and latency.
+
+```mermaid
+flowchart TD
+    A["Application and Infrastructure"] --> B["Collect Metrics"]
+
+    B --> C["Request Rate"]
+    B --> D["Error Rate"]
+    B --> E["Response Latency"]
+
+    C --> F["Time-Series Data"]
+    D --> F
+    E --> F
+
+    F --> G["Metrics Storage"]
+    G --> H["Monitoring Dashboard"]
+    G --> I["Alerting System"]
+
+    H --> J["Performance Analysis"]
+    I --> K["Issue Detection"]
+
+    J --> L["System Performance Optimization"]
+    K --> L
+```
+
+### 🖆 Traces
+
+Show how an individual request travels through multiple services and operations.
+
+```mermaid
+flowchart TD
+    A["Client Request"] --> B["API Gateway"]
+    B --> C["Authentication Service"]
+    C --> D["Application Service"]
+    D --> E["Database Service"]
+    E --> F["Response Processing"]
+    F --> G["Return Response to Client"]
+
+    B -.-> H["Trace ID"]
+    C -.-> H
+    D -.-> H
+    E -.-> H
+    F -.-> H
+
+    H --> I["Distributed Trace"]
+    I --> J["Visualize Request Flow"]
+    J --> K["Identify Latency and Bottlenecks"]
+```
 
 Using all three signals provides a more complete understanding than relying on any one signal alone.
 

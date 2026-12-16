@@ -373,7 +373,7 @@ An event-streaming platform is related to message brokering but has a different 
 
 # 🗁 RabbitMQ
 
-<text weight="medium"> <Entity value="RabbitMQ" category="software" disambig="Open-source message broker"/> </text> is an open-source message broker commonly used for application messaging.
+[RabbitMQ](https://www.rabbitmq.com/) is an open-source message broker commonly used for application messaging.
 
 It supports multiple messaging protocols, including AMQP 0-9-1.
 
@@ -542,7 +542,7 @@ The example assumes `processOrder()` is implemented separately. Production appli
 
 # 🗁 Apache Kafka
 
-<text weight="medium"><Entity value="Apache Kafka" category="software" disambig="Distributed event streaming platform"/></text> is a distributed event-streaming platform designed to publish, store, and process streams of records.
+[Apache Kafka](https://kafka.apache.org/) is a distributed event-streaming platform designed to publish, store, and process streams of records.
 
 Kafka organizes records into topics and partitions.
 
@@ -653,7 +653,7 @@ Kafka consumer groups distribute partition processing among group members. Diffe
 
 # 🗁 Apache ActiveMQ
 
-<text weight="medium"><Entity value="Apache ActiveMQ" category="software" disambig="Open-source enterprise message broker"/></text> is an open-source messaging broker used for enterprise application integration.
+[Apache ActiveMQ](https://activemq.apache.org/) is an open-source messaging broker used for enterprise application integration.
 
 It supports messaging protocols and APIs including:
 
@@ -675,7 +675,7 @@ Typical use cases include:
 
 # 🗁 NATS
 
-<text weight="medium"><Entity value="NATS" category="software" disambig="Cloud-native messaging system"/></text> is a lightweight messaging system designed for distributed applications.
+[NATS](https://nats.io/) is a lightweight messaging system designed for distributed applications.
 
 It supports subject-based messaging.
 

@@ -251,7 +251,7 @@ This is useful for adapting the application's interface to the selected capture 
 A returned `MediaStream` can be displayed using an HTML video element.
 
 ```html
-<video id="screenPreview" autoplay playsinline></video>
+<video autoplay playsinline></video>
 ```
 
 JavaScript:
@@ -435,13 +435,13 @@ For a robust implementation, handle the case where no preferred MIME type is sup
 You can capture a still image from a screen-sharing stream using a video element and canvas.
 
 ```html
-<video id="screenPreview" autoplay playsinline></video>
+<video autoplay playsinline></video>
 
-<button id="captureButton">
+<button>
   Capture Screenshot
 </button>
 
-<canvas id="screenshotCanvas"></canvas>
+<canvas></canvas>
 ```
 
 JavaScript:
@@ -763,19 +763,19 @@ HTML:
 
 ```html
 <div>
-  <button id="startButton">
+  <button>
     Start Sharing
   </button>
 
-  <button id="stopButton" disabled>
+  <button disabled>
     Stop Sharing
   </button>
 </div>
 
-<p id="status">Not sharing</p>
+<p>Not sharing</p>
 
 <video
-  id="screenPreview"
+
   autoplay
   playsinline
   muted>

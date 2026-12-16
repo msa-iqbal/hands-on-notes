@@ -720,9 +720,26 @@ Use overrides carefully. Granting broad filesystem or device access reduces the 
 
 # 🗁 Manage Flatpak Applications with Flatseal
 
-<text>Flatseal is a graphical application for inspecting and managing Flatpak permissions.</text>
+Flatseal is a graphical application for inspecting and managing Flatpak permissions.
 
-<AsyncImage query="Flatseal Flatpak permissions manager Linux application screenshot" aspectRatio="16:9" width="100%" fit="contain"/>
+```mermaid
+flowchart TD
+    A["Flatpak Application"] --> B["Flatpak Sandbox"]
+    B --> C["Permission Restrictions"]
+
+    C --> D["Filesystem Access"]
+    C --> E["Device Access"]
+    C --> F["Network Access"]
+    C --> G["Session Bus Access"]
+    C --> H["System Bus Access"]
+
+    I["Flatseal"] --> J["View Application Permissions"]
+    J --> K["Modify Permissions"]
+    K --> L["Flatpak Permission Configuration"]
+
+    L --> B
+    B --> M["Application Runs with Updated Permissions"]
+```
 
 It provides a graphical interface for managing permissions such as:
 

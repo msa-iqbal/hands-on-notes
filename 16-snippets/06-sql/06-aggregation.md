@@ -1067,7 +1067,7 @@ This generates:
 
 **ROLLUP hierarchy**
 
-```mermaid id="8s2t0d"
+```mermaid
 flowchart TD
     A["All Sales"] --> B["North Total"]
     A --> C["South Total"]
@@ -1134,7 +1134,7 @@ This makes subtotal reporting more reliable when source data itself contains NUL
 
 A simplified logical processing order for a grouped SELECT query is:
 
-```mermaid id="pkm6g9"
+```mermaid
 flowchart TD
     A["FROM and JOIN"] --> B["WHERE"]
     B --> C["GROUP BY"]

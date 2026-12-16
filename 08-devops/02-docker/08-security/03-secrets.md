@@ -79,7 +79,7 @@ A dedicated secrets-management mechanism provides better control over sensitive 
 
 Docker Swarm manages secrets through its control plane.
 
-```mermaid id="r8m3qv"
+```mermaid
 flowchart TD
     A["Administrator"] --> B["Create Secret"]
     B --> C["Docker Swarm Manager"]
@@ -472,7 +472,7 @@ Regular rotation reduces the impact of exposed or compromised credentials.
 
 A typical rotation workflow:
 
-```mermaid id="f7u8dc"
+```mermaid
 flowchart TD
     A["Generate New Credential"] --> B["Store New Secret"]
     B --> C["Update Application Access"]

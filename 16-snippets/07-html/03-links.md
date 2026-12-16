@@ -241,15 +241,15 @@ The displayed text can be formatted for readability while the `href` contains th
 Use an element's `id` attribute as a fragment identifier to navigate to a specific location within a document.
 
 ```html
-<h1 id="introduction">Introduction</h1>
+<h1>Introduction</h1>
 
 <p>Introduction content...</p>
 
-<h2 id="features">Features</h2>
+<h2>Features</h2>
 
 <p>Feature descriptions...</p>
 
-<h2 id="contact">Contact</h2>
+<h2>Contact</h2>
 
 <p>Contact information...</p>
 ```
@@ -279,7 +279,7 @@ A fragment identifier can also target an element on another page.
 The destination page must contain an element with the matching ID.
 
 ```html
-<h2 id="company-history">Company History</h2>
+<h2>Company History</h2>
 
 <p>Our company history...</p>
 ```
@@ -886,7 +886,7 @@ A browser processes a link activation by navigating to the destination URL, subj
     </header>
 
     <main>
-        <section id="home">
+        <section>
             <h2>Home</h2>
 
             <p>Welcome to my website.</p>
@@ -900,7 +900,7 @@ A browser processes a link activation by navigating to the destination URL, subj
             </a>
         </section>
 
-        <section id="about">
+        <section>
             <h2>About</h2>
 
             <p>Learn more about our organization.</p>
@@ -908,7 +908,7 @@ A browser processes a link activation by navigating to the destination URL, subj
             <a href="about.html">Read About Us</a>
         </section>
 
-        <section id="services">
+        <section>
             <h2>Services</h2>
 
             <p>Explore our available services.</p>
@@ -916,7 +916,7 @@ A browser processes a link activation by navigating to the destination URL, subj
             <a href="services.html">View Services</a>
         </section>
 
-        <section id="contact">
+        <section>
             <h2>Contact</h2>
 
             <p>Get in touch with our team.</p>
@@ -1015,7 +1015,7 @@ Correct when targeting an element ID:
 ```html
 <a href="#contact">Contact</a>
 
-<section id="contact">
+<section>
     <h2>Contact</h2>
 </section>
 ```
@@ -1025,17 +1025,17 @@ Correct when targeting an element ID:
 Incorrect:
 
 ```html
-<h2 id="services">Services</h2>
+<h2>Services</h2>
 
-<h2 id="services">More Services</h2>
+<h2>More Services</h2>
 ```
 
 Correct:
 
 ```html
-<h2 id="services">Services</h2>
+<h2>Services</h2>
 
-<h2 id="additional-services">More Services</h2>
+<h2>More Services</h2>
 ```
 
 IDs should be unique within a document.

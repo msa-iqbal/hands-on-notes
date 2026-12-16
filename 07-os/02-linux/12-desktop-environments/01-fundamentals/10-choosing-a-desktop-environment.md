@@ -247,60 +247,56 @@ These are qualitative assessments rather than standardized benchmarks. Actual re
 
 # 🗁 Recommended Desktop Choices by Use Case
 
-**General-purpose desktop**
+### 🖆 General-Purpose Desktop
 
-<row align=start gap={3}>
-  <AsyncImage query="GNOME Ubuntu desktop environment screenshot" aspectRatio="5:4" maxWidth="112px"/>
-  <box flex="1" gap={1}>
-    **GNOME**
+**GNOME**
 
-    A polished and integrated desktop experience with a consistent interface and modern workspace workflow.
-  </box>
-</row>
+A polished and integrated desktop experience with a consistent interface and modern workspace workflow.
 
-**Highly customizable workstation**
+### 🖆 Highly Customizable Workstation
 
-<row align=start gap={3}>
-  <AsyncImage query="KDE Plasma Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="112px"/>
-  <box flex="1" gap={1}>
-    **KDE Plasma**
+**KDE Plasma**
 
-    A flexible environment with extensive configuration, widgets, window management, and visual options.
-  </box>
-</row>
+A flexible environment with extensive configuration, widgets, window management, and visual options.
 
-**Older hardware**
+### 🖆 Older Hardware
 
-<row align=start gap={3}>
-  <AsyncImage query="XFCE Linux desktop environment screenshot" aspectRatio="5:4" maxWidth="112px"/>
-  <box flex="1" gap={1}>
-    **Xfce**
+**Xfce**
 
-    A lightweight and mature environment suitable for systems where resource efficiency matters.
-  </box>
-</row>
+A lightweight and mature environment suitable for systems where resource efficiency matters.
 
-**Familiar desktop interface**
+### 🖆 Familiar Desktop Interface
 
-<row align=start gap={3}>
-  <AsyncImage query="Linux Mint Cinnamon desktop environment screenshot" aspectRatio="5:4" maxWidth="112px"/>
-  <box flex="1" gap={1}>
-    **Cinnamon**
+**Cinnamon**
 
-    A conventional desktop layout with an application menu, panel, and familiar window behavior.
-  </box>
-</row>
+A conventional desktop layout with an application menu, panel, and familiar window behavior.
 
-**Minimal resource consumption**
+### 🖆 Minimal Resource Consumption
 
-<row align=start gap={3}>
-  <AsyncImage query="LXQt Lubuntu desktop environment screenshot" aspectRatio="5:4" maxWidth="112px"/>
-  <box flex="1" gap={1}>
-    **LXQt**
+**LXQt**
 
-    A lightweight Qt-based environment for systems with limited hardware resources.
-  </box>
-</row>
+A lightweight Qt-based environment for systems with limited hardware resources.
+
+### 🖆 Desktop Environment Selection Flowchart
+
+```mermaid
+flowchart TD
+    A["Choose a Linux Desktop Environment"]
+
+    A --> B{"What is your priority?"}
+
+    B -->|"General-purpose experience"| C["GNOME"]
+    B -->|"Customization and flexibility"| D["KDE Plasma"]
+    B -->|"Older hardware"| E["Xfce"]
+    B -->|"Traditional desktop layout"| F["Cinnamon"]
+    B -->|"Minimum resource consumption"| G["LXQt"]
+
+    C --> H["Modern and integrated workflow"]
+    D --> I["Extensive configuration options"]
+    E --> J["Lightweight and stable"]
+    F --> K["Familiar panel and application menu"]
+    G --> L["Lightweight Qt-based desktop"]
+```
 
 # 🗁 Test Before Committing
 

@@ -49,7 +49,35 @@ A conceptual inverted index looks like this:
 
 Instead of searching every document, PostgreSQL can use the index to locate documents associated with a particular element.
 
-<AsyncImage query="inverted index database data structure document terms postings list educational diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Documents"]
+
+    A --> D1["Document 1<br/>The quick brown fox"]
+    A --> D2["Document 2<br/>The lazy brown dog"]
+    A --> D3["Document 3<br/>The quick dog"]
+
+    D1 --> B["Text Processing"]
+    D2 --> B
+    D3 --> B
+
+    B --> C["Inverted Index"]
+
+    subgraph IDX["Term → Postings List"]
+        T1["brown"] --> P1["Doc 1, Doc 2"]
+        T2["dog"] --> P2["Doc 2, Doc 3"]
+        T3["fox"] --> P3["Doc 1"]
+        T4["quick"] --> P4["Doc 1, Doc 3"]
+        T5["lazy"] --> P5["Doc 2"]
+    end
+
+    C --> IDX
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#fef3c7,stroke:#d97706,color:#78350f
+    style C fill:#d1fae5,stroke:#059669,color:#064e3b
+    style IDX fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+```
 
 # 🗁 How GIN Indexes Work
 

@@ -150,7 +150,7 @@ The browser displays the notification if permission is granted and the environme
 HTML:
 
 ```html
-<button id="notifyButton">
+<button>
   Enable Notifications
 </button>
 ```

@@ -345,7 +345,7 @@ Here is a more practical example combining document metadata, external resources
 
     <main>
 
-        <section id="about">
+        <section>
             <h2>About Me</h2>
 
             <p>
@@ -353,7 +353,7 @@ Here is a more practical example combining document metadata, external resources
             </p>
         </section>
 
-        <section id="skills">
+        <section>
             <h2>My Skills</h2>
 
             <ul>
@@ -363,7 +363,7 @@ Here is a more practical example combining document metadata, external resources
             </ul>
         </section>
 
-        <section id="contact">
+        <section>
             <h2>Contact</h2>
 
             <p>Email: developer@example.com</p>

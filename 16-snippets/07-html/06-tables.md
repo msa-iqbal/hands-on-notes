@@ -676,15 +676,15 @@ For especially complex tables, use the `id` attribute on header cells and the `h
 
   <thead>
     <tr>
-      <th id="department">Department</th>
-      <th id="allocated">Allocated Budget</th>
-      <th id="spent">Actual Spending</th>
+      <th>Department</th>
+      <th>Allocated Budget</th>
+      <th>Actual Spending</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
-      <th id="engineering" scope="row">Engineering</th>
+      <th scope="row">Engineering</th>
       <td headers="engineering allocated">$20,000</td>
       <td headers="engineering spent">$15,000</td>
     </tr>

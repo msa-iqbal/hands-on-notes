@@ -43,15 +43,15 @@ A useful loop invariant is:
 
 More formally, before the iteration at index \(i\):
 
-\[
+$$
 sum=\sum_{j=0}^{i-1}numbers[j]
-\]
+$$
 
 When the loop finishes, every element has been processed, so:
 
-\[
+$$
 sum=\sum_{j=0}^{n-1}numbers[j]
-\]
+$$
 
 The invariant connects the intermediate state of the algorithm to the intended result.
 
@@ -116,9 +116,9 @@ Before processing any elements, the sum of the processed prefix is zero.
 
 Therefore:
 
-\[
+$$
 sum=0=\sum_{j=0}^{-1}numbers[j]
-\]
+$$
 
 The empty prefix has a sum of zero.
 
@@ -134,15 +134,15 @@ sum += numbers[index];
 
 Before iteration `index`, assume:
 
-\[
+$$
 sum=\sum_{j=0}^{index-1}numbers[j]
-\]
+$$
 
 After adding the current element:
 
-\[
+$$
 sum=\sum_{j=0}^{index}numbers[j]
-\]
+$$
 
 The invariant therefore holds before the next iteration.
 
@@ -154,9 +154,9 @@ When the loop finishes, `index` equals the array length.
 
 The invariant becomes:
 
-\[
+$$
 sum=\sum_{j=0}^{n-1}numbers[j]
-\]
+$$
 
 This is exactly the required result.
 
@@ -193,9 +193,9 @@ function sumArray(numbers: number[]): number {
 
 Invariant:
 
-\[
+$$
 sum=\sum_{j=0}^{index-1}numbers[j]
-\]
+$$
 
 Proof:
 
@@ -236,9 +236,9 @@ Invariant:
 
 Formally:
 
-\[
+$$
 maximum=\max(numbers[0\ldots index-1])
-\]
+$$
 
 Maintenance:
 
@@ -525,9 +525,9 @@ Operations such as `find` and `union` must preserve this partition structure.
 
 With path compression and union by rank or size, operations have nearly constant amortized complexity:
 
-\[
+$$
 O(\alpha(n))
-\]
+$$
 
 where \(\alpha(n)\) is the inverse Ackermann function.
 
@@ -642,9 +642,9 @@ A prefix sum stores cumulative totals.
 
 For an array `numbers`, define:
 
-\[
+$$
 prefix[i]=\sum_{j=0}^{i-1}numbers[j]
-\]
+$$
 
 The invariant is:
 
@@ -666,15 +666,15 @@ function buildPrefixSum(numbers: number[]): number[] {
 
 The invariant allows any inclusive range sum to be calculated:
 
-\[
+$$
 sum(left,right)=prefix[right+1]-prefix[left]
-\]
+$$
 
 The range must satisfy:
 
-\[
+$$
 0\leq left\leq right<n
-\]
+$$
 
 Complexity:
 
@@ -784,37 +784,37 @@ Initialization:
 
 Before the first iteration:
 
-\[
+$$
 result=1=0!
-\]
+$$
 
 Maintenance:
 
 Assume:
 
-\[
+$$
 result=(index-1)!
-\]
+$$
 
 The loop multiplies by `index`:
 
-\[
+$$
 result=(index-1)!\times index
-\]
+$$
 
 Therefore:
 
-\[
+$$
 result=index!
-\]
+$$
 
 Termination:
 
 After the final iteration:
 
-\[
+$$
 result=n!
-\]
+$$
 
 The algorithm is correct for every supported non-negative input.
 
@@ -827,9 +827,9 @@ Complexity:
 
 Hoare logic expresses program correctness using triples:
 
-\[
+$$
 \{P\}\ C\ \{Q\}
-\]
+$$
 
 Where:
 
@@ -839,19 +839,19 @@ Where:
 
 For a loop, an invariant \(I\) must satisfy:
 
-\[
+$$
 P\Rightarrow I
-\]
+$$
 
-\[
+$$
 \{I\land condition\}\ body\ \{I\}
-\]
+$$
 
 At termination:
 
-\[
+$$
 I\land\neg condition\Rightarrow Q
-\]
+$$
 
 This formal structure provides a rigorous way to reason about loops and program state.
 

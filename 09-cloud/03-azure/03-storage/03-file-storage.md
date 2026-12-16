@@ -23,7 +23,7 @@ Azure Files provides managed file shares hosted in Azure Storage.
 
 A file share behaves similarly to a traditional network file share. Applications and users can create directories, read files, modify content, and manage file permissions.
 
-```mermaid id="t8k2pw"
+```mermaid
 flowchart TB
     Account["Azure Storage Account"]
     Share["Azure File Share"]
@@ -142,7 +142,7 @@ Azure CLI can create and manage Azure file shares.
 
 Set environment variables:
 
-```bash id="p9k3va"
+```bash
 RESOURCE_GROUP="rg-storage-lab"
 STORAGE_ACCOUNT="mystorageaccount12345"
 SHARE_NAME="sharedfiles"
@@ -150,7 +150,7 @@ SHARE_NAME="sharedfiles"
 
 Create a file share:
 
-```bash id="k5m2rx"
+```bash
 az storage share create \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -159,7 +159,7 @@ az storage share create \
 
 List file shares:
 
-```bash id="w3n8hf"
+```bash
 az storage share list \
   --account-name "$STORAGE_ACCOUNT" \
   --auth-mode login \
@@ -168,7 +168,7 @@ az storage share list \
 
 Inspect a file share:
 
-```bash id="a7q4jm"
+```bash
 az storage share show \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -181,7 +181,7 @@ Azure Files supports hierarchical directories.
 
 Create a directory:
 
-```bash id="v2x9kc"
+```bash
 az storage directory create \
   --name documents \
   --share-name "$SHARE_NAME" \
@@ -191,7 +191,7 @@ az storage directory create \
 
 Create a nested directory:
 
-```bash id="m6p1tz"
+```bash
 az storage directory create \
   --name reports/2026 \
   --share-name "$SHARE_NAME" \
@@ -201,7 +201,7 @@ az storage directory create \
 
 Directory structure:
 
-```text id="s7f4qp"
+```text
 sharedfiles/
 └── documents/
     └── reports/
@@ -212,7 +212,7 @@ sharedfiles/
 
 Upload a local file:
 
-```bash id="y8n2wb"
+```bash
 az storage file upload \
   --share-name "$SHARE_NAME" \
   --source ./report.pdf \
@@ -223,7 +223,7 @@ az storage file upload \
 
 Upload a file into a directory:
 
-```bash id="h3q7mv"
+```bash
 az storage file upload \
   --share-name "$SHARE_NAME" \
   --source ./report.pdf \
@@ -238,7 +238,7 @@ The destination path identifies the location inside the file share.
 
 Download a file:
 
-```bash id="r4t9kx"
+```bash
 az storage file download \
   --share-name "$SHARE_NAME" \
   --path report.pdf \
@@ -249,7 +249,7 @@ az storage file download \
 
 Download a file from a directory:
 
-```bash id="q1w6bn"
+```bash
 az storage file download \
   --share-name "$SHARE_NAME" \
   --path documents/report.pdf \
@@ -262,7 +262,7 @@ az storage file download \
 
 List the root directory:
 
-```bash id="e8m3cp"
+```bash
 az storage file list \
   --share-name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -272,7 +272,7 @@ az storage file list \
 
 List a specific directory:
 
-```bash id="z5k2vd"
+```bash
 az storage file list \
   --share-name "$SHARE_NAME" \
   --path documents \
@@ -285,7 +285,7 @@ az storage file list \
 
 Delete a file:
 
-```bash id="j7x4mw"
+```bash
 az storage file delete \
   --share-name "$SHARE_NAME" \
   --path report.pdf \
@@ -295,7 +295,7 @@ az storage file delete \
 
 Delete a directory:
 
-```bash id="c9v2qa"
+```bash
 az storage directory delete \
   --name documents \
   --share-name "$SHARE_NAME" \
@@ -311,7 +311,7 @@ Windows clients can mount an SMB file share as a network drive.
 
 Example PowerShell command:
 
-```powershell id="t3m8pk"
+```powershell
 $connectTestResult = Test-NetConnection `
     -ComputerName mystorageaccount.file.core.windows.net `
     -Port 445
@@ -335,20 +335,20 @@ Linux clients can mount SMB shares using CIFS utilities.
 
 Install the required package on Ubuntu:
 
-```bash id="b5n9qx"
+```bash
 sudo apt update
 sudo apt install cifs-utils
 ```
 
 Create a mount directory:
 
-```bash id="x2k7mv"
+```bash
 sudo mkdir -p /mnt/azurefiles
 ```
 
 Mount the SMB share:
 
-```bash id="p8v3ct"
+```bash
 sudo mount -t cifs \
   //mystorageaccount.file.core.windows.net/sharedfiles \
   /mnt/azurefiles \
@@ -413,7 +413,7 @@ Important capabilities include:
 * Local caching.
 * Integration with existing Windows file servers.
 
-```mermaid id="g6w2pq"
+```mermaid
 flowchart TB
     Azure["Azure File Share"]
     Sync["Azure File Sync"]
@@ -441,7 +441,7 @@ Snapshots can help recover accidentally modified or deleted files.
 
 Create a snapshot:
 
-```bash id="m4x9bv"
+```bash
 az storage share snapshot \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -450,7 +450,7 @@ az storage share snapshot \
 
 List snapshots:
 
-```bash id="k8q2pw"
+```bash
 az storage share list \
   --account-name "$STORAGE_ACCOUNT" \
   --include-snapshot \
@@ -493,7 +493,7 @@ NFS uses network ports and firewall configurations appropriate to the supported 
 
 A private endpoint allows supported clients to access the file share through a private IP address.
 
-```mermaid id="p3z8vc"
+```mermaid
 flowchart TB
     Client["Application or Client"]
     Network["Azure Virtual Network"]
@@ -578,7 +578,7 @@ Choose Azure Files when applications need a shared filesystem. Choose Blob Stora
 
 Test SMB connectivity from Windows:
 
-```powershell id="v9m4ct"
+```powershell
 Test-NetConnection `
     -ComputerName mystorageaccount.file.core.windows.net `
     -Port 445
@@ -586,7 +586,7 @@ Test-NetConnection `
 
 Inspect file shares:
 
-```bash id="c5x8kw"
+```bash
 az storage share list \
   --account-name "$STORAGE_ACCOUNT" \
   --auth-mode login \
@@ -599,7 +599,7 @@ az storage share list \
 
 **Step 1: Configure variables**
 
-```bash id="x6p2mq"
+```bash
 RESOURCE_GROUP="rg-storage-lab"
 STORAGE_ACCOUNT="mystorageaccount12345"
 SHARE_NAME="practicefiles"
@@ -607,7 +607,7 @@ SHARE_NAME="practicefiles"
 
 **Step 2: Create a file share**
 
-```bash id="b3v8kn"
+```bash
 az storage share create \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -616,13 +616,13 @@ az storage share create \
 
 **Step 3: Create a local test file**
 
-```bash id="k7m1qd"
+```bash
 echo "Azure Files Practice" > sample.txt
 ```
 
 **Step 4: Upload the file**
 
-```bash id="p5x9wr"
+```bash
 az storage file upload \
   --share-name "$SHARE_NAME" \
   --source ./sample.txt \
@@ -633,7 +633,7 @@ az storage file upload \
 
 **Step 5: Create a directory**
 
-```bash id="t2q6mv"
+```bash
 az storage directory create \
   --name documents \
   --share-name "$SHARE_NAME" \
@@ -643,7 +643,7 @@ az storage directory create \
 
 **Step 6: List files**
 
-```bash id="h8w4cz"
+```bash
 az storage file list \
   --share-name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -653,7 +653,7 @@ az storage file list \
 
 **Step 7: Download the file**
 
-```bash id="r1n7kp"
+```bash
 az storage file download \
   --share-name "$SHARE_NAME" \
   --path sample.txt \
@@ -664,7 +664,7 @@ az storage file download \
 
 **Step 8: Create a share snapshot**
 
-```bash id="m9c3vx"
+```bash
 az storage share snapshot \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \
@@ -673,7 +673,7 @@ az storage share snapshot \
 
 **Step 9: Clean up the lab share**
 
-```bash id="w4q8jd"
+```bash
 az storage share delete \
   --name "$SHARE_NAME" \
   --account-name "$STORAGE_ACCOUNT" \

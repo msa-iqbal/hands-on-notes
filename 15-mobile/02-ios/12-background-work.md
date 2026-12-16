@@ -33,7 +33,7 @@ An iOS application generally operates in several execution states.
 
 ### 🖆 Application State Transition
 
-```mermaid id="b3tq6z"
+```mermaid
 stateDiagram-v2
     [*] --> NotRunning
     NotRunning --> Inactive: Launch
@@ -72,7 +72,7 @@ Each mechanism has specific eligibility requirements and execution limitations.
 
 ### 🖆 Background Work Architecture
 
-```mermaid id="n8e1tx"
+```mermaid
 flowchart TD
     A["iOS Application"] --> B{"Background Requirement"}
     B -->|"Refresh Data"| C["BGAppRefreshTask"]
@@ -645,7 +645,7 @@ They can also trigger certain background update opportunities.
 
 ### 🖆 Push Notification Architecture
 
-```mermaid id="5p9rjz"
+```mermaid
 flowchart TD
     A["Backend Server"] --> B["Apple Push Notification Service"]
     B --> C["iOS Device"]
@@ -822,7 +822,7 @@ Live Activities are not a general-purpose background execution mechanism.
 
 ### 🖆 Live Activity Architecture
 
-```mermaid id="5j7h6q"
+```mermaid
 flowchart TD
     A["Application"] --> B["ActivityKit"]
     B --> C["Live Activity"]
@@ -887,7 +887,7 @@ A reliable background processing architecture separates task scheduling, executi
 
 ### 🖆 Recommended Architecture
 
-```mermaid id="s0i8kr"
+```mermaid
 flowchart TD
     A["Application"] --> B["Background Scheduler"]
     B --> C["Task Handler"]

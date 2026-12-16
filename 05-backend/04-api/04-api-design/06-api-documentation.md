@@ -972,8 +972,6 @@ Common tools include:
 
 Swagger UI provides an interactive interface for browsing API operations and trying requests.
 
-<text></text>
-
 Example workflow:
 
 ```text

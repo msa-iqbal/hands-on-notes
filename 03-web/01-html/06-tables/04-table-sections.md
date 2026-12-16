@@ -489,7 +489,7 @@ JavaScript provides properties for accessing table sections.
 ### 🖆 Accessing Table Sections
 
 ```html
-<table id="salesTable">
+<table>
   <thead>
     <tr>
       <th>Product</th>

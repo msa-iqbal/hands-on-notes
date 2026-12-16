@@ -101,8 +101,6 @@ VirtualBox is a desktop virtualization platform that allows you to run CHR as a 
 
 It is a good starting point for learning RouterOS because it is relatively straightforward to install and configure.
 
-<text></text>
-
 **Main components**
 
 * Host machine: Your physical computer.

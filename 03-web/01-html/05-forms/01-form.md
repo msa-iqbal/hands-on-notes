@@ -26,7 +26,7 @@ Example:
 
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   >
@@ -229,7 +229,7 @@ Submitting the form closes the dialog instead of sending a normal HTTP request.
 Example:
 
 ```html
-<dialog id="confirmDialog">
+<dialog>
   <form method="dialog">
     <p>Are you sure you want to continue?</p>
 
@@ -518,7 +518,7 @@ JavaScript can intercept form submission and process form data without performin
 Example:
 
 ```html
-<form id="contactForm">
+<form>
   <input
     type="text"
     name="username"
@@ -594,7 +594,7 @@ The following example combines several form attributes and controls.
 
         <input
           type="text"
-          id="fullname"
+
           name="fullname"
           autocomplete="name"
           required
@@ -606,7 +606,7 @@ The following example combines several form attributes and controls.
 
         <input
           type="email"
-          id="email"
+
           name="email"
           autocomplete="email"
           required
@@ -618,7 +618,7 @@ The following example combines several form attributes and controls.
 
         <input
           type="password"
-          id="password"
+
           name="password"
           autocomplete="new-password"
           minlength="8"
@@ -629,7 +629,7 @@ The following example combines several form attributes and controls.
       <div>
         <label for="country">Country</label>
 
-        <select id="country" name="country" required>
+        <select name="country" required>
           <option value="">Select a country</option>
           <option value="bd">Bangladesh</option>
           <option value="us">United States</option>
@@ -641,7 +641,7 @@ The following example combines several form attributes and controls.
         <label for="bio">About You</label>
 
         <textarea
-          id="bio"
+
           name="bio"
           rows="4"
         ></textarea>
@@ -749,7 +749,7 @@ Correct:
 
 ```html
 <label for="email">Email Address</label>
-<input type="email" id="email" name="email">
+<input type="email" name="email">
 ```
 
 A placeholder is not a replacement for a proper label.

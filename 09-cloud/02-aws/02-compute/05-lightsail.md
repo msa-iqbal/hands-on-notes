@@ -145,7 +145,7 @@ A typical Lightsail instance creation workflow is:
 9. Wait for the instance to become available.
 10. Connect to the server.
 
-```mermaid id="w2v7cz"
+```mermaid
 flowchart TD
     A["Open Lightsail Console"] --> B["Choose Region"]
     B --> C["Select Blueprint"]
@@ -298,7 +298,7 @@ Common snapshot operations include:
 
 A typical snapshot workflow is:
 
-```mermaid id="l7w2be"
+```mermaid
 flowchart TD
     A["Running Lightsail Instance"] --> B["Create Snapshot"]
     B --> C["Snapshot Available"]
@@ -429,7 +429,7 @@ A typical migration process includes:
 9. Configure load balancing and monitoring.
 10. Update DNS records to direct traffic to the new environment.
 
-```mermaid id="x4f8tp"
+```mermaid
 flowchart TD
     A["Lightsail Application"] --> B["Create Snapshot"]
     B --> C["Export Snapshot"]

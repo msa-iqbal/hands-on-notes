@@ -40,11 +40,11 @@ There are two common ways to describe network delay.
 
 One-way latency measures the time required for a packet to travel from the source to the destination.
 
-\[
+$$
 \text{One-Way Latency} =
 \text{Destination Arrival Time} -
 \text{Source Transmission Time}
-\]
+$$
 
 Accurate one-way measurements require synchronized clocks at both endpoints.
 
@@ -52,17 +52,17 @@ Accurate one-way measurements require synchronized clocks at both endpoints.
 
 RTT measures the time required for a packet to travel from the source to the destination and for a response to return.
 
-\[
+$$
 RTT = T_{\text{response received}} - T_{\text{request sent}}
-\]
+$$
 
 For example:
 
 If a device sends a ping request and receives a response after 40 milliseconds:
 
-\[
+$$
 RTT = 40\text{ ms}
-\]
+$$
 
 The measured RTT is 40 ms.
 
@@ -81,13 +81,13 @@ Network latency consists of several delay components.
 
 The total one-way delay can be represented as:
 
-\[
+$$
 D_{\text{total}} =
 D_{\text{processing}} +
 D_{\text{queuing}} +
 D_{\text{transmission}} +
 D_{\text{propagation}}
-\]
+$$
 
 In a multi-hop network, these components accumulate across the communication path.
 
@@ -175,12 +175,12 @@ If jitter becomes excessive, users may experience:
 
 One simplified way to estimate jitter is to calculate the average absolute difference between consecutive packet delays.
 
-\[
+$$
 J =
 \frac{1}{N-1}
 \sum_{i=2}^{N}
 |D_i-D_{i-1}|
-\]
+$$
 
 Where:
 
@@ -190,25 +190,25 @@ Where:
 
 Consider these packet delays:
 
-\[
+$$
 20,\ 25,\ 22,\ 30,\ 28\text{ ms}
-\]
+$$
 
 The absolute differences are:
 
-\[
+$$
 5,\ 3,\ 8,\ 2\text{ ms}
-\]
+$$
 
 Therefore:
 
-\[
+$$
 J = \frac{5+3+8+2}{4}
-\]
+$$
 
-\[
+$$
 J = 4.5\text{ ms}
-\]
+$$
 
 The average absolute difference between consecutive delay measurements is 4.5 ms.
 
@@ -235,12 +235,12 @@ Packet loss is commonly expressed as a percentage.
 
 Packet loss percentage can be calculated using:
 
-\[
+$$
 \text{Packet Loss} =
 \frac{\text{Packets Sent} - \text{Packets Received}}
 {\text{Packets Sent}}
 \times 100
-\]
+$$
 
 For example:
 
@@ -250,15 +250,15 @@ For example:
 
 Calculation:
 
-\[
+$$
 \text{Packet Loss} =
 \frac{1000-980}{1000}
 \times 100
-\]
+$$
 
-\[
+$$
 = 2\%
-\]
+$$
 
 The packet loss rate is 2%.
 

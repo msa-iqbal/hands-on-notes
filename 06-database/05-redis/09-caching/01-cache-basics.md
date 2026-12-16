@@ -209,12 +209,12 @@ The cache hit ratio measures how frequently requested data is found in the cache
 
 Formula:
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{\text{Cache Hits}}
 {\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -944,11 +944,11 @@ cache:misses
 
 Calculate the hit ratio using:
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{\text{Hits}}{\text{Hits}+\text{Misses}}
 \times 100
-\]
+$$
 
 ### 🖆 Exercise: Expiration
 

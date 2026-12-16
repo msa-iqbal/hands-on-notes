@@ -54,7 +54,7 @@ Backend applications use memory for several purposes:
 
 A simplified application memory lifecycle:
 
-```mermaid id="e2f1m9"
+```mermaid
 flowchart TD
     A["Application Allocates Memory"] --> B["Objects and Resources Used"]
     B --> C{"Still Needed?"}
@@ -853,7 +853,7 @@ Monitor:
 
 A simplified queue flow:
 
-```mermaid id="r3f7vh"
+```mermaid
 flowchart TD
     A["Incoming Jobs"] --> B["Job Queue"]
     B --> C["Worker Processes Job"]

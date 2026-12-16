@@ -297,13 +297,9 @@ In practice, testing libraries such as Vitest and Jest provide APIs that can sup
 
 # 🗁 Mocking with Vitest
 
-<text></text>
+**Common choice for Vite-based frontend projects**
 
-<badge color="success">Common choice for Vite-based frontend projects</badge>
-
-<text></text>
-
-<Entity value="Vitest" category="software" disambig="JavaScript and TypeScript testing framework"/> provides built-in mocking utilities.
+**Vitest** provides built-in mocking utilities.
 
 Common APIs include:
 
@@ -875,13 +871,9 @@ In such cases, configure the environment before importing the module or use dyna
 
 # 🗁 Mocking HTTP Requests with MSW
 
-<text></text>
+**Recommended for realistic API-level frontend tests**
 
-<badge color="success">Recommended for realistic API-level frontend tests</badge>
-
-<text></text>
-
-<Entity value="Mock Service Worker" category="software" disambig="HTTP request interception and API mocking library"/> (MSW) intercepts network requests and provides controlled responses.
+**Mock Service Worker (MSW)** intercepts network requests and provides controlled responses.
 
 Unlike directly mocking `fetch`, MSW works at the network request boundary.
 
@@ -1257,8 +1249,7 @@ Module mocks created with `vi.mock()` have their own lifecycle and are not neces
 
 # 🗁 Mocking in Jest
 
-<Entity value="Jest" category="software" disambig="JavaScript testing framework"/> provides similar mocking capabilities.
-
+[Jest](https://jestjs.io/) provides similar mocking capabilities.
 Common APIs include:
 
 | Vitest | Jest |

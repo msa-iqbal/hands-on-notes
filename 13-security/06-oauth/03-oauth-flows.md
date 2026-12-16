@@ -45,7 +45,7 @@ The client exchanges that code at the token endpoint for an access token.
 
 ### 🖆 Workflow
 
-```mermaid id="2d5n8p"
+```mermaid
 sequenceDiagram
     participant User
     participant Browser
@@ -100,7 +100,7 @@ The authorization server verifies that the verifier matches the previously suppl
 
 ### 🖆 PKCE Workflow
 
-```mermaid id="n5dk3j"
+```mermaid
 sequenceDiagram
     participant C as OAuth Client
     participant AS as Authorization Server
@@ -150,7 +150,7 @@ Typical examples include:
 
 ### 🖆 Workflow
 
-```mermaid id="1m3t8p"
+```mermaid
 sequenceDiagram
     participant C as Client Service
     participant AS as Authorization Server
@@ -207,7 +207,7 @@ After authorization, the original device polls the token endpoint and receives a
 
 ### 🖆 Workflow
 
-```mermaid id="r4v8xz"
+```mermaid
 sequenceDiagram
     participant D as Device
     participant AS as Authorization Server
@@ -244,7 +244,7 @@ It is useful when the access token expires but the authorization grant remains v
 
 ### 🖆 Workflow
 
-```mermaid id="c4w8kp"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant AS as Authorization Server
@@ -322,7 +322,7 @@ The correct flow depends on the application architecture and authorization requi
 
 # 🗁 Flow Selection Decision Tree
 
-```mermaid id="v7m2xq"
+```mermaid
 flowchart TD
     A["Application needs an access token"] --> B{"Is access delegated by a user?"}
     B -->|"Yes"| C{"Can the user authorize through a browser?"}

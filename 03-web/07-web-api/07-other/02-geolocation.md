@@ -527,22 +527,22 @@ HTML:
 
 ```html
 <div>
-  <button id="getLocation">
+  <button>
     Get Current Location
   </button>
 
-  <button id="startTracking">
+  <button>
     Start Tracking
   </button>
 
-  <button id="stopTracking" disabled>
+  <button disabled>
     Stop Tracking
   </button>
 </div>
 
-<p id="status">Location not requested.</p>
+<p>Location not requested.</p>
 
-<pre id="output"></pre>
+<pre></pre>
 ```
 
 JavaScript:

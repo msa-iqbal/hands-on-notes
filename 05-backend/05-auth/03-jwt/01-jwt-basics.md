@@ -72,7 +72,7 @@ A signed JWT consists of three Base64URL-encoded sections.
 HEADER.PAYLOAD.SIGNATURE
 ```
 
-<escape>```text
+```text
 ┌──────────────────────────────────────────────┐
 │                    JWT                       │
 ├──────────────────────────────────────────────┤
@@ -86,7 +86,7 @@ HEADER.PAYLOAD.SIGNATURE
 │ Integrity and authenticity protection       │
 └──────────────────────────────────────────────┘
 
-```</escape>
+```
 
 Each section has a specific purpose.
 

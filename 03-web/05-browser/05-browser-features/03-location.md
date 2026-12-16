@@ -485,8 +485,8 @@ https://example.com/products?id=42&category=books
 HTML:
 
 ```html
-<h1 id="productTitle"></h1>
-<p id="productCategory"></p>
+<h1></h1>
+<p></p>
 ```
 
 JavaScript:

@@ -155,9 +155,9 @@ The VLAN ID is a 12-bit field in the IEEE 802.1Q tag.
 
 This provides 4096 possible numerical values:
 
-\[
+$$
 2^{12} = 4096
-\]
+$$
 
 The values range from 0 through 4095.
 

@@ -31,7 +31,7 @@ ISP addresses these problems by separating large interfaces into smaller, cohesi
 
 Consider a machine interface that combines printing, scanning, and faxing.
 
-```typescript id="9v0v3g"
+```typescript
 interface Machine {
   print(document: string): void;
   scan(document: string): void;
@@ -43,7 +43,7 @@ A basic printer only supports printing.
 
 However, it must implement all three operations.
 
-```typescript id="j6mb2a"
+```typescript
 class BasicPrinter implements Machine {
   print(document: string): void {
     console.log("Printing document");
@@ -67,7 +67,7 @@ It also creates a potential Liskov Substitution Principle problem: callers may e
 
 Separate the interface into focused capabilities.
 
-```typescript id="d3bt9r"
+```typescript
 interface Printer {
   print(document: string): void;
 }
@@ -83,7 +83,7 @@ interface FaxMachine {
 
 Now each implementation can depend only on the capabilities it supports.
 
-```typescript id="q4bzv5"
+```typescript
 class BasicPrinter implements Printer {
   print(document: string): void {
     console.log("Printing document");
@@ -115,7 +115,7 @@ A fat interface contains many operations that may not be relevant to every consu
 
 For example:
 
-```typescript id="r1a4ws"
+```typescript
 interface UserService {
   createUser(): void;
   updateUser(): void;
@@ -133,7 +133,7 @@ A reporting component does not necessarily need permission to delete users. An a
 
 ISP encourages defining role-specific interfaces.
 
-```typescript id="6f3v6z"
+```typescript
 interface UserCreator {
   createUser(): void;
 }
@@ -173,7 +173,7 @@ Consider an application with three clients:
 
 Each client requires different user operations.
 
-```mermaid id="x4b9pw"
+```mermaid
 flowchart TD
     A["User Management Capabilities"]
     A --> B["User Administration Interface"]
@@ -194,7 +194,7 @@ JavaScript does not provide native interfaces in the same way as TypeScript.
 
 However, the principle can be implemented through composition and capability-oriented objects.
 
-```javascript id="u5kq1n"
+```javascript
 class Printer {
   print(document) {
     console.log(`Printing: ${document}`);
@@ -245,7 +245,7 @@ Consider a reporting service that only needs to retrieve users.
 
 A broad dependency might expose many unnecessary operations:
 
-```typescript id="e0gmcb"
+```typescript
 interface UserManager {
   createUser(user: User): void;
   deleteUser(id: string): void;
@@ -256,7 +256,7 @@ interface UserManager {
 
 A focused interface is better:
 
-```typescript id="x1m0rp"
+```typescript
 interface UserReader {
   getUsers(): User[];
 }
@@ -365,7 +365,7 @@ A narrow interface reduces exposed capabilities at the design level, but runtime
 
 Use this workflow when evaluating a large interface.
 
-```mermaid id="f4a6qx"
+```mermaid
 flowchart TD
     A["Inspect an Existing Interface"] --> B["List All Operations"]
     B --> C["Identify Its Clients"]
@@ -386,7 +386,7 @@ Focused interfaces make it easier to create small test doubles.
 
 Example:
 
-```typescript id="m1m5cg"
+```typescript
 import { describe, it, expect, vi } from "vitest";
 
 interface UserReader {

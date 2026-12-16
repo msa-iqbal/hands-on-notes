@@ -172,17 +172,17 @@ Interface utilization represents the proportion of an interface's available capa
 
 A simplified calculation is:
 
-\[
+$$
 \text{Utilization} =
 \frac{\text{Current Traffic Rate}}{\text{Interface Capacity}}
 \times 100
-\]
+$$
 
 For example, if a 1 Gbps interface is transmitting 400 Mbps:
 
-\[
+$$
 \frac{400}{1000}\times100=40\%
-\]
+$$
 
 The transmit and receive directions should generally be monitored separately.
 

@@ -24,7 +24,7 @@ Its major workspaces include:
 | Fairlight | Audio editing and mixing |
 | Deliver | Rendering and exporting projects |
 
-<text color="secondary" size="sm">Official website: https://www.blackmagicdesign.com/products/davinciresolve</text>
+Official website: [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve)
 
 # 🗁 DaVinci Resolve Editions
 

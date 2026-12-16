@@ -23,7 +23,7 @@ Consider a list containing multiple buttons.
 HTML:
 
 ```html
-<ul id="menu">
+<ul>
   <li><button>Home</button></li>
   <li><button>About</button></li>
   <li><button>Contact</button></li>
@@ -99,8 +99,8 @@ The `event.target` property identifies the original event target.
 Example:
 
 ```html
-<div id="container">
-  <button id="button">Click Me</button>
+<div>
+  <button>Click Me</button>
 </div>
 ```
 
@@ -119,7 +119,7 @@ However, event targets can also be nested elements.
 Consider:
 
 ```html
-<button id="button">
+<button>
   <span>Click Me</span>
 </button>
 ```
@@ -137,7 +137,7 @@ It is particularly useful when event targets may be nested inside interactive el
 Example:
 
 ```html
-<div id="container">
+<div>
   <button class="action">
     <span>Delete</span>
   </button>
@@ -193,7 +193,7 @@ A single delegated listener can handle multiple types of actions.
 HTML:
 
 ```html
-<div id="actions">
+<div>
   <button data-action="edit">Edit</button>
   <button data-action="delete">Delete</button>
   <button data-action="view">View</button>
@@ -243,14 +243,14 @@ Consider a list where users can add new items.
 HTML:
 
 ```html
-<ul id="todo-list">
+<ul>
   <li>
     <button class="delete">Delete</button>
     <span>Learn JavaScript</span>
   </li>
 </ul>
 
-<button id="add-item">Add Item</button>
+<button>Add Item</button>
 ```
 
 JavaScript:
@@ -378,9 +378,9 @@ If an intermediate element calls `stopPropagation()`, the event may never reach 
 Example:
 
 ```html
-<div id="parent">
-  <div id="child">
-    <button id="button">Click Me</button>
+<div>
+  <div>
+    <button>Click Me</button>
   </div>
 </div>
 ```
@@ -412,7 +412,7 @@ Event delegation is particularly useful for tables containing many rows and acti
 HTML:
 
 ```html
-<table id="users-table">
+<table>
   <thead>
     <tr>
       <th>Name</th>
@@ -479,7 +479,7 @@ A form can handle interactions from multiple input elements through one delegate
 HTML:
 
 ```html
-<form id="profile-form">
+<form>
   <input name="username" type="text">
 
   <input name="email" type="email">
@@ -520,7 +520,7 @@ This approach is useful for large forms, dynamically generated fields, and centr
 HTML:
 
 ```html
-<div id="cart">
+<div>
   <div class="cart-item" data-id="101">
     <span>Keyboard</span>
 

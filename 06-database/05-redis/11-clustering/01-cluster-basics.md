@@ -186,9 +186,9 @@ Every key belongs to exactly one hash slot.
 
 Redis calculates the slot using the CRC16 hashing algorithm:
 
-\[
+$$
 \text{slot} = \operatorname{CRC16}(\text{key}) \bmod 16384
-\]
+$$
 
 The resulting slot determines which primary owns the key.
 
@@ -432,7 +432,6 @@ Before Failure:
            |
            v
        Replica A
-
 
 After Primary Failure:
 

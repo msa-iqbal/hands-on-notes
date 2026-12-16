@@ -493,7 +493,7 @@ Because module scripts are deferred by default, their code can generally access 
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <h1 id="heading">Hello World</h1>
+  <h1>Hello World</h1>
 </body>
 </html>
 ```
@@ -632,7 +632,7 @@ project/
   <script type="module" src="./src/app.js"></script>
 </head>
 <body>
-  <h1 id="heading">JavaScript Modules</h1>
+  <h1>JavaScript Modules</h1>
 </body>
 </html>
 ```

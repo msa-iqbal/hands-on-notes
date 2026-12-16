@@ -33,7 +33,7 @@ You can perform these exercises using:
 
 **Recommended topology:**
 
-```mermaid id="m4p8vx"
+```mermaid
 flowchart TD
     A[Client A<br/>192.168.10.10] --> B[LAN Network]
     C[Client B<br/>192.168.10.11] --> B

@@ -212,7 +212,7 @@ They support:
 
 Gateway endpoints do not create endpoint network interfaces or consume private IP addresses in subnets.
 
-<text>Official documentation: <Link url="https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html" title="AWS PrivateLink and VPC endpoints"/></text>
+Official documentation: <Link url="https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html" title="AWS PrivateLink and VPC endpoints"/>
 
 # 🗁 AWS Interface Endpoint Architecture
 
@@ -315,7 +315,7 @@ Supported services include:
 * Azure Container Registry.
 * Supported Azure platform services.
 
-<text>Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" title="Azure Private Endpoint overview"/></text>
+Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" title="Azure Private Endpoint overview"/>
 
 # 🗁 Azure Private Endpoint Architecture
 
@@ -448,7 +448,7 @@ Common use cases include:
 * Exposing services privately to other VPC networks.
 * Connecting consumer networks to service producer networks.
 
-<text>Official documentation: <Link url="https://cloud.google.com/vpc/docs/private-service-connect" title="Google Cloud Private Service Connect"/></text>
+Official documentation: <Link url="https://cloud.google.com/vpc/docs/private-service-connect" title="Google Cloud Private Service Connect"/>
 
 # 🗁 Private Service Connect Architecture
 

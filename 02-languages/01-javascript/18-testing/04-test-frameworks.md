@@ -46,9 +46,9 @@ Several testing frameworks are widely used in the JavaScript ecosystem.
 
 # 🗁 Jest
 
-<badge color="success">Popular</badge>
+**Popular**
 
-<Entity value="Jest" category="software" disambig="JavaScript testing framework"/> is a JavaScript testing framework developed by Meta.
+**Jest** is a JavaScript testing framework developed by Meta.
 
 It provides an integrated testing environment with:
 
@@ -144,9 +144,9 @@ Documentation: <https://jestjs.io/>
 
 # 🗁 Vitest
 
-<badge color="success">Modern</badge>
+**Modern**
 
-<Entity value="Vitest" category="software" disambig="JavaScript and TypeScript testing framework"/> is a modern testing framework designed to integrate closely with Vite.
+**Vitest** is a modern testing framework designed to integrate closely with Vite.
 
 It provides:
 
@@ -259,7 +259,7 @@ Documentation: <https://vitest.dev/>
 
 # 🗁 Mocha
 
-<Entity value="Mocha" category="software" disambig="JavaScript test framework"/> is a flexible JavaScript test framework that runs tests in Node.js and browsers.
+[Mocha](https://mochajs.org/) is a flexible JavaScript test framework that runs tests in Node.js and browsers.
 
 Unlike Jest and Vitest, Mocha traditionally focuses on test execution rather than providing every testing utility itself.
 
@@ -324,7 +324,7 @@ Documentation: <https://mochajs.org/>
 
 # 🗁 Jasmine
 
-<Entity value="Jasmine" category="software" disambig="JavaScript behavior-driven development testing framework"/> is a behavior-driven development (BDD) testing framework for JavaScript.
+[Jasmine](https://jasmine.github.io/) is a behavior-driven development (BDD) testing framework for JavaScript.
 
 It includes:
 

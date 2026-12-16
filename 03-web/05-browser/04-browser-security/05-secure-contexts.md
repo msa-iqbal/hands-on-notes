@@ -209,7 +209,7 @@ Example HTML:
 ```html
 <video autoplay playsinline></video>
 
-<button id="start-camera">
+<button>
   Start Camera
 </button>
 ```

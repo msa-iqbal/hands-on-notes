@@ -177,15 +177,15 @@ Characteristics:
 
 For a full mesh with \(n\) locations, the number of required tunnels is:
 
-\[
+$$
 \text{Tunnels} = \frac{n(n-1)}{2}
-\]
+$$
 
 For example, four locations require:
 
-\[
+$$
 \frac{4(4-1)}{2} = 6
-\]
+$$
 
 # 🗁 Policy-Based VPN vs Route-Based VPN
 

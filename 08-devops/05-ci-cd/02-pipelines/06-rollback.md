@@ -42,7 +42,7 @@ Rollback provides a controlled recovery path when continuing with the new releas
 
 ### 🖆 Rollback Workflow
 
-```mermaid id="g9b2vq"
+```mermaid
 flowchart TD
     A["Deploy New Version"] --> B["Monitor Application"]
     B --> C{"Healthy?"}
@@ -134,7 +134,7 @@ Blue-green deployment maintains two environments.
 
 If the new environment fails, traffic can be redirected to the previous environment.
 
-```mermaid id="c1b1f9"
+```mermaid
 flowchart TD
     A["Production Traffic"] --> B["Traffic Router"]
     B --> C["Green: New Version"]
@@ -163,7 +163,7 @@ A rolling deployment updates application instances gradually.
 
 If failures occur, the deployment process can stop and previously updated instances can be restored.
 
-```mermaid id="y6j8vx"
+```mermaid
 flowchart TD
     A["Rolling Deployment"] --> B["Update Instance 1"]
     B --> C["Update Instance 2"]
@@ -415,7 +415,7 @@ Automatic rollback requires reliable health signals and safeguards against react
 
 ### 🖆 Deployment and Rollback Relationship
 
-```mermaid id="q8b4re"
+```mermaid
 flowchart TD
     A["Release Pipeline"] --> B["Deploy New Version"]
     B --> C["Run Health Checks"]
@@ -584,7 +584,7 @@ Rollback duration is an important operational metric.
 
 It can be measured as:
 
-\[
+$$
 \text{Rollback Duration}
 =
 
@@ -592,7 +592,7 @@ It can be measured as:
 -
 
 \text{Rollback Start Time}
-\]
+$$
 
 Shorter rollback duration generally improves service recovery, but recovery correctness must remain the primary requirement.
 

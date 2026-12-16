@@ -113,9 +113,9 @@ However, the organization becomes responsible for security updates, storage, bac
 
 # 🗁 Major Container Registry Services
 
-<escape>**Docker Hub**</escape>
+**Docker Hub**
 
-<escape>Docker Hub</escape> is a widely used hosted registry for storing and distributing Docker and OCI container images.
+Docker Hub is a widely used hosted registry for storing and distributing Docker and OCI container images.
 
 Typical uses:
 

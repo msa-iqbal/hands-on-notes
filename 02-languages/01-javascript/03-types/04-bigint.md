@@ -4,9 +4,9 @@
 
 JavaScript's ordinary `Number` type uses IEEE 754 double-precision floating-point representation. It can represent integers exactly only within the safe integer range:
 
-\[
+$$
 -(2^{53}-1) \text{ to } (2^{53}-1)
-\]
+$$
 
 When applications need exact integer calculations beyond this range, `BigInt` provides an alternative.
 

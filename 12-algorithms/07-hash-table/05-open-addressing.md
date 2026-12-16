@@ -47,9 +47,9 @@ Index:  0    1    2    3    4    5    6
 
 Suppose the hash function is:
 
-\[
+$$
 h(key) = key \bmod 7
-\]
+$$
 
 Insert the following keys:
 
@@ -97,9 +97,9 @@ Linear probing checks consecutive positions until it finds an available slot.
 
 The formula is:
 
-\[
+$$
 h_i(key) = (h(key) + i) \bmod m
-\]
+$$
 
 Where:
 
@@ -177,9 +177,9 @@ Quadratic probing uses a quadratic function to calculate alternative positions.
 
 A common formula is:
 
-\[
+$$
 h_i(key) = (h(key) + c_1i + c_2i^2) \bmod m
-\]
+$$
 
 Where:
 
@@ -190,9 +190,9 @@ Where:
 
 A simplified version is:
 
-\[
+$$
 h_i(key) = (h(key) + i^2) \bmod m
-\]
+$$
 
 Example:
 
@@ -246,10 +246,10 @@ Double hashing uses two hash functions to calculate the probing sequence.
 
 The formula is:
 
-\[
+$$
 h_i(key) =
 (h_1(key) + i \times h_2(key)) \bmod m
-\]
+$$
 
 Where:
 
@@ -449,9 +449,9 @@ flowchart TD
 
 The load factor measures the proportion of occupied slots.
 
-\[
+$$
 \alpha = \frac{n}{m}
-\]
+$$
 
 Where:
 
@@ -460,9 +460,9 @@ Where:
 
 Open addressing requires:
 
-\[
+$$
 0 \leq \alpha < 1
-\]
+$$
 
 A table cannot accept a new entry when every slot is occupied.
 

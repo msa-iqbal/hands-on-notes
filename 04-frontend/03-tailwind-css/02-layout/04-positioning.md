@@ -200,9 +200,9 @@ Characteristics:
   </aside>
 
   <main class="space-y-64">
-    <section id="overview">Overview</section>
-    <section id="features">Features</section>
-    <section id="pricing">Pricing</section>
+    <section>Overview</section>
+    <section>Features</section>
+    <section>Pricing</section>
   </main>
 </div>
 ```

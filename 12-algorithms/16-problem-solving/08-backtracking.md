@@ -254,9 +254,9 @@ The complete subset collection is:
 
 A collection containing `n` distinct elements has:
 
-\[
+$$
 2^n
-\]
+$$
 
 possible subsets.
 
@@ -363,9 +363,9 @@ Produces:
 
 The number of combinations is:
 
-\[
+$$
 C(n,k) = \frac{n!}{k!(n-k)!}
-\]
+$$
 
 ### 🖆 Combination Generation
 
@@ -461,9 +461,9 @@ The permutations are:
 
 For `n` distinct elements, the number of permutations is:
 
-\[
+$$
 n!
-\]
+$$
 
 ### 🖆 Permutation With Used Array
 
@@ -1324,9 +1324,9 @@ Backtracking complexity depends on:
 
 A rough upper bound for a search tree with branching factor `b` and depth `d` is:
 
-\[
+$$
 O(b^d)
-\]
+$$
 
 This is a general upper-bound model, not an exact complexity formula for every backtracking algorithm.
 

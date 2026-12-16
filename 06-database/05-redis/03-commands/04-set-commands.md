@@ -651,21 +651,21 @@ The operations can be understood mathematically:
 
 Union:
 
-\[
+$$
 A \cup B
-\]
+$$
 
 Intersection:
 
-\[
+$$
 A \cap B
-\]
+$$
 
 Difference:
 
-\[
+$$
 A - B
-\]
+$$
 
 These operations are useful for filtering, matching, and analyzing relationships between collections.
 

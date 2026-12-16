@@ -95,7 +95,7 @@ Extension availability and compatibility depend on the VS Code version and targe
 
 ### 🖆 Remote - SSH
 
-<text weight="medium">Extension:</text> `Remote - SSH`
+Extension: `Remote - SSH`
 
 Connects VS Code to remote machines through SSH.
 
@@ -108,7 +108,7 @@ Typical use cases:
 
 ### 🖆 Dev Containers
 
-<text weight="medium">Extension:</text> `Dev Containers`
+Extension: `Dev Containers`
 
 Opens a project inside a Docker container.
 
@@ -121,7 +121,7 @@ Typical use cases:
 
 ### 🖆 WSL
 
-<text weight="medium">Extension:</text> `WSL`
+Extension: `WSL`
 
 Connects VS Code to a Linux environment running through Windows Subsystem for Linux.
 

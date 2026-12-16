@@ -34,9 +34,9 @@ The transport-layer protocol also matters. TCP port `443` and UDP port `443` are
 
 TCP and UDP port numbers are 16-bit unsigned integers.
 
-\[
+$$
 2^{16} = 65,536
-\]
+$$
 
 Therefore, the possible port numbers are:
 

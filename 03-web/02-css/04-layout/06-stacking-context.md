@@ -426,7 +426,7 @@ This means an element in the top layer can appear above an ordinary document ele
 For example:
 
 ```html
-<dialog id="dialog">
+<dialog>
   <h2>Modal Dialog</h2>
   <p>This dialog is displayed in the top layer.</p>
 </dialog>

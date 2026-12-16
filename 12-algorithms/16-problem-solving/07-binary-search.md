@@ -118,9 +118,9 @@ The search space becomes progressively smaller.
 
 The traditional middle index is:
 
-\[
+$$
 mid = \frac{left + right}{2}
-\]
+$$
 
 In TypeScript:
 
@@ -285,9 +285,9 @@ let right = numbers.length - 1;
 
 The interval includes both boundaries:
 
-\[
+$$
 [left,right]
-\]
+$$
 
 Its loop condition is:
 
@@ -309,17 +309,17 @@ right = mid - 1;
 
 The interval becomes empty when:
 
-\[
+$$
 left > right
-\]
+$$
 
 ### 🖆 Half-Open Search Interval
 
 Another common implementation uses:
 
-\[
+$$
 [left,right)
-\]
+$$
 
 The left boundary is included, while the right boundary is excluded.
 
@@ -370,9 +370,9 @@ Lower Bound finds the first index where the array value is greater than or equal
 
 Formally:
 
-\[
+$$
 lowerBound(x) = \min\{i \mid numbers[i] \geq x\}
-\]
+$$
 
 If no such index exists, it returns `numbers.length`.
 
@@ -418,9 +418,9 @@ Upper Bound finds the first index where the array value is strictly greater than
 
 Formally:
 
-\[
+$$
 upperBound(x) = \min\{i \mid numbers[i] > x\}
-\]
+$$
 
 If no such index exists, it returns `numbers.length`.
 
@@ -495,9 +495,9 @@ Complexity:
 
 The number of occurrences of a target in a sorted array can be calculated using:
 
-\[
+$$
 count = upperBound(target) - lowerBound(target)
-\]
+$$
 
 ```typescript
 function countOccurrences(
@@ -939,15 +939,15 @@ Each iteration reduces the remaining search interval approximately by half.
 
 The recurrence is:
 
-\[
+$$
 T(n) = T(n/2) + O(1)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n) = O(\log n)
-\]
+$$
 
 | Case | Time complexity |
 |---|---:|
@@ -968,9 +968,9 @@ The recursive implementation requires additional call-stack space.
 
 For an initial search space containing `n` candidates, the maximum number of halving steps is proportional to:
 
-\[
+$$
 \lceil \log_2(n+1) \rceil
-\]
+$$
 
 The exact number depends on the interval convention and termination conditions.
 

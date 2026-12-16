@@ -116,8 +116,6 @@ Typical components include:
 * Hardware controllers.
 * Remote management interfaces.
 
-<text id="physical-server-placeholder" color="secondary" size="xs"> </text>
-
 Physical servers are commonly installed in data centers and server rooms.
 
 Their resources can be used directly by an operating system or abstracted through virtualization.

@@ -129,7 +129,7 @@ The first implementation demonstrates a vulnerability. The second separates SQL 
 
 These concepts describe different stages of a potential security incident.
 
-```mermaid id="r4m8pk"
+```mermaid
 flowchart TD
     A["Asset"] --> B["Vulnerability"]
     C["Threat"] --> D["Exploit Attempt"]
@@ -159,9 +159,9 @@ Risk assessment considers factors such as:
 
 A simplified conceptual model is:
 
-\[
+$$
 \text{Risk} = \text{Likelihood} \times \text{Impact}
-\]
+$$
 
 This is a simplified model rather than a universal risk calculation. Actual risk assessments may use qualitative, quantitative, or hybrid methods.
 
@@ -296,7 +296,7 @@ A larger attack surface generally introduces more opportunities for security wea
 
 ### 🖆 Example Application Attack Surface
 
-```mermaid id="z2c7hf"
+```mermaid
 flowchart TD
     A["Web Application"] --> B["Public API"]
     A --> C["Authentication"]
@@ -332,7 +332,7 @@ Each exposed component should be evaluated for security weaknesses.
 
 Security vulnerabilities are managed through a continuous process.
 
-```mermaid id="m6z4xa"
+```mermaid
 flowchart TD
     A["Identify Vulnerability"] --> B["Analyze and Validate"]
     B --> C["Assess Severity and Risk"]

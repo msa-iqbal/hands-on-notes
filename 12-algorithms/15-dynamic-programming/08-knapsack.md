@@ -21,15 +21,15 @@ Suppose the maximum capacity is `5`.
 
 The objective is to select a subset of items satisfying:
 
-\[
+$$
 \sum_{i \in S} weight_i \leq W
-\]
+$$
 
 while maximizing:
 
-\[
+$$
 \sum_{i \in S} value_i
-\]
+$$
 
 Here:
 
@@ -40,13 +40,13 @@ Here:
 
 For the example, selecting items A, B, and D gives:
 
-\[
+$$
 Weight = 2 + 1 + 2 = 5
-\]
+$$
 
-\[
+$$
 Value = 12 + 10 + 15 = 37
-\]
+$$
 
 The maximum achievable value is `37`.
 
@@ -76,47 +76,47 @@ An item cannot be selected more than once.
 
 Define:
 
-\[
+$$
 DP[i][w] =
 \text{maximum value using the first } i
 \text{ items with capacity } w
-\]
+$$
 
 For each item, there are two possibilities.
 
 **Skip the current item**
 
-\[
+$$
 DP[i-1][w]
-\]
+$$
 
 **Take the current item**
 
 This is possible only when its weight does not exceed the available capacity.
 
-\[
+$$
 value[i-1] + DP[i-1][w-weight[i-1]]
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i][w] =
 \begin{cases}
 DP[i-1][w] & weight[i-1] > w\\
 \max(DP[i-1][w], value[i-1]+DP[i-1][w-weight[i-1]]) & \text{otherwise}
 \end{cases}
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0][w] = 0
-\]
+$$
 
-\[
+$$
 DP[i][0] = 0
-\]
+$$
 
 # 🗁 0/1 Knapsack Implementation
 
@@ -210,9 +210,9 @@ The DP table represents the maximum achievable value after considering each item
 
 The final state is:
 
-\[
+$$
 DP[4][5] = 37
-\]
+$$
 
 # 🗁 Reconstructing Selected Items
 
@@ -222,9 +222,9 @@ To reconstruct the selection, start at `dp[n][capacity]` and compare each state 
 
 If:
 
-\[
+$$
 DP[i][w] \neq DP[i-1][w]
-\]
+$$
 
 then the current item was selected.
 
@@ -408,16 +408,16 @@ The objective remains maximizing total value without exceeding the capacity.
 
 Define:
 
-\[
+$$
 DP[w] = \text{maximum value achievable with capacity } w
-\]
+$$
 
 For every item that fits:
 
-\[
+$$
 DP[w] =
 \max(DP[w], value[i] + DP[w-weight[i]])
-\]
+$$
 
 The implementation processes capacity in ascending order so that the current item can be reused.
 
@@ -474,15 +474,15 @@ The optimal selection is two items of weight `2` and one item of weight `3`.
 
 Total weight:
 
-\[
+$$
 2 + 2 + 3 = 7
-\]
+$$
 
 Total value:
 
-\[
+$$
 10 + 10 + 20 = 40
-\]
+$$
 
 **Complexity analysis**
 
@@ -701,9 +701,9 @@ For example, if an item weighs `10` units, it is possible to select only `4` uni
 
 Define the value density:
 
-\[
+$$
 Ratio_i = \frac{value_i}{weight_i}
-\]
+$$
 
 The optimal strategy is to select items in descending order of value density.
 

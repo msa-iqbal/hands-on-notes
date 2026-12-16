@@ -99,7 +99,7 @@ These directories serve different purposes and should not be treated as intercha
 
 ### 🖆 GNOME Configuration Directory
 
-<text>**Path:** `~/.config/gnome/`</text>
+**Path:** `~/.config/gnome/`
 
 GNOME-related applications may create configuration directories beneath `~/.config/`.
 

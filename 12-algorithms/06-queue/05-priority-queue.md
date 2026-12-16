@@ -315,21 +315,21 @@ For an element at index `i`:
 
 Left child:
 
-\[
+$$
 left(i) = 2i + 1
-\]
+$$
 
 Right child:
 
-\[
+$$
 right(i) = 2i + 2
-\]
+$$
 
 Parent:
 
-\[
+$$
 parent(i) = \left\lfloor \frac{i - 1}{2} \right\rfloor
-\]
+$$
 
 These formulas use zero-based indexing.
 
@@ -708,9 +708,9 @@ Let \(n\) represent the number of elements.
 
 Space complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 ### 🖆 Why Insertion Is O(log n)
 
@@ -718,17 +718,17 @@ A binary heap is a complete binary tree.
 
 Its height is logarithmic:
 
-\[
+$$
 h = O(\log n)
-\]
+$$
 
 During insertion, an element may move from a leaf to the root.
 
 Therefore, the maximum number of comparisons and swaps is proportional to the heap height.
 
-\[
+$$
 T(n) = O(\log n)
-\]
+$$
 
 ### 🖆 Why Extraction Is O(log n)
 
@@ -738,9 +738,9 @@ It may need to move down through the tree to restore the heap property.
 
 The maximum number of levels traversed is:
 
-\[
+$$
 O(\log n)
-\]
+$$
 
 ### 🖆 Why Peek Is O(1)
 
@@ -750,9 +750,9 @@ No traversal is necessary.
 
 Therefore:
 
-\[
+$$
 T(n) = O(1)
-\]
+$$
 
 # 🗁 Priority Queue Applications
 
@@ -766,15 +766,15 @@ This allows the algorithm to process promising vertices first.
 
 With an appropriate binary heap implementation, its commonly stated complexity is:
 
-\[
+$$
 O((V + E)\log V)
-\]
+$$
 
 For a connected graph, this is often simplified to:
 
-\[
+$$
 O(E\log V)
-\]
+$$
 
 where:
 
@@ -787,9 +787,9 @@ Prim's algorithm uses a min-priority queue to select the next minimum-weight edg
 
 A binary heap implementation commonly achieves:
 
-\[
+$$
 O(E\log V)
-\]
+$$
 
 ### 🖆 CPU Scheduling
 

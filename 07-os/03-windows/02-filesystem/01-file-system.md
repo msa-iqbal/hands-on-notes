@@ -57,7 +57,7 @@ Each filesystem has different capabilities and limitations.
 
 # 🗁 NTFS
 
-<text weight="medium" color="default">New Technology File System</text>
+New Technology File System
 
 NTFS is the primary filesystem used by modern Windows installations.
 
@@ -150,7 +150,7 @@ It is a practical choice when a storage device must be shared between Windows, m
 
 # 🗁 ReFS
 
-<text weight="medium" color="default">Resilient File System</text>
+Resilient File System
 
 ReFS is a Microsoft filesystem designed for data integrity, availability, and resilience in supported storage environments.
 

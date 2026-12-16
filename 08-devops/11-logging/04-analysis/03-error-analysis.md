@@ -149,21 +149,21 @@ The sudden increase between 10:15 and 10:20 may indicate an incident.
 
 A simple error rate can be calculated as:
 
-\[
+$$
 \text{Error Rate} =
 \frac{\text{Failed Requests}}{\text{Total Requests}}
 \times 100
-\]
+$$
 
 Example:
 
 * Total requests: 10,000
 * Failed requests: 250
 
-\[
+$$
 \text{Error Rate} =
 \frac{250}{10000}\times100=2.5\%
-\]
+$$
 
 Error rate provides more context than raw error count because traffic volume can vary significantly.
 
@@ -665,15 +665,15 @@ An error budget represents the allowed unreliability within that target.
 
 For an SLO based on successful requests:
 
-\[
+$$
 \text{Error Budget} = 1 - \text{SLO}
-\]
+$$
 
 For a 99.9% SLO:
 
-\[
+$$
 1 - 0.999 = 0.001
-\]
+$$
 
 The allowed failure ratio is 0.1%.
 

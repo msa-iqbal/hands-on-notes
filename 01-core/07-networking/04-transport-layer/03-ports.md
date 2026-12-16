@@ -97,9 +97,9 @@ TCP and UDP use 16-bit unsigned port numbers.
 
 A 16-bit field can represent:
 
-\[
+$$
 2^{16} = 65,536
-\]
+$$
 
 Therefore, the available numeric range is:
 
@@ -111,15 +111,15 @@ Therefore, the available numeric range is:
 
 The maximum port number is:
 
-\[
+$$
 2^{16} - 1 = 65,535
-\]
+$$
 
 The total number of possible port values is:
 
-\[
+$$
 65,536
-\]
+$$
 
 Port `0` is reserved and has special usage. It is not normally assigned to a listening application service.
 

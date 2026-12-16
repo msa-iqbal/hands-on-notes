@@ -348,9 +348,9 @@ This requests the second page with ten products per page.
 
 The offset can be calculated using:
 
-\[
+$$
 \text{offset} = (\text{page} - 1) \times \text{limit}
-\]
+$$
 
 Example:
 
@@ -383,9 +383,9 @@ app.get("/products", (req, res) => {
 
 For page `3` and limit `10`:
 
-\[
+$$
 \text{offset} = (3 - 1) \times 10 = 20
-\]
+$$
 
 The database query can then retrieve records beginning at the calculated offset.
 

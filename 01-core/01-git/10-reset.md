@@ -49,8 +49,8 @@ Moves the current branch from `D` to `C`.
 
 ```text
 A --- B --- C --- D
-             |
-            HEAD
+            |
+           HEAD
 ```
 
 The commit `D` is no longer part of the current branch history, but its changes remain staged.
@@ -96,16 +96,10 @@ git commit -m "Add homepage"
 
 ### 🖆 Git's Change Flow
 
-```text
-Working Directory
-       |
-       | git add
-       v
-  Staging Area
-       |
-       | git commit
-       v
-   Repository
+```mermaid
+flowchart TD
+    WD["Working Directory"] -->|git add| STAGE["Staging Area"]
+    STAGE -->|git commit| REPO["Repository"]
 ```
 
 `git reset` can modify these areas depending on the selected mode.
@@ -324,8 +318,8 @@ Example:
 
 ```text
 A --- B --- C
-          |
-         HEAD
+            |
+           HEAD
 ```
 
 Run:
@@ -338,8 +332,8 @@ Result:
 
 ```text
 A --- B --- C
-     |
-    HEAD
+      |
+     HEAD
 ```
 
 The tracked file changes introduced by `C` are removed from the working directory.
@@ -375,24 +369,16 @@ git reset --hard HEAD~1
 
 Assume the latest commit contains changes to `app.js`.
 
-```text
-                 SOFT
-          Commit removed
-                 |
-                 v
-          Changes staged
+```mermaid
+flowchart TD
+    SOFT["SOFT Reset"] --> SOFT_COMMIT["Commit removed"]
+    SOFT_COMMIT --> SOFT_CHANGES["Changes staged"]
 
-                MIXED
-          Commit removed
-                 |
-                 v
-         Changes unstaged
+    MIXED["MIXED Reset"] --> MIXED_COMMIT["Commit removed"]
+    MIXED_COMMIT --> MIXED_CHANGES["Changes unstaged"]
 
-                HARD
-          Commit removed
-                 |
-                 v
-       Tracked changes discarded
+    HARD["HARD Reset"] --> HARD_COMMIT["Commit removed"]
+    HARD_COMMIT --> HARD_CHANGES["Tracked changes discarded"]
 ```
 
 # 🗁 Reset to a Specific Commit

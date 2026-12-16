@@ -627,9 +627,9 @@ For a binary Heap-based Priority Queue:
 
 Space Complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 The queue stores all inserted elements in its internal Heap.
 

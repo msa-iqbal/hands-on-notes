@@ -184,15 +184,15 @@ A brute-force solution examines every element in each window.
 
 Its time complexity is:
 
-\[
+$$
 O(nk)
-\]
+$$
 
 A monotonic decreasing deque reduces this to:
 
-\[
+$$
 O(n)
-\]
+$$
 
 ### 🖆 Why a Decreasing Queue Works
 
@@ -224,15 +224,15 @@ This is important because indices allow the algorithm to determine whether an el
 
 For an array index `i` and window size `k`, the current window starts at:
 
-\[
+$$
 windowStart = i - k + 1
-\]
+$$
 
 An index is expired when:
 
-\[
+$$
 index < windowStart
-\]
+$$
 
 ### 🖆 TypeScript Implementation
 
@@ -608,21 +608,21 @@ Therefore, although an individual insertion may remove several elements, the tot
 
 For \(n\) input elements:
 
-\[
+$$
 \text{Total Operations} = O(n)
-\]
+$$
 
 Thus:
 
-\[
+$$
 \text{Amortized Time} = O(1)
-\]
+$$
 
 per element, and:
 
-\[
+$$
 \text{Total Time} = O(n)
-\]
+$$
 
 ### 🖆 Sliding Window Complexity
 
@@ -636,9 +636,9 @@ per element, and:
 
 Space complexity:
 
-\[
+$$
 O(k)
-\]
+$$
 
 where \(k\) is the sliding window size.
 
@@ -685,15 +685,15 @@ For sliding-window minimum, use an increasing deque.
 
 For a window ending at index `i` with size `k`, the valid starting index is:
 
-\[
+$$
 i - k + 1
-\]
+$$
 
 An index expires when:
 
-\[
+$$
 index < i - k + 1
-\]
+$$
 
 ### 🖆 Forgetting Duplicate Values
 

@@ -403,9 +403,9 @@ If there are:
 
 The potential number of combinations is:
 
-\[
+$$
 4 \times 6 \times 3 \times 2 = 144
-\]
+$$
 
 Adding a unique request ID to every series could increase cardinality dramatically.
 
@@ -1128,11 +1128,11 @@ These metrics help connect technical operations with business performance.
 
 Conversion rate measures the percentage of users who complete a desired action.
 
-\[
+$$
 \text{Conversion Rate} =
 \frac{\text{Successful Conversions}}{\text{Eligible Visitors}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -1146,11 +1146,11 @@ Conversion Rate:
 
 ### 🖆 Payment Success Rate
 
-\[
+$$
 \text{Payment Success Rate} =
 \frac{\text{Successful Payments}}{\text{Payment Attempts}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -1474,7 +1474,6 @@ def create_order():
         )
 
         active_requests.dec()
-
 
 if __name__ == "__main__":
     start_http_server(8000)

@@ -49,7 +49,7 @@ DIP encourages introducing abstractions between these layers.
 
 Consider an order service that directly creates a database repository.
 
-```javascript id="y9t4gc"
+```javascript
 class MySQLOrderRepository {
   save(order) {
     console.log("Saving order to MySQL");
@@ -83,7 +83,7 @@ This creates several problems:
 
 Introduce an abstraction that represents the required persistence behavior.
 
-```javascript id="v4ap9z"
+```javascript
 class OrderService {
   constructor(orderRepository) {
     this.orderRepository = orderRepository;
@@ -111,7 +111,7 @@ The application service now receives its dependency instead of constructing a co
 
 Usage:
 
-```javascript id="m3b2nv"
+```javascript
 const repository = new MySQLOrderRepository();
 const orderService = new OrderService(repository);
 
@@ -129,7 +129,7 @@ This example demonstrates dependency inversion through a shared structural contr
 
 TypeScript makes abstraction boundaries explicit through interfaces.
 
-```typescript id="w8z5rk"
+```typescript
 interface OrderRepository {
   save(order: Order): Promise<void>;
 }
@@ -170,7 +170,7 @@ Dependency Injection (DI) is a technique for providing a component with the depe
 
 For example:
 
-```typescript id="v9h5jf"
+```typescript
 const repository = new MySQLOrderRepository();
 
 const orderService = new OrderService(repository);
@@ -186,7 +186,7 @@ Common dependency injection approaches include:
 
 Dependencies are supplied through the constructor.
 
-```typescript id="n6q8pc"
+```typescript
 class UserService {
   constructor(
     private readonly repository: UserRepository
@@ -198,7 +198,7 @@ class UserService {
 
 Dependencies are supplied through a setter method.
 
-```javascript id="g8f4sz"
+```javascript
 class UserService {
   setRepository(repository) {
     this.repository = repository;
@@ -210,7 +210,7 @@ class UserService {
 
 A dependency is supplied directly to the method that requires it.
 
-```javascript id="x3m6va"
+```javascript
 class ReportService {
   generate(repository) {
     return repository.getReportData();
@@ -240,7 +240,7 @@ An application can use dependency injection without properly following DIP if it
 
 In a tightly coupled design, business logic directly depends on infrastructure.
 
-```mermaid id="b3v6tm"
+```mermaid
 flowchart TD
     A["High-Level Order Service"] --> B["Low-Level MySQL Repository"]
     B --> C["MySQL Database"]
@@ -248,7 +248,7 @@ flowchart TD
 
 In a dependency-inverted design, both the high-level and low-level components depend on an abstraction.
 
-```mermaid id="q7k4mp"
+```mermaid
 flowchart TD
     A["High-Level Order Service"] --> B["Order Repository Abstraction"]
     C["MySQL Repository"] --> B
@@ -274,7 +274,7 @@ In this architecture:
 
 For example:
 
-```mermaid id="x5d8nr"
+```mermaid
 flowchart TD
     A["REST API Adapter"] --> B["Application Core"]
     C["CLI Adapter"] --> B
@@ -328,7 +328,7 @@ The application should not require knowledge of the database driver's internal A
 
 The Repository Pattern provides an abstraction over data access.
 
-```typescript id="n5j8q2"
+```typescript
 interface UserRepository {
   findById(id: number): Promise<User | null>;
   save(user: User): Promise<void>;
@@ -356,7 +356,7 @@ class UserService {
 
 A database-specific repository implements the contract.
 
-```typescript id="a7f3mk"
+```typescript
 class PostgreSQLUserRepository implements UserRepository {
   async findById(id: number): Promise<User | null> {
     console.log(`Querying PostgreSQL for user ${id}`);
@@ -377,7 +377,7 @@ The Composition Root is the place where application dependencies are created and
 
 Instead of allowing every service to construct its own dependencies, the application configures the dependency graph in one location.
 
-```typescript id="j2c8qw"
+```typescript
 const userRepository = new PostgreSQLUserRepository();
 
 const userService = new UserService(userRepository);
@@ -399,7 +399,7 @@ DIP makes unit testing easier because dependencies can be replaced with test dou
 
 For example:
 
-```typescript id="g5w9nk"
+```typescript
 interface UserRepository {
   findById(id: number): Promise<User | null>;
 }
@@ -422,7 +422,7 @@ class UserService {
 
 A fake repository can be used during testing.
 
-```typescript id="v2n7jf"
+```typescript
 import { describe, it, expect, vi } from "vitest";
 
 describe("UserService", () => {
@@ -546,7 +546,7 @@ Poorly designed abstraction boundaries can introduce circular module relationshi
 
 Use this workflow when separating business logic from implementation details.
 
-```mermaid id="d6m2qf"
+```mermaid
 flowchart TD
     A["Identify a High-Level Component"] --> B["Inspect Its Concrete Dependencies"]
     B --> C["Determine Required Capabilities"]

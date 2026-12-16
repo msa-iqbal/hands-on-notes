@@ -150,9 +150,9 @@ It provides Layer 2 traffic priority information.
 
 Because PCP has three bits, it supports eight possible values:
 
-\[
+$$
 2^3 = 8
-\]
+$$
 
 The values range from 0 through 7.
 
@@ -208,9 +208,9 @@ VID is a 12-bit field used to identify the VLAN associated with a tagged Etherne
 
 A 12-bit field provides 4096 possible numerical values:
 
-\[
+$$
 2^{12} = 4096
-\]
+$$
 
 The values range from 0 to 4095.
 

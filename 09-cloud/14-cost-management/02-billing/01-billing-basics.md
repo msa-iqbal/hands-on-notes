@@ -47,14 +47,14 @@ The provider collects usage information, applies the relevant pricing rules, and
 
 A simplified billing calculation is:
 
-\[
+$$
 \text{Total Bill} =
 \text{Usage Charges} +
 \text{Additional Charges} +
 \text{Taxes} -
 \text{Discounts} -
 \text{Credits}
-\]
+$$
 
 The actual invoice structure depends on the provider, contract, region, service, and applicable tax rules.
 

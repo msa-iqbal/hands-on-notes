@@ -453,7 +453,7 @@ Headings should describe the content of their corresponding semantic sections.
 
 ```html
 <section aria-labelledby="features-heading">
-  <h2 id="features-heading">Our Features</h2>
+  <h2>Our Features</h2>
 
   <p>Explore the features of our platform.</p>
 </section>

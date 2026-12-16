@@ -25,7 +25,7 @@ Common examples include:
 
 A secure random generator should make its output computationally infeasible for an attacker to predict.
 
-```mermaid id="2h7d9c"
+```mermaid
 flowchart TD
     A["Operating System Entropy Sources"] --> B["Cryptographically Secure Random Generator"]
     B --> C["Unpredictable Random Bytes"]
@@ -96,7 +96,7 @@ Examples include:
 * Quantum processes.
 * Hardware entropy sources.
 
-```mermaid id="x8n7ym"
+```mermaid
 flowchart TD
     A["Physical Entropy Source"] --> B["Entropy Collection"]
     B --> C["Health Testing and Processing"]
@@ -111,7 +111,7 @@ A Pseudorandom Number Generator (PRNG) generates values using a deterministic al
 
 It begins with an initial value called a seed and produces a sequence of values.
 
-```mermaid id="e6f3ma"
+```mermaid
 flowchart TD
     A["Initial Seed"] --> B["PRNG Algorithm"]
     B --> C["Generated Sequence"]
@@ -181,25 +181,25 @@ A 256-bit value generated from a predictable timestamp does not provide 256 bits
 
 If a uniformly random value contains \(n\) bits of entropy, its search space contains:
 
-\[
+$$
 2^n
-\]
+$$
 
 possible values.
 
 For a uniformly random 128-bit value:
 
-\[
+$$
 2^{128}
-\]
+$$
 
 possible combinations exist.
 
 For a uniformly random 256-bit value:
 
-\[
+$$
 2^{256}
-\]
+$$
 
 possible combinations exist.
 
@@ -215,7 +215,7 @@ The `randomBytes()` function generates cryptographically secure random bytes usi
 
 Example:
 
-```javascript id="1d7b2v"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const randomValue = randomBytes(32);
@@ -231,7 +231,7 @@ Applications should use cryptographically secure random values for session ident
 
 Example:
 
-```javascript id="1u8d2f"
+```javascript
 import { randomBytes } from "node:crypto";
 
 function generateSessionToken() {
@@ -264,7 +264,7 @@ They should also be:
 
 Example:
 
-```javascript id="3w3m0n"
+```javascript
 import { randomBytes, createHash } from "node:crypto";
 
 function generatePasswordResetToken() {
@@ -294,7 +294,7 @@ Secure randomness is essential for generating encryption and authentication keys
 
 Example: generating an AES-256 key.
 
-```javascript id="y8pw4j"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const key = randomBytes(32);
@@ -304,7 +304,7 @@ console.log("AES-256 key generated");
 
 Example: generating an HMAC key.
 
-```javascript id="x0u8g1"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const hmacKey = randomBytes(32);
@@ -322,7 +322,7 @@ Node.js also provides `randomInt()` for generating cryptographically secure rand
 
 Example:
 
-```javascript id="n6q2vc"
+```javascript
 import { randomInt } from "node:crypto";
 
 const verificationCode = randomInt(100000, 1000000);
@@ -360,7 +360,7 @@ Examples:
 
 Example: generating a 96-bit AES-GCM nonce.
 
-```javascript id="9m7c3e"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const nonce = randomBytes(12);
@@ -382,7 +382,7 @@ A salt is a unique random value associated with a password hash.
 
 Example:
 
-```javascript id="f6t4qw"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const salt = randomBytes(16);
@@ -404,7 +404,7 @@ However, it is not intended for cryptographic security.
 
 Incorrect example:
 
-```javascript id="4qk0bd"
+```javascript
 // Do not use for security-sensitive tokens.
 const token = Math.random().toString(36).slice(2);
 ```
@@ -418,7 +418,7 @@ Problems include:
 
 Correct approach:
 
-```javascript id="0zv9tu"
+```javascript
 import { randomBytes } from "node:crypto";
 
 const token = randomBytes(32).toString("hex");

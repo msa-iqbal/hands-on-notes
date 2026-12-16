@@ -36,7 +36,31 @@ A spatial index can organize these points into groups based on their geographic 
 
 When searching for locations inside a particular area, PostgreSQL can inspect relevant tree branches rather than scanning every location.
 
-<AsyncImage query="R tree spatial database index bounding boxes hierarchical search tree diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    R["Root Node<br/>Bounding Region"]
+
+    R --> A["Internal Node A<br/>Bounding Rectangle A"]
+    R --> B["Internal Node B<br/>Bounding Rectangle B"]
+
+    A --> A1["Leaf Entry<br/>Object 1"]
+    A --> A2["Leaf Entry<br/>Object 2"]
+    A --> A3["Leaf Entry<br/>Object 3"]
+
+    B --> B1["Leaf Entry<br/>Object 4"]
+    B --> B2["Leaf Entry<br/>Object 5"]
+    B --> B3["Leaf Entry<br/>Object 6"]
+
+    style R fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style A fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style B fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style A1 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style A2 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style A3 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style B1 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style B2 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style B3 fill:#d1fae5,stroke:#059669,color:#064e3b
+```
 
 GiST uses a balanced tree structure. Its internal nodes contain summaries of the data represented by their child nodes.
 

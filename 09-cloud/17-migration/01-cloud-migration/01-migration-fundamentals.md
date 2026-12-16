@@ -402,9 +402,9 @@ Network bandwidth strongly influences migration duration.
 
 A basic theoretical transfer-time estimate is:
 
-\[
+$$
 T = \frac{D \times 8}{B}
-\]
+$$
 
 Where:
 
@@ -414,13 +414,13 @@ Where:
 
 For example, transferring 1 TB over a 1 Gbps connection:
 
-\[
+$$
 T = \frac{1 \times 10^{12} \times 8}{10^9}
-\]
+$$
 
-\[
+$$
 T = 8000 \text{ seconds}
-\]
+$$
 
 This is approximately 2.22 hours under ideal conditions.
 

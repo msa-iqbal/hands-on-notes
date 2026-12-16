@@ -412,7 +412,7 @@ TLS termination occurs when an intermediary such as a reverse proxy or load bala
 
 Example:
 
-```mermaid id="m1c9fz"
+```mermaid
 flowchart TD
     A["Browser"] -->|HTTPS| B["Reverse Proxy"]
     B -->|Internal Connection| C["Application Server"]

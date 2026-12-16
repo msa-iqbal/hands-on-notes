@@ -260,9 +260,9 @@ In a full mesh, every device has a direct connection to every other device.
 
 For a full mesh network containing `n` devices, the number of required point-to-point links is:
 
-\[
+$$
 L = \frac{n(n-1)}{2}
-\]
+$$
 
 Where:
 
@@ -271,9 +271,9 @@ Where:
 
 For example, a full mesh containing four devices requires:
 
-\[
+$$
 L = \frac{4(4-1)}{2} = 6
-\]
+$$
 
 ### 🖆 Partial Mesh Topology
 
@@ -671,9 +671,9 @@ Calculate the number of point-to-point links required for:
 
 Use the formula:
 
-\[
+$$
 L = \frac{n(n-1)}{2}
-\]
+$$
 
 ### 🖆 Exercise: Design an Office Network
 
@@ -754,9 +754,9 @@ The central device can become a single point of failure if no redundancy is impl
 
 **How many links are required for a full mesh containing six devices?**
 
-\[
+$$
 L = \frac{6(6-1)}{2} = 15
-\]
+$$
 
 ### 🖆 Advanced Questions
 

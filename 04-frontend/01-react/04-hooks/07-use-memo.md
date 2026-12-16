@@ -806,7 +806,7 @@ function onRender(
 
 function App() {
   return (
-    <Profiler id="Dashboard" onRender={onRender}>
+    <Profiler onRender={onRender}>
       <Dashboard />
     </Profiler>
   );

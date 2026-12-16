@@ -286,7 +286,7 @@ function Dropdown() {
       </button>
 
       {isOpen && (
-        <div id="dropdown-menu" className="dropdown-menu">
+        <div className="dropdown-menu">
           <button type="button" onClick={close}>
             Profile
           </button>
@@ -347,7 +347,7 @@ function DeleteDialog() {
             aria-modal="true"
             aria-labelledby="dialog-title"
           >
-            <h2 id="dialog-title">
+            <h2>
               Delete this item?
             </h2>
 
@@ -529,35 +529,33 @@ ARIA should supplement correct semantic HTML, not replace it unnecessarily.
 
 Several libraries provide headless or unstyled interaction primitives.
 
-<text></text>
+### Radix UI
 
-**<Entity value="Radix UI" category="software" disambig="React component primitives library"/>**
-
-<Link url="https://www.radix-ui.com/primitives" title="Radix UI Primitives"/>
+[Radix UI Primitives](https://www.radix-ui.com/primitives)
 
 Provides accessible, unstyled React primitives for dialogs, dropdown menus, popovers, tabs, tooltips, and other interface patterns.
 
-**<Entity value="Headless UI" category="software" disambig="Unstyled accessible UI component library by Tailwind Labs"/>**
+### Headless UI
 
-<Link url="https://headlessui.com/" title="Headless UI"/>
+[Headless UI](https://headlessui.com/)
 
 Provides unstyled, accessible components designed to integrate naturally with Tailwind CSS.
 
-**<Entity value="React Aria Components" category="software" disambig="Accessible React component library by Adobe"/>**
+### React Aria Components
 
-<Link url="https://react-spectrum.adobe.com/react-aria/components.html" title="React Aria Components"/>
+[React Aria Components](https://react-spectrum.adobe.com/react-aria/components.html)
 
 Provides accessible React components and interaction patterns with extensive keyboard and assistive-technology support.
 
-**<Entity value="Base UI" category="software" disambig="Unstyled React component library"/>**
+### Base UI
 
-<Link url="https://base-ui.com/" title="Base UI"/>
+[Base UI](https://base-ui.com/)
 
 Provides unstyled React components designed for customization and accessible interactions.
 
-**<Entity value="Downshift" category="software" disambig="React primitives for building accessible autocomplete and select components"/>**
+### Downshift
 
-<Link url="https://www.downshift-js.com/" title="Downshift"/>
+[Downshift](https://www.downshift-js.com/)
 
 Provides tools for building accessible autocomplete, combobox, and selection experiences.
 

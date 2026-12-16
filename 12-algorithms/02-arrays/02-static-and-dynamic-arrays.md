@@ -33,9 +33,9 @@ Each element can be accessed directly using its index.
 
 In a conventional contiguous array, the address of an element can be calculated using the base address and element size.
 
-\[
+$$
 Address(A[i]) = BaseAddress + (i \times ElementSize)
-\]
+$$
 
 For example, suppose:
 
@@ -45,13 +45,13 @@ For example, suppose:
 
 Then:
 
-\[
+$$
 Address(A[3]) = 1000 + (3 \times 4)
-\]
+$$
 
-\[
+$$
 Address(A[3]) = 1012
-\]
+$$
 
 This direct address calculation is why indexed access is constant-time.
 
@@ -244,9 +244,9 @@ Different growth strategies can be used to determine the next capacity.
 
 Increase capacity by a constant amount.
 
-\[
+$$
 NewCapacity = OldCapacity + k
-\]
+$$
 
 For example:
 
@@ -260,9 +260,9 @@ This strategy is simple but inefficient for large arrays because it can require 
 
 Multiply the current capacity by a constant growth factor.
 
-\[
+$$
 NewCapacity = OldCapacity \times r
-\]
+$$
 
 Where \(r\) is greater than one.
 
@@ -318,31 +318,31 @@ Suppose the initial capacity is one and the array doubles whenever it becomes fu
 
 For \(n\) appended elements, the total number of copied elements is bounded by:
 
-\[
+$$
 1 + 2 + 4 + 8 + \cdots + 2^k
-\]
+$$
 
 This is a geometric series.
 
 If the final capacity is approximately \(n\), the total copying cost is bounded by:
 
-\[
+$$
 1 + 2 + 4 + \cdots < 2n
-\]
+$$
 
 There are also \(n\) ordinary element insertions.
 
 Therefore, the total work is bounded by a constant multiple of \(n\):
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 The average cost per append across the sequence is:
 
-\[
+$$
 \frac{T(n)}{n} = O(1)
-\]
+$$
 
 Thus:
 

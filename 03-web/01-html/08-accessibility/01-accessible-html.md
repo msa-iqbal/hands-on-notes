@@ -270,7 +270,7 @@ Forms should provide clear labels, instructions, and error information.
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -310,13 +310,13 @@ Use `<fieldset>` and `<legend>` to group related form controls.
 
 <input
   type="password"
-  id="password"
+
   name="password"
   aria-describedby="password-help"
   required
 >
 
-<p id="password-help">
+<p>
   Use at least 12 characters.
 </p>
 ```
@@ -455,7 +455,7 @@ Example:
   Menu
 </button>
 
-<nav id="menu" hidden>
+<nav hidden>
   <a href="/">Home</a>
   <a href="/about">About</a>
 </nav>

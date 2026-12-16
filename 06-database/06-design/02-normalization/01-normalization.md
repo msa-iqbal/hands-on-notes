@@ -136,9 +136,9 @@ A **functional dependency** describes a relationship in which one attribute or g
 
 It is represented as:
 
-\[
+$$
 X \rightarrow Y
-\]
+$$
 
 This means that the value of `X` uniquely determines the value of `Y`.
 
@@ -176,9 +176,9 @@ A dependency is trivial when the right-hand attributes are already included in t
 
 Example:
 
-\[
+$$
 (student\_id, course\_id) \rightarrow student\_id
-\]
+$$
 
 **Non-trivial functional dependency**
 
@@ -186,9 +186,9 @@ A dependency is non-trivial when the right-hand attributes are not entirely cont
 
 Example:
 
-\[
+$$
 student\_id \rightarrow student\_name
-\]
+$$
 
 **Full functional dependency**
 
@@ -196,9 +196,9 @@ An attribute is fully functionally dependent on a composite key when it depends 
 
 Example:
 
-\[
+$$
 (student\_id, course\_id) \rightarrow grade
-\]
+$$
 
 Neither `student_id` nor `course_id` alone determines the grade for a particular enrollment.
 
@@ -208,15 +208,15 @@ A partial dependency occurs when a non-key attribute depends on only part of a c
 
 Example:
 
-\[
+$$
 (student\_id, course\_id) \rightarrow student\_name
-\]
+$$
 
 But:
 
-\[
+$$
 student\_id \rightarrow student\_name
-\]
+$$
 
 The student name depends on only part of the composite key.
 
@@ -228,19 +228,19 @@ A transitive dependency occurs when a non-key attribute depends on another non-k
 
 Example:
 
-\[
+$$
 employee\_id \rightarrow department\_id
-\]
+$$
 
-\[
+$$
 department\_id \rightarrow department\_name
-\]
+$$
 
 Therefore:
 
-\[
+$$
 employee\_id \rightarrow department\_name
-\]
+$$
 
 This dependency is relevant when understanding Third Normal Form.
 

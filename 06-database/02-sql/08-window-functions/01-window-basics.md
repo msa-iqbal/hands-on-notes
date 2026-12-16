@@ -419,11 +419,11 @@ FROM employees;
 
 The calculation is:
 
-\[
+$$
 \text{Percentage} =
 \frac{\text{Individual Salary}}{\text{Department Salary Total}}
 \times 100
-\]
+$$
 
 `NULLIF()` prevents division by zero.
 

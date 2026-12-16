@@ -603,10 +603,10 @@ Instead of calculating the average from every review for every request, the appl
 
 The average is:
 
-\[
+$$
 \text{Average Rating} =
 \frac{\text{Total Rating}}{\text{Total Reviews}}
-\]
+$$
 
 When a new review is added, the application updates the aggregate values.
 

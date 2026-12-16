@@ -111,21 +111,21 @@ For a node at index \(i\):
 
 **Left Child**
 
-\[
+$$
 2i + 1
-\]
+$$
 
 **Right Child**
 
-\[
+$$
 2i + 2
-\]
+$$
 
 **Parent**
 
-\[
+$$
 \left\lfloor \frac{i-1}{2} \right\rfloor
-\]
+$$
 
 These index relationships allow Heap Sort to manipulate a binary tree without allocating separate node objects.
 
@@ -139,9 +139,9 @@ The most efficient conventional construction method is bottom-up heapification.
 
 Start from the last non-leaf node:
 
-\[
+$$
 \left\lfloor \frac{n}{2} \right\rfloor - 1
-\]
+$$
 
 Then apply Sift Down to each node, moving backward toward the root.
 
@@ -415,25 +415,25 @@ The reason is that most nodes are near the leaves and require very little moveme
 
 The total work can be bounded by:
 
-\[
+$$
 T(n) =
 O\left(
 n\sum_{h=0}^{\lfloor\log n\rfloor}
 \frac{h}{2^{h+1}}
 \right)
-\]
+$$
 
 The infinite series converges to a constant:
 
-\[
+$$
 \sum_{h=0}^{\infty}\frac{h}{2^{h+1}} = 1
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 This is why bottom-up Heap construction is linear rather than \(O(n \log n)\).
 
@@ -443,29 +443,29 @@ Heap Sort has two major phases.
 
 **Heap Construction**
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Repeated Extraction**
 
 There are \(n-1\) extraction steps, each requiring at most \(O(\log n)\).
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Combined:
 
-\[
+$$
 O(n) + O(n\log n)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 \boxed{O(n\log n)}
-\]
+$$
 
 | Case | Time Complexity |
 |---|---|
@@ -479,9 +479,9 @@ Heap Sort maintains this asymptotic time complexity regardless of the initial or
 
 The conventional in-place algorithm uses:
 
-\[
+$$
 O(1)
-\]
+$$
 
 Auxiliary space.
 

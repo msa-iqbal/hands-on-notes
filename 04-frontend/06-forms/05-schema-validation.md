@@ -185,7 +185,7 @@ Several JavaScript and TypeScript libraries support schema validation.
 
 ### 🖆 Zod
 
-<text> <escape>Zod</escape> </text> is a TypeScript-first schema validation library.
+Zod is a TypeScript-first schema validation library.
 
 It provides:
 
@@ -214,7 +214,7 @@ Zod is a strong choice for TypeScript applications that need a close relationshi
 
 ### 🖆 Yup
 
-<text> <escape>Yup</escape> </text> is a schema builder commonly used in JavaScript and React form applications.
+Yup is a schema builder commonly used in JavaScript and React form applications.
 
 Example:
 
@@ -242,7 +242,7 @@ Yup supports transformations, asynchronous validation, and conditional rules.
 
 ### 🖆 Valibot
 
-<text> <escape>Valibot</escape> </text> is a modular schema validation library designed with a small bundle footprint in mind.
+Valibot is a modular schema validation library designed with a small bundle footprint in mind.
 
 Example:
 
@@ -266,7 +266,7 @@ Valibot uses composable validation actions.
 
 ### 🖆 Joi
 
-<text> <escape>Joi</escape> </text> is a schema description and validation library often used in Node.js backend applications.
+Joi is a schema description and validation library often used in Node.js backend applications.
 
 Example:
 
@@ -1161,20 +1161,20 @@ function RegistrationForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         {...register("name")}
         aria-invalid={Boolean(errors.name)}
         aria-describedby={errors.name ? "name-error" : undefined}
       />
 
       {errors.name && (
-        <p id="name-error">{errors.name.message}</p>
+        <p>{errors.name.message}</p>
       )}
 
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         {...register("email")}
         aria-invalid={Boolean(errors.email)}
@@ -1182,13 +1182,13 @@ function RegistrationForm() {
       />
 
       {errors.email && (
-        <p id="email-error">{errors.email.message}</p>
+        <p>{errors.email.message}</p>
       )}
 
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         {...register("password")}
         aria-invalid={Boolean(errors.password)}
@@ -1196,13 +1196,13 @@ function RegistrationForm() {
       />
 
       {errors.password && (
-        <p id="password-error">{errors.password.message}</p>
+        <p>{errors.password.message}</p>
       )}
 
       <label htmlFor="confirmPassword">Confirm Password</label>
 
       <input
-        id="confirmPassword"
+
         type="password"
         {...register("confirmPassword")}
         aria-invalid={Boolean(errors.confirmPassword)}
@@ -1214,7 +1214,7 @@ function RegistrationForm() {
       />
 
       {errors.confirmPassword && (
-        <p id="confirm-password-error">
+        <p>
           {errors.confirmPassword.message}
         </p>
       )}

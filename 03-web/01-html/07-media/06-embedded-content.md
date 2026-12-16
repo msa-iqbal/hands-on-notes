@@ -434,7 +434,7 @@ SVG can be embedded directly into HTML using the `<svg>` element.
   role="img"
   aria-labelledby="svg-title"
 >
-  <title id="svg-title">Blue rectangle</title>
+  <title>Blue rectangle</title>
 
   <rect
     x="10"

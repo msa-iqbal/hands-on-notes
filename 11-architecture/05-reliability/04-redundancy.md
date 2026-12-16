@@ -348,27 +348,27 @@ Redundancy planning must evaluate the complete dependency structure rather than 
 
 For independent components where either component can independently satisfy the required function, parallel reliability can be estimated as:
 
-\[
+$$
 R_{parallel} = 1-(1-R_1)(1-R_2)
-\]
+$$
 
 For two components with reliability of 0.95 each:
 
-\[
+$$
 R_{parallel} = 1-(1-0.95)^2
-\]
+$$
 
-\[
+$$
 R_{parallel} = 0.9975
-\]
+$$
 
 The modeled reliability is 99.75%.
 
 For n independent components with identical reliability R:
 
-\[
+$$
 R_{parallel} = 1-(1-R)^n
-\]
+$$
 
 This formula assumes that:
 
@@ -388,9 +388,9 @@ It operates with three instances, each capable of handling 100 requests per seco
 
 If one instance fails, the remaining capacity becomes:
 
-\[
+$$
 2 \times 100 = 200 \text{ requests per second}
-\]
+$$
 
 The service can no longer handle the full required workload.
 
@@ -400,9 +400,9 @@ For example, four instances with 100 requests per second each provide 400 reques
 
 After one failure:
 
-\[
+$$
 3 \times 100 = 300 \text{ requests per second}
-\]
+$$
 
 This is an N+1 capacity arrangement under the stated assumptions.
 

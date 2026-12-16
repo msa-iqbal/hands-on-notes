@@ -434,7 +434,35 @@ For production systems, use valid certificates and monitor certificate expiratio
 
 # 🗁 Creating a Load Balancer Using the Console
 
-<AsyncImage query="Google Cloud Console Network Services Load Balancing create load balancer configuration screen" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Network Services"]
+    B --> C["Load Balancing"]
+
+    C --> D["Create Load Balancer"]
+    D --> E["Load Balancer Type"]
+    D --> F["Backend Configuration"]
+    D --> G["Frontend Configuration"]
+    D --> H["Routing Rules"]
+    D --> I["Health Checks"]
+
+    E --> J["Application Load Balancer"]
+    E --> K["Network Load Balancer"]
+
+    F --> L["Backend Services and Instance Groups"]
+    G --> M["IP Address and Ports"]
+    H --> N["URL Maps and Routing"]
+    I --> O["Backend Health Monitoring"]
+
+    J --> P["Distribute Incoming Traffic"]
+    K --> P
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+
+    P --> Q["High Availability and Scalability"]
+```
 
 A typical Application Load Balancer setup involves:
 

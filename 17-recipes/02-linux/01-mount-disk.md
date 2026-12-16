@@ -28,7 +28,7 @@ After completing this recipe, you should be able to:
 
 For practice, use a secondary virtual disk or an external storage device containing no important data.
 
-<text>**Important:** Partitioning and formatting can permanently destroy existing data. Confirm the target device carefully before executing destructive commands. Never format a disk simply because it is not mounted.</text>
+**Important:** Partitioning and formatting can permanently destroy existing data. Confirm the target device carefully before executing destructive commands. Never format a disk simply because it is not mounted.
 
 # 🗁 Understand Linux Disk Naming
 
@@ -210,7 +210,7 @@ This creates:
 /dev/sdb1
 ```
 
-<text color="secondary" size="xs">Creating a new GPT partition table replaces the existing partition table. Only use this procedure on a disk that is intended to be repartitioned.</text>
+Creating a new GPT partition table replaces the existing partition table. Only use this procedure on a disk that is intended to be repartitioned.
 
 Ask the kernel to reread the partition table:
 
@@ -283,7 +283,7 @@ Example output:
 
 The UUID uniquely identifies the filesystem and is useful for persistent mounting configurations.
 
-<text color="secondary" size="xs">Formatting with `mkfs.ext4` destroys existing filesystem data on the target partition. Do not execute it on a partition containing data you want to preserve.</text>
+Formatting with `mkfs.ext4` destroys existing filesystem data on the target partition. Do not execute it on a partition containing data you want to preserve.
 
 # 🗁 Step 5: Create a Mount Point
 

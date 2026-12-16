@@ -69,9 +69,9 @@ graph TD
 
 Total weight:
 
-\[
+$$
 2 + 1 + 4 + 2 = 9
-\]
+$$
 
 The resulting tree connects all five vertices using four edges without creating a cycle.
 
@@ -420,21 +420,21 @@ Using an adjacency list and a binary Min-Heap:
 
 **Time Complexity**
 
-\[
+$$
 O((V+E)\log E)
-\]
+$$
 
 For a connected simple graph, this is commonly expressed as:
 
-\[
+$$
 O(E\log V)
-\]
+$$
 
 **Space Complexity**
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 The visited set and resulting forest require \(O(V)\) space. The lazy Min-Heap can contain up to \(O(E)\) candidate edges.
 

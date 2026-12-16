@@ -299,7 +299,7 @@ Even after the DNS provider changes the answer, clients and recursive resolvers 
 
 Amazon Route 53 supports multiple routing policies for public hosted zones.
 
-<text>Official documentation: <Link url="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html" title="Route 53 routing policies"/></text>
+Official documentation: <Link url="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html" title="Route 53 routing policies"/>
 
 Common policies include:
 
@@ -408,7 +408,7 @@ Route 53 uses its latency information to select a suitable regional endpoint.
 
 Azure DNS provides authoritative DNS hosting and record management. Advanced global application traffic distribution is commonly implemented using Azure Traffic Manager or Azure Front Door, depending on the architecture.
 
-<text>Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview" title="Azure Traffic Manager overview"/></text>
+Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview" title="Azure Traffic Manager overview"/>
 
 **Azure Traffic Manager**
 
@@ -484,7 +484,7 @@ Google Cloud Cloud DNS provides authoritative DNS hosting.
 
 Google Cloud also offers global application load balancing and related services for advanced traffic distribution.
 
-<text>Official documentation: <Link url="https://cloud.google.com/dns/docs/overview" title="Cloud DNS overview"/></text>
+Official documentation: <Link url="https://cloud.google.com/dns/docs/overview" title="Cloud DNS overview"/>
 
 Cloud DNS should not be confused with a complete application traffic-routing proxy.
 

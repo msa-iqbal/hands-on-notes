@@ -28,17 +28,17 @@ Common bandwidth units include:
 
 The relationship between these units is based on decimal multiples:
 
-\[
+$$
 1\text{ Kbps} = 1,000\text{ bps}
-\]
+$$
 
-\[
+$$
 1\text{ Mbps} = 1,000\text{ Kbps}
-\]
+$$
 
-\[
+$$
 1\text{ Gbps} = 1,000\text{ Mbps}
-\]
+$$
 
 For example, an internet connection advertised as 100 Mbps has a nominal download capacity of 100 megabits per second.
 
@@ -100,31 +100,31 @@ During a speed test, the measured download throughput is 80 Mbps.
 
 The difference is:
 
-\[
+$$
 100 - 80 = 20\text{ Mbps}
-\]
+$$
 
 The connection has a nominal capacity of 100 Mbps, while the measured throughput is 80 Mbps.
 
 The achieved throughput percentage is:
 
-\[
+$$
 \text{Throughput Efficiency} =
 \frac{\text{Actual Throughput}}{\text{Bandwidth}}
 \times 100
-\]
+$$
 
 Substituting the values:
 
-\[
+$$
 = \frac{80}{100} \times 100
-\]
+$$
 
-\[
+$$
 = 80\%
-\]
+$$
 
-<text>In this example, the measured throughput is 80% of the nominal connection bandwidth.</text>
+In this example, the measured throughput is 80% of the nominal connection bandwidth.
 
 This percentage is a simplified comparison, not a universal measure of network efficiency. The result depends on what the speed test measures and how the connection's capacity is defined.
 
@@ -134,22 +134,22 @@ Networking bandwidth is normally measured in bits per second, while file sizes a
 
 One byte contains eight bits:
 
-\[
+$$
 1\text{ Byte} = 8\text{ bits}
-\]
+$$
 
 Therefore:
 
-\[
+$$
 \text{Bytes per second} =
 \frac{\text{Bits per second}}{8}
-\]
+$$
 
 For example, a 100 Mbps connection has a theoretical maximum data rate of:
 
-\[
+$$
 \frac{100}{8} = 12.5\text{ MB/s}
-\]
+$$
 
 This means a 100 Mbps connection can theoretically transfer 12.5 megabytes per second before accounting for protocol overhead and other limitations.
 
@@ -176,28 +176,28 @@ Remember:
 
 You can estimate the time required to download a file using the following formula:
 
-\[
+$$
 \text{Download Time} =
 \frac{\text{File Size in Bits}}{\text{Throughput in Bits per Second}}
-\]
+$$
 
 Consider downloading a 1 GB file over a 100 Mbps connection.
 
 Assuming decimal units:
 
-\[
+$$
 1\text{ GB} = 1,000\text{ MB}
-\]
+$$
 
-\[
+$$
 1\text{ GB} = 8,000\text{ Mb}
-\]
+$$
 
 The theoretical download time is:
 
-\[
+$$
 \frac{8,000\text{ Mb}}{100\text{ Mbps}} = 80\text{ seconds}
-\]
+$$
 
 Therefore, downloading a 1 GB file at a sustained throughput of 100 Mbps takes approximately 80 seconds.
 

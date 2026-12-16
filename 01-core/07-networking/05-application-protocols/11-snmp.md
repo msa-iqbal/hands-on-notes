@@ -832,10 +832,10 @@ SNMP interface counters are generally cumulative counters.
 
 Monitoring systems calculate traffic rates by comparing two counter readings.
 
-\[
+$$
 \text{Bandwidth (bits/s)} =
 \frac{(C_2-C_1)\times 8}{t_2-t_1}
-\]
+$$
 
 Where:
 
@@ -856,13 +856,13 @@ Time interval:    10 seconds
 
 Traffic rate:
 
-\[
+$$
 \frac{(125000000-100000000)\times 8}{10}
-\]
+$$
 
-\[
+$$
 = 20,000,000 \text{ bits/s}
-\]
+$$
 
 The average incoming traffic rate is 20 Mbps.
 
@@ -1417,10 +1417,10 @@ Collect two readings of `ifInOctets` or `ifHCInOctets`.
 
 Calculate the average incoming bandwidth using:
 
-\[
+$$
 \text{Bandwidth} =
 \frac{\text{Counter Difference}\times 8}{\text{Time Difference}}
-\]
+$$
 
 Compare the result with the monitoring platform's bandwidth graph.
 

@@ -12,7 +12,7 @@ This document covers practical image management techniques, including image cons
 
 A container image passes through several stages before and after deployment.
 
-```mermaid id="6q8t3m"
+```mermaid
 flowchart TD
     A["Application Source Code"] --> B["Create Dockerfile"]
     B --> C["Build Image"]
@@ -308,7 +308,7 @@ The registry should retain the image versions needed for active deployments and 
 
 A tested image should be promoted through environments instead of rebuilding different images for each environment.
 
-```mermaid id="j7k2wb"
+```mermaid
 flowchart TD
     A["Build Image Once"] --> B["Development"]
     B --> C["Automated Tests"]
@@ -617,7 +617,7 @@ Review the cleanup scope before running destructive operations.
 
 Image management should be integrated into the automated software delivery pipeline.
 
-```mermaid id="8w2b1f"
+```mermaid
 flowchart TD
     A["Source Commit"] --> B["CI Pipeline"]
     B --> C["Build Image"]

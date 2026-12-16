@@ -697,7 +697,7 @@ Use `FormData` to upload files to a server.
 **HTML form**
 
 ```html
-<form id="uploadForm">
+<form>
   <input type="file" name="document">
   <button type="submit">Upload</button>
 </form>
@@ -1189,8 +1189,8 @@ controller.abort();
 **Cancellation with a button**
 
 ```html
-<button id="loadUsers">Load Users</button>
-<button id="cancelRequest">Cancel Request</button>
+<button>Load Users</button>
+<button>Cancel Request</button>
 ```
 
 ```javascript

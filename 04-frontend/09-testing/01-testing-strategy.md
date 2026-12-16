@@ -95,9 +95,9 @@ For example:
 
 A simple risk model is:
 
-\[
+$$
 Risk = Probability \times Impact
-\]
+$$
 
 For example, assign each factor a score from 1 to 5.
 
@@ -117,7 +117,26 @@ This model is a prioritization aid, not a precise measurement of actual failure 
 
 The testing pyramid provides a practical foundation for organizing automated tests.
 
-<AsyncImage query="software testing pyramid diagram unit tests integration tests end to end tests labeled clean professional" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart BT
+    subgraph UNIT["Unit Tests"]
+        U["Test individual functions<br/>and components"]
+    end
+
+    subgraph INTEGRATION["Integration Tests"]
+        I["Test interactions between<br/>modules and services"]
+    end
+
+    subgraph E2E["End-to-End Tests"]
+        E["Test complete application<br/>workflows"]
+    end
+
+    U --> I --> E
+
+    style UNIT fill:#d1fae5,stroke:#059669,color:#064e3b
+    style INTEGRATION fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style E2E fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+```
 
 **Unit testing**
 
@@ -160,7 +179,20 @@ A practical strategy usually contains many fast unit tests, a meaningful number 
 
 The testing trophy is another model for thinking about test distribution, especially in frontend development.
 
-<AsyncImage query="Kent C Dodds testing trophy static analysis unit integration end to end diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart BT
+    A["Static Analysis<br/>Linting · Type Checking"]
+    B["Unit Tests<br/>Individual Functions"]
+    C["Integration Tests<br/>Components Working Together"]
+    D["End-to-End Tests<br/>Complete User Workflows"]
+
+    A --> B --> C --> D
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#d1fae5,stroke:#059669,color:#064e3b
+    style C fill:#fef3c7,stroke:#d97706,color:#78350f
+    style D fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+```
 
 It emphasizes the importance of integration testing.
 

@@ -30,7 +30,7 @@ A properly associated label solves this problem:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -48,7 +48,7 @@ The basic structure of a label is:
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -59,7 +59,7 @@ The values must match.
 
 ```text
 label for="username"
-input id="username"
+input
 ```
 
 # 🗁 Explicit Label Association
@@ -75,7 +75,7 @@ Example:
 
 <input
   type="text"
-  id="fullname"
+
   name="fullname"
 >
 ```
@@ -95,17 +95,17 @@ Each label should reference the correct control.
 <form>
   <div>
     <label for="username">Username</label>
-    <input type="text" id="username" name="username">
+    <input type="text" name="username">
   </div>
 
   <div>
     <label for="email">Email Address</label>
-    <input type="email" id="email" name="email">
+    <input type="email" name="email">
   </div>
 
   <div>
     <label for="password">Password</label>
-    <input type="password" id="password" name="password">
+    <input type="password" name="password">
   </div>
 </form>
 ```
@@ -178,7 +178,7 @@ Example:
 
   <input
     type="email"
-    id="email"
+
     name="email"
   >
 </label>
@@ -195,7 +195,7 @@ Example:
 
 <input
   type="tel"
-  id="phone"
+
   name="phone"
 >
 ```
@@ -214,7 +214,7 @@ Example:
 
 <input
   type="text"
-  id="email"
+
   name="username"
 >
 ```
@@ -228,7 +228,7 @@ The label references `username`, but the input has `id="email"`.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -244,7 +244,7 @@ Labels can be associated with various labelable form controls.
 
 <input
   type="text"
-  id="fullname"
+
   name="fullname"
 >
 ```
@@ -256,7 +256,7 @@ Labels can be associated with various labelable form controls.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -268,7 +268,7 @@ Labels can be associated with various labelable form controls.
 
 <input
   type="password"
-  id="password"
+
   name="password"
 >
 ```
@@ -282,7 +282,7 @@ Labels can be associated with various labelable form controls.
 
 <input
   type="checkbox"
-  id="terms"
+
   name="terms"
   required
 >
@@ -310,7 +310,7 @@ The checkbox can also be placed inside the label:
 
   <input
     type="radio"
-    id="english"
+
     name="language"
     value="english"
   >
@@ -318,7 +318,7 @@ The checkbox can also be placed inside the label:
 
   <input
     type="radio"
-    id="bengali"
+
     name="language"
     value="bengali"
   >
@@ -333,7 +333,7 @@ Each radio button needs its own label.
 ```html
 <label for="country">Country</label>
 
-<select id="country" name="country">
+<select name="country">
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
   <option value="uk">United Kingdom</option>
@@ -346,7 +346,7 @@ Each radio button needs its own label.
 <label for="message">Message</label>
 
 <textarea
-  id="message"
+
   name="message"
   rows="5"
 ></textarea>
@@ -365,7 +365,7 @@ Example:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 
@@ -383,12 +383,12 @@ Example:
 
 <input
   type="email"
-  id="email"
+
   name="email"
   aria-describedby="emailHelp"
 >
 
-<p id="emailHelp">
+<p>
   We will use this address for account notifications.
 </p>
 ```
@@ -408,7 +408,7 @@ A label identifies the purpose of a form control.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -422,7 +422,7 @@ A placeholder provides a temporary hint inside an empty input.
 
 <input
   type="text"
-  id="username"
+
   name="username"
   placeholder="e.g. john_doe"
 >
@@ -464,7 +464,7 @@ Incorrect:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -476,7 +476,7 @@ Correct:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -492,7 +492,7 @@ Example:
 
 <input
   type="search"
-  id="search"
+
   name="query"
 >
 ```
@@ -508,13 +508,13 @@ Use `aria-describedby` when a field needs instructions or supplementary informat
 
 <input
   type="password"
-  id="password"
+
   name="password"
   aria-describedby="passwordHelp"
   required
 >
 
-<p id="passwordHelp">
+<p>
   Password must contain at least 8 characters.
 </p>
 ```
@@ -530,7 +530,7 @@ The `<label>` element can be styled like other HTML elements.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -558,7 +558,7 @@ input {
 
 <input
   type="email"
-  id="email"
+
   name="email"
   required
 >
@@ -583,7 +583,7 @@ The `:focus-within` pseudo-class can style a container when one of its descendan
 
   <input
     type="text"
-    id="username"
+
     name="username"
   >
 </div>
@@ -612,7 +612,7 @@ JavaScript can access labels associated with form controls.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 
@@ -638,13 +638,13 @@ console.log(label?.textContent);
 ### 🖆 Changing Label Text
 
 ```html
-<label for="username" id="usernameLabel">
+<label for="username">
   Username
 </label>
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 
@@ -687,7 +687,7 @@ Incorrect:
 ```html
 <label for="email">Email</label>
 
-<input type="email" id="userEmail">
+<input type="email">
 ```
 
 Correct:
@@ -695,7 +695,7 @@ Correct:
 ```html
 <label for="email">Email</label>
 
-<input type="email" id="email">
+<input type="email">
 ```
 
 ### 🖆 Using the Same ID for Multiple Inputs
@@ -704,20 +704,20 @@ Incorrect:
 
 ```html
 <label for="name">First Name</label>
-<input type="text" id="name">
+<input type="text">
 
 <label for="name">Last Name</label>
-<input type="text" id="name">
+<input type="text">
 ```
 
 Correct:
 
 ```html
 <label for="firstName">First Name</label>
-<input type="text" id="firstName" name="firstName">
+<input type="text" name="firstName">
 
 <label for="lastName">Last Name</label>
-<input type="text" id="lastName" name="lastName">
+<input type="text" name="lastName">
 ```
 
 ### 🖆 Using Placeholder Instead of Label
@@ -738,7 +738,7 @@ Correct:
 
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="user@example.com"
 >
@@ -763,10 +763,10 @@ Correct:
 
 ```html
 <label for="username">Username</label>
-<input type="text" id="username" name="username">
+<input type="text" name="username">
 
 <label for="email">Email Address</label>
-<input type="email" id="email" name="email">
+<input type="email" name="email">
 ```
 
 A label should describe one associated form control.

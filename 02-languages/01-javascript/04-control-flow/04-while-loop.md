@@ -86,14 +86,14 @@ A `while` loop follows this execution sequence:
 * Repeat until the condition becomes `false`.
 * Exit the loop.
 
-<CodeBlock language="mermaid" editable>
+```mermaid
 flowchart TD
     A([Start]) --> B{Condition true?}
     B -->|Yes| C[Execute loop body]
     C --> D[Update state]
     D --> B
     B -->|No| E([End])
-</CodeBlock>
+```
 
 **Example**
 

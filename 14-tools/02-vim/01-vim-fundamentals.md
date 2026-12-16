@@ -809,7 +809,7 @@ If the configuration is valid, reload Nginx using the appropriate service manage
 
 ### 🖆 Vim and SSH Workflow
 
-```mermaid id="9x9e3k"
+```mermaid
 flowchart TD
     A[Local Terminal] --> B[SSH Connection]
     B --> C[Remote Linux Server]

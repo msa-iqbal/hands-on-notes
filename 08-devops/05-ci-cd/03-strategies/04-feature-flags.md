@@ -47,7 +47,7 @@ Benefits include:
 
 ### 🖆 Feature Flag Architecture
 
-```mermaid id="b2m7kv"
+```mermaid
 flowchart TD
     U["User Request"] --> A["Application"]
     A --> F["Feature Flag Evaluation"]
@@ -510,7 +510,7 @@ This separates the deployment pipeline from the feature release process.
 
 ### 🖆 Deployment Without Feature Activation
 
-```mermaid id="g0xv98"
+```mermaid
 flowchart TD
     A["Developer Writes Feature"] --> B["Commit Code"]
     B --> C["CI Build and Tests"]
@@ -613,11 +613,11 @@ Dedicated feature management platforms provide centralized flag configuration, t
 
 Examples include:
 
-* <Entity value="LaunchDarkly" category="software" disambig="Feature management and feature flag platform"/>.
-* <Entity value="Unleash" category="software" disambig="Open-source feature management platform"/>.
-* <Entity value="Flagsmith" category="software" disambig="Feature flag and remote configuration platform"/>.
-* <Entity value="ConfigCat" category="software" disambig="Feature flag management service"/>.
-* <Entity value="OpenFeature" category="software" disambig="Vendor-neutral feature flag evaluation standard and ecosystem"/>.
+* [LaunchDarkly](https://launchdarkly.com/)
+* [Unleash](https://www.getunleash.io/)
+* [Flagsmith](https://www.flagsmith.com/)
+* [ConfigCat](https://configcat.com/)
+* [OpenFeature](https://openfeature.dev/)
 
 ### 🖆 Common Capabilities
 

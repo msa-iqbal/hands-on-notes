@@ -795,7 +795,7 @@ Room is recommended for structured local application data.
 
 # 🗁 Room Architecture
 
-```mermaid id="q66m0m"
+```mermaid
 flowchart TD
     A["UI Layer"] --> B["ViewModel"]
     B --> C["Repository"]
@@ -967,7 +967,7 @@ Common relationship types include:
 
 For example, one user can have multiple orders.
 
-```mermaid id="8hxk47"
+```mermaid
 erDiagram
     USER ||--o{ ORDER : places
     USER {
@@ -1113,7 +1113,7 @@ For sensitive information, encryption can be used together with suitable storage
 
 A common architecture is:
 
-```mermaid id="4rj29a"
+```mermaid
 flowchart TD
     A["Application Data"] --> B["Encryption Layer"]
     C["Android Keystore"] --> B

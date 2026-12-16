@@ -228,7 +228,7 @@ export default function Navbar() {
 
       {isOpen && (
         <ul
-          id="mobile-navigation"
+
           className="space-y-3 border-t border-gray-200 px-6 py-4 md:hidden"
         >
           <li><a href="/" className="block py-2 text-gray-700">Home</a></li>

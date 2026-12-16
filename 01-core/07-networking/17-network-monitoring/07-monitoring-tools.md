@@ -45,11 +45,48 @@ Many platforms provide several of these capabilities in one application.
 
 # 🗁 Zabbix
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="Zabbix network monitoring dashboard latest interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Monitored Infrastructure"]
+        R["Network Devices<br/>Routers & Switches"]
+        S["Servers<br/>Linux & Windows"]
+        A["Applications<br/>Web & Database"]
+        V["Virtualization<br/>VMs & Hypervisors"]
+    end
 
-<Entity value="Zabbix" category="software" disambig="Open-source infrastructure monitoring platform"/> is an enterprise-grade monitoring platform used to monitor networks, servers, applications, and infrastructure.
+    subgraph Monitoring["Zabbix Monitoring Platform"]
+        ZA["Zabbix Agent"]
+        SNMP["SNMP Monitoring"]
+        ZS["Zabbix Server"]
+        DB[("Zabbix Database")]
+        ZW["Zabbix Web Interface"]
+    end
+
+    U["Administrator / Network Engineer"]
+
+    R -->|SNMP| ZS
+    S -->|Agent| ZA
+    A -->|Agent / HTTP| ZS
+    V -->|Agent / SNMP| ZS
+
+    ZA -->|Metrics| ZS
+    SNMP -->|Metrics| ZS
+
+    ZS -->|Store Metrics| DB
+    DB -->|Read Monitoring Data| ZW
+    ZW --> U
+
+    ZS -->|Alerts & Notifications| U
+
+    style ZS fill:#2563eb,color:#fff,stroke:#1d4ed8
+    style DB fill:#9333ea,color:#fff
+    style ZW fill:#0891b2,color:#fff
+    style U fill:#16a34a,color:#fff
+```
+
+**Zabbix** is an enterprise-grade monitoring platform used to monitor networks, servers, applications, and infrastructure.
 
 It supports agent-based and agentless monitoring.
 
@@ -108,11 +145,58 @@ Official website: <https://www.zabbix.com/>
 
 # 🗁 LibreNMS
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="LibreNMS network monitoring dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Network Infrastructure"]
+        R["Routers"]
+        SW["Switches"]
+        FW["Firewalls"]
+        AP["Wireless Access Points"]
+        SRV["Servers"]
+    end
 
-<Entity value="LibreNMS" category="software" disambig="Open-source network monitoring system"/> is an automatically discovering network monitoring platform primarily focused on SNMP-based infrastructure monitoring.
+    subgraph Monitoring["LibreNMS Monitoring Platform"]
+        DISC["Automatic Device Discovery"]
+        SNMP["SNMP Polling"]
+        COLLECT["Data Collection"]
+        DB[("RRD / MySQL Database")]
+        WEB["LibreNMS Web Interface"]
+        ALERT["Alerting System"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    R -->|SNMP| SNMP
+    SW -->|SNMP| SNMP
+    FW -->|SNMP| SNMP
+    AP -->|SNMP| SNMP
+    SRV -->|SNMP| SNMP
+
+    DISC -.->|Discover Devices| R
+    DISC -.->|Discover Devices| SW
+    DISC -.->|Discover Devices| FW
+    DISC -.->|Discover Devices| AP
+    DISC -.->|Discover Devices| SRV
+
+    SNMP --> COLLECT
+    COLLECT --> DB
+    DB --> WEB
+    COLLECT --> ALERT
+
+    WEB --> ADMIN
+    ALERT -->|Notifications| ADMIN
+
+    style DISC fill:#2563eb,color:#fff
+    style SNMP fill:#0891b2,color:#fff
+    style COLLECT fill:#0891b2,color:#fff
+    style DB fill:#9333ea,color:#fff
+    style WEB fill:#16a34a,color:#fff
+    style ALERT fill:#d97706,color:#fff
+```
+
+**LibreNMS** is an automatically discovering network monitoring platform primarily focused on SNMP-based infrastructure monitoring.
 
 It is widely used for monitoring routers, switches, firewalls, servers, and other network devices.
 
@@ -162,11 +246,50 @@ Official website: <https://www.librenms.org/>
 
 # 🗁 Prometheus
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="Prometheus monitoring expression browser dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Monitored Infrastructure"]
+        APP1["Application 1"]
+        APP2["Application 2"]
+        NODE["Linux / Windows Servers"]
+        DB["Databases"]
+    end
 
-<Entity value="Prometheus" category="software" disambig="Open-source metrics monitoring and time-series database"/> is a monitoring and alerting toolkit designed for collecting and querying time-series metrics.
+    subgraph Monitoring["Prometheus Monitoring Platform"]
+        EXP["Exporters"]
+        PROM["Prometheus Server"]
+        TSDB[("Time-Series Database")]
+        RULES["Recording & Alerting Rules"]
+        AM["Alertmanager"]
+        GRAF["Grafana Dashboard"]
+    end
+
+    ADMIN["Administrator / DevOps Engineer"]
+
+    APP1 -->|Metrics Endpoint| PROM
+    APP2 -->|Metrics Endpoint| PROM
+    NODE --> EXP
+    DB --> EXP
+    EXP -->|Exposed Metrics| PROM
+
+    PROM --> TSDB
+    TSDB --> RULES
+    RULES -->|Alert Notifications| AM
+    AM -->|Email / Slack / Other| ADMIN
+
+    PROM -->|PromQL Queries| GRAF
+    GRAF --> ADMIN
+
+    style PROM fill:#e65100,color:#fff,stroke:#bf360c
+    style TSDB fill:#2563eb,color:#fff
+    style AM fill:#9333ea,color:#fff
+    style GRAF fill:#d97706,color:#fff
+    style ADMIN fill:#16a34a,color:#fff
+```
+
+**Prometheus** is a monitoring and alerting toolkit designed for collecting and querying time-series metrics.
 
 It is commonly used in modern infrastructure, cloud environments, container platforms, and network monitoring deployments.
 
@@ -224,11 +347,48 @@ Official website: <https://prometheus.io/>
 
 # 🗁 Grafana
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="Grafana network monitoring dashboard interface graphs" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Sources["Monitoring Data Sources"]
+        P["Prometheus"]
+        Z["Zabbix"]
+        L["Loki"]
+        I["InfluxDB"]
+        E["Elasticsearch"]
+    end
 
-<Entity value="Grafana" category="software" disambig="Observability dashboards and visualization platform"/> is a visualization and observability platform used to create dashboards from different data sources.
+    subgraph Grafana["Grafana Platform"]
+        DS["Data Source Integration"]
+        Q["Query Engine"]
+        DASH["Dashboard & Visualization"]
+        ALERT["Alerting Engine"]
+    end
+
+    ADMIN["Administrator / DevOps Engineer"]
+    NOTIFY["Email / Slack / Notification Channels"]
+
+    P --> DS
+    Z --> DS
+    L --> DS
+    I --> DS
+    E --> DS
+
+    DS --> Q
+    Q --> DASH
+    Q --> ALERT
+
+    DASH --> ADMIN
+    ALERT --> NOTIFY
+
+    style Grafana fill:#f97316,color:#fff,stroke:#c2410c
+    style DASH fill:#2563eb,color:#fff
+    style ALERT fill:#9333ea,color:#fff
+    style ADMIN fill:#16a34a,color:#fff
+```
+
+**Grafana** is a visualization and observability platform used to create dashboards from different data sources.
 
 It is frequently deployed alongside Prometheus, but it also supports many other data sources.
 
@@ -280,11 +440,55 @@ Official website: <https://grafana.com/>
 
 # 🗁 PRTG Network Monitor
 
-<badge color="info">Commercial</badge>
+**🛈 Commercial**
 
-<AsyncImage query="Paessler PRTG Network Monitor dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Monitored Network Infrastructure"]
+        R["Routers"]
+        SW["Switches"]
+        FW["Firewalls"]
+        SRV["Servers"]
+        AP["Wireless Access Points"]
+        DB["Databases"]
+    end
 
-<Entity value="PRTG Network Monitor" category="software" disambig="Commercial network monitoring software by Paessler"/> is a commercial network monitoring platform developed by Paessler.
+    subgraph PRTG["PRTG Network Monitor"]
+        PROBE["PRTG Probe"]
+        SENSOR["Monitoring Sensors"]
+        CORE["PRTG Core Server"]
+        DBSTORE[("Monitoring Data Storage")]
+        DASH["Web Dashboard"]
+        ALERT["Notification System"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    R -->|SNMP| PROBE
+    SW -->|SNMP| PROBE
+    FW -->|SNMP| PROBE
+    SRV -->|WMI / SNMP| PROBE
+    AP -->|SNMP| PROBE
+    DB -->|Database Sensors| PROBE
+
+    PROBE --> SENSOR
+    SENSOR --> CORE
+    CORE --> DBSTORE
+    DBSTORE --> DASH
+    CORE --> ALERT
+
+    DASH --> ADMIN
+    ALERT -->|Email / SMS / Push| ADMIN
+
+    style PROBE fill:#2563eb,color:#fff
+    style SENSOR fill:#0891b2,color:#fff
+    style CORE fill:#16a34a,color:#fff
+    style DBSTORE fill:#9333ea,color:#fff
+    style DASH fill:#d97706,color:#fff
+    style ALERT fill:#dc2626,color:#fff
+```
+
+**PRTG Network Monitor** is a commercial network monitoring platform developed by Paessler.
 
 It provides centralized monitoring for network devices, infrastructure, and services.
 
@@ -324,11 +528,53 @@ Official website: <https://www.paessler.com/prtg>
 
 # 🗁 Nagios
 
-<badge color="success">Open source core</badge>
+**🟢 Open source core**
 
-<AsyncImage query="Nagios Core monitoring dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Monitored Infrastructure"]
+        R["Routers & Switches"]
+        S["Linux / Windows Servers"]
+        A["Applications"]
+        N["Network Services"]
+        DB["Databases"]
+    end
 
-<Entity value="Nagios" category="software" disambig="Infrastructure monitoring software and platform"/> is an established monitoring system used to monitor network services, hosts, applications, and infrastructure.
+    subgraph Nagios["Nagios Monitoring Platform"]
+        PL["Monitoring Plugins"]
+        CORE["Nagios Core"]
+        CHECK["Host & Service Checks"]
+        STATE["Status Processing"]
+        WEB["Web Interface"]
+        ALERT["Notification System"]
+    end
+
+    ADMIN["Administrator / Network Engineer"]
+
+    R -->|SNMP Checks| PL
+    S -->|NRPE / Agent Checks| PL
+    A -->|Application Checks| PL
+    N -->|Service Checks| PL
+    DB -->|Database Checks| PL
+
+    PL --> CHECK
+    CHECK --> CORE
+    CORE --> STATE
+    STATE --> WEB
+    STATE --> ALERT
+
+    WEB --> ADMIN
+    ALERT -->|Email / SMS| ADMIN
+
+    style CORE fill:#2563eb,color:#fff,stroke:#1d4ed8
+    style PL fill:#0891b2,color:#fff
+    style STATE fill:#9333ea,color:#fff
+    style WEB fill:#16a34a,color:#fff
+    style ALERT fill:#d97706,color:#fff
+    style ADMIN fill:#16a34a,color:#fff
+```
+
+**Nagios** is an established monitoring system used to monitor network services, hosts, applications, and infrastructure.
 
 Nagios Core provides a foundation for monitoring through plugins and configuration files.
 
@@ -359,11 +605,60 @@ Official website: <https://www.nagios.org/>
 
 # 🗁 Observium
 
-<badge color="info">Community and commercial editions</badge>
+**🛈 Community and commercial editions**
 
-<AsyncImage query="Observium network monitoring dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Infrastructure["Monitored Network Infrastructure"]
+        R["Routers"]
+        SW["Switches"]
+        FW["Firewalls"]
+        SRV["Servers"]
+        AP["Wireless Access Points"]
+    end
 
-<Entity value="Observium" category="software" disambig="Network monitoring and observability platform"/> is a network monitoring platform designed to provide automatic discovery, device monitoring, and performance graphs.
+    subgraph Observium["Observium Monitoring Platform"]
+        DISC["Automatic Device Discovery"]
+        SNMP["SNMP Polling"]
+        COLLECT["Data Collection"]
+        DB[("RRD Database")]
+        WEB["Web Interface"]
+        GRAPH["Performance Graphs"]
+        ALERT["Alerting System"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    DISC -.->|Discover Devices| R
+    DISC -.->|Discover Devices| SW
+    DISC -.->|Discover Devices| FW
+    DISC -.->|Discover Devices| SRV
+    DISC -.->|Discover Devices| AP
+
+    R -->|SNMP| SNMP
+    SW -->|SNMP| SNMP
+    FW -->|SNMP| SNMP
+    SRV -->|SNMP| SNMP
+    AP -->|SNMP| SNMP
+
+    SNMP --> COLLECT
+    COLLECT --> DB
+    DB --> GRAPH
+    GRAPH --> WEB
+    COLLECT --> ALERT
+
+    WEB --> ADMIN
+    ALERT -->|Notifications| ADMIN
+
+    style DISC fill:#2563eb,color:#fff
+    style SNMP fill:#0891b2,color:#fff
+    style COLLECT fill:#0891b2,color:#fff
+    style DB fill:#9333ea,color:#fff
+    style WEB fill:#16a34a,color:#fff
+    style ALERT fill:#d97706,color:#fff
+```
+
+**Observium** is a network monitoring platform designed to provide automatic discovery, device monitoring, and performance graphs.
 
 **Key Features**
 
@@ -382,11 +677,68 @@ Official website: <https://www.observium.org/>
 
 # 🗁 ntopng
 
-<badge color="success">Open source core</badge>
+**🟢 Open source core**
 
-<AsyncImage query="ntopng network traffic analysis dashboard interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Network["Network Infrastructure"]
+        R["Router"]
+        SW["Switch"]
+        FW["Firewall"]
+        SRV["Servers"]
+        CLIENTS["Client Devices"]
+    end
 
-<Entity value="ntopng" category="software" disambig="Network traffic monitoring and analysis platform"/> is a network traffic analysis platform that provides visibility into traffic flows, hosts, applications, and network conversations.
+    subgraph Collection["Traffic Collection"]
+        SPAN["SPAN / Mirror Port"]
+        TAP["Network TAP"]
+        NF["NetFlow / sFlow / IPFIX"]
+    end
+
+    subgraph Ntopng["ntopng Traffic Analysis Platform"]
+        CAP["Packet & Flow Collector"]
+        DPI["Deep Packet Inspection"]
+        HOST["Host & Application Analysis"]
+        FLOW["Traffic Flow Analysis"]
+        DB[("Historical Data Storage")]
+        WEB["Web Dashboard"]
+        ALERT["Alerts & Notifications"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    R --> SPAN
+    SW --> SPAN
+    FW --> TAP
+    SRV --> SPAN
+    CLIENTS --> SPAN
+
+    SPAN --> CAP
+    TAP --> CAP
+    NF --> CAP
+
+    CAP --> DPI
+    DPI --> HOST
+    DPI --> FLOW
+
+    HOST --> DB
+    FLOW --> DB
+    DB --> WEB
+    FLOW --> ALERT
+
+    WEB --> ADMIN
+    ALERT --> ADMIN
+
+    style CAP fill:#2563eb,color:#fff
+    style DPI fill:#0891b2,color:#fff
+    style HOST fill:#0891b2,color:#fff
+    style FLOW fill:#0891b2,color:#fff
+    style DB fill:#9333ea,color:#fff
+    style WEB fill:#16a34a,color:#fff
+    style ALERT fill:#d97706,color:#fff
+```
+
+**ntopng** is a network traffic analysis platform that provides visibility into traffic flows, hosts, applications, and network conversations.
 
 It helps administrators understand how bandwidth is being consumed.
 
@@ -413,11 +765,59 @@ Official website: <https://www.ntop.org/>
 
 # 🗁 Wireshark
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="Wireshark packet analyzer interface packet details" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Network["Network Environment"]
+        CLIENT["Client Devices"]
+        SERVER["Servers"]
+        ROUTER["Router"]
+        SWITCH["Network Switch"]
+    end
 
-<Entity value="Wireshark" category="software" disambig="Network protocol analyzer and packet capture tool"/> is a packet analysis tool used to capture and inspect network traffic.
+    subgraph Capture["Packet Capture"]
+        NIC["Network Interface"]
+        PCAP["Packet Capture Engine"]
+        FILTER["Capture Filters"]
+    end
+
+    subgraph Wireshark["Wireshark Packet Analyzer"]
+        DECODE["Protocol Dissection"]
+        DISPLAY["Display Filters"]
+        DETAILS["Packet Details"]
+        BYTES["Packet Bytes"]
+        STATS["Statistics & Analysis"]
+    end
+
+    ANALYST["Network Administrator"]
+
+    CLIENT --> SWITCH
+    SERVER --> SWITCH
+    SWITCH --> ROUTER
+
+    SWITCH -.->|Mirrored Traffic| NIC
+    NIC --> PCAP
+    PCAP --> FILTER
+    FILTER --> DECODE
+
+    DECODE --> DISPLAY
+    DISPLAY --> DETAILS
+    DISPLAY --> BYTES
+    DISPLAY --> STATS
+
+    DETAILS --> ANALYST
+    BYTES --> ANALYST
+    STATS --> ANALYST
+
+    style NIC fill:#2563eb,color:#fff
+    style PCAP fill:#0891b2,color:#fff
+    style DECODE fill:#9333ea,color:#fff
+    style DISPLAY fill:#16a34a,color:#fff
+    style ANALYST fill:#d97706,color:#fff
+```
+
+**Wireshark** is a packet analysis tool used to capture and inspect network traffic.
 
 Unlike SNMP monitoring platforms that primarily collect counters and metrics, Wireshark allows administrators to examine individual packets and protocol exchanges.
 
@@ -492,11 +892,54 @@ Official website: <https://www.wireshark.org/>
 
 # 🗁 Smokeping
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="SmokePing network latency monitoring graph interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Network["Monitored Network"]
+        R["Routers"]
+        S["Servers"]
+        FW["Firewalls"]
+        ISP["Internet / ISP Gateways"]
+        DNS["DNS Servers"]
+    end
 
-<Entity value="Smokeping" category="software" disambig="Network latency and packet loss monitoring tool"/> is a latency monitoring tool designed to measure network response times and visualize latency trends over time.
+    subgraph SmokePing["SmokePing Monitoring Platform"]
+        PROBE["Network Probes"]
+        PING["Latency & Packet Loss Tests"]
+        COLLECT["Measurement Collection"]
+        RRD[("RRD Database")]
+        GRAPH["Latency Graphs"]
+        ALERT["Alerting System"]
+        WEB["Web Interface"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    R --> PROBE
+    S --> PROBE
+    FW --> PROBE
+    ISP --> PROBE
+    DNS --> PROBE
+
+    PROBE --> PING
+    PING -->|RTT & Packet Loss| COLLECT
+    COLLECT --> RRD
+    RRD --> GRAPH
+    RRD --> ALERT
+    GRAPH --> WEB
+    WEB --> ADMIN
+    ALERT -->|Notifications| ADMIN
+
+    style PROBE fill:#2563eb,color:#fff
+    style PING fill:#0891b2,color:#fff
+    style COLLECT fill:#0891b2,color:#fff
+    style RRD fill:#9333ea,color:#fff
+    style GRAPH fill:#16a34a,color:#fff
+    style ALERT fill:#d97706,color:#fff
+```
+
+**SmokePing** is a latency monitoring tool designed to measure network response times and visualize latency trends over time.
 
 It is particularly useful for identifying intermittent connectivity problems.
 
@@ -521,11 +964,61 @@ Official website: <https://oss.oetiker.ch/smokeping/>
 
 # 🗁 Nmap
 
-<badge color="success">Open source</badge>
+**🟢 Open source**
 
-<AsyncImage query="Nmap Zenmap network discovery scan interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TB
+    subgraph Network["Target Network"]
+        R["Router"]
+        SW["Switches"]
+        SRV["Servers"]
+        PC["Client Devices"]
+        FW["Firewalls"]
+    end
 
-<Entity value="Nmap" category="software" disambig="Network discovery and security auditing tool"/> is a network discovery and security auditing utility.
+    subgraph Nmap["Nmap Scanning Process"]
+        TARGET["Target Specification"]
+        DISC["Host Discovery"]
+        SCAN["Port Scanning"]
+        SERVICE["Service & Version Detection"]
+        OS["Operating System Detection"]
+        SCRIPT["NSE Script Scanning"]
+        REPORT["Scan Results & Reporting"]
+    end
+
+    ADMIN["Network Administrator"]
+
+    ADMIN --> TARGET
+    TARGET --> DISC
+
+    DISC -->|Identify Live Hosts| R
+    DISC -->|Identify Live Hosts| SW
+    DISC -->|Identify Live Hosts| SRV
+    DISC -->|Identify Live Hosts| PC
+    DISC -->|Identify Live Hosts| FW
+
+    R --> SCAN
+    SW --> SCAN
+    SRV --> SCAN
+    PC --> SCAN
+    FW --> SCAN
+
+    SCAN --> SERVICE
+    SERVICE --> OS
+    OS --> SCRIPT
+    SCRIPT --> REPORT
+    REPORT --> ADMIN
+
+    style TARGET fill:#2563eb,color:#fff
+    style DISC fill:#0891b2,color:#fff
+    style SCAN fill:#0891b2,color:#fff
+    style SERVICE fill:#9333ea,color:#fff
+    style OS fill:#9333ea,color:#fff
+    style SCRIPT fill:#d97706,color:#fff
+    style REPORT fill:#16a34a,color:#fff
+```
+
+**Nmap** is a network discovery and security auditing utility.
 
 It is primarily used to discover hosts, identify open ports, and determine which services are running on network systems.
 
@@ -690,9 +1183,31 @@ MikroTik RouterOS v7 provides built-in utilities for monitoring and troubleshoot
 
 **WinBox**
 
-<AsyncImage query="MikroTik WinBox RouterOS interface dashboard resources interfaces" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Administrator"] --> B["MikroTik WinBox"]
+    B --> C["Connect to MikroTik Router"]
 
-<Entity value="WinBox" category="software" disambig="MikroTik graphical router management application"/> is a graphical management utility for configuring and monitoring MikroTik routers.
+    C --> D["RouterOS Management"]
+
+    D --> E["Interfaces"]
+    D --> F["IP Configuration"]
+    D --> G["Firewall"]
+    D --> H["Routing"]
+    D --> I["Wireless"]
+    D --> J["System Resources"]
+    D --> K["Monitoring"]
+
+    E --> L["Configure and Monitor Router"]
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+```
+
+**WinBox** is a graphical management utility for configuring and monitoring MikroTik routers.
 
 Common monitoring capabilities:
 
@@ -753,7 +1268,29 @@ Inspect system logs:
 
 **Torch**
 
-<AsyncImage query="MikroTik RouterOS Torch real time traffic monitoring interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Network Traffic"] --> B["MikroTik Router Interface"]
+    B --> C["RouterOS Torch"]
+
+    C --> D["Traffic Analysis"]
+
+    D --> E["Source IP Address"]
+    D --> F["Destination IP Address"]
+    D --> G["Protocol"]
+    D --> H["Source and Destination Ports"]
+    D --> I["Upload and Download Rate"]
+
+    E --> J["Real-Time Traffic Monitoring"]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K["Identify Bandwidth Usage"]
+    J --> L["Analyze Network Connections"]
+    J --> M["Troubleshoot Network Issues"]
+```
 
 Torch provides real-time traffic analysis for a selected interface.
 
@@ -775,7 +1312,29 @@ Torch is particularly useful for identifying hosts and traffic types consuming b
 
 **Packet Sniffer**
 
-<AsyncImage query="MikroTik RouterOS packet sniffer configuration interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Network Traffic"] --> B["MikroTik Router Interface"]
+    B --> C["RouterOS Packet Sniffer"]
+
+    C --> D["Packet Capture"]
+
+    D --> E["Capture Filter"]
+    E --> F["Protocol Filtering"]
+    E --> G["IP Address Filtering"]
+    E --> H["Port Filtering"]
+    E --> I["Interface Selection"]
+
+    F --> J["Captured Packets"]
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K["Packet Analysis"]
+    K --> L["Inspect Network Traffic"]
+    K --> M["Troubleshoot Connectivity"]
+    K --> N["Export Capture to PCAP"]
+```
 
 RouterOS Packet Sniffer captures packets for troubleshooting and traffic analysis.
 

@@ -350,15 +350,15 @@ Each level divides the problem approximately in half.
 
 The number of levels is logarithmic:
 
-\[
+$$
 \log_2 n
-\]
+$$
 
 For eight elements:
 
-\[
+$$
 \log_2 8 = 3
-\]
+$$
 
 Therefore, the division phase has three levels before reaching individual elements.
 
@@ -680,9 +680,9 @@ Merge Sort repeatedly divides the array into approximately equal halves.
 
 The recurrence relation is:
 
-\[
+$$
 T(n)=2T\left(\frac{n}{2}\right)+O(n)
-\]
+$$
 
 Where:
 
@@ -691,41 +691,41 @@ Where:
 
 Using the Master Theorem:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 **Best Case**
 
 Even if the input is already sorted, the standard implementation still divides and merges the array.
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Average Case**
 
 The algorithm performs logarithmic levels of division and linear work per level.
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Worst Case**
 
 The same division and merging structure is maintained regardless of the input order.
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Auxiliary Space**
 
 The standard array-based implementation requires additional buffers proportional to the input size.
 
-\[
+$$
 O(n)
-\]
+$$
 
 Recursive implementations also use \(O(\log n)\) call-stack space for a balanced recursion tree. The auxiliary array allocation dominates the total additional space.
 

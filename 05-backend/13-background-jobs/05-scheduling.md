@@ -720,11 +720,11 @@ A production scheduling system should expose useful operational metrics.
 
 Schedule lag measures how late a job starts compared with its intended execution time.
 
-\[
+$$
 \text{Schedule Lag} =
 \text{Actual Start Time} -
 \text{Scheduled Time}
-\]
+$$
 
 For example:
 

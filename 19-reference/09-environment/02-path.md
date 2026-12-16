@@ -338,8 +338,6 @@ Windows supports user-level and machine-level PATH configuration.
 9. Confirm the changes.
 10. Open a new terminal to verify the configuration.
 
-<text> </text>
-
 **Using PowerShell**
 
 Add a directory to the user-level PATH:

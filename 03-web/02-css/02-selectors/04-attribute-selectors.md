@@ -495,13 +495,13 @@ HTML:
 ```html
 <form class="registration-form">
   <label for="name">Name</label>
-  <input id="name" type="text" required>
+  <input type="text" required>
 
   <label for="email">Email</label>
-  <input id="email" type="email" required>
+  <input type="email" required>
 
   <label for="password">Password</label>
-  <input id="password" type="password" required>
+  <input type="password" required>
 
   <button type="submit">Register</button>
   <button type="reset">Reset</button>

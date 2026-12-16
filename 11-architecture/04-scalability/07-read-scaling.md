@@ -24,7 +24,7 @@ Every read and write operation is processed by the same database instance.
 
 As read traffic increases, the database may become overloaded.
 
-```mermaid id="v8s3fd"
+```mermaid
 flowchart TD
     A[Application] --> B[Database]
     B --> C[Read Operations]
@@ -35,7 +35,7 @@ Read scaling distributes suitable read operations across additional resources.
 
 A common approach uses one primary database and multiple read replicas.
 
-```mermaid id="c7x8fw"
+```mermaid
 flowchart TD
     A[Application] --> B[Primary Database]
 
@@ -56,7 +56,7 @@ A read-heavy workload performs significantly more read operations than write ope
 
 For example:
 
-```text id="p0y9kd"
+```text
 Application Workload:
 
 Total Operations: 100,000
@@ -80,7 +80,7 @@ The primary database processes write operations and replicates changes to one or
 
 Replicas serve read operations.
 
-```mermaid id="70l7e5"
+```mermaid
 flowchart TD
     A[Application] --> B[Database Router]
 
@@ -132,7 +132,7 @@ Two common replication approaches are synchronous and asynchronous replication.
 
 A transaction waits for the required replica acknowledgments before being considered committed according to the configured replication policy.
 
-```mermaid id="c11ps3"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant P as Primary
@@ -159,7 +159,7 @@ Disadvantages:
 
 The primary confirms a transaction without waiting for replicas to acknowledge the change.
 
-```mermaid id="u3qf2c"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant P as Primary
@@ -223,7 +223,7 @@ This behavior can be surprising if the application assumes every read immediatel
 
 A common solution is to route consistency-sensitive reads to the primary database.
 
-```mermaid id="z9r6ag"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant A as Application
@@ -256,7 +256,7 @@ Replication lag is the delay between a change being committed on the primary dat
 
 Example:
 
-```text id="x05rvi"
+```text
 Primary Database:
 
 10:00:00
@@ -299,7 +299,7 @@ Read queries can be distributed across multiple replicas.
 
 For example:
 
-```mermaid id="k6z1ds"
+```mermaid
 flowchart TD
     A[Application] --> B[Read Router]
 
@@ -331,7 +331,7 @@ Weighted routing distributes more queries to higher-capacity replicas.
 
 Example:
 
-```text id="zq6m7c"
+```text
 Replica 1:
   Capacity Weight = 5
 
@@ -370,7 +370,7 @@ Common caching technologies include:
 
 Example:
 
-```mermaid id="kqj9op"
+```mermaid
 flowchart TD
     A[Application Request] --> B{Cache Hit?}
 
@@ -398,7 +398,7 @@ The basic workflow is:
 5. Store the retrieved data in the cache.
 6. Return the result.
 
-```mermaid id="q0h57n"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -426,7 +426,7 @@ In a read-through architecture, the cache is responsible for retrieving missing 
 
 The application interacts with the cache rather than explicitly implementing every cache-miss database lookup.
 
-```mermaid id="p91r0m"
+```mermaid
 flowchart TD
     A[Application] --> B[Read-Through Cache]
 
@@ -449,7 +449,7 @@ It can improve read performance for expensive queries involving joins, aggregati
 
 Example in PostgreSQL:
 
-```sql id="s2c8fk"
+```sql
 CREATE MATERIALIZED VIEW monthly_sales AS
 SELECT
     DATE_TRUNC('month', created_at) AS sales_month,
@@ -461,7 +461,7 @@ GROUP BY DATE_TRUNC('month', created_at);
 
 Querying the materialized view:
 
-```sql id="nd44y9"
+```sql
 SELECT *
 FROM monthly_sales
 ORDER BY sales_month DESC;
@@ -469,7 +469,7 @@ ORDER BY sales_month DESC;
 
 Refresh the materialized view:
 
-```sql id="aqf99p"
+```sql
 REFRESH MATERIALIZED VIEW monthly_sales;
 ```
 
@@ -491,7 +491,7 @@ Common technologies include:
 
 A typical architecture sends searchable data to a separate search system.
 
-```mermaid id="k7wdmz"
+```mermaid
 flowchart TD
     A[Application] --> B[Primary Database]
 
@@ -521,7 +521,7 @@ Running these queries directly against a transactional database can affect appli
 
 A separate analytical system can isolate these workloads.
 
-```mermaid id="y6waz8"
+```mermaid
 flowchart TD
     A[Transactional Database] --> B[Data Pipeline]
 
@@ -548,7 +548,7 @@ Applications serving users across multiple regions can distribute read infrastru
 
 For example:
 
-```mermaid id="z7c5qh"
+```mermaid
 flowchart TD
     A[Global Users] --> B[Global Traffic Manager]
 
@@ -590,7 +590,7 @@ A common setup uses:
 
 Example architecture:
 
-```mermaid id="drgcvz"
+```mermaid
 flowchart TD
     A[Application] --> B[Database Router]
 

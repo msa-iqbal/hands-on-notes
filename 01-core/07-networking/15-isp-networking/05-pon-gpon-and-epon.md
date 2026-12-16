@@ -295,9 +295,9 @@ Splitting optical power introduces insertion loss.
 
 An ideal equal splitter has an approximate theoretical splitting loss of:
 
-\[
+$$
 L = 10\log_{10}(N)
-\]
+$$
 
 Where:
 

@@ -50,7 +50,7 @@ Changing the type changes the control's behavior.
 ```html
 <input
   type="text"
-  id="username"
+
   name="username"
   placeholder="Enter your username"
 >
@@ -104,7 +104,7 @@ Creates a single-line text field.
 
 <input
   type="text"
-  id="fullname"
+
   name="fullname"
   placeholder="Enter your full name"
 >
@@ -126,7 +126,7 @@ Creates a field that visually obscures the entered characters.
 
 <input
   type="password"
-  id="password"
+
   name="password"
   required
 >
@@ -143,7 +143,7 @@ Creates an input intended for email addresses.
 
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="user@example.com"
   required
@@ -163,7 +163,7 @@ Creates a search-oriented text field.
 
 <input
   type="search"
-  id="search"
+
   name="query"
   placeholder="Search tutorials..."
 >
@@ -180,7 +180,7 @@ Creates a field intended for telephone numbers.
 
 <input
   type="tel"
-  id="phone"
+
   name="phone"
   placeholder="+8801XXXXXXXXX"
 >
@@ -197,7 +197,7 @@ Creates a field intended for URLs.
 
 <input
   type="url"
-  id="website"
+
   name="website"
   placeholder="https://example.com"
 >
@@ -308,7 +308,7 @@ Allows users to select a calendar date.
 
 <input
   type="date"
-  id="birthday"
+
   name="birthday"
 >
 ```
@@ -328,7 +328,7 @@ Allows users to select a time.
 
 <input
   type="time"
-  id="meeting"
+
   name="meeting"
 >
 ```
@@ -348,7 +348,7 @@ Allows users to select a local date and time without specifying a timezone.
 
 <input
   type="datetime-local"
-  id="appointment"
+
   name="appointment"
 >
 ```
@@ -362,7 +362,7 @@ Allows users to select a month and year.
 
 <input
   type="month"
-  id="billingMonth"
+
   name="billingMonth"
 >
 ```
@@ -382,7 +382,7 @@ Allows users to select a week and year.
 
 <input
   type="week"
-  id="week"
+
   name="week"
 >
 ```
@@ -396,7 +396,7 @@ The `min` and `max` attributes restrict acceptable values.
 
 <input
   type="date"
-  id="appointment"
+
   name="appointment"
   min="2026-01-01"
   max="2026-12-31"
@@ -414,7 +414,7 @@ Creates an input for numeric values.
 
 <input
   type="number"
-  id="age"
+
   name="age"
   min="1"
   max="100"
@@ -438,7 +438,7 @@ Example with decimal values:
 
 <input
   type="number"
-  id="price"
+
   name="price"
   min="0"
   step="0.01"
@@ -454,7 +454,7 @@ Creates a slider for selecting a numeric value within a range.
 
 <input
   type="range"
-  id="volume"
+
   name="volume"
   min="0"
   max="100"
@@ -473,7 +473,7 @@ The `file` input allows users to select files from their device.
 
 <input
   type="file"
-  id="document"
+
   name="document"
 >
 ```
@@ -526,7 +526,7 @@ The `accept` attribute is not a security mechanism. The server must validate upl
 
   <input
     type="file"
-    id="profileImage"
+
     name="profileImage"
     accept="image/*"
     required
@@ -612,7 +612,7 @@ The `color` type provides a browser color picker.
 
 <input
   type="color"
-  id="themeColor"
+
   name="themeColor"
   value="#3366ff"
 >
@@ -794,7 +794,7 @@ Defines a regular-expression constraint for applicable text-like input types.
 
 <input
   type="text"
-  id="username"
+
   name="username"
   pattern="[A-Za-z0-9_]{3,20}"
   title="Use 3 to 20 letters, numbers, or underscores."
@@ -819,7 +819,7 @@ Every input should have an accessible name.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -851,13 +851,13 @@ If an input has specific requirements, explain them clearly.
 ```html
 <label for="password">Password</label>
 
-<p id="passwordHelp">
+<p>
   Use at least 8 characters.
 </p>
 
 <input
   type="password"
-  id="password"
+
   name="password"
   minlength="8"
   aria-describedby="passwordHelp"
@@ -880,11 +880,11 @@ JavaScript can read, update, and respond to input values.
 ```html
 <input
   type="text"
-  id="username"
+
   placeholder="Enter username"
 >
 
-<button id="showButton" type="button">
+<button type="button">
   Show Value
 </button>
 
@@ -903,9 +903,9 @@ JavaScript can read, update, and respond to input values.
 The `input` event fires when the user changes an input's value.
 
 ```html
-<input type="text" id="username">
+<input type="text">
 
-<p id="output"></p>
+<p></p>
 
 <script>
   const input = document.querySelector("#username");
@@ -920,9 +920,9 @@ The `input` event fires when the user changes an input's value.
 ### 🖆 Checking a Checkbox
 
 ```html
-<input type="checkbox" id="subscribe">
+<input type="checkbox">
 
-<button id="checkButton" type="button">
+<button type="button">
   Check Subscription
 </button>
 
@@ -941,7 +941,7 @@ The `checked` property returns a Boolean value.
 ### 🖆 Reading Multiple Selected Values
 
 ```html
-<form id="interestForm">
+<form>
   <label>
     <input type="checkbox" name="interests" value="html">
     HTML
@@ -998,7 +998,7 @@ The following example combines several input types and attributes.
 
         <input
           type="text"
-          id="fullname"
+
           name="fullname"
           autocomplete="name"
           required
@@ -1010,7 +1010,7 @@ The following example combines several input types and attributes.
 
         <input
           type="email"
-          id="email"
+
           name="email"
           autocomplete="email"
           required
@@ -1022,7 +1022,7 @@ The following example combines several input types and attributes.
 
         <input
           type="password"
-          id="password"
+
           name="password"
           minlength="8"
           autocomplete="new-password"
@@ -1035,7 +1035,7 @@ The following example combines several input types and attributes.
 
         <input
           type="number"
-          id="age"
+
           name="age"
           min="18"
           max="100"
@@ -1070,7 +1070,7 @@ The following example combines several input types and attributes.
 
         <input
           type="file"
-          id="profileImage"
+
           name="profileImage"
           accept="image/*"
         >
@@ -1121,7 +1121,7 @@ Because this form includes a file input, a production implementation must use `e
 Incorrect:
 
 ```html
-<input type="text" id="username">
+<input type="text">
 ```
 
 Correct:
@@ -1129,7 +1129,7 @@ Correct:
 ```html
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -1155,7 +1155,7 @@ Correct:
 
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="user@example.com"
 >

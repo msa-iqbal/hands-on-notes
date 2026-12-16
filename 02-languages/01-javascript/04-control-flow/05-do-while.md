@@ -84,14 +84,14 @@ A `do...while` loop follows this execution sequence:
 * If the condition is `true`, execute the loop body again.
 * If the condition is `false`, terminate the loop.
 
-<CodeBlock language="mermaid" editable>
+```mermaid
 flowchart TD
     A([Start]) --> B[Execute loop body]
     B --> C[Update state]
     C --> D{Condition true?}
     D -->|Yes| B
     D -->|No| E([End])
-</CodeBlock>
+```
 
 **Execution example**
 

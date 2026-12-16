@@ -8,8 +8,6 @@ Prisma supports relational databases and MongoDB, with capabilities depending on
 
 # 🗁 What Is Prisma?
 
-<text></text>
-
 Prisma ORM is an open-source database toolkit consisting of several major components.
 
 | Component | Purpose |

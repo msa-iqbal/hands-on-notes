@@ -643,10 +643,10 @@ A simple browser chat client can use WebSocket to send and receive messages.
 <body>
   <h1>WebSocket Chat</h1>
 
-  <div id="messages"></div>
+  <div></div>
 
-  <form id="chat-form">
-    <input id="message-input" type="text" required>
+  <form>
+    <input type="text" required>
     <button type="submit">Send</button>
   </form>
 

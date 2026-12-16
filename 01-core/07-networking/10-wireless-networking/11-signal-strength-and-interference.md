@@ -34,9 +34,9 @@ dBm measures power relative to 1 milliwatt.
 
 The mathematical relationship is:
 
-\[
+$$
 P_{\text{dBm}} = 10\log_{10}\left(\frac{P_{\text{mW}}}{1\text{ mW}}\right)
-\]
+$$
 
 Examples:
 
@@ -61,9 +61,9 @@ Signal-to-Noise Ratio (SNR) compares the received signal power with the backgrou
 
 It is expressed in decibels (dB).
 
-\[
+$$
 SNR_{\text{dB}} = Signal_{\text{dBm}} - Noise_{\text{dBm}}
-\]
+$$
 
 Example:
 
@@ -208,9 +208,9 @@ Free-space path loss describes the reduction in received signal power as distanc
 
 The free-space path loss equation is:
 
-\[
+$$
 FSPL(dB) = 32.44 + 20\log_{10}(f_{\text{MHz}}) + 20\log_{10}(d_{\text{km}})
-\]
+$$
 
 Where:
 
@@ -245,9 +245,9 @@ A common planning target is to maintain at least 60% clearance of the first Fres
 
 The approximate first Fresnel zone radius is:
 
-\[
+$$
 r_1 = 17.32\sqrt{\frac{d_1d_2}{fD}}
-\]
+$$
 
 Where:
 

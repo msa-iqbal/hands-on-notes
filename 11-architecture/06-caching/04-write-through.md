@@ -24,7 +24,7 @@ After the underlying write succeeds, the cache updates its stored value.
 
 The application typically receives a successful response only after the required write operations have completed.
 
-```mermaid id="p7x3km"
+```mermaid
 flowchart TD
     A["Application Write Request"] --> B["Write-Through Cache"]
     B --> C["Update Original Data Source"]
@@ -52,7 +52,7 @@ Coordinates the write and maintains the corresponding cached representation.
 
 Stores the authoritative application data.
 
-```mermaid id="k3w8qb"
+```mermaid
 flowchart LR
     A["Application"] --> B["Cache Layer"]
     B --> C["Database"]
@@ -82,7 +82,7 @@ This ensures that the cache update is coordinated with the write operation.
 
 After a successful Write-Through operation, subsequent reads can retrieve the updated value from the cache.
 
-```mermaid id="q4n9vz"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -106,7 +106,7 @@ Consider a user-management application that updates user information.
 
 A simplified implementation can be represented as follows:
 
-```javascript id="z7q2mp"
+```javascript
 class WriteThroughCache {
   constructor(storage, repository) {
     this.storage = storage;
@@ -128,7 +128,7 @@ class WriteThroughCache {
 
 Usage:
 
-```javascript id="a1v6kc"
+```javascript
 const userCache = new WriteThroughCache(
   cacheStorage,
   userRepository
@@ -158,7 +158,7 @@ The cache should only be updated after the database confirms that the operation 
 
 Example:
 
-```javascript id="x4k8nw"
+```javascript
 async function updateUser(userId, updates) {
   const updatedUser = await database.updateUser(
     userId,
@@ -215,7 +215,7 @@ The application should avoid returning a result that implies both systems are sy
 
 # 🗁 Write-Through Failure Flow
 
-```mermaid id="b5n2qj"
+```mermaid
 flowchart TD
     A["Application Write"] --> B["Database Update"]
     B --> C{"Database Successful?"}
@@ -272,7 +272,7 @@ Possible solutions include:
 
 Example versioned cache entry:
 
-```json id="d3k7wf"
+```json
 {
   "id": 101,
   "name": "Bob",

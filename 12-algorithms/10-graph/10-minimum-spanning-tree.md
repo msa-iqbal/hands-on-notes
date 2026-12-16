@@ -27,7 +27,7 @@ A spanning tree is a subgraph that:
 
 Consider the following undirected graph:
 
-```mermaid id="w6m8yp"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|3| C((C))
@@ -38,7 +38,7 @@ graph LR
 
 A possible spanning tree is:
 
-```mermaid id="d4p9zr"
+```mermaid
 graph LR
     A((A)) ---|3| C((C))
     C ---|2| B((B))
@@ -101,7 +101,7 @@ If all edge weights are distinct, the Minimum Spanning Tree is unique.
 
 Consider this weighted graph:
 
-```mermaid id="5xv1je"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|3| C((C))
@@ -124,7 +124,7 @@ edges.
 
 One Minimum Spanning Tree is:
 
-```mermaid id="f6w1zc"
+```mermaid
 graph LR
     A((A)) ---|3| C((C))
     C ---|2| B((B))
@@ -154,7 +154,7 @@ If the minimum crossing edge is unique, it belongs to every Minimum Spanning Tre
 
 Example:
 
-```mermaid id="jv9t4f"
+```mermaid
 graph LR
     subgraph Group_A["Group A"]
         A((A))
@@ -191,7 +191,7 @@ The cycle property states that if an edge is the unique maximum-weight edge in a
 
 Consider:
 
-```mermaid id="r8c1vk"
+```mermaid
 graph LR
     A((A)) ---|2| B((B))
     B ---|3| C((C))
@@ -202,7 +202,7 @@ The cycle contains three edges.
 
 Their weights are:
 
-```text id="a4j5eu"
+```text
 A - B = 2
 B - C = 3
 C - A = 9
@@ -236,7 +236,7 @@ Both algorithms produce a Minimum Spanning Tree for a connected, undirected, wei
 
 # 🗁 Kruskal's Algorithm Workflow
 
-```mermaid id="u4j6wo"
+```mermaid
 flowchart TD
     A([Start]) --> B["Collect all graph edges"]
     B --> C["Sort edges by increasing weight"]
@@ -253,7 +253,7 @@ flowchart TD
 
 # 🗁 Prim's Algorithm Workflow
 
-```mermaid id="o8r3vm"
+```mermaid
 flowchart TD
     A([Start]) --> B["Choose a starting vertex"]
     B --> C["Initialize Min-Heap"]
@@ -304,7 +304,7 @@ A Minimum Spanning Forest contains exactly \(V-C\) edges.
 
 Example:
 
-```mermaid id="4j2z9b"
+```mermaid
 graph LR
     A((A)) ---|2| B((B))
     B ---|3| C((C))

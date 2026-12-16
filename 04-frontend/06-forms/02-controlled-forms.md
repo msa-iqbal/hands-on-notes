@@ -51,7 +51,7 @@ function UsernameForm() {
       <label htmlFor="username">Username</label>
 
       <input
-        id="username"
+
         type="text"
         value={username}
         onChange={(event) => setUsername(event.target.value)}
@@ -503,7 +503,7 @@ function CountryForm() {
       <label htmlFor="country">Country</label>
 
       <select
-        id="country"
+
         value={country}
         onChange={(event) => setCountry(event.target.value)}
       >
@@ -531,7 +531,7 @@ function TechnologyForm() {
       <label htmlFor="technologies">Technologies</label>
 
       <select
-        id="technologies"
+
         multiple
         value={technologies}
         onChange={(event) => {
@@ -568,7 +568,7 @@ function MessageForm() {
       <label htmlFor="message">Message</label>
 
       <textarea
-        id="message"
+
         value={message}
         onChange={(event) => setMessage(event.target.value)}
         rows={5}
@@ -654,7 +654,7 @@ function RegistrationForm() {
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
       <input
-        id="name"
+
         name="name"
         value={formData.name}
         onChange={handleChange}
@@ -663,7 +663,7 @@ function RegistrationForm() {
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         value={formData.email}
@@ -673,7 +673,7 @@ function RegistrationForm() {
 
       <label htmlFor="password">Password</label>
       <input
-        id="password"
+
         name="password"
         type="password"
         value={formData.password}
@@ -735,7 +735,7 @@ function LoginForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -745,7 +745,7 @@ function LoginForm() {
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         value={password}
         onChange={(event) => setPassword(event.target.value)}
@@ -867,7 +867,7 @@ function EmailForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -924,7 +924,7 @@ function RegistrationForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => handleEmailChange(event.target.value)}
@@ -934,7 +934,7 @@ function RegistrationForm() {
       />
 
       {error && (
-        <p id="email-error" role="alert">
+        <p role="alert">
           {error}
         </p>
       )}
@@ -975,7 +975,7 @@ function EmailField() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         onBlur={() => setTouched(true)}
@@ -1019,7 +1019,7 @@ function EmploymentForm() {
       <label htmlFor="employment">Employment Type</label>
 
       <select
-        id="employment"
+
         value={employmentType}
         onChange={(event) => setEmploymentType(event.target.value)}
       >
@@ -1032,7 +1032,7 @@ function EmploymentForm() {
           <label htmlFor="company">Company Name</label>
 
           <input
-            id="company"
+
             value={company}
             onChange={(event) => setCompany(event.target.value)}
           />
@@ -1114,7 +1114,7 @@ function LoginForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={formData.email}
         onChange={(event) =>
@@ -1129,7 +1129,7 @@ function LoginForm() {
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         value={formData.password}
         onChange={(event) =>

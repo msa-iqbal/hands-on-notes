@@ -317,7 +317,7 @@ Example:
 
 ```html
 <div class="ad-container">
-  <div id="advertisement"></div>
+  <div></div>
 </div>
 ```
 
@@ -369,7 +369,7 @@ Better approaches:
 Example using a reserved container:
 
 ```html
-<div class="announcement-slot" id="announcement"></div>
+<div class="announcement-slot"></div>
 
 <main>
   <h1>Welcome to Our Website</h1>

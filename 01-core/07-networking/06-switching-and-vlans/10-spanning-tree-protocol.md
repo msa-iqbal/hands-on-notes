@@ -16,7 +16,7 @@ A switching loop occurs when Ethernet frames can circulate indefinitely through 
 
 Consider three switches connected in a triangle:
 
-```mermaid id="zv7b2a"
+```mermaid
 flowchart TD
     A["Switch A"]
     B["Switch B"]
@@ -69,7 +69,7 @@ However, redundant Layer 2 paths must be controlled to prevent loops.
 
 STP creates a logical loop-free topology by selecting which ports should forward traffic and which redundant ports should remain blocked or alternate.
 
-```mermaid id="2z91wy"
+```mermaid
 flowchart TD
     A["Switch A<br/>Root Bridge"]
     B["Switch B"]
@@ -116,7 +116,7 @@ A Bridge ID consists of:
 
 Conceptually:
 
-```text id="k9l3y2"
+```text
 Bridge ID =
 Bridge Priority + Extended System ID + MAC Address
 ```
@@ -163,7 +163,7 @@ The switch with the lowest Bridge ID becomes the Root Bridge.
 * Switches update their spanning-tree information.
 * The election converges on the bridge with the lowest Bridge ID.
 
-```mermaid id="d8h31m"
+```mermaid
 flowchart TD
     A["SW1<br/>Priority 32768"]
     B["SW2<br/>Priority 24576"]
@@ -215,7 +215,7 @@ The exact comparison process follows the applicable spanning-tree standard and p
 
 ### 🖆 Example
 
-```mermaid id="r1j8kg"
+```mermaid
 flowchart TD
     A["SW1<br/>Root Bridge"]
     B["SW2"]
@@ -263,7 +263,7 @@ RSTP uses the Alternate Port role to provide faster recovery than traditional ST
 
 ### 🖆 Example
 
-```mermaid id="6t5lhy"
+```mermaid
 flowchart TD
     A["SW1<br/>Root Bridge"]
     B["SW2"]
@@ -404,7 +404,7 @@ RSTP uses BPDU types and flags that support its faster synchronization and topol
 
 The common IEEE bridge-group destination MAC address is:
 
-```text id="g5zkqz"
+```text
 01:80:C2:00:00:00
 ```
 
@@ -416,7 +416,7 @@ STP prevents Layer 2 loops by selecting a loop-free forwarding topology.
 
 Consider four switches connected with redundant links:
 
-```mermaid id="nq6dws"
+```mermaid
 flowchart TD
     A["SW1<br/>Root Bridge"]
     B["SW2"]
@@ -541,7 +541,7 @@ Older short-method implementations use a different cost table.
 
 Consider two possible paths from SW3 to the Root Bridge.
 
-```text id="1jz4aw"
+```text
 Path A:
 SW3 → SW1
 Cost = 20,000
@@ -558,7 +558,7 @@ Path A has the lower total path cost and is preferred.
 
 Consider a network with three switches.
 
-```text id="2f8y61"
+```text
 SW1: Root Bridge
 SW2: Secondary candidate
 SW3: Access switch
@@ -566,13 +566,13 @@ SW3: Access switch
 
 ### 🖆 Check STP Status
 
-```bash id="99c0ng"
+```bash
 show spanning-tree
 ```
 
 Inspect a specific VLAN:
 
-```bash id="4r7n1z"
+```bash
 show spanning-tree vlan 10
 ```
 
@@ -580,7 +580,7 @@ show spanning-tree vlan 10
 
 On SW1:
 
-```bash id="6x8f2j"
+```bash
 configure terminal
 
 spanning-tree vlan 10 priority 4096
@@ -592,7 +592,7 @@ A lower Bridge Priority makes the switch more likely to become the Root Bridge.
 
 Alternatively, on supported Cisco platforms:
 
-```bash id="8y2qwb"
+```bash
 spanning-tree vlan 10 root primary
 ```
 
@@ -602,7 +602,7 @@ This command adjusts the priority to make the switch a preferred Root Bridge can
 
 On SW2:
 
-```bash id="b8d2yz"
+```bash
 configure terminal
 
 spanning-tree vlan 10 root secondary
@@ -614,7 +614,7 @@ end
 
 On supported Cisco platforms:
 
-```bash id="5a2xzb"
+```bash
 configure terminal
 
 spanning-tree mode rapid-pvst
@@ -628,7 +628,7 @@ Rapid PVST+ provides a separate rapid spanning-tree instance for each VLAN.
 
 On an endpoint-facing interface:
 
-```bash id="4n7h0x"
+```bash
 configure terminal
 
 interface gigabitEthernet 0/10
@@ -643,7 +643,7 @@ It should not be used indiscriminately on switch-to-switch links.
 
 ### 🖆 Enable BPDU Guard
 
-```bash id="j0m8gr"
+```bash
 configure terminal
 
 interface gigabitEthernet 0/10
@@ -656,7 +656,7 @@ BPDU Guard protects an edge port by placing it into an error-disabled state when
 
 ### 🖆 Verify Configuration
 
-```bash id="9w4kts"
+```bash
 show spanning-tree
 show spanning-tree root
 show spanning-tree vlan 10
@@ -677,13 +677,13 @@ The bridge protocol is configured through the bridge interface.
 
 ### 🖆 Check Existing Bridge Configuration
 
-```routeros id="5f9n1c"
+```routeros
 /interface bridge print detail
 ```
 
 ### 🖆 Configure RSTP
 
-```routeros id="4v9j6a"
+```routeros
 /interface bridge
 set bridge1 protocol-mode=rstp
 ```
@@ -692,7 +692,7 @@ set bridge1 protocol-mode=rstp
 
 A lower bridge priority makes a bridge more likely to become the Root Bridge.
 
-```routeros id="8r2m5x"
+```routeros
 /interface bridge
 set bridge1 priority=0x1000
 ```
@@ -703,7 +703,7 @@ Use a suitable priority based on the intended topology.
 
 For an endpoint-facing bridge port:
 
-```routeros id="2j5c7n"
+```routeros
 /interface bridge port
 set [find interface=ether2] edge=yes
 ```
@@ -718,7 +718,7 @@ RouterOS supports BPDU Guard behavior through bridge port configuration on suppo
 
 Example:
 
-```routeros id="6c4p8b"
+```routeros
 /interface bridge port
 set [find interface=ether2] bpdu-guard=yes
 ```
@@ -727,25 +727,25 @@ Verify exact property availability on the installed RouterOS release.
 
 ### 🖆 Verify STP Configuration
 
-```routeros id="1x7k4q"
+```routeros
 /interface bridge print detail
 ```
 
 Inspect bridge ports:
 
-```routeros id="9n2m5v"
+```routeros
 /interface bridge port print detail
 ```
 
 Inspect bridge monitoring information:
 
-```routeros id="3j6w8p"
+```routeros
 /interface bridge monitor bridge1
 ```
 
 Inspect bridge logs:
 
-```routeros id="7h5q2m"
+```routeros
 /log print where topics~"bridge"
 ```
 
@@ -767,51 +767,51 @@ A bridge can participate in STP when spanning tree is enabled.
 
 ### 🖆 Create a Bridge with STP Enabled
 
-```bash id="3y6v9k"
+```bash
 sudo ip link add name br0 type bridge stp_state 1
 ```
 
 Bring up the bridge:
 
-```bash id="4p8x2n"
+```bash
 sudo ip link set br0 up
 ```
 
 Add physical interfaces:
 
-```bash id="7w3m1q"
+```bash
 sudo ip link set enp2s0 master br0
 sudo ip link set enp3s0 master br0
 ```
 
 Bring up the interfaces:
 
-```bash id="5v9k2r"
+```bash
 sudo ip link set enp2s0 up
 sudo ip link set enp3s0 up
 ```
 
 ### 🖆 Inspect STP Configuration
 
-```bash id="6q2w8n"
+```bash
 ip -d link show br0
 ```
 
 Inspect bridge information:
 
-```bash id="9m3j5v"
+```bash
 bridge link show
 ```
 
 ### 🖆 Configure Bridge Priority
 
-```bash id="2k7x4p"
+```bash
 sudo ip link set dev br0 type bridge priority 4096
 ```
 
 ### 🖆 Configure STP Timers
 
-```bash id="4n8y1s"
+```bash
 sudo ip link set dev br0 type bridge forward_delay 15
 sudo ip link set dev br0 type bridge hello_time 2
 sudo ip link set dev br0 type bridge max_age 20
@@ -852,7 +852,7 @@ Root Guard prevents a designated port from accepting superior BPDUs that would c
 
 Cisco example:
 
-```bash id="8k3m5q"
+```bash
 configure terminal
 
 interface gigabitEthernet 0/24
@@ -869,7 +869,7 @@ Loop Guard helps prevent certain Layer 2 loops caused by a port unexpectedly sto
 
 Cisco example:
 
-```bash id="1r7v9c"
+```bash
 configure terminal
 
 interface gigabitEthernet 0/24
@@ -906,7 +906,7 @@ Possible causes:
 
 Useful command:
 
-```bash id="6k2w4p"
+```bash
 show spanning-tree root
 ```
 
@@ -924,7 +924,7 @@ Possible causes:
 
 Useful command:
 
-```bash id="9v3m7q"
+```bash
 show spanning-tree detail
 ```
 
@@ -941,7 +941,7 @@ Possible causes:
 
 Investigate:
 
-```bash id="5q8x2n"
+```bash
 show spanning-tree
 show interfaces counters
 show mac address-table dynamic
@@ -985,7 +985,7 @@ When troubleshooting spanning-tree issues:
 
 Useful Cisco commands:
 
-```bash id="8v2k5m"
+```bash
 show spanning-tree
 show spanning-tree root
 show spanning-tree detail
@@ -996,7 +996,7 @@ show interfaces status
 
 Useful MikroTik commands:
 
-```routeros id="4m8x2q"
+```routeros
 /interface bridge print detail
 /interface bridge port print detail
 /interface bridge monitor bridge1
@@ -1005,7 +1005,7 @@ Useful MikroTik commands:
 
 Useful Linux commands:
 
-```bash id="2n5w8j"
+```bash
 ip -d link show
 bridge link show
 bridge fdb show
@@ -1033,7 +1033,7 @@ Configure three switches with different priorities.
 
 Example:
 
-```text id="7r4m9x"
+```text
 SW1: Priority 32768
 SW2: Priority 24576
 SW3: Priority 4096

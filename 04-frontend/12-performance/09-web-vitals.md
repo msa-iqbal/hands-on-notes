@@ -21,7 +21,7 @@ Core Web Vitals are a subset of Web Vitals focused on three important aspects of
 * Interaction to Next Paint (INP).
 * Cumulative Layout Shift (CLS).
 
-<text>These metrics measure loading performance, responsiveness, and visual stability.</text>
+These metrics measure loading performance, responsiveness, and visual stability.
 
 | Metric | Measures | Good |
 | --- | --- | --- |

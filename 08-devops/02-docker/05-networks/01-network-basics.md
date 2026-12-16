@@ -17,7 +17,7 @@ Docker networking provides the connectivity required between these components.
 
 Consider a three-tier application:
 
-```mermaid id="f8kn1p"
+```mermaid
 flowchart TD
     A[User Browser] --> B[Frontend Container]
     B --> C[Backend Container]
@@ -70,13 +70,13 @@ This allows different containers to use independent network configurations.
 
 Inspect a container's network information:
 
-```bash id="5q37rv"
+```bash
 docker inspect container-name
 ```
 
 Display network settings:
 
-```bash id="sg9t2v"
+```bash
 docker inspect \
   --format '{{json .NetworkSettings}}' \
   container-name
@@ -84,7 +84,7 @@ docker inspect \
 
 Inspect a container's network namespace from inside the container:
 
-```bash id="zprzfa"
+```bash
 docker exec container-name ip addr
 ```
 
@@ -109,13 +109,13 @@ Each driver provides different isolation, routing, and connectivity characterist
 
 List available networks:
 
-```bash id="kwj8k9"
+```bash
 docker network ls
 ```
 
 Example output:
 
-```text id="a2n8rm"
+```text
 NETWORK ID     NAME      DRIVER    SCOPE
 a1b2c3d4e5f6   bridge    bridge    local
 b2c3d4e5f6a1   host      host      local
@@ -134,7 +134,7 @@ Additional networks can be created according to application requirements.
 
 Inspect a specific network:
 
-```bash id="y5sjcm"
+```bash
 docker network inspect bridge
 ```
 
@@ -150,7 +150,7 @@ The output includes:
 
 Display selected network properties:
 
-```bash id="ndp8q1"
+```bash
 docker network inspect \
   --format '{{.Driver}}' \
   bridge
@@ -158,7 +158,7 @@ docker network inspect \
 
 List connected container names:
 
-```bash id="3xjv2k"
+```bash
 docker network inspect \
   --format '{{range .Containers}}{{.Name}}{{"\n"}}{{end}}' \
   bridge
@@ -168,19 +168,19 @@ docker network inspect \
 
 Create a user-defined bridge network:
 
-```bash id="w4x2zq"
+```bash
 docker network create app-network
 ```
 
 Verify it:
 
-```bash id="2v4h6n"
+```bash
 docker network ls
 ```
 
 Inspect its configuration:
 
-```bash id="7z9p3k"
+```bash
 docker network inspect app-network
 ```
 
@@ -190,7 +190,7 @@ Docker automatically assigns an available subnet and gateway when they are not e
 
 Start a container on a specific network:
 
-```bash id="3m6x9q"
+```bash
 docker run -d \
   --name web-app \
   --network app-network \
@@ -201,13 +201,13 @@ The container joins `app-network` when it starts.
 
 Connect an existing container:
 
-```bash id="8j2p5r"
+```bash
 docker network connect app-network web-app
 ```
 
 Disconnect it:
 
-```bash id="6w4n1t"
+```bash
 docker network disconnect app-network web-app
 ```
 
@@ -221,7 +221,7 @@ Containers connected to the same user-defined bridge network can communicate wit
 
 Start a backend container:
 
-```bash id="5p8k2m"
+```bash
 docker run -d \
   --name backend \
   --network app-network \
@@ -230,7 +230,7 @@ docker run -d \
 
 Start a client container:
 
-```bash id="9q3r7v"
+```bash
 docker run --rm \
   --network app-network \
   curlimages/curl:latest \
@@ -253,7 +253,7 @@ The embedded DNS server allows containers to resolve:
 
 For example:
 
-```bash id="4r7n2p"
+```bash
 docker run -d \
   --name api \
   --network app-network \
@@ -262,7 +262,7 @@ docker run -d \
 
 Another container can access it using:
 
-```text id="2q8m5v"
+```text
 http://api
 ```
 
@@ -270,7 +270,7 @@ The container does not need to know the backend's IP address.
 
 On user-defined networks, Docker commonly provides the embedded DNS resolver at:
 
-```text id="7k3p9m"
+```text
 127.0.0.11
 ```
 
@@ -282,7 +282,7 @@ Containers can expose services to the host through port publishing.
 
 Example:
 
-```bash id="4n8p2q"
+```bash
 docker run -d \
   --name web-server \
   -p 8080:80 \
@@ -291,7 +291,7 @@ docker run -d \
 
 The syntax is:
 
-```text id="8r2m6v"
+```text
 -p HOST_PORT:CONTAINER_PORT
 ```
 
@@ -302,13 +302,13 @@ In this example:
 
 Access the application through:
 
-```text id="3w7k1p"
+```text
 http://localhost:8080
 ```
 
 Publish a port on a specific host IP address:
 
-```bash id="6x4q9m"
+```bash
 docker run -d \
   --name web-server \
   -p 127.0.0.1:8080:80 \
@@ -319,7 +319,7 @@ This binds the published port to the host's loopback interface.
 
 Publish multiple ports:
 
-```bash id="1p5z8k"
+```bash
 docker run -d \
   --name application \
   -p 8080:80 \
@@ -333,7 +333,7 @@ The `EXPOSE` instruction in a Dockerfile documents the ports an application is e
 
 Example:
 
-```dockerfile id="6m9q2v"
+```dockerfile
 FROM nginx:alpine
 
 EXPOSE 80
@@ -343,7 +343,7 @@ EXPOSE 80
 
 To publish the port, use:
 
-```bash id="2v7n4p"
+```bash
 docker run -d -p 8080:80 nginx:alpine
 ```
 
@@ -360,13 +360,13 @@ Docker networks use IP subnets to assign addresses to containers.
 
 Inspect a network:
 
-```bash id="9w3k5m"
+```bash
 docker network inspect bridge
 ```
 
 Example network configuration:
 
-```json id="4p8z1q"
+```json
 {
   "Subnet": "172.18.0.0/16",
   "Gateway": "172.18.0.1"
@@ -375,7 +375,7 @@ Example network configuration:
 
 Create a network with a specific subnet:
 
-```bash id="7m2q9x"
+```bash
 docker network create \
   --subnet 172.20.0.0/16 \
   custom-network
@@ -383,7 +383,7 @@ docker network create \
 
 Specify a gateway:
 
-```bash id="5k8r2n"
+```bash
 docker network create \
   --subnet 172.21.0.0/16 \
   --gateway 172.21.0.1 \
@@ -398,7 +398,7 @@ A container can receive a specific IP address when connected to a user-defined n
 
 Create a network:
 
-```bash id="8n4p2q"
+```bash
 docker network create \
   --subnet 172.22.0.0/16 \
   app-network
@@ -406,7 +406,7 @@ docker network create \
 
 Start a container with a static IP:
 
-```bash id="3r7k1m"
+```bash
 docker run -d \
   --name backend \
   --network app-network \
@@ -416,7 +416,7 @@ docker run -d \
 
 Verify its IP address:
 
-```bash id="6p9w4x"
+```bash
 docker inspect \
   --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' \
   backend
@@ -445,7 +445,7 @@ Separate Docker networks can isolate application components.
 
 For example:
 
-```mermaid id="3v8m2q"
+```mermaid
 flowchart TD
     A[Frontend Container] --> B[Frontend Network]
     B --> C[Backend Container]
@@ -455,14 +455,14 @@ flowchart TD
 
 Create two networks:
 
-```bash id="9k2p5m"
+```bash
 docker network create frontend-network
 docker network create backend-network
 ```
 
 Start the backend:
 
-```bash id="4q7n1x"
+```bash
 docker run -d \
   --name backend \
   --network backend-network \
@@ -471,7 +471,7 @@ docker run -d \
 
 Start the database:
 
-```bash id="8m3r6p"
+```bash
 docker run -d \
   --name database \
   --network backend-network \
@@ -481,7 +481,7 @@ docker run -d \
 
 Start the frontend:
 
-```bash id="2w5k9n"
+```bash
 docker run -d \
   --name frontend \
   --network frontend-network \
@@ -492,7 +492,7 @@ The frontend cannot directly resolve or communicate with backend containers thro
 
 A container that must connect to both networks can be attached to both:
 
-```bash id="7p4x1m"
+```bash
 docker network connect frontend-network backend
 ```
 
@@ -504,7 +504,7 @@ The host network driver removes the normal network namespace isolation for the c
 
 Example:
 
-```bash id="5m8q2r"
+```bash
 docker run -d \
   --name host-nginx \
   --network host \
@@ -528,7 +528,7 @@ The `none` driver disables normal container networking.
 
 Example:
 
-```bash id="3n6w8p"
+```bash
 docker run -d \
   --name isolated-container \
   --network none \
@@ -538,7 +538,7 @@ docker run -d \
 
 Inspect interfaces:
 
-```bash id="9r2k4m"
+```bash
 docker exec isolated-container ip addr
 ```
 
@@ -552,7 +552,7 @@ Overlay networking connects containers across multiple Docker hosts.
 
 It is commonly associated with Docker Swarm services.
 
-```mermaid id="4x7m2p"
+```mermaid
 flowchart TD
     A[Docker Host 1] --> B[Overlay Network]
     C[Docker Host 2] --> B
@@ -562,7 +562,7 @@ flowchart TD
 
 Create an overlay network in a Swarm environment:
 
-```bash id="6q3p9n"
+```bash
 docker network create \
   --driver overlay \
   app-overlay
@@ -576,50 +576,50 @@ Its operation requires appropriate Swarm configuration and network connectivity 
 
 List networks:
 
-```bash id="8k2w5m"
+```bash
 docker network ls
 ```
 
 Inspect a network:
 
-```bash id="1r6n9p"
+```bash
 docker network inspect app-network
 ```
 
 Inspect container networking:
 
-```bash id="5x3q7m"
+```bash
 docker inspect container-name
 ```
 
 Check container IP addresses:
 
-```bash id="9p4k2w"
+```bash
 docker exec container-name ip addr
 ```
 
 Inspect routing:
 
-```bash id="3m8v1q"
+```bash
 docker exec container-name ip route
 ```
 
 Test connectivity:
 
-```bash id="7n2p5x"
+```bash
 docker exec container-name ping another-container
 ```
 
 Test HTTP connectivity:
 
-```bash id="4q9r6m"
+```bash
 docker exec container-name \
   wget -qO- http://another-container
 ```
 
 Check listening ports:
 
-```bash id="2w6k8p"
+```bash
 docker exec container-name ss -tuln
 ```
 
@@ -644,13 +644,13 @@ The required diagnostic utilities may not be installed in minimal container imag
 
 Create an application network:
 
-```bash id="6p2m8w"
+```bash
 docker network create application-network
 ```
 
 Start a PostgreSQL database:
 
-```bash id="9x4q1n"
+```bash
 docker volume create postgres-data
 
 docker run -d \
@@ -665,7 +665,7 @@ docker run -d \
 
 Start a backend container:
 
-```bash id="3k7w5p"
+```bash
 docker run -d \
   --name backend \
   --network application-network \
@@ -674,7 +674,7 @@ docker run -d \
 
 Start a frontend container with a published port:
 
-```bash id="8r2n6q"
+```bash
 docker run -d \
   --name frontend \
   --network application-network \
@@ -684,7 +684,7 @@ docker run -d \
 
 Inspect the network:
 
-```bash id="5m9x3p"
+```bash
 docker network inspect application-network
 ```
 
@@ -692,7 +692,7 @@ Verify that all three containers are connected.
 
 The frontend can be accessed through:
 
-```text id="1q4v7k"
+```text
 http://localhost:8080
 ```
 

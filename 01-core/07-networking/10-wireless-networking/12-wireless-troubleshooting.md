@@ -26,7 +26,7 @@ Common Wi-Fi problems include:
 
 Troubleshoot wireless problems systematically, starting with the client and moving toward the network infrastructure.
 
-```mermaid id="9j3m4x"
+```mermaid
 flowchart TD
     A[Wireless Problem] --> B{SSID Visible?}
     B -->|No| C[Check AP, Frequency and Coverage]

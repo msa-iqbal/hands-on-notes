@@ -151,41 +151,13 @@ Consider a table containing 25 products.
 
 Assume the application displays five products per page.
 
-<box border radius="lg" padding={3} gap={3}>
-  **Pagination example**
+**Pagination example**
 
-  <grid columns={5} gap={1}>
-    {#each [1,2,3,4,5] as n}
-      <grid-item>
-        <box background="rgba(59,130,246,0.13)" radius="md" padding={2} align="center">
-          <title size="lg" color="default" tabularNums>{n}</title>
-          <caption>Page 1</caption>
-        </box>
-      </grid-item>
-    {/each}
-  </grid>
-  <grid columns={5} gap={1}>
-    {#each [6,7,8,9,10] as n}
-      <grid-item>
-        <box background="rgba(16,185,129,0.13)" radius="md" padding={2} align="center">
-          <title size="lg" color="default" tabularNums>{n}</title>
-          <caption>Page 2</caption>
-        </box>
-      </grid-item>
-    {/each}
-  </grid>
-  <grid columns={5} gap={1}>
-    {#each [11,12,13,14,15] as n}
-      <grid-item>
-        <box background="rgba(168,85,247,0.13)" radius="md" padding={2} align="center">
-          <title size="lg" color="default" tabularNums>{n}</title>
-          <caption>Page 3</caption>
-        </box>
-      </grid-item>
-    {/each}
-  </grid>
-  <caption color="secondary">Each group represents five consecutive products. The remaining pages follow the same pattern.</caption>
-</box>
+| Page 1 | Page 2 | Page 3 |
+| --- | --- | --- |
+| 1, 2, 3, 4, 5 | 6, 7, 8, 9, 10 | 11, 12, 13, 14, 15 |
+
+Each group represents five consecutive products. The remaining pages follow the same pattern.
 
 The pagination formula is:
 

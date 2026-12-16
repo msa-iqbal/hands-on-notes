@@ -83,7 +83,7 @@ Availability alone does not describe whether a system consistently produces corr
 
 Reliability engineering is an ongoing process.
 
-```mermaid id="f1a6cp"
+```mermaid
 flowchart TD
     A[Define Reliability Requirements] --> B[Design Reliable Architecture]
     B --> C[Implement Failure Handling]
@@ -126,7 +126,7 @@ Distributed systems consist of multiple components communicating over networks.
 
 Failures can occur independently across application instances, databases, message brokers, and external services.
 
-```mermaid id="z8rq5e"
+```mermaid
 flowchart TD
     A[Client] --> B[API Gateway]
 

@@ -20,18 +20,24 @@ When two branches contain different commits, merging combines their histories an
 
 Example:
 
-```text
-        A---B---C  main
-             \
-              D---E  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"]
+    B --> D["Commit D"] --> E["Commit E"]
+
+    MAIN["main"] --> C
+    FEATURE["feature/login"] --> E
 ```
 
 After merging `feature/login` into `main`, the history might look like this:
 
-```text
-        A---B---C-------M  main
-             \         /
-              D---E---    feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> M["Merge Commit M"]
+    B --> D["Commit D"] --> E["Commit E"] --> M
+
+    MAIN["main"] --> M
+    FEATURE["feature/login"] --> E
 ```
 
 Here:
@@ -66,15 +72,14 @@ Common scenarios include:
 
 Example workflow:
 
-```text
-main
- |
- |---- feature/login
- |         |
- |         |--- Login implementation
- |         |--- Login validation
- |         |
- |--------- Merge feature/login
+```mermaid
+flowchart TD
+    MAIN["main"] --> FEATURE["feature/login"]
+    FEATURE --> LOGIN["Login implementation"]
+    FEATURE --> VALIDATION["Login validation"]
+    LOGIN --> MERGE["Merge feature/login"]
+    VALIDATION --> MERGE
+    MERGE --> MAIN_UPDATED["Updated main"]
 ```
 
 # 🗁 Merge Terminology
@@ -118,10 +123,12 @@ In other words, the current branch tip is an ancestor of the incoming branch tip
 
 Before merging:
 
-```text
-A---B  main
-     \
-      C---D  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"]
+
+    MAIN["main"] --> B
+    FEATURE["feature/login"] --> D
 ```
 
 The `main` branch has no new commits since `feature/login` branched off.
@@ -135,8 +142,12 @@ git merge feature/login
 
 After merging:
 
-```text
-A---B---C---D  main, feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"]
+
+    MAIN["main"] --> D
+    FEATURE["feature/login"] --> D
 ```
 
 Git simply moves the `main` branch reference forward.
@@ -166,10 +177,13 @@ This creates a merge commit even when fast-forwarding is possible.
 
 Example:
 
-```text
-A---B-----------M  main
-     \         /
-      C---D---    feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> M["Merge Commit M"]
+    B --> C["Commit C"] --> D["Commit D"] --> M
+
+    MAIN["main"] --> M
+    FEATURE["feature/login"] --> D
 ```
 
 This makes the integration point visible in the history.
@@ -180,12 +194,14 @@ A three-way merge happens when both branches have developed independently.
 
 Example:
 
-```text
-        C---D  main
-       /
-A---B
-       \
-        E---F  feature/login
+```mermaid
+flowchart TD
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"]
+    B --> E["Commit E"] --> F["Commit F"]
+
+    MAIN["main"] --> D
+    FEATURE["feature/login"] --> F
 ```
 
 Both branches contain commits that are not present in the other branch.
@@ -207,12 +223,13 @@ git merge feature/login
 
 After a successful merge:
 
-```text
-        C---D-------M  main
-       /           /
-A---B              /
-       \           /
-        E---F-----
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"] --> M["Merge Commit M"]
+    B --> E["Commit E"] --> F["Commit F"] --> M
+
+    MAIN["main"] --> M
 ```
 
 The merge commit `M` records the integration.

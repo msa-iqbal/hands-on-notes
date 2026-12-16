@@ -38,7 +38,7 @@ The source and target may differ in:
 
 Example:
 
-```mermaid id="cn8q45"
+```mermaid
 flowchart LR
     A["On-Premises Database"] --> B["Migration Process"]
     B --> C["Cloud Database"]
@@ -116,7 +116,7 @@ A homogeneous migration moves data between environments using the same database 
 
 Example:
 
-```text id="j6d4tn"
+```text
 Source:
 PostgreSQL on a physical server
 
@@ -138,7 +138,7 @@ A heterogeneous migration moves data between different database engines.
 
 Example:
 
-```text id="k9xj3w"
+```text
 Source:
 Oracle Database
 
@@ -179,7 +179,7 @@ Move the database to a new infrastructure environment with minimal architectural
 
 Example:
 
-```text id="t8c4zz"
+```text
 Physical Server
       |
       v
@@ -197,7 +197,7 @@ Move the database to a managed or optimized platform while keeping the database 
 
 Example:
 
-```text id="0t5m5z"
+```text
 Self-Managed PostgreSQL
           |
           v
@@ -210,7 +210,7 @@ Modify database architecture, schema, or application logic to use a different pl
 
 Example:
 
-```text id="w1g7c2"
+```text
 Legacy Relational Database
           |
           v
@@ -223,7 +223,7 @@ Refactoring generally requires more design, development, and testing.
 
 A structured migration lifecycle reduces risk and improves predictability.
 
-```mermaid id="r82p2w"
+```mermaid
 flowchart TD
     A["Migration Planning"] --> B["Source Assessment"]
     B --> C["Target Design"]
@@ -410,7 +410,7 @@ Export data into files and import them into the target database.
 
 # 🗁 Data Migration Workflow
 
-```mermaid id="f0w5w8"
+```mermaid
 flowchart TD
     A["Source Database"] --> B["Extract Data"]
     B --> C["Transform if Required"]
@@ -445,7 +445,7 @@ Typical workflow:
 5. Update application connections.
 6. Resume application traffic.
 
-```mermaid id="e9a5k8"
+```mermaid
 flowchart TD
     A["Application Running"] --> B["Stop Writes"]
     B --> C["Export Source Database"]
@@ -488,7 +488,7 @@ Typical workflow:
 8. Validate consistency.
 9. Redirect applications to the target.
 
-```mermaid id="9v1w2s"
+```mermaid
 flowchart TD
     A["Source Database"] --> B["Initial Data Load"]
     B --> C["Target Database"]
@@ -528,7 +528,7 @@ Changes may include:
 
 CDC commonly reads database transaction logs or uses database-specific change streams.
 
-```mermaid id="b0rmr5"
+```mermaid
 flowchart LR
     A["Source Database"] --> B["Transaction Log"]
     B --> C["CDC Connector"]
@@ -666,7 +666,7 @@ A rollback plan should define:
 * How data consistency is preserved.
 * How the original environment is validated.
 
-```mermaid id="t3zzqa"
+```mermaid
 flowchart TD
     A["Migration Cutover"] --> B["Monitor Target"]
     B --> C{"Migration Successful?"}

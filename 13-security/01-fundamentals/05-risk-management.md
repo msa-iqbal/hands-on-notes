@@ -158,22 +158,22 @@ Quantitative analysis estimates risk using numerical values, financial losses, p
 
 A simplified risk model is:
 
-\[
+$$
 \text{Risk} = \text{Likelihood} \times \text{Impact}
-\]
+$$
 
 For example:
 
 * Estimated annual probability of a security incident: 20%.
 * Estimated financial impact: $50,000.
 
-\[
+$$
 \text{Expected Annual Loss} = 0.20 \times 50,000
-\]
+$$
 
-\[
+$$
 \text{Expected Annual Loss} = \$10,000
-\]
+$$
 
 This represents a simplified expected-loss estimate, not a complete risk assessment.
 

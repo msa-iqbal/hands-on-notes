@@ -230,12 +230,12 @@ Measures the proportion of failed requests.
 
 Formula:
 
-\[
+$$
 \text{Error Rate} =
 \frac{\text{Failed Requests}}
 {\text{Total Requests}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -304,12 +304,12 @@ Measures how frequently requested data is found in the cache.
 
 Formula:
 
-\[
+$$
 \text{Cache Hit Rate} =
 \frac{\text{Cache Hits}}
 {\text{Cache Hits} + \text{Cache Misses}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -498,18 +498,18 @@ Examples:
 
 Example availability SLI:
 
-\[
+$$
 \text{Availability} =
 \frac{\text{Successful Requests}}
 {\text{Total Valid Requests}}
 \times 100
-\]
+$$
 
 Suppose an API handles 100,000 valid requests and 99,500 succeed.
 
-\[
+$$
 \text{Availability} = 99.5\%
-\]
+$$
 
 SLIs should represent outcomes that matter to users.
 

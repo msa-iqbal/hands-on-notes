@@ -222,11 +222,11 @@ An application can interact with the database through an embedded library.
 
 ### 🖆 DBeaver
 
-<text> <escape>DBeaver</escape> </text> is a universal database management tool that supports many relational and NoSQL databases through drivers and extensions.
+ DBeaver  is a universal database management tool that supports many relational and NoSQL databases through drivers and extensions.
 
 <badge color="success">Multi-database support</badge>
 
-<text>Common capabilities:</text>
+Common capabilities:
 
 * SQL editor.
 * Database navigator.
@@ -237,7 +237,7 @@ An application can interact with the database through an embedded library.
 * Query execution plans.
 * Connection management.
 
-<text>Commonly supported databases include:</text>
+Commonly supported databases include:
 
 * PostgreSQL.
 * MySQL.
@@ -247,11 +247,11 @@ An application can interact with the database through an embedded library.
 * Microsoft SQL Server.
 * MongoDB, depending on edition and extension support.
 
-<text>Official website: [DBeaver](https://dbeaver.io/)</text>
+Official website: [DBeaver](https://dbeaver.io/)
 
 ### 🖆 pgAdmin
 
-<text> <escape>pgAdmin</escape> </text> is a graphical administration and management tool designed specifically for PostgreSQL.
+ pgAdmin  is a graphical administration and management tool designed specifically for PostgreSQL.
 
 <badge color="info">PostgreSQL-focused</badge>
 
@@ -270,7 +270,7 @@ Official website: [pgAdmin](https://www.pgadmin.org/)
 
 ### 🖆 MySQL Workbench
 
-<text> <escape>MySQL Workbench</escape> </text> is a graphical tool for MySQL database development and administration.
+ MySQL Workbench  is a graphical tool for MySQL database development and administration.
 
 Capabilities:
 
@@ -286,7 +286,7 @@ Official website: [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
 
 ### 🖆 MongoDB Compass
 
-<text> <escape>MongoDB Compass</escape> </text> is a graphical interface for working with MongoDB databases.
+ MongoDB Compass  is a graphical interface for working with MongoDB databases.
 
 Capabilities:
 
@@ -302,7 +302,7 @@ Official website: [MongoDB Compass](https://www.mongodb.com/products/tools/compa
 
 ### 🖆 Redis Insight
 
-<text> <escape>Redis Insight</escape> </text> is a graphical tool for exploring and managing Redis databases.
+ Redis Insight  is a graphical tool for exploring and managing Redis databases.
 
 Capabilities:
 

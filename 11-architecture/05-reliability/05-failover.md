@@ -96,7 +96,7 @@ Failback is not always necessary. Some systems continue using the replacement co
 
 A basic failover architecture contains a primary component and a standby component.
 
-```mermaid id="k5w2v7"
+```mermaid
 flowchart TD
     A["Client Requests"] --> B["Traffic Manager"]
     B --> C["Primary Server"]
@@ -140,7 +140,7 @@ Typical process:
 5. Transfer or redirect operations.
 6. Validate the replacement service.
 
-```mermaid id="7o3q9x"
+```mermaid
 flowchart TD
     A["Monitor Primary"] --> B["Failure Detected"]
     B --> C["Validate Failure"]
@@ -250,7 +250,7 @@ Local failover does not protect against every data center or infrastructure-wide
 
 Geographic failover transfers operations to infrastructure in another physical or cloud region.
 
-```mermaid id="f0v5kx"
+```mermaid
 flowchart TD
     A["Global Traffic"] --> B["Traffic Management"]
     B --> C["Primary Region"]
@@ -290,7 +290,7 @@ A common primary-replica configuration includes:
 * Promotion mechanism: Allows a replica to become primary.
 * Connection management: Redirects applications to the new primary.
 
-```mermaid id="p6wj7z"
+```mermaid
 flowchart TD
     A["Application"] --> B["Database Connection Endpoint"]
     B --> C["Primary Database"]
@@ -312,7 +312,7 @@ Application server failover redirects requests away from an unavailable server.
 
 A common architecture uses a load balancer to distribute traffic across multiple application instances.
 
-```mermaid id="p5k8wx"
+```mermaid
 flowchart TD
     A["Client"] --> B["Load Balancer"]
     B --> C["Application Server A"]
@@ -399,7 +399,7 @@ Heartbeat monitoring uses periodic messages between components.
 
 If expected heartbeats are not received within a defined interval, the monitoring system may suspect a failure.
 
-```mermaid id="w7v2km"
+```mermaid
 sequenceDiagram
     participant P as Primary Node
     participant M as Monitor
@@ -481,13 +481,13 @@ Failover can help meet the RTO by reducing the time required to restore service.
 
 A failover process can be divided into several stages:
 
-\[
+$$
 T_{recovery} =
 T_{detection} +
 T_{decision} +
 T_{switching} +
 T_{validation}
-\]
+$$
 
 Where:
 
@@ -521,7 +521,7 @@ A complete failover design should define both objectives.
 
 A general failover workflow includes the following stages:
 
-```mermaid id="k8d5pw"
+```mermaid
 flowchart TD
     A["Primary Component Operating"] --> B["Monitor Health"]
     B --> C{"Failure Detected?"}

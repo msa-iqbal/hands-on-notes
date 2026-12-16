@@ -25,15 +25,15 @@ If adding an edge would create a cycle, the edge is rejected.
 
 The algorithm continues until the Minimum Spanning Tree contains:
 
-\[
+$$
 V-1
-\]
+$$
 
 edges, where \(V\) is the number of vertices in a connected graph.
 
 Consider the following graph:
 
-```mermaid id="p9z7wm"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|3| C((C))
@@ -70,7 +70,7 @@ The selected edges gradually form a forest that eventually becomes a Minimum Spa
 8. Stop after selecting \(V-1\) edges.
 9. Return the selected edges and their total weight.
 
-```mermaid id="9yr4fn"
+```mermaid
 flowchart TD
     A([Start]) --> B["Collect vertices and edges"]
     B --> C["Sort edges by increasing weight"]
@@ -134,9 +134,9 @@ Kruskal uses these operations to determine whether an edge connects two differen
 
 If:
 
-\[
+$$
 find(u)=find(v)
-\]
+$$
 
 Both vertices belong to the same component.
 
@@ -144,9 +144,9 @@ Adding the edge would create a cycle.
 
 If:
 
-\[
+$$
 find(u)\neq find(v)
-\]
+$$
 
 The vertices belong to different components, so the edge can safely be selected.
 
@@ -154,7 +154,7 @@ The vertices belong to different components, so the edge can safely be selected.
 
 Consider the following graph:
 
-```mermaid id="p4q7kt"
+```mermaid
 graph LR
     A((A)) ---|4| B((B))
     A ---|3| C((C))
@@ -173,9 +173,9 @@ A, B, C, D, E
 
 The Minimum Spanning Tree requires:
 
-\[
+$$
 V-1=5-1=4
-\]
+$$
 
 edges.
 
@@ -195,15 +195,15 @@ C - D = 7
 
 Weight:
 
-\[
+$$
 2
-\]
+$$
 
 A and B belong to separate components initially.
 
 Select the edge.
 
-```mermaid id="8uyv20"
+```mermaid
 graph LR
     A((A))
     B((B)) ---|2| C((C))
@@ -224,15 +224,15 @@ Current components:
 
 Weight:
 
-\[
+$$
 3
-\]
+$$
 
 A and C belong to different components.
 
 Select the edge.
 
-```mermaid id="r8j9vp"
+```mermaid
 graph LR
     A((A)) ---|3| C((C))
     C ---|2| B((B))
@@ -252,9 +252,9 @@ Current components:
 
 Weight:
 
-\[
+$$
 4
-\]
+$$
 
 A and B already belong to the same component.
 
@@ -264,15 +264,15 @@ Reject this edge because it would create a cycle.
 
 Weight:
 
-\[
+$$
 4
-\]
+$$
 
 D and E belong to different components.
 
 Select the edge.
 
-```mermaid id="h7v4sq"
+```mermaid
 graph LR
     A((A)) ---|3| C((C))
     C ---|2| B((B))
@@ -290,15 +290,15 @@ Current components:
 
 Weight:
 
-\[
+$$
 5
-\]
+$$
 
 B and D belong to different components.
 
 Select the edge and merge both components.
 
-```mermaid id="n1f6ck"
+```mermaid
 graph LR
     A((A)) ---|3| C((C))
     C ---|2| B((B))
@@ -310,9 +310,9 @@ The selected edge count is now four.
 
 Since:
 
-\[
+$$
 E_{MST}=V-1
-\]
+$$
 
 the algorithm terminates.
 
@@ -527,7 +527,7 @@ However, different valid processing orders can produce different Minimum Spannin
 
 Example:
 
-```mermaid id="e9k0dm"
+```mermaid
 graph LR
     A((A)) ---|2| B((B))
     A ---|2| C((C))
@@ -550,9 +550,9 @@ B - C
 
 Both have the same total weight:
 
-\[
+$$
 2+2=4
-\]
+$$
 
 Therefore, an MST is not necessarily unique.
 
@@ -564,7 +564,7 @@ However, Kruskal can still construct a Minimum Spanning Forest.
 
 Consider:
 
-```mermaid id="q7d3ps"
+```mermaid
 graph LR
     A((A)) ---|2| B((B))
     B ---|3| C((C))
@@ -586,9 +586,9 @@ D - E
 
 For \(C\) connected components, the selected edge count is:
 
-\[
+$$
 V-C
-\]
+$$
 
 # 🗁 Kruskal Complexity Analysis
 
@@ -601,9 +601,9 @@ Let:
 
 Sorting all edges requires:
 
-\[
+$$
 O(E\log E)
-\]
+$$
 
 **DSU Operations**
 
@@ -611,57 +611,57 @@ Kruskal performs at most \(E\) Union and Find operations.
 
 With path compression and union by rank:
 
-\[
+$$
 O(E\alpha(V))
-\]
+$$
 
 Where \(\alpha(V)\) is the inverse Ackermann function, which grows extremely slowly.
 
 **Total Time Complexity**
 
-\[
+$$
 O(E\log E+E\alpha(V)+V)
-\]
+$$
 
 The dominant operation is edge sorting.
 
 Therefore, the commonly stated complexity is:
 
-\[
+$$
 \boxed{O(E\log E)}
-\]
+$$
 
 For a simple graph, \(E\) is at most \(O(V^2)\), so this is also bounded by:
 
-\[
+$$
 O(E\log V)
-\]
+$$
 
 **Space Complexity**
 
 The DSU structures require:
 
-\[
+$$
 O(V)
-\]
+$$
 
 The sorted edge collection requires:
 
-\[
+$$
 O(E)
-\]
+$$
 
 The selected MST edges require:
 
-\[
+$$
 O(V)
-\]
+$$
 
 Therefore, total auxiliary and result storage is:
 
-\[
+$$
 \boxed{O(V+E)}
-\]
+$$
 
 The input graph itself is not included in auxiliary space.
 

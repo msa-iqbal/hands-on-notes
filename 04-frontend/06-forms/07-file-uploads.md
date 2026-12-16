@@ -235,7 +235,7 @@ function FilePicker() {
       </label>
 
       <input
-        id="document"
+
         type="file"
         onChange={handleChange}
       />
@@ -785,7 +785,7 @@ function FileUploader() {
       </label>
 
       <input
-        id="upload"
+
         type="file"
         accept="image/jpeg,image/png,image/webp"
         onChange={handleChange}
@@ -959,7 +959,7 @@ Drag and drop allows users to drop files into a designated upload area.
 The browser exposes dropped files through `DataTransfer.files`.
 
 ```html
-<div id="drop-zone">
+<div>
   Drop files here
 </div>
 ```
@@ -1106,12 +1106,12 @@ For accessibility, associate a visible label with the file input and use a statu
 </label>
 
 <input
-  id="attachment"
+
   type="file"
   aria-describedby="attachment-help"
 />
 
-<p id="attachment-help">
+<p>
   PDF files only. Maximum size: 10 MB.
 </p>
 

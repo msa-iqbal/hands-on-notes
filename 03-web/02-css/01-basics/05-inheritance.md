@@ -33,7 +33,7 @@ The heading, paragraph, and span generally inherit the `color` and `font-family`
 
 The browser does not need separate declarations for each element.
 
-<text color="secondary">Inheritance follows the DOM element hierarchy. A descendant can inherit a value through its parent even when that parent does not explicitly declare the property.</text>
+Inheritance follows the DOM element hierarchy. A descendant can inherit a value through its parent even when that parent does not explicitly declare the property.
 
 # 🗁 How Inheritance Works
 

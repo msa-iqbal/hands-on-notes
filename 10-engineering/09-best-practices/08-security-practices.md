@@ -269,9 +269,9 @@ Risk assessment considers the likelihood and impact of a threat.
 
 A simple model is:
 
-\[
+$$
 Risk = Likelihood \times Impact
-\]
+$$
 
 This is a prioritization aid rather than a universal quantitative security formula.
 

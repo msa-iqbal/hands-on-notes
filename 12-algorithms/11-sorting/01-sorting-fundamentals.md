@@ -25,9 +25,9 @@ A sorting algorithm needs a rule for determining which element should come befor
 
 Elements are arranged from smallest to largest.
 
-\[
+$$
 a_1 \leq a_2 \leq \cdots \leq a_n
-\]
+$$
 
 Example:
 
@@ -39,9 +39,9 @@ Example:
 
 Elements are arranged from largest to smallest.
 
-\[
+$$
 a_1 \geq a_2 \geq \cdots \geq a_n
-\]
+$$
 
 Example:
 
@@ -173,25 +173,25 @@ For ordinary ascending sorting, it should satisfy these principles:
 
 An element compares equal to itself.
 
-\[
+$$
 compare(a,a)=0
-\]
+$$
 
 **Antisymmetry of Sign**
 
 If `a` comes before `b`, then `b` must come after `a`.
 
-\[
+$$
 sign(compare(a,b))=-sign(compare(b,a))
-\]
+$$
 
 **Transitivity**
 
 If `a` comes before `b`, and `b` comes before `c`, then `a` must come before `c`.
 
-\[
+$$
 a < b \land b < c \Rightarrow a < c
-\]
+$$
 
 These properties prevent inconsistent ordering behavior.
 
@@ -346,9 +346,9 @@ function selectionSort(
 
 This implementation modifies the original array and uses:
 
-\[
+$$
 O(1)
-\]
+$$
 
 Auxiliary space.
 
@@ -409,9 +409,9 @@ The algorithm creates additional arrays during splitting and merging.
 
 Its typical auxiliary space complexity is:
 
-\[
+$$
 O(n)
-\]
+$$
 
 # 🗁 Adaptiveness
 
@@ -429,15 +429,15 @@ Insertion Sort performs efficiently on the nearly sorted array because most elem
 
 Its best-case time complexity is:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Its worst-case time complexity is:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 Some advanced sorting implementations detect existing ordered runs and adapt their behavior accordingly.
 
@@ -451,33 +451,33 @@ Common complexity classes include:
 
 **Constant Time**
 
-\[
+$$
 O(1)
-\]
+$$
 
 Not a typical complete sorting complexity for arbitrary input.
 
 **Linear Time**
 
-\[
+$$
 O(n)
-\]
+$$
 
 Possible for specialized non-comparison sorting algorithms under suitable constraints.
 
 **Linearithmic Time**
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Common for efficient general-purpose comparison sorting algorithms.
 
 **Quadratic Time**
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 Common for simple algorithms such as Bubble Sort, Selection Sort, and Insertion Sort.
 
@@ -506,9 +506,9 @@ A comparison-based sorting algorithm must distinguish among possible permutation
 
 For \(n\) distinct elements, there are:
 
-\[
+$$
 n!
-\]
+$$
 
 Possible permutations.
 
@@ -516,21 +516,21 @@ A comparison can provide information about the relative order of two elements. I
 
 The minimum worst-case number of comparisons is therefore bounded by:
 
-\[
+$$
 \lceil \log_2(n!) \rceil
-\]
+$$
 
 Using Stirling's approximation:
 
-\[
+$$
 \log_2(n!) = \Theta(n\log n)
-\]
+$$
 
 Therefore, general comparison-based sorting has a worst-case lower bound of:
 
-\[
+$$
 \Omega(n\log n)
-\]
+$$
 
 This explains why Merge Sort and Heap Sort achieve asymptotically optimal worst-case comparison complexity.
 

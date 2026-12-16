@@ -27,8 +27,6 @@ Common use cases include:
 
 The main thread and worker thread execute JavaScript independently.
 
-<text id="wkr-1"> </text>
-
 ```text
 Browser
 │
@@ -619,9 +617,9 @@ worker.addEventListener("message", (event) => {
 **index.html**
 
 ```html
-<button id="calculate">Calculate</button>
+<button>Calculate</button>
 
-<p id="output">Ready</p>
+<p>Ready</p>
 
 <script src="./index.js"></script>
 ```

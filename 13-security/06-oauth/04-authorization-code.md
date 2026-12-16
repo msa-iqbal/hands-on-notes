@@ -36,7 +36,7 @@ The process has two major stages:
 
 # 🗁 Authorization Code Flow Architecture
 
-```mermaid id="m2n8vq"
+```mermaid
 flowchart TD
     U["Resource Owner"]
     B["Browser"]
@@ -366,7 +366,7 @@ The actual response depends on the protected API.
 
 # 🗁 Complete Authorization Code Sequence
 
-```mermaid id="n6q8ws"
+```mermaid
 sequenceDiagram
     autonumber
     participant U as User

@@ -183,15 +183,15 @@ Important fields:
 
 The priority value is calculated as:
 
-\[
+$$
 PRI = (Facility \times 8) + Severity
-\]
+$$
 
 For example, if the facility is `local0` (16) and severity is `warning` (4):
 
-\[
+$$
 PRI = (16 \times 8) + 4 = 132
-\]
+$$
 
 Therefore, the priority value is 132.
 

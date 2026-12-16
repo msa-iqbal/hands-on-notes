@@ -177,9 +177,9 @@ Example:
 
 Its numeric range is:
 
-\[
+$$
 -2^{31} \text{ to } 2^{31}-1
-\]
+$$
 
 Use Int32 when the value fits within this range and an explicit 32-bit integer representation is useful.
 
@@ -197,9 +197,9 @@ Example:
 
 Its numeric range is:
 
-\[
+$$
 -2^{63} \text{ to } 2^{63}-1
-\]
+$$
 
 Int64 is useful for large integer values such as counters and identifiers.
 

@@ -316,7 +316,7 @@ A capture filter permanently excludes packets from the resulting capture. A disp
 
 # 🗁 Wireshark Interface
 
-<text>Wireshark's interface contains several important areas:</text>
+Wireshark's interface contains several important areas:
 
 * **Packet List:** Displays captured packets.
 * **Packet Details:** Displays decoded protocol fields for the selected packet.
@@ -324,7 +324,44 @@ A capture filter permanently excludes packets from the resulting capture. A disp
 * **Display Filter Bar:** Filters packets shown in the packet list.
 * **Status Bar:** Displays capture information and packet statistics.
 
-<AsyncImage query="Wireshark network protocol analyzer interface packet list packet details packet bytes screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TB
+    A["Wireshark Main Window"]
+
+    A --> B["Menu & Toolbar"]
+    A --> C["Display Filter Bar"]
+    A --> D["Packet List Pane"]
+    A --> E["Packet Details Pane"]
+    A --> F["Packet Bytes Pane"]
+    A --> G["Status Bar"]
+
+    D --> D1["Packet Number"]
+    D --> D2["Time"]
+    D --> D3["Source & Destination"]
+    D --> D4["Protocol"]
+    D --> D5["Packet Length"]
+    D --> D6["Info"]
+
+    E --> E1["Frame Information"]
+    E --> E2["Ethernet Header"]
+    E --> E3["IP Header"]
+    E --> E4["TCP / UDP Header"]
+    E --> E5["Application Layer Data"]
+
+    F --> F1["Hexadecimal Bytes"]
+    F --> F2["ASCII Representation"]
+
+    G --> G1["Packet Count"]
+    G --> G2["Displayed Packets"]
+    G --> G3["Capture Status"]
+
+    style A fill:#2563eb,color:#fff
+    style C fill:#0891b2,color:#fff
+    style D fill:#16a34a,color:#fff
+    style E fill:#9333ea,color:#fff
+    style F fill:#d97706,color:#fff
+    style G fill:#64748b,color:#fff
+```
 
 # 🗁 Wireshark Display Filters
 
@@ -1033,7 +1070,31 @@ Encrypted traffic remains encrypted unless suitable decryption material is avail
 
 Wireshark provides several statistical views.
 
-<AsyncImageGroup query={["Wireshark statistics conversations window screenshot","Wireshark statistics endpoints window screenshot","Wireshark IO graph network traffic screenshot"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["Captured Network Packets"] --> B["Wireshark"]
+    B --> C["Statistics Menu"]
+
+    C --> D["Conversations"]
+    C --> E["Endpoints"]
+    C --> F["I/O Graphs"]
+
+    D --> G["Analyze Communication Between Hosts"]
+    D --> H["Inspect Protocol Conversations"]
+    D --> I["View Bytes and Packets"]
+
+    E --> J["Identify Active Network Devices"]
+    E --> K["View IP and MAC Addresses"]
+    E --> L["Analyze Traffic Per Endpoint"]
+
+    F --> M["Visualize Packet Rate"]
+    F --> N["Monitor Throughput"]
+    F --> O["Identify Traffic Spikes"]
+
+    G --> P["Network Traffic Analysis"]
+    J --> P
+    M --> P
+```
 
 Important analysis features:
 

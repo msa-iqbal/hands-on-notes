@@ -164,9 +164,9 @@ The running time of a recursive Divide and Conquer algorithm can be expressed us
 
 A common form is:
 
-\[
+$$
 T(n)=aT\left(\frac{n}{b}\right)+f(n)
-\]
+$$
 
 Where:
 
@@ -179,9 +179,9 @@ For example, Merge Sort divides an array into two halves and spends linear time 
 
 Its recurrence is:
 
-\[
+$$
 T(n)=2T\left(\frac{n}{2}\right)+O(n)
-\]
+$$
 
 This recurrence describes two recursive calls, each processing approximately half the input, plus linear merging work.
 
@@ -213,29 +213,29 @@ At each level:
 
 The number of levels is approximately:
 
-\[
+$$
 \log_2 n
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 ### 🖆 Master Theorem
 
 The Master Theorem provides a convenient way to solve many recurrence relations of the form:
 
-\[
+$$
 T(n)=aT(n/b)+f(n)
-\]
+$$
 
 Define:
 
-\[
+$$
 d=\log_b a
-\]
+$$
 
 Then compare \(f(n)\) with \(n^d\).
 
@@ -243,49 +243,49 @@ Then compare \(f(n)\) with \(n^d\).
 
 If:
 
-\[
+$$
 f(n)=O(n^{d-\epsilon})
-\]
+$$
 
 for some \(\epsilon>0\), then:
 
-\[
+$$
 T(n)=\Theta(n^d)
-\]
+$$
 
 **Case Two: Work is balanced**
 
 If:
 
-\[
+$$
 f(n)=\Theta(n^d\log^k n)
-\]
+$$
 
 for \(k\geq0\), then:
 
-\[
+$$
 T(n)=\Theta(n^d\log^{k+1}n)
-\]
+$$
 
 **Case Three: Non-recursive work dominates**
 
 If:
 
-\[
+$$
 f(n)=\Omega(n^{d+\epsilon})
-\]
+$$
 
 for some \(\epsilon>0\), and the regularity condition holds:
 
-\[
+$$
 af(n/b)\leq cf(n)
-\]
+$$
 
 for some constant \(c<1\) and sufficiently large `n`, then:
 
-\[
+$$
 T(n)=\Theta(f(n))
-\]
+$$
 
 The theorem applies to specific recurrence forms and conditions. It should not be applied mechanically to every recursive algorithm.
 
@@ -301,29 +301,29 @@ The theorem applies to specific recurrence forms and conditions. It should not b
 
 For the recurrence:
 
-\[
+$$
 T(n)=2T(n/2)+O(n)
-\]
+$$
 
 we have:
 
-\[
+$$
 a=2,\quad b=2,\quad d=\log_2 2=1
-\]
+$$
 
 Since the additional work is:
 
-\[
+$$
 f(n)=\Theta(n)
-\]
+$$
 
 it matches Case Two with \(k=0\).
 
 Therefore:
 
-\[
+$$
 T(n)=\Theta(n\log n)
-\]
+$$
 
 # 🗁 Merge Sort
 
@@ -608,15 +608,15 @@ Complexity:
 
 The recursive form follows the recurrence:
 
-\[
+$$
 T(n)=T(n/2)+O(1)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(\log n)
-\]
+$$
 
 Binary Search is a special Divide and Conquer strategy in which only one subproblem is explored.
 
@@ -630,15 +630,15 @@ Instead of multiplying the base `n` times, it uses the identities:
 
 For an even exponent:
 
-\[
+$$
 a^n=(a^{n/2})^2
-\]
+$$
 
 For an odd exponent:
 
-\[
+$$
 a^n=a\times a^{n-1}
-\]
+$$
 
 This reduces the number of recursive levels to logarithmic depth.
 
@@ -678,9 +678,9 @@ console.log(power(3, 5));
 
 The recurrence is:
 
-\[
+$$
 T(n)=T(n/2)+O(1)
-\]
+$$
 
 Therefore:
 
@@ -796,15 +796,15 @@ Quickselect is useful when only one order statistic is required, rather than a c
 
 An inversion is a pair of indices `(i, j)` such that:
 
-\[
+$$
 i<j
-\]
+$$
 
 and:
 
-\[
+$$
 numbers[i]>numbers[j]
-\]
+$$
 
 For example:
 
@@ -897,19 +897,19 @@ The Closest Pair of Points problem finds two points with the minimum Euclidean d
 
 For two points:
 
-\[
+$$
 p_1=(x_1,y_1)
-\]
+$$
 
-\[
+$$
 p_2=(x_2,y_2)
-\]
+$$
 
 Their distance is:
 
-\[
+$$
 d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
-\]
+$$
 
 A brute-force solution compares every pair in O(n²) time.
 
@@ -929,9 +929,9 @@ Traditional matrix multiplication multiplies two square matrices using three nes
 
 Its time complexity is:
 
-\[
+$$
 O(n^3)
-\]
+$$
 
 Divide and Conquer can divide matrices into smaller blocks.
 
@@ -939,27 +939,27 @@ Strassen's algorithm uses seven recursive matrix multiplications instead of eigh
 
 Its recurrence is:
 
-\[
+$$
 T(n)=7T(n/2)+O(n^2)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(n^{\log_2 7})
-\]
+$$
 
 Since:
 
-\[
+$$
 \log_2 7\approx2.807
-\]
+$$
 
 the asymptotic complexity is approximately:
 
-\[
+$$
 O(n^{2.807})
-\]
+$$
 
 Strassen's algorithm can reduce the number of multiplication operations, although its additional additions, memory requirements, and numerical considerations affect practical performance.
 

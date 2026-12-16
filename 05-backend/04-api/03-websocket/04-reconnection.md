@@ -267,9 +267,9 @@ Exponential backoff increases the delay after each unsuccessful connection attem
 
 A common formula is:
 
-\[
+$$
 D_n = \min(D_{\max}, D_{\text{base}} \times 2^n)
-\]
+$$
 
 Where:
 
@@ -338,9 +338,9 @@ Without jitter, many clients may retry at similar intervals even when exponentia
 
 A common strategy is full jitter:
 
-\[
+$$
 D_n = \operatorname{random}(0, \min(D_{\max}, D_{\text{base}} \times 2^n))
-\]
+$$
 
 Example:
 

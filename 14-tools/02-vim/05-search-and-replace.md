@@ -347,7 +347,7 @@ Examples:
 Search for a literal period.
 
 ```vim
-/\[
+/$$
 ```
 
 Search for a literal opening square bracket.

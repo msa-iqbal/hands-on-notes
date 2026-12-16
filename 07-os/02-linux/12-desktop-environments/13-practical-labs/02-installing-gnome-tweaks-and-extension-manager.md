@@ -140,8 +140,6 @@ You can also:
 3. Search for `Tweaks`.
 4. Select the GNOME Tweaks application.
 
-<text> </text>
-
 # 🗁 Exploring GNOME Tweaks
 
 ### 🖆 Appearance

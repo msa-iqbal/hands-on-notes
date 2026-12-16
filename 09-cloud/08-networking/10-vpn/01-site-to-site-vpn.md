@@ -426,7 +426,7 @@ It includes information such as the device's public IP address and routing confi
 
 Represents the Site-to-Site VPN relationship between the AWS-side gateway and the customer gateway.
 
-<text>Official documentation: <Link url="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html" title="AWS Site-to-Site VPN documentation"/></text>
+Official documentation: <Link url="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html" title="AWS Site-to-Site VPN documentation"/>
 
 **AWS VPN Architecture**
 
@@ -520,7 +520,7 @@ Common deployment types include:
 
 A Site-to-Site connection typically uses IPsec/IKE between an Azure VPN Gateway and an on-premises VPN device.
 
-<text>Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways" title="Azure VPN Gateway overview"/></text>
+Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways" title="Azure VPN Gateway overview"/>
 
 **Azure VPN Architecture**
 
@@ -627,7 +627,7 @@ It is the recommended option for most new production deployments.
 
 Classic VPN is a legacy option with a different availability model. New deployments should generally prefer HA VPN unless a specific compatibility requirement applies.
 
-<text>Official documentation: <Link url="https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview" title="Google Cloud VPN overview"/></text>
+Official documentation: <Link url="https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview" title="Google Cloud VPN overview"/>
 
 **Google Cloud HA VPN Architecture**
 

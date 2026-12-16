@@ -98,9 +98,9 @@ Postfix notation is particularly suitable for stack-based evaluation because ope
 
 Consider the expression:
 
-\[
+$$
 (10 + 5) \times 2
-\]
+$$
 
 | Notation | Expression |
 |---|---|
@@ -110,9 +110,9 @@ Consider the expression:
 
 All three representations produce:
 
-\[
+$$
 30
-\]
+$$
 
 # 🗁 Operator Precedence
 
@@ -128,15 +128,15 @@ Multiplication has higher precedence than addition.
 
 Therefore:
 
-\[
+$$
 10 + (5 \times 2) = 20
-\]
+$$
 
 Not:
 
-\[
+$$
 (10 + 5) \times 2 = 30
-\]
+$$
 
 ### 🖆 Common Operator Precedence
 
@@ -164,9 +164,9 @@ Most arithmetic operators are left-associative.
 
 Evaluation:
 
-\[
+$$
 (20 - 5) - 3 = 12
-\]
+$$
 
 **Right associativity**
 
@@ -178,9 +178,9 @@ Exponentiation is commonly right-associative in mathematical expression conventi
 
 Evaluation:
 
-\[
+$$
 2^{(3^2)} = 512
-\]
+$$
 
 JavaScript example:
 
@@ -226,9 +226,9 @@ Evaluation:
 
 Final result:
 
-\[
+$$
 30
-\]
+$$
 
 ### 🖆 Visual Representation
 
@@ -353,9 +353,9 @@ Given:
 
 The correct operation is:
 
-\[
+$$
 10 - 4 = 6
-\]
+$$
 
 The first popped value is the right operand, and the second popped value is the left operand.
 
@@ -418,9 +418,9 @@ Evaluation:
 
 Final result:
 
-\[
+$$
 30
-\]
+$$
 
 ### 🖆 TypeScript Implementation
 

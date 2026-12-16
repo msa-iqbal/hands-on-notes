@@ -72,7 +72,7 @@ A typical NAC process follows these steps:
 * The enforcement point applies the appropriate network permissions.
 * The system continues monitoring the device and may change its access if its security status changes.
 
-```mermaid id="a9c4pv"
+```mermaid
 flowchart TD
     A["Device Connects"] --> B["Identify User and Device"]
     B --> C["Authenticate"]
@@ -187,7 +187,7 @@ Example:
 | Quarantined Devices | VLAN 50 | Remediation services |
 | IoT Devices | VLAN 60 | Restricted device access |
 
-```mermaid id="d2h8yk"
+```mermaid
 flowchart TD
     A["NAC Policy Server"] --> B["Access Decision"]
     B --> C["RADIUS Authorization"]

@@ -136,11 +136,11 @@ Cache misses are expected, especially when data is accessed for the first time o
 
 The cache hit ratio measures the percentage of cache requests successfully served from the cache.
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{\text{Cache Hits}}{\text{Total Cache Requests}}
 \times 100
-\]
+$$
 
 For example:
 
@@ -148,10 +148,10 @@ For example:
 * Cache hits: 850.
 * Cache misses: 150.
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{850}{1000}\times100 = 85\%
-\]
+$$
 
 A higher hit ratio often indicates effective cache usage, although the appropriate target depends on the workload and data access patterns.
 
@@ -159,18 +159,18 @@ A higher hit ratio often indicates effective cache usage, although the appropria
 
 The cache miss ratio represents the percentage of cache requests that cannot be served from the cache.
 
-\[
+$$
 \text{Miss Ratio} =
 \frac{\text{Cache Misses}}{\text{Total Cache Requests}}
 \times 100
-\]
+$$
 
 For the previous example:
 
-\[
+$$
 \text{Miss Ratio} =
 \frac{150}{1000}\times100 = 15\%
-\]
+$$
 
 A high miss ratio may indicate:
 

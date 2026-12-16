@@ -48,9 +48,9 @@ Formally, suppose:
 
 For a maximization problem, the greedy-choice property establishes that:
 
-\[
+$$
 OPT(P)=w(g)+OPT(P_g)
-\]
+$$
 
 where \(w(g)\) represents the contribution of the greedy choice.
 
@@ -224,9 +224,9 @@ The greedy algorithm selects activities in earliest-finishing order.
 
 We can establish:
 
-\[
+$$
 G_i \leq O_i
-\]
+$$
 
 for every corresponding selected activity.
 
@@ -377,15 +377,15 @@ Consider a capacity of `50`.
 
 A ratio-based greedy strategy selects A and B:
 
-\[
+$$
 60+100=160
-\]
+$$
 
 However, selecting B and C produces:
 
-\[
+$$
 100+120=220
-\]
+$$
 
 The greedy choice is not safe because the problem requires selecting whole items.
 

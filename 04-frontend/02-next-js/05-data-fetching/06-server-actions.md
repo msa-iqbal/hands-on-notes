@@ -501,7 +501,7 @@ export default function CreateUserForm() {
         <label htmlFor="name">Name</label>
 
         <input
-          id="name"
+
           name="name"
           type="text"
         />
@@ -517,7 +517,7 @@ export default function CreateUserForm() {
         <label htmlFor="email">Email</label>
 
         <input
-          id="email"
+
           name="email"
           type="email"
         />

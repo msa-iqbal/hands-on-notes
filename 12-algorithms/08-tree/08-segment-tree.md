@@ -111,9 +111,9 @@ Each parent contains the sum of its children.
 
 For example:
 
-\[
+$$
 20 = 6 + 14
-\]
+$$
 
 A range query can combine the values of fully covered nodes instead of visiting every element.
 
@@ -151,9 +151,9 @@ For each node:
 
 For a sum tree:
 
-\[
+$$
 tree[node] = tree[left] + tree[right]
-\]
+$$
 
 TypeScript implementation:
 
@@ -220,9 +220,9 @@ Range: [1, 4]
 
 Expected result:
 
-\[
+$$
 4 + 6 + 8 + 10 = 28
-\]
+$$
 
 A Segment Tree handles three possible situations for each visited node.
 
@@ -623,9 +623,9 @@ With lazy propagation, a fully covered segment can be updated directly using its
 
 For range sum:
 
-\[
+$$
 sum' = sum + (value \times segmentLength)
-\]
+$$
 
 The update is also recorded in a lazy array.
 

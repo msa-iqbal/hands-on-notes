@@ -811,7 +811,7 @@ project/
 <body>
   <h1>My Offline Application</h1>
 
-  <p id="status">Checking connection...</p>
+  <p>Checking connection...</p>
 
   <script src="/app.js"></script>
 </body>

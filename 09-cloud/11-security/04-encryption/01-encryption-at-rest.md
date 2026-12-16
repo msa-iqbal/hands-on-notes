@@ -29,7 +29,7 @@ Encryption at rest is the process of protecting stored data by transforming plai
 
 The process uses a cryptographic algorithm and an encryption key.
 
-```mermaid id="9m4y2f"
+```mermaid
 flowchart LR
     Plaintext[Readable Data]
     Encrypt[Encryption Algorithm]
@@ -103,7 +103,7 @@ Encryption requirements should cover production data and relevant copies such as
 
 Symmetric encryption uses the same secret key for encryption and decryption.
 
-```mermaid id="w9p5kz"
+```mermaid
 flowchart LR
     Plaintext[Plaintext]
     Encrypt[Encryption]
@@ -145,7 +145,7 @@ Typical uses include:
 * Key wrapping.
 * Secure communication protocols.
 
-```mermaid id="s9w4vp"
+```mermaid
 flowchart TD
     Data[Data or Data Encryption Key]
     Public[Public Key]
@@ -204,7 +204,7 @@ A typical cloud storage encryption architecture contains:
 * Key management service.
 * Encrypted storage.
 
-```mermaid id="8d6v2p"
+```mermaid
 flowchart TD
     Application[Application]
     StorageService[Cloud Storage Service]
@@ -246,7 +246,7 @@ This reduces the need to use a centralized key management service for every indi
 
 # 🗁 Envelope Encryption Workflow
 
-```mermaid id="3v8h7c"
+```mermaid
 sequenceDiagram
     participant App as Application
     participant KMS as Key Management Service
@@ -532,7 +532,7 @@ Separate key administration from routine application operations where possible.
 
 # 🗁 Key Rotation Workflow
 
-```mermaid id="x1z7qp"
+```mermaid
 flowchart TD
     Current[Current Key]
     Create[Create New Key Version]

@@ -39,7 +39,7 @@ The objective is to identify the failing connection layer, restore database conn
 
 A backend application generally follows this process when connecting to a database:
 
-```mermaid id="d6n1qv"
+```mermaid
 flowchart TD
     A["Backend Application Starts"] --> B["Load Database Configuration"]
     B --> C["Resolve Database Hostname"]

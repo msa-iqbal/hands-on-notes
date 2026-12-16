@@ -59,7 +59,7 @@ Common attack surfaces include:
 * Cloud APIs.
 * Third-party pipeline integrations.
 
-```mermaid id="w9k3fp"
+```mermaid
 flowchart TD
     D[Developer] --> G[Source Repository]
     G --> P[Pipeline Configuration]
@@ -213,7 +213,7 @@ Ephemeral runners are created for a job or short-lived execution period and then
 
 They reduce the possibility of persistent compromise between pipeline executions.
 
-```mermaid id="q8m4dz"
+```mermaid
 flowchart TD
     A[Pipeline Job Requested] --> B[Create Temporary Runner]
     B --> C[Execute Job]
@@ -403,7 +403,7 @@ The general process is:
 5. The pipeline uses those credentials for authorized operations.
 6. Credentials expire automatically.
 
-```mermaid id="j5f9qx"
+```mermaid
 sequenceDiagram
     participant P as CI Pipeline
     participant I as Identity Provider
@@ -561,7 +561,7 @@ A software supply chain includes:
 * Deployment systems.
 * Infrastructure.
 
-```mermaid id="t8z2mn"
+```mermaid
 flowchart LR
     S[Source Code] --> D[Dependencies]
     D --> B[Build System]
@@ -631,7 +631,7 @@ The SLSA framework defines levels and requirements for improving software supply
 
 A provenance attestation can help a deployment system verify that an artifact originated from an approved build process.
 
-```mermaid id="m2x7vc"
+```mermaid
 flowchart TD
     S[Approved Source Revision] --> B[Controlled Build]
     B --> A[Artifact]
@@ -703,7 +703,7 @@ Approval policies can consider:
 
 A typical deployment workflow:
 
-```mermaid id="z9m4qw"
+```mermaid
 flowchart TD
     A[Build Artifact] --> B[Security Validation]
     B --> C{Validation Passed?}
@@ -734,7 +734,7 @@ Examples include:
 
 Example pipeline logic:
 
-```mermaid id="x4w8pk"
+```mermaid
 flowchart TD
     A[Source Commit] --> B[Secret Scanning]
     B --> C[Dependency Scanning]
@@ -797,7 +797,7 @@ Typical actions include:
 9. Review permissions and pipeline configuration.
 10. Document findings and improve controls.
 
-```mermaid id="n7k3dv"
+```mermaid
 flowchart TD
     A[Security Alert] --> B[Assess Incident]
     B --> C[Contain Pipeline]

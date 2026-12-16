@@ -418,9 +418,9 @@ async function retry(operation, maxAttempts = 3) {
 
 The delay increases exponentially:
 
-\[
+$$
 Delay = InitialDelay \times 2^{Attempt-1}
-\]
+$$
 
 A practical retry policy should include:
 

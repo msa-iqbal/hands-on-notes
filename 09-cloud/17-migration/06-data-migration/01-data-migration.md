@@ -430,9 +430,9 @@ Select a service based on source compatibility, data volume, transfer requiremen
 
 A basic transfer-time estimate is:
 
-\[
+$$
 T = \frac{D \times 8}{B}
-\]
+$$
 
 Where:
 
@@ -448,25 +448,25 @@ Suppose an organization needs to transfer 2 TB of data over a 1 Gbps connection.
 
 Using decimal units:
 
-\[
+$$
 2\ TB = 2 \times 10^{12}\ bytes
-\]
+$$
 
-\[
+$$
 1\ Gbps = 10^9\ bits/second
-\]
+$$
 
-\[
+$$
 T = \frac{2 \times 10^{12} \times 8}{10^9}
-\]
+$$
 
-\[
+$$
 T = 16,000\ seconds
-\]
+$$
 
-\[
+$$
 T \approx 4.44\ hours
-\]
+$$
 
 This is an idealized estimate. Real-world transfer time depends on effective throughput and overhead.
 

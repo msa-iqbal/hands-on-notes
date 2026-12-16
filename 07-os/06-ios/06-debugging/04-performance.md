@@ -250,9 +250,9 @@ Decoded images can consume considerably more memory than their compressed file s
 
 For example, an uncompressed 4000 × 3000 image using four bytes per pixel requires approximately:
 
-\[
+$$
 4000 \times 3000 \times 4 = 48{,}000{,}000 \text{ bytes}
-\]
+$$
 
 This is approximately 45.8 MiB before additional image-processing overhead.
 
@@ -335,15 +335,15 @@ Displays refresh at a configured refresh rate.
 
 For a display operating at 60 Hz, one refresh interval is approximately:
 
-\[
+$$
 \frac{1000}{60} \approx 16.67 \text{ ms}
-\]
+$$
 
 For a display operating at 120 Hz:
 
-\[
+$$
 \frac{1000}{120} \approx 8.33 \text{ ms}
-\]
+$$
 
 Actual rendering deadlines and available frame rates depend on the device, display configuration, and system behavior.
 

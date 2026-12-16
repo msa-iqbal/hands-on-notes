@@ -37,7 +37,25 @@ Follow these steps:
 
 The exact option names may differ between Ubuntu releases.
 
-<AsyncImage query="Ubuntu GNOME Ubuntu Desktop Dock auto hide setting screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Ubuntu GNOME Desktop"]
+    A --> B["Ubuntu Dock"]
+    B --> C{"Auto-Hide Enabled?"}
+
+    C -->|"Yes"| D["Dock Hidden Automatically"]
+    C -->|"No"| E["Dock Remains Visible"]
+
+    D --> F{"Move Pointer to Dock Edge?"}
+    F -->|"Yes"| G["Dock Becomes Visible"]
+    F -->|"No"| D
+
+    G --> H["Interact with Applications"]
+    H --> I["Pointer Moves Away"]
+    I --> D
+
+    E --> J["Dock Always Visible"]
+```
 
 # 🗁 Enable or Disable Auto-Hide Using GSettings
 
@@ -158,7 +176,24 @@ Common transparency styles include:
 
 The available options depend on the Dock implementation and theme.
 
-<AsyncImage query="Ubuntu GNOME desktop dock transparent background translucent dock appearance" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Ubuntu GNOME Desktop"]
+    A --> B["Ubuntu Dock"]
+    B --> C["Transparency Settings"]
+
+    C --> D["Default Transparency"]
+    C --> E["Fixed Transparency"]
+    C --> F["Custom Transparency"]
+
+    D --> G["Dynamic Background Appearance"]
+    E --> H["Consistent Background Opacity"]
+    F --> I["User-Defined Opacity"]
+
+    G --> J["Desktop Appearance"]
+    H --> J
+    I --> J
+```
 
 # 🗁 Understanding Transparency Modes
 

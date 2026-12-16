@@ -111,7 +111,7 @@ The method returns a Promise that resolves to one of the permission states.
 A practical implementation:
 
 ```html
-<button id="enableNotifications">
+<button>
   Enable Notifications
 </button>
 ```
@@ -454,16 +454,16 @@ HTML:
 
 ```html
 <div>
-  <button id="enableButton">
+  <button>
     Enable Notifications
   </button>
 
-  <button id="notifyButton" disabled>
+  <button disabled>
     Show Notification
   </button>
 </div>
 
-<p id="status">Notifications are not enabled.</p>
+<p>Notifications are not enabled.</p>
 ```
 
 JavaScript:

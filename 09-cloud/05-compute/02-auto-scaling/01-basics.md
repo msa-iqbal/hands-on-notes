@@ -246,9 +246,9 @@ Consider an application with the following configuration:
 
 The relationship is:
 
-\[
+$$
 2 \leq 4 \leq 10
-\]
+$$
 
 The auto scaling group should maintain capacity within the configured boundaries.
 

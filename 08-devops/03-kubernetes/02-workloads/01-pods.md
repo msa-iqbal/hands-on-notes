@@ -26,7 +26,7 @@ Most Pods contain a single application container. Multi-container Pods are usefu
 
 A Pod provides an execution environment for its containers.
 
-```mermaid id="d0s8mj"
+```mermaid
 flowchart TB
     NODE["Kubernetes Worker Node"]
 
@@ -265,7 +265,7 @@ An ambassador container acts as a communication proxy between the application an
 
 An adapter transforms application output into a format expected by monitoring or integration systems.
 
-```mermaid id="xw6zdp"
+```mermaid
 flowchart TB
     subgraph POD["Multi-Container Pod"]
         APP["Main Application"]
@@ -385,7 +385,7 @@ Important Pod phases include:
 
 A simplified lifecycle:
 
-```mermaid id="v9e8az"
+```mermaid
 stateDiagram-v2
     [*] --> Pending
     Pending --> Running

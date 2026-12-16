@@ -178,7 +178,7 @@ Example:
 The browser can navigate to the element with the corresponding ID.
 
 ```tsx
-<section id="installation">
+<section>
   <h2>Installation</h2>
 </section>
 ```

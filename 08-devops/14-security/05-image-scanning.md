@@ -37,7 +37,7 @@ A typical image-scanning process includes:
 8. Rebuild and rescan the image.
 9. Publish or deploy the approved image.
 
-```mermaid id="v8m2qx"
+```mermaid
 flowchart TD
     A[Source Code] --> B[Build Container Image]
     B --> C[Image Scanner]
@@ -177,9 +177,7 @@ Tool selection depends on requirements such as automation, registry integration,
 
 # 🗁 Trivy Fundamentals
 
-<text> </text>
-
-<text weight="medium">Trivy</text> is an open-source security scanner that can analyze container images, filesystems, repositories, and other software artifacts.
+**Trivy is an open-source security scanner that can analyze container images, filesystems, repositories, and other software artifacts.**
 
 It supports multiple security checks, including:
 
@@ -492,7 +490,7 @@ It analyzes image contents and compares discovered components with vulnerability
 
 A typical architecture includes:
 
-```mermaid id="m8x4qz"
+```mermaid
 flowchart TD
     R[Container Registry] --> C[Clair Scanner]
     C --> P[Package Analysis]
@@ -539,7 +537,7 @@ Continuous scanning evaluates stored images against updated vulnerability inform
 
 A typical process:
 
-```mermaid id="c5n9vt"
+```mermaid
 flowchart TD
     A[Image Published] --> B[Registry Storage]
     B --> C[Initial Scan]

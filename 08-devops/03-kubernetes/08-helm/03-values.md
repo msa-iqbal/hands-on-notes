@@ -27,7 +27,7 @@ Helm combines these inputs and exposes the resulting configuration through the `
 
 The basic configuration flow is:
 
-```mermaid id="v9a2cm"
+```mermaid
 flowchart TD
     A["Chart values.yaml"] --> D["Helm Values"]
     B["Custom Values Files"] --> D

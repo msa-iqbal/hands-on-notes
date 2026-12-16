@@ -281,49 +281,49 @@ The function does not know the final result immediately. Each invocation waits f
 
 The expression expands as follows:
 
-\[
+$$
 factorial(4)=4\times factorial(3)
-\]
+$$
 
-\[
+$$
 factorial(3)=3\times factorial(2)
-\]
+$$
 
-\[
+$$
 factorial(2)=2\times factorial(1)
-\]
+$$
 
-\[
+$$
 factorial(1)=1\times factorial(0)
-\]
+$$
 
-\[
+$$
 factorial(0)=1
-\]
+$$
 
 ### 🖆 Returning Results
 
 Once the base case returns one, the pending calculations complete:
 
-\[
+$$
 factorial(0)=1
-\]
+$$
 
-\[
+$$
 factorial(1)=1\times1=1
-\]
+$$
 
-\[
+$$
 factorial(2)=2\times1=2
-\]
+$$
 
-\[
+$$
 factorial(3)=3\times2=6
-\]
+$$
 
-\[
+$$
 factorial(4)=4\times6=24
-\]
+$$
 
 The call stack allows each invocation to retain its own value of `n` while waiting for the recursive result.
 
@@ -361,9 +361,9 @@ For a positive integer `n`, the function creates approximately `n + 1` active in
 
 Therefore:
 
-\[
+$$
 D(n)=O(n)
-\]
+$$
 
 The maximum call stack usage grows linearly with the input.
 
@@ -399,9 +399,9 @@ function divideUntilOne(n: number): number {
 
 The input decreases approximately as:
 
-\[
+$$
 n,\frac{n}{2},\frac{n}{4},\frac{n}{8},\ldots,1
-\]
+$$
 
 The number of recursive levels is O(log n).
 

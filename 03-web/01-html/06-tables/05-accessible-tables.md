@@ -364,22 +364,22 @@ For these situations, use the `id` and `headers` attributes.
 
     <thead>
         <tr>
-            <th id="department" rowspan="2">Department</th>
-            <th id="first-half" colspan="2">First Half</th>
-            <th id="second-half" colspan="2">Second Half</th>
+            <th rowspan="2">Department</th>
+            <th colspan="2">First Half</th>
+            <th colspan="2">Second Half</th>
         </tr>
 
         <tr>
-            <th id="q1">Q1</th>
-            <th id="q2">Q2</th>
-            <th id="q3">Q3</th>
-            <th id="q4">Q4</th>
+            <th>Q1</th>
+            <th>Q2</th>
+            <th>Q3</th>
+            <th>Q4</th>
         </tr>
     </thead>
 
     <tbody>
         <tr>
-            <th id="engineering" headers="department">
+            <th headers="department">
                 Engineering
             </th>
 
@@ -421,7 +421,7 @@ For example, a table may contain abbreviations, unusual units, or data that requ
 Use regular descriptive text and connect it with `aria-describedby` when appropriate.
 
 ```html
-<p id="sales-description">
+<p>
     Revenue values are shown in thousands of US dollars.
     Negative values indicate a financial loss.
 </p>
@@ -468,7 +468,7 @@ This preserves the native table structure while allowing users to scroll through
     aria-labelledby="orders-heading"
     tabindex="0"
 >
-    <h2 id="orders-heading">Customer Orders</h2>
+    <h2>Customer Orders</h2>
 
     <table>
         <caption>Customer Order Details</caption>

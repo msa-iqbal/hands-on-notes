@@ -392,7 +392,7 @@ Compare against the expected string value instead.
 Session Storage is useful for preserving form progress when users refresh a page or navigate between steps.
 
 ```html
-<form id="registrationForm">
+<form>
     <input
         type="text"
         name="name"
@@ -405,7 +405,7 @@ Session Storage is useful for preserving form progress when users refresh a page
         placeholder="Enter your email"
     >
 
-    <button type="button" id="saveButton">
+    <button type="button">
         Save Progress
     </button>
 </form>

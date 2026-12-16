@@ -236,8 +236,6 @@ The user directory is generally used for extensions installed by an individual a
 
 # 🗁 GNOME Extensions and Extension Manager
 
-<text></text>
-
 Extension Manager is a graphical application for discovering, installing, updating, and managing GNOME Shell extensions.
 
 Its main features include:
@@ -252,8 +250,6 @@ Its main features include:
 It provides an alternative to managing extensions entirely through terminal commands.
 
 # 🗁 GNOME Extensions website
-
-<text></text>
 
 The official GNOME Extensions website provides an online catalog of GNOME Shell extensions.
 

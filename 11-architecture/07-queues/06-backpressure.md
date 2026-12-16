@@ -85,9 +85,9 @@ The number of messages successfully processed per unit of time.
 
 The backlog growth rate can be approximated as:
 
-\[
+$$
 G = \lambda_p - \lambda_c
-\]
+$$
 
 Where:
 
@@ -103,17 +103,17 @@ When:
 
 For example:
 
-\[
+$$
 \lambda_p = 1500
-\]
+$$
 
-\[
+$$
 \lambda_c = 1000
-\]
+$$
 
-\[
+$$
 G = 1500 - 1000 = 500
-\]
+$$
 
 The queue accumulates 500 messages every second.
 
@@ -130,17 +130,17 @@ Suppose a system has the following workload:
 
 After 60 seconds:
 
-\[
+$$
 Q_t = Q_0 + (\lambda_p-\lambda_c)t
-\]
+$$
 
-\[
+$$
 Q_t = 10000 + (2000-1500)\times60
-\]
+$$
 
-\[
+$$
 Q_t = 40000
-\]
+$$
 
 The queue contains approximately 40,000 pending messages after one minute, assuming constant rates and no other message removals.
 
@@ -661,9 +661,9 @@ A queue that remains within its storage limit can still be unhealthy if messages
 
 Little's Law describes the relationship between the average number of items in a stable system, arrival rate, and average time spent in the system.
 
-\[
+$$
 L = \lambda W
-\]
+$$
 
 Where:
 
@@ -673,13 +673,13 @@ Where:
 
 For example, if a system processes 200 messages per second and the average time spent in the system is 5 seconds:
 
-\[
+$$
 L = 200 \times 5
-\]
+$$
 
-\[
+$$
 L = 1000
-\]
+$$
 
 The system contains an average of approximately 1,000 messages.
 

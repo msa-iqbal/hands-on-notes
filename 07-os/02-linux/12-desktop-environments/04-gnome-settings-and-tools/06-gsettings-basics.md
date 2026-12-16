@@ -808,7 +808,7 @@ The following simplified example defines a schema with one Boolean setting:
 ```xml
 <schemalist>
   <schema
-    id="com.example.desktop"
+
     path="/com/example/desktop/">
 
     <key name="enable-feature" type="b">

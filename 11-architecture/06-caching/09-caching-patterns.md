@@ -22,7 +22,7 @@ A caching pattern defines the relationship between an application, a cache, and 
 
 For example, Cache-Aside allows the application to manage cache population and invalidation, while Read-Through delegates cache-miss loading to the cache layer.
 
-```mermaid id="e9j6qn"
+```mermaid
 flowchart TD
     A["Application"] --> B["Caching Strategy"]
     B --> C["Cache"]
@@ -43,7 +43,7 @@ If the requested entry exists, the application returns it.
 
 If the entry is missing, the application retrieves the data from the original source and stores it in the cache.
 
-```mermaid id="y3kt7f"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -87,7 +87,7 @@ If the data exists, the cache returns it.
 
 If the data is missing, the cache invokes a configured loader to retrieve the data from the original source.
 
-```mermaid id="n0qkfp"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -127,7 +127,7 @@ The cache layer handles the write operation and updates the cached representatio
 
 A common implementation persists the database update first and then updates the cache.
 
-```mermaid id="z5j2wq"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -164,7 +164,7 @@ Write-Behind caching stores changes in the cache first and persists them to the 
 
 The application can receive an acknowledgement before the database write completes, according to the configured durability guarantees.
 
-```mermaid id="x1q0ne"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -209,7 +209,7 @@ The cache coordinates interaction with the underlying data source.
 
 Depending on the implementation, Cache-Through can incorporate Read-Through and Write-Through behavior.
 
-```mermaid id="j4qv3x"
+```mermaid
 flowchart TD
     A["Application"] --> B["Cache-Through Layer"]
     B --> C["Cache"]
@@ -238,7 +238,7 @@ Refresh-Ahead caching refreshes cached entries before they expire.
 
 Instead of waiting for a cache miss, the system proactively reloads frequently accessed data.
 
-```mermaid id="3d0zvy"
+```mermaid
 flowchart TD
     A["Cached Entry"] --> B["Approaching Expiration"]
     B --> C["Background Refresh"]
@@ -272,7 +272,7 @@ Time-Based Expiration uses a configured lifetime for each cached entry.
 
 When the lifetime expires, the entry is no longer considered valid.
 
-```mermaid id="4szq8v"
+```mermaid
 flowchart TD
     A["Create Cache Entry"] --> B["Assign TTL"]
     B --> C["Entry Available"]
@@ -306,7 +306,7 @@ Negative Caching stores the result of an unsuccessful lookup.
 
 For example, if a requested user does not exist, the application can temporarily cache that result.
 
-```mermaid id="x5u4ga"
+```mermaid
 flowchart TD
     A["Request User"] --> B["Check Cache"]
     B --> C{"Entry Exists?"}
@@ -342,7 +342,7 @@ Stale-While-Revalidate allows the application to serve an existing stale value w
 
 This avoids making every request wait for a fresh database response.
 
-```mermaid id="b2p4kz"
+```mermaid
 flowchart TD
     A["Incoming Request"] --> B["Check Cached Entry"]
     B --> C{"Fresh?"}
@@ -385,7 +385,7 @@ A common architecture contains:
 
 The application checks the local cache first, then the distributed cache, and finally the database.
 
-```mermaid id="q8jv6x"
+```mermaid
 flowchart TD
     A["Application"] --> B["L1 Local Cache"]
     B --> C{"Cache Hit?"}
@@ -424,7 +424,7 @@ Cache-Only architecture stores and serves data from the cache without using a se
 
 The cache itself is the intended storage system for the data.
 
-```mermaid id="x5w1br"
+```mermaid
 flowchart LR
     A["Application"] --> B["Cache Storage"]
     B --> C["Return Data"]
@@ -453,7 +453,7 @@ For example, a product catalog may use:
 * Event-driven invalidation for distributed synchronization.
 * Refresh-Ahead for frequently accessed product listings.
 
-```mermaid id="j9q7mk"
+```mermaid
 flowchart TD
     A["Product Catalog Service"] --> B["Cache-Aside Reads"]
     A --> C["Write-Through Updates"]

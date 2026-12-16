@@ -614,7 +614,7 @@ The `<a>` (anchor) element is used to create **hyperlinks**, which allow users t
 ```html
 <a href="#contact">Go to Contact Section</a>
 
-<section id="contact">
+<section>
   <h2>Contact Us</h2>
 </section>
 ```
@@ -966,7 +966,7 @@ The `<canvas>` element in HTML is a **powerful API** used to draw graphics direc
 **Syntax**
 
 ```html
-<canvas id="myCanvas" width="400" height="300">
+<canvas width="400" height="300">
   Your browser does not support the canvas element.
 </canvas>
 ```
@@ -991,7 +991,7 @@ Attributes:
     <title>Canvas Example</title>
   </head>
   <body>
-    <canvas id="myCanvas" width="400" height="300">
+    <canvas width="400" height="300">
       Your browser does not support the canvas element.
     </canvas>
 
@@ -1726,7 +1726,7 @@ Collects single-line text.
   <label for="username">Name:</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     placeholder="Enter your name"
     required
@@ -1744,7 +1744,7 @@ Masks user input for privacy.
 ```html
 <form>
   <label for="password">Password:</label>
-  <input type="password" id="password" name="password" required />
+  <input type="password" name="password" required />
 </form>
 ```
 
@@ -1757,7 +1757,7 @@ Validates email format automatically.
   <label for="email">Email:</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
     placeholder="you@example.com"
@@ -1773,11 +1773,11 @@ Restricts input to numeric values within a range.
 <form>
   <!-- Number Input -->
   <label for="age">Age (0–120):</label>
-  <input type="number" id="age" name="age" min="0" max="120" step="1" />
+  <input type="number" name="age" min="0" max="120" step="1" />
 
   <!-- Range Input -->
   <label for="volume">Volume (0–100):</label>
-  <input type="range" id="volume" name="volume" min="0" max="100" step="10" />
+  <input type="range" name="volume" min="0" max="100" step="10" />
 </form>
 ```
 
@@ -1788,9 +1788,9 @@ Allows **only one selection** in a group with the same `name`.
 ```html
 <form>
   <p>Gender:</p>
-  <input type="radio" id="male" name="gender" value="male" />
+  <input type="radio" name="gender" value="male" />
   <label for="male">Male</label>
-  <input type="radio" id="female" name="gender" value="female" />
+  <input type="radio" name="gender" value="female" />
   <label for="female">Female</label>
 </form>
 ```
@@ -1802,9 +1802,9 @@ Allows **multiple selections**.
 ```html
 <form>
   <p>Subscribe to:</p>
-  <input type="checkbox" id="newsletter" name="subscribe" value="newsletter" />
+  <input type="checkbox" name="subscribe" value="newsletter" />
   <label for="newsletter">Newsletter</label>
-  <input type="checkbox" id="offers" name="subscribe" value="offers" />
+  <input type="checkbox" name="subscribe" value="offers" />
   <label for="offers">Special Offers</label>
 </form>
 ```
@@ -1819,23 +1819,23 @@ Collects date, time, or both.
 
   <!-- Date -->
   <label for="dob">Date of Birth:</label>
-  <input type="date" id="dob" name="dob" /><br /><br />
+  <input type="date" name="dob" /><br /><br />
 
   <!-- Time -->
   <label for="alarm">Set Alarm:</label>
-  <input type="time" id="alarm" name="alarm" /><br /><br />
+  <input type="time" name="alarm" /><br /><br />
 
   <!-- Date & Time -->
   <label for="meeting">Meeting Time:</label>
-  <input type="datetime-local" id="meeting" name="meeting" /><br /><br />
+  <input type="datetime-local" name="meeting" /><br /><br />
 
   <!-- Month -->
   <label for="salary">Salary Month:</label>
-  <input type="month" id="salary" name="salary" /><br /><br />
+  <input type="month" name="salary" /><br /><br />
 
   <!-- Week -->
   <label for="week">Project Week:</label>
-  <input type="week" id="week" name="week" /><br /><br />
+  <input type="week" name="week" /><br /><br />
 
   <button type="submit">Submit</button>
 </form>
@@ -1850,16 +1850,16 @@ Specialized inputs for URLs, phone numbers, or search queries.
   <label for="website">Website:</label>
   <input
     type="url"
-    id="website"
+
     name="website"
     placeholder="https://example.com"
   />
 
   <label for="phone">Phone:</label>
-  <input type="tel" id="phone" name="phone" placeholder="+1 123-456-7890" />
+  <input type="tel" name="phone" placeholder="+1 123-456-7890" />
 
   <label for="query">Search:</label>
-  <input type="search" id="query" name="query" placeholder="Search here..." />
+  <input type="search" name="query" placeholder="Search here..." />
 </form>
 ```
 
@@ -1870,7 +1870,7 @@ Allows users to `upload files`. Requires the form to use `enctype="multipart/for
 ```html
 <form action="upload.js" method="post" enctype="multipart/form-data">
   <label for="resume">Upload Resume:</label>
-  <input type="file" id="resume" name="resume" />
+  <input type="file" name="resume" />
   <input type="submit" value="Submit" />
 </form>
 ```
@@ -1882,7 +1882,7 @@ Allows users to select a color.
 ```html
 <form>
   <label for="favcolor">Select a color:</label>
-  <input type="color" id="favcolor" name="favcolor" value="#0000ff" />
+  <input type="color" name="favcolor" value="#0000ff" />
 </form>
 ```
 
@@ -1903,7 +1903,7 @@ The `<input type="hidden">` element is used to store **invisible data** in a for
 
   <!-- Visible field -->
   <label for="name">Name:</label>
-  <input type="text" id="name" name="name" required />
+  <input type="text" name="name" required />
 </form>
 
 <!-- Explanation:
@@ -1949,7 +1949,7 @@ Key Attributes
 <form>
   <label for="message">Message:</label>
   <textarea
-    id="message"
+
     name="message"
     rows="6"
     cols="40"
@@ -2005,7 +2005,7 @@ Attributes of `<option>`
 ```html
 <form>
   <label for="country">Choose a country:</label>
-  <select name="country" id="country" required>
+  <select name="country" required>
     <option value="">--Select--</option>
     <option value="usa">United States</option>
     <option value="uk">United Kingdom</option>
@@ -2026,7 +2026,7 @@ Explanation
 ```html
 <form>
   <label for="fruits">Select your favorite fruits:</label>
-  <select name="fruits[]" id="fruits" multiple size="4">
+  <select name="fruits[]" multiple size="4">
     <option value="apple">Apple</option>
     <option value="banana">Banana</option>
     <option value="orange">Orange</option>
@@ -2111,7 +2111,7 @@ Labels in HTML improve **form accessibility** and **usability**. A `<label>` is 
 ```html
 <form>
   <label for="input_id">Label Text</label>
-  <input type="text" id="input_id" name="field_name" />
+  <input type="text" name="field_name" />
 </form>
 ```
 
@@ -2127,7 +2127,7 @@ Explanation
 
 <form>
   <label for="username">Username:</label>
-  <input type="text" id="username" name="username" />
+  <input type="text" name="username" />
 </form>
 ```
 
@@ -2182,13 +2182,13 @@ Explanation
     <legend>Personal Information</legend>
 
     <label for="name">Name:</label>
-    <input type="text" id="name" name="name" /><br /><br />
+    <input type="text" name="name" /><br /><br />
 
     <label for="email">Email:</label>
-    <input type="email" id="email" name="email" /><br /><br />
+    <input type="email" name="email" /><br /><br />
 
     <label for="phone">Phone:</label>
-    <input type="tel" id="phone" name="phone" />
+    <input type="tel" name="phone" />
   </fieldset>
 </form>
 ```
@@ -2799,7 +2799,7 @@ Web Components rely on **three main technologies:**
 ##### HTML Template with Slot
 
 ```html
-<template id="card-template">
+<template>
   <div class="card"><slot></slot></div>
 </template>
 ```
@@ -2938,7 +2938,7 @@ HTML5 introduced a variety of **JavaScript APIs** that extend what the browser c
 
 | Attribute         | Description                             | Example                                               |
 | ----------------- | --------------------------------------- | ----------------------------------------------------- |
-| `id`              | Unique identifier for an element.       | `<div id="main"></div>`                               |
+| `id`              | Unique identifier for an element.       | `<div></div>`                               |
 | `class`           | Defines one or more CSS classes.        | `<p class="highlight"></p>`                           |
 | `style`           | Inline CSS styles.                      | `<span style="color:red;">Hi</span>`                  |
 | `title`           | Tooltip text on hover.                  | `<abbr title="Hypertext Markup Language">HTML</abbr>` |

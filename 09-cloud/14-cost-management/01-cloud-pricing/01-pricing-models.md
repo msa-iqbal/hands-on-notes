@@ -59,13 +59,13 @@ For example, a virtual machine may generate charges based on:
 
 A simplified cost formula is:
 
-\[
+$$
 \text{Total Cost} =
 \text{Compute} +
 \text{Storage} +
 \text{Networking} +
 \text{Other Services}
-\]
+$$
 
 Actual cloud bills may also include taxes, support fees, marketplace purchases, credits, and adjustments.
 
@@ -144,11 +144,11 @@ Suppose a virtual machine costs $0.10 per hour.
 
 It runs for 200 hours during a billing period.
 
-\[
+$$
 200 \times 0.10 = \$20
-\]
+$$
 
-<text color="secondary" size="xs">Illustrative pricing only; actual provider rates vary.</text>
+Illustrative pricing only; actual provider rates vary.
 
 ### 🖆 Advantages
 
@@ -212,9 +212,9 @@ Assume an object storage service costs $0.02 per GB-month.
 
 If an application stores 500 GB for a full month:
 
-\[
+$$
 500 \times 0.02 = \$10
-\]
+$$
 
 Additional request, retrieval, replication, and data transfer charges may apply.
 
@@ -258,23 +258,23 @@ Assume a workload costs $100 per month under an eligible on-demand rate.
 
 A qualifying commitment provides a 30% discount.
 
-\[
+$$
 100 \times (1 - 0.30) = \$70
-\]
+$$
 
 Monthly savings:
 
-\[
+$$
 100 - 70 = \$30
-\]
+$$
 
 For 12 months:
 
-\[
+$$
 30 \times 12 = \$360
-\]
+$$
 
-<text color="secondary" size="xs">Illustrative calculation; actual reservation terms and discounts vary.</text>
+Illustrative calculation; actual reservation terms and discounts vary.
 
 ### 🖆 Advantages
 
@@ -473,15 +473,15 @@ For example, a hypothetical storage service might use:
 
 For 700 GB:
 
-\[
+$$
 (100 \times 0.10) + (400 \times 0.08) + (200 \times 0.05)
-\]
+$$
 
-\[
+$$
 = 10 + 32 + 10 = \$52
-\]
+$$
 
-<text color="secondary" size="xs">Illustrative tier structure only.</text>
+Illustrative tier structure only.
 
 ### 🖆 Tiered Pricing Characteristics
 
@@ -520,16 +520,16 @@ Examples include:
 
 A simplified formula is:
 
-\[
+$$
 \text{Request Cost} =
 \text{Number of Requests} \times \text{Rate per Request}
-\]
+$$
 
 For example, if a hypothetical service charges $0.40 per million requests and receives 5 million requests:
 
-\[
+$$
 5 \times 0.40 = \$2
-\]
+$$
 
 Other compute, storage, and data transfer charges may also apply.
 
@@ -837,9 +837,9 @@ Total Cost of Ownership (TCO) considers the complete cost of operating a solutio
 
 A simplified model is:
 
-\[
+$$
 TCO = C_{compute} + C_{storage} + C_{network} + C_{license} + C_{operations}
-\]
+$$
 
 Additional considerations may include:
 
@@ -877,7 +877,7 @@ Tasks:
 7. Recommend a pricing model for a production workload.
 8. Recommend a pricing model for a batch-processing workload.
 
-<text color="secondary" size="xs">All values are illustrative and do not represent actual provider quotations.</text>
+All values are illustrative and do not represent actual provider quotations.
 
 ### 🖆 Lab: Estimate a Three-Tier Application
 

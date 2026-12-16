@@ -33,7 +33,7 @@ StatefulSets are useful when application instances cannot be treated as complete
 
 A StatefulSet manages Pods and their associated storage claims.
 
-```mermaid id="a9k2df"
+```mermaid
 flowchart TB
     S["StatefulSet: database"]
 
@@ -92,7 +92,7 @@ Defines how persistent storage can be dynamically provisioned.
 
 Manages the desired number of stateful Pod replicas.
 
-```mermaid id="t7mpxq"
+```mermaid
 flowchart TB
     S["StatefulSet"]
     H["Headless Service"]
@@ -118,7 +118,7 @@ A headless Service is created by setting `clusterIP: None`.
 
 Example:
 
-```yaml id="k29v3d"
+```yaml
 apiVersion: v1
 kind: Service
 
@@ -143,13 +143,13 @@ Save the configuration as `database-service.yaml`.
 
 Create the Service:
 
-```bash id="5k9d2m"
+```bash
 kubectl apply -f database-service.yaml
 ```
 
 Verify it:
 
-```bash id="j8q7wl"
+```bash
 kubectl get service database
 ```
 
@@ -161,7 +161,7 @@ A StatefulSet manifest defines the application replicas, Pod template, governing
 
 Example:
 
-```yaml id="e2v8kx"
+```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 
@@ -231,7 +231,7 @@ The ordinal starts at zero by default.
 
 Inspect the Pods:
 
-```bash id="q1n3mb"
+```bash
 kubectl get pods
 ```
 
@@ -263,13 +263,13 @@ A headless Service provides DNS records for individual Pods, allowing applicatio
 
 Check Service details:
 
-```bash id="m7g1hf"
+```bash
 kubectl get service web
 ```
 
 Inspect Pod DNS-related configuration:
 
-```bash id="b6u1pa"
+```bash
 kubectl get pods -o wide
 ```
 
@@ -281,7 +281,7 @@ StatefulSets commonly use `volumeClaimTemplates` to create a separate Persistent
 
 Example:
 
-```yaml id="p3u8rm"
+```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 
@@ -349,7 +349,7 @@ The `persistentVolumeClaimRetentionPolicy` field can control PVC behavior when a
 
 Example:
 
-```yaml id="v4n9hc"
+```yaml
 spec:
   persistentVolumeClaimRetentionPolicy:
     whenDeleted: Retain
@@ -397,7 +397,7 @@ Allows Pods to be created or terminated without waiting for the preceding ordina
 
 Example:
 
-```yaml id="a7m2vn"
+```yaml
 spec:
   podManagementPolicy: Parallel
 ```
@@ -425,7 +425,7 @@ Updates existing Pods only after they are manually deleted.
 
 Example:
 
-```yaml id="f8m2jx"
+```yaml
 spec:
   updateStrategy:
     type: RollingUpdate
@@ -453,7 +453,7 @@ A partition determines the minimum ordinal that receives an automatic update dur
 
 Example:
 
-```yaml id="h9n3cw"
+```yaml
 spec:
   updateStrategy:
     type: RollingUpdate
@@ -490,19 +490,19 @@ Scaling changes the number of StatefulSet Pods.
 
 Scale to five replicas:
 
-```bash id="d3f7ks"
+```bash
 kubectl scale statefulset web --replicas=5
 ```
 
 Scale down to two replicas:
 
-```bash id="n8q2yu"
+```bash
 kubectl scale statefulset web --replicas=2
 ```
 
 Check the result:
 
-```bash id="b4z1mt"
+```bash
 kubectl get statefulsets
 ```
 
@@ -516,26 +516,26 @@ A StatefulSet can be updated by changing its Pod template.
 
 For example, update the container image:
 
-```bash id="m5q7ne"
+```bash
 kubectl set image statefulset/web \
   nginx=nginx:1.27
 ```
 
 Check rollout status:
 
-```bash id="p2r6va"
+```bash
 kubectl rollout status statefulset/web
 ```
 
 Inspect the StatefulSet:
 
-```bash id="x7c4jw"
+```bash
 kubectl describe statefulset web
 ```
 
 Check the Pod images:
 
-```bash id="u3k9fd"
+```bash
 kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.spec.containers[0].image}{"\n"}{end}'
 ```
 
@@ -547,19 +547,19 @@ StatefulSets maintain revision history through ControllerRevision objects.
 
 Inspect the rollout history:
 
-```bash id="t9v4cx"
+```bash
 kubectl rollout history statefulset/web
 ```
 
 Undo the latest update:
 
-```bash id="r6m2bk"
+```bash
 kubectl rollout undo statefulset/web
 ```
 
 Check the rollout:
 
-```bash id="k8q3zf"
+```bash
 kubectl rollout status statefulset/web
 ```
 
@@ -579,7 +579,7 @@ Readiness probes help determine when a stateful application instance is ready to
 
 Example:
 
-```yaml id="k7w4dp"
+```yaml
 readinessProbe:
   tcpSocket:
     port: 5432
@@ -591,13 +591,13 @@ For production databases, a TCP connection check may be insufficient. An applica
 
 Inspect StatefulSet status:
 
-```bash id="n5u2jw"
+```bash
 kubectl get statefulset database
 ```
 
 Inspect Pod readiness:
 
-```bash id="h2f9az"
+```bash
 kubectl get pods -o wide
 ```
 
@@ -617,7 +617,7 @@ Scheduling can consider:
 
 Example:
 
-```yaml id="w6q2nc"
+```yaml
 spec:
   template:
     spec:
@@ -644,7 +644,7 @@ Resource requests and limits should be configured for stateful application conta
 
 Example:
 
-```yaml id="e4m8bx"
+```yaml
 spec:
   template:
     spec:
@@ -687,7 +687,7 @@ Common kubectl commands:
 
 Inspect all related resources:
 
-```bash id="q4n8mf"
+```bash
 kubectl get sts,pods,svc,pvc
 ```
 
@@ -710,49 +710,49 @@ Common problems:
 
 **List StatefulSets**
 
-```bash id="x3f7nq"
+```bash
 kubectl get statefulsets
 ```
 
 **Inspect a StatefulSet**
 
-```bash id="r8v2mc"
+```bash
 kubectl describe statefulset database
 ```
 
 **Inspect Pods**
 
-```bash id="c5w9zd"
+```bash
 kubectl get pods -o wide
 ```
 
 **Inspect persistent claims**
 
-```bash id="m6q1yk"
+```bash
 kubectl get pvc
 ```
 
 **Inspect persistent volumes**
 
-```bash id="v9b3tw"
+```bash
 kubectl get pv
 ```
 
 **Inspect Pod events**
 
-```bash id="p2j8xf"
+```bash
 kubectl describe pod database-0
 ```
 
 **Check application logs**
 
-```bash id="w4n7az"
+```bash
 kubectl logs database-0
 ```
 
 **Inspect namespace events**
 
-```bash id="k1m5qd"
+```bash
 kubectl get events --sort-by=.metadata.creationTimestamp
 ```
 
@@ -783,7 +783,7 @@ Create a StatefulSet with persistent storage and inspect its behavior.
 
 **Step 1: Create a namespace**
 
-```bash id="g2k6vt"
+```bash
 kubectl create namespace statefulset-lab
 ```
 
@@ -791,7 +791,7 @@ kubectl create namespace statefulset-lab
 
 Save the following configuration as `web-service.yaml`.
 
-```yaml id="n7f3xw"
+```yaml
 apiVersion: v1
 kind: Service
 
@@ -813,7 +813,7 @@ spec:
 
 **Step 3: Apply the Service**
 
-```bash id="u4p9cz"
+```bash
 kubectl apply -f web-service.yaml
 ```
 
@@ -821,7 +821,7 @@ kubectl apply -f web-service.yaml
 
 Save the following configuration as `web-statefulset.yaml`.
 
-```yaml id="j5r8nd"
+```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 
@@ -872,25 +872,25 @@ This exercise requires a cluster with a suitable StorageClass or manually provis
 
 **Step 5: Apply the StatefulSet**
 
-```bash id="v6q2km"
+```bash
 kubectl apply -f web-statefulset.yaml
 ```
 
 **Step 6: Inspect the StatefulSet**
 
-```bash id="c3n8wy"
+```bash
 kubectl get statefulsets -n statefulset-lab
 ```
 
 **Step 7: Inspect Pod identities**
 
-```bash id="f8m2qx"
+```bash
 kubectl get pods -n statefulset-lab
 ```
 
 Expected Pod names:
 
-```text id="a7v4kp"
+```text
 web-0
 web-1
 web-2
@@ -898,13 +898,13 @@ web-2
 
 **Step 8: Inspect persistent volume claims**
 
-```bash id="z2n5jd"
+```bash
 kubectl get pvc -n statefulset-lab
 ```
 
 Expected claim names:
 
-```text id="w6c3ra"
+```text
 web-data-web-0
 web-data-web-1
 web-data-web-2
@@ -912,13 +912,13 @@ web-data-web-2
 
 **Step 9: Delete one Pod**
 
-```bash id="q9m4xf"
+```bash
 kubectl delete pod web-1 -n statefulset-lab
 ```
 
 Inspect the Pods again:
 
-```bash id="h5t8vn"
+```bash
 kubectl get pods -n statefulset-lab
 ```
 
@@ -926,13 +926,13 @@ Kubernetes recreates the Pod using the same ordinal identity.
 
 **Step 10: Inspect the headless Service**
 
-```bash id="p3x7kw"
+```bash
 kubectl get service web -n statefulset-lab
 ```
 
 **Step 11: Scale the StatefulSet**
 
-```bash id="r4y8mn"
+```bash
 kubectl scale statefulset web \
   --replicas=4 \
   -n statefulset-lab
@@ -940,19 +940,19 @@ kubectl scale statefulset web \
 
 Inspect the result:
 
-```bash id="d9k2fv"
+```bash
 kubectl get pods -n statefulset-lab
 ```
 
 **Step 12: Inspect storage associations**
 
-```bash id="b6w3zt"
+```bash
 kubectl get pvc -n statefulset-lab
 ```
 
 **Step 13: Scale down**
 
-```bash id="m8q5jx"
+```bash
 kubectl scale statefulset web \
   --replicas=2 \
   -n statefulset-lab
@@ -960,7 +960,7 @@ kubectl scale statefulset web \
 
 Inspect the remaining Pods and claims:
 
-```bash id="v2n7cp"
+```bash
 kubectl get pods,pvc -n statefulset-lab
 ```
 
@@ -968,7 +968,7 @@ Under the default PVC retention behavior, claims for scaled-down Pods are retain
 
 **Step 14: Clean up**
 
-```bash id="x4j9bw"
+```bash
 kubectl delete namespace statefulset-lab
 ```
 

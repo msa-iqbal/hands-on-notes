@@ -276,9 +276,9 @@ console.log(numbers);
 
 The implementation uses constant auxiliary space:
 
-\[
+$$
 O(1)
-\]
+$$
 
 # 🗁 Descending Order
 
@@ -479,23 +479,23 @@ However, shifting elements introduces additional assignments. The worst-case tim
 
 For an array containing \(n\) elements, Selection Sort performs:
 
-\[
+$$
 (n-1)+(n-2)+\cdots+1
-\]
+$$
 
 comparisons.
 
 Using the arithmetic series formula:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 For an array of five elements:
 
-\[
+$$
 \frac{5(5-1)}{2}=10
-\]
+$$
 
 Therefore, Selection Sort performs ten comparisons regardless of the initial ordering of five elements.
 
@@ -505,9 +505,9 @@ The standard implementation performs at most one swap per outer-loop iteration.
 
 For an array of \(n\) elements:
 
-\[
+$$
 \text{Maximum swaps}=n-1
-\]
+$$
 
 The actual number can be smaller because a swap is skipped when the minimum element is already at the correct position.
 
@@ -524,33 +524,33 @@ Let \(n\) represent the number of elements.
 
 Even when the array is already sorted, Selection Sort searches the remaining unsorted portion during every pass.
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Average Case**
 
 The algorithm performs a quadratic number of comparisons.
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Worst Case**
 
 The algorithm performs the same number of comparisons even when the array is in reverse order.
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Auxiliary Space**
 
 The in-place implementation uses a fixed number of variables.
 
-\[
+$$
 O(1)
-\]
+$$
 
 The copy-returning implementation requires \(O(n)\) additional space for its copied array.
 

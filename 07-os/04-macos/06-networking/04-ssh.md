@@ -632,7 +632,24 @@ Steps:
 4. Enable Remote Login.
 5. Configure which users can access the Mac.
 
-<AsyncImage query="macOS System Settings General Sharing Remote Login SSH toggle screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["General"]
+    B --> C["Sharing"]
+    C --> D["Remote Login"]
+
+    D --> E{"Remote Login Enabled?"}
+
+    E -->|Yes| F["Start SSH Service"]
+    E -->|No| G["Stop SSH Service"]
+
+    F --> H["Allow SSH Connections"]
+    H --> I["Configure Authorized Users"]
+    I --> J["Connect Using SSH Client"]
+
+    J --> K["Remote Terminal Access"]
+    G --> L["SSH Access Disabled"]
+```
 
 When Remote Login is enabled, the Mac can accept incoming SSH connections.
 

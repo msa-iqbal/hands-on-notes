@@ -22,7 +22,7 @@ Consider a typical user registration workflow:
 
 Unit tests can verify the service's business rules independently. Integration tests verify whether the service, repository, database, and other participating components work together as expected.
 
-<text color="secondary">Example backend integration flow</text>
+**Example backend integration flow**
 
 ```text
 HTTP Request

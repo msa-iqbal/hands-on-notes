@@ -125,21 +125,21 @@ Suppose an application currently runs on a VM with four vCPUs and consumes an av
 
 Its approximate average CPU demand is:
 
-\[
+$$
 4 \times 0.50 = 2 \text{ vCPU-equivalents}
-\]
+$$
 
 If the workload is expected to increase by 50%:
 
-\[
+$$
 2 \times 1.50 = 3 \text{ vCPU-equivalents}
-\]
+$$
 
 If the target average utilization is 60%, the estimated required capacity is:
 
-\[
+$$
 \frac{3}{0.60} = 5 \text{ vCPUs}
-\]
+$$
 
 This simplified estimate suggests a configuration with approximately five vCPUs, subject to the provider's available instance sizes and actual benchmark results.
 
@@ -228,7 +228,7 @@ The estimate should consider:
 
 A basic capacity estimate is:
 
-\[
+$$
 S_{\text{required}} =
 S_{\text{OS}} +
 S_{\text{application}} +
@@ -236,7 +236,7 @@ S_{\text{data}} +
 S_{\text{logs}} +
 S_{\text{temporary}} +
 S_{\text{headroom}}
-\]
+$$
 
 Example:
 
@@ -312,9 +312,9 @@ A simplified bandwidth estimate can be calculated using request volume and avera
 
 Suppose an API handles 500 requests per second, with an average response size of 100 KB.
 
-\[
+$$
 500 \times 100 \text{ KB} = 50{,}000 \text{ KB/s}
-\]
+$$
 
 This is approximately 50 MB/s of response payload before accounting for protocol overhead, retransmissions, request traffic, and other network activity.
 
@@ -340,7 +340,7 @@ A temporary increase above normal resource consumption.
 
 Unused capacity intentionally reserved for unexpected demand and operational stability.
 
-```mermaid id="b4h8zc"
+```mermaid
 flowchart TD
     A["Workload Resource Demand"] --> B["Baseline Demand"]
     A --> C["Peak Demand"]
@@ -362,9 +362,9 @@ Resource headroom is the capacity remaining after the workload's current resourc
 
 For example, if a VM has 16 GiB of RAM and currently uses 12 GiB:
 
-\[
+$$
 16 - 12 = 4 \text{ GiB}
-\]
+$$
 
 Its remaining memory capacity is 4 GiB, or 25% of the total.
 
@@ -468,7 +468,7 @@ Actual sizing must be validated against application benchmarks, provider specifi
 
 A systematic sizing process reduces guesswork and improves deployment decisions.
 
-```mermaid id="i6utw3"
+```mermaid
 flowchart TD
     A["Gather Application Requirements"] --> B["Identify Workload Characteristics"]
     B --> C["Measure CPU Usage"]
@@ -541,7 +541,7 @@ Examples include:
 * Expanding disk capacity.
 * Selecting a higher-performance instance type.
 
-```mermaid id="m7tn0z"
+```mermaid
 flowchart TD
     A["Small VM"] --> B["Increase CPU"]
     B --> C["Increase Memory"]
@@ -571,7 +571,7 @@ Horizontal sizing increases capacity by adding more VM instances.
 
 Instead of making one VM larger, multiple instances share the workload.
 
-```mermaid id="d4y63u"
+```mermaid
 flowchart TD
     A["Incoming Traffic"] --> B["Load Balancer"]
     B --> C["VM Instance 1"]
@@ -655,7 +655,7 @@ Symptoms:
 * Increased latency.
 * Connection timeouts.
 
-```mermaid id="w9g2rz"
+```mermaid
 flowchart TD
     A["Application Performance Problem"] --> B{"Which Resource Is Constrained?"}
     B -->|CPU| C["Inspect CPU Utilization and Run Queue"]
@@ -817,19 +817,19 @@ A simplified capacity projection can use a growth factor.
 
 If current demand is 100 units and expected growth is 30%:
 
-\[
+$$
 D_{\text{future}} = 100 \times 1.30 = 130
-\]
+$$
 
 If demand grows by 30% annually, a simple compound growth estimate over three years is:
 
-\[
+$$
 D_3 = 100 \times (1.30)^3
-\]
+$$
 
-\[
+$$
 D_3 = 219.7
-\]
+$$
 
 This model assumes a constant growth rate. Real workload growth may be irregular and should be validated using historical trends and business forecasts.
 
@@ -853,7 +853,7 @@ A high-availability sizing plan should consider:
 * Recovery time objectives.
 * Autoscaling response time.
 
-```mermaid id="g5t2xm"
+```mermaid
 flowchart TD
     A["Normal Operation"] --> B["VM 1"]
     A --> C["VM 2"]

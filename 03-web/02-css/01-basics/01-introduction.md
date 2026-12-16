@@ -65,7 +65,7 @@ These three technologies form the foundation of front-end web development.
 Example:
 
 ```html
-<button id="myButton">Click Me</button>
+<button>Click Me</button>
 ```
 
 ```css

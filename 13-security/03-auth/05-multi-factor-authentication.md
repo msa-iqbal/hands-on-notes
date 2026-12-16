@@ -355,9 +355,9 @@ The algorithm uses a time counter derived from the current Unix time and a confi
 
 A simplified representation is:
 
-\[
+$$
 T = \left\lfloor \frac{CurrentTime - T_0}{X} \right\rfloor
-\]
+$$
 
 Where:
 
@@ -371,7 +371,7 @@ Typical authenticator configurations use a 30-second time step, although the pro
 
 ### 🖆 TOTP Workflow
 
-```mermaid id="v1e5pa"
+```mermaid
 sequenceDiagram
     participant U as User
     participant A as Application
@@ -412,9 +412,9 @@ Unlike TOTP, HOTP does not depend on the current time.
 
 A simplified representation is:
 
-\[
+$$
 OTP = Truncate(HMAC(K, C))
-\]
+$$
 
 Where:
 
@@ -477,7 +477,7 @@ During registration:
 5. The server validates the response.
 6. The server stores the credential ID and public key.
 
-```mermaid id="32x0ew"
+```mermaid
 sequenceDiagram
     participant U as User
     participant B as Browser
@@ -506,7 +506,7 @@ During authentication:
 5. The server validates the signature and associated data.
 6. Authentication succeeds if all checks pass.
 
-```mermaid id="t2kn8q"
+```mermaid
 sequenceDiagram
     participant U as User
     participant B as Browser
@@ -662,7 +662,7 @@ Avoid relying solely on easily discovered personal information or security quest
 
 A typical MFA login process:
 
-```mermaid id="79pzpp"
+```mermaid
 sequenceDiagram
     participant U as User
     participant B as Browser
@@ -801,7 +801,7 @@ Prevention:
 
 A web application may separate MFA responsibilities into dedicated components:
 
-```mermaid id="qf3zrg"
+```mermaid
 flowchart TD
     A["Login Endpoint"] --> B["Primary Credential Verification"]
     B --> C["MFA Policy Evaluation"]

@@ -32,7 +32,23 @@ Official website:
 
 [https://code.visualstudio.com/](https://code.visualstudio.com/)
 
-<AsyncImage query="Visual Studio Code official download website platform download options screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Open Visual Studio Code Website"] --> B["Select Download"]
+    B --> C["Choose Operating System"]
+    C --> D{"Available Platform"}
+    D --> E["Windows"]
+    D --> F["macOS"]
+    D --> G["Linux"]
+    E --> H["Select Installer or User Setup"]
+    F --> I["Download macOS Package"]
+    G --> J["Choose .deb, .rpm, or .tar.gz"]
+    H --> K["Download VS Code"]
+    I --> K
+    J --> K
+    K --> L["Run Installer or Extract Package"]
+    L --> M["Launch Visual Studio Code"]
+```
 
 Available installation packages include:
 
@@ -93,7 +109,23 @@ Advantages:
 7. Complete the installation.
 8. Launch Visual Studio Code.
 
-<AsyncImageGroup query={["Visual Studio Code Windows setup installation wizard license agreement","Visual Studio Code Windows installer additional tasks add to PATH context menu","Visual Studio Code running on Windows desktop"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["Run VS Code Windows Installer"] --> B["Welcome to Setup"]
+    B --> C["Accept License Agreement"]
+    C --> D["Choose Installation Location"]
+    D --> E["Select Start Menu Folder"]
+    E --> F["Configure Additional Tasks"]
+    F --> G["Add to PATH"]
+    F --> H["Add 'Open with Code' Context Menu"]
+    F --> I["Create Desktop Icon"]
+    G --> J["Ready to Install"]
+    H --> J
+    I --> J
+    J --> K["Install Visual Studio Code"]
+    K --> L["Complete Setup"]
+    L --> M["Launch Visual Studio Code"]
+```
 
 **Recommended Installation Options**
 
@@ -136,7 +168,18 @@ VS Code can be installed on macOS using the official archive or package distribu
 5. Launch Visual Studio Code.
 6. Approve the application if macOS requests confirmation.
 
-<AsyncImageGroup query={["Visual Studio Code macOS download universal zip","Visual Studio Code macOS Applications folder installation","Visual Studio Code running on macOS desktop"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["Download VS Code for macOS"] --> B["Choose Universal ZIP or Apple Silicon / Intel Build"]
+    B --> C["Download ZIP Archive"]
+    C --> D["Extract Archive"]
+    D --> E["Locate Visual Studio Code.app"]
+    E --> F["Move Application to Applications Folder"]
+    F --> G["Open Applications"]
+    G --> H["Launch Visual Studio Code"]
+    H --> I["macOS Security Verification"]
+    I --> J["VS Code Running on macOS"]
+```
 
 **Enable the `code` Command**
 
@@ -566,7 +609,7 @@ This verifies that VS Code is installed and that the Node.js runtime is availabl
 
 The installation process differs by operating system, but the general workflow is similar.
 
-```mermaid id="7m8yqz"
+```mermaid
 flowchart TD
     A["Choose Operating System"] --> B["Download Compatible Package"]
     B --> C["Install VS Code"]

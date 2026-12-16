@@ -1218,9 +1218,7 @@ They can provide:
 
 ### 🖆 Oh My Zsh
 
-<text> <escape> </escape> </text>
-
-<Entity value="Oh My Zsh" category="software" disambig="Zsh configuration framework and plugin manager"/> is a community-driven framework for managing Zsh configuration.
+Zsh configuration framework and plugin manager is a community-driven framework for managing Zsh configuration.
 
 Official website:
 

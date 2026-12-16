@@ -152,9 +152,9 @@ Risk represents the potential for loss or damage when a threat exploits a vulner
 
 A simplified risk model is:
 
-\[
+$$
 \text{Risk} = \text{Likelihood} \times \text{Impact}
-\]
+$$
 
 For example:
 

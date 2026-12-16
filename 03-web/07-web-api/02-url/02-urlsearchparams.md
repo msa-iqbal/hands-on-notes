@@ -531,7 +531,7 @@ This approach avoids manually concatenating query strings and handles parameter 
 `URLSearchParams` can be initialized from a `FormData` object.
 
 ```html
-<form id="searchForm">
+<form>
     <input name="search" value="javascript">
     <input name="category" value="programming">
 

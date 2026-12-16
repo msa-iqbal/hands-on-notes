@@ -51,20 +51,12 @@ Without version control, tracking these modifications manually becomes difficult
 
 With Git, each meaningful change can be recorded as a commit.
 
-```text
-Initial project
-      |
-      v
-Add login functionality
-      |
-      v
-Add registration
-      |
-      v
-Add authentication middleware
-      |
-      v
-Add password reset
+```mermaid
+flowchart TD
+    A["Initial Project"] --> B["Add Login Functionality"]
+    B --> C["Add Registration"]
+    C --> D["Add Authentication Middleware"]
+    D --> E["Add Password Reset"]
 ```
 
 You can inspect the history and understand how the application evolved.
@@ -176,20 +168,15 @@ These commands have different purposes and consequences, which will be covered i
 
 Multiple developers can work on different features using separate branches.
 
-```text
-                 main
-                   |
-          -------------------
-          |                 |
-     feature/login     feature/payment
-          |                 |
-      Development        Development
-          |                 |
-          ---------+--------
-                   |
-                 Merge
-                   |
-                  main
+```mermaid
+flowchart TD
+    A["main"] --> B["feature/login"]
+    A --> C["feature/payment"]
+    B --> D["Development"]
+    C --> E["Development"]
+    D --> F["Merge"]
+    E --> F
+    F --> G["main"]
 ```
 
 ### 🖆 Collaboration
@@ -237,18 +224,10 @@ Developers can save different versions of files locally.
 
 **Architecture**
 
-```text
-Developer's Computer
-        |
-        v
-+------------------+
-| Project Files    |
-+------------------+
-        |
-        v
-+------------------+
-| Local Version DB |
-+------------------+
+```mermaid
+flowchart TD
+    A["Developer's Computer"] --> B["Project Files"]
+    B --> C["Local Version Database"]
 ```
 
 **Characteristics**
@@ -276,17 +255,12 @@ Developers connect to that server to obtain files and submit changes.
 
 **Architecture**
 
-```text
-              Central Server
-             +---------------+
-             | Repository    |
-             | Version Data  |
-             +---------------+
-                    |
-         +----------+----------+
-         |          |          |
-         v          v          v
-      Client A   Client B   Client C
+```mermaid
+flowchart TD
+    A["Central Server<br/>Repository<br/>Version Data"]
+    A --> B["Client A"]
+    A --> C["Client B"]
+    A --> D["Client C"]
 ```
 
 **Characteristics**
@@ -323,16 +297,15 @@ Developers can perform most version control operations locally.
 
 **Architecture**
 
-```text
-                 Remote Repository
-                        |
-          +-------------+-------------+
-          |             |             |
-          v             v             v
-       Client A      Client B      Client C
-          |             |             |
-      Local Repo    Local Repo    Local Repo
-      Full History  Full History  Full History
+```mermaid
+flowchart TD
+    A["Remote Repository"] --> B["Client A"]
+    A --> C["Client B"]
+    A --> D["Client C"]
+
+    B --> E["Local Repository<br/>Full History"]
+    C --> F["Local Repository<br/>Full History"]
+    D --> G["Local Repository<br/>Full History"]
 ```
 
 **Characteristics**
@@ -522,21 +495,15 @@ It does not need to create a completely new copy of every unchanged file.
 
 ### 🖆 Snapshot Sharing
 
-```text
-                Commit A
-                   |
-          +--------+--------+
-          |        |        |
-          v        v        v
-        Blob 1   Blob 2   Blob 3
-                            |
-                            |
-                         Commit B
-                            |
-                   +--------+--------+
-                   |        |        |
-                   v        v        v
-                 Blob 1   Blob 2   Blob 4
+```mermaid
+flowchart TD
+    A["Remote Repository"] --> B["Client A"]
+    A --> C["Client B"]
+    A --> D["Client C"]
+
+    B --> E["Local Repository<br/>Full History"]
+    C --> F["Local Repository<br/>Full History"]
+    D --> G["Local Repository<br/>Full History"]
 ```
 
 In this simplified example:
@@ -567,20 +534,12 @@ A delta-based system can store an original version and subsequent differences.
 
 Example:
 
-```text
-Version 1
-    |
-    v
-Difference 1
-    |
-    v
-Version 2
-    |
-    v
-Difference 2
-    |
-    v
-Version 3
+```mermaid
+flowchart TD
+    A["Version 1"] --> B["Difference 1"]
+    B --> C["Version 2"]
+    C --> D["Difference 2"]
+    D --> E["Version 3"]
 ```
 
 To reconstruct a later version, the system may need to apply a sequence of differences.
@@ -589,10 +548,11 @@ To reconstruct a later version, the system may need to apply a sequence of diffe
 
 Git represents commits as project snapshots.
 
-```text
-Commit A --> Snapshot A
-Commit B --> Snapshot B
-Commit C --> Snapshot C
+```mermaid
+flowchart TD
+    A["Commit A"] --> B["Snapshot A"]
+    C["Commit B"] --> D["Snapshot B"]
+    E["Commit C"] --> F["Snapshot C"]
 ```
 
 Each snapshot is represented by a tree object and references the file contents it contains.
@@ -628,21 +588,14 @@ These objects are stored in Git's object database.
 
 ### 🖆 Simplified Git Data Model
 
-```text
-             Branch Reference
-                    |
-                    v
-                  Commit
-                    |
-                    v
-                   Tree
-              /     |     \
-             /      |      \
-            v       v       v
-          Blob    Tree    Blob
-                   |
-                   v
-                  Blob
+```mermaid
+flowchart TD
+    A["Branch Reference"] --> B["Commit"]
+    B --> C["Tree"]
+    C --> D["Blob"]
+    C --> E["Tree"]
+    C --> F["Blob"]
+    E --> G["Blob"]
 ```
 
 A commit references a root tree.
@@ -797,14 +750,10 @@ An object ID is derived from a cryptographic hash of the object's type, length, 
 
 Conceptually:
 
-```text
-Object Type + Size + Content
-              |
-              v
-       Cryptographic Hash
-              |
-              v
-           Object ID
+```mermaid
+flowchart TD
+    A["Object Type + Size + Content"] --> B["Cryptographic Hash"]
+    B --> C["Object ID"]
 ```
 
 For example:
@@ -922,24 +871,12 @@ The change is now staged.
 
 ### 🖆 State Transition
 
-```text
-             Untracked
-                 |
-                 | git add
-                 v
-               Staged
-                 |
-                 | git commit
-                 v
-             Unmodified
-                 |
-                 | Modify file
-                 v
-              Modified
-                 |
-                 | git add
-                 v
-               Staged
+```mermaid
+flowchart TD
+    A["Untracked"] -->|git add| B["Staged"]
+    B -->|git commit| C["Unmodified"]
+    C -->|Modify file| D["Modified"]
+    D -->|git add| B
 ```
 
 A staged file can also be modified again before committing. In that case, Git can show separate staged and unstaged changes for the same file.
@@ -974,36 +911,11 @@ It may be hosted on GitHub, GitLab, Bitbucket, or a private Git server.
 
 **Complete Workflow**
 
-```text
-+----------------------+
-|   Working Directory  |
-|                      |
-|  Modify/Create Files |
-+----------------------+
-           |
-           | git add
-           v
-+----------------------+
-|    Staging Area      |
-|                      |
-|  Selected Changes    |
-+----------------------+
-           |
-           | git commit
-           v
-+----------------------+
-|   Local Repository   |
-|                      |
-|  Commits and History |
-+----------------------+
-           |
-           | git push
-           v
-+----------------------+
-|   Remote Repository  |
-|                      |
-|  Shared Repository   |
-+----------------------+
+```mermaid
+flowchart TD
+    A["Working Directory<br/>Modify/Create Files"] -->|git add| B["Staging Area<br/>Selected Changes"]
+    B -->|git commit| C["Local Repository<br/>Commits and History"]
+    C -->|git push| D["Remote Repository<br/>Shared Repository"]
 ```
 
 **Important Commands**
@@ -1027,14 +939,10 @@ In the normal branch-attached state, HEAD points symbolically to the current bra
 
 Example:
 
-```text
-HEAD
- |
- v
-main
- |
- v
-Commit C
+```mermaid
+flowchart TD
+    A["HEAD"] --> B["main"]
+    B --> C["Commit C"]
 ```
 
 When you switch to another branch:
@@ -1049,8 +957,9 @@ HEAD follows the newly checked-out branch.
 
 Normally:
 
-```text
-HEAD -> main -> Commit C
+```mermaid
+flowchart LR
+    A["HEAD"] --> B["main"] --> C["Commit C"]
 ```
 
 In a detached HEAD state, HEAD points directly to a commit instead of symbolically referencing a branch.
@@ -1097,20 +1006,22 @@ A DAG consists of:
 
 ### 🖆 Linear History
 
-```text
-A --> B --> C --> D
+```mermaid
+flowchart LR
+    A["A"] --> B["B"] --> C["C"] --> D["D"]
 ```
 
 Each commit has one parent, except the initial commit.
 
 ### 🖆 Branching History
 
-```text
-       B --> C
-      /       \
-A ---          E
-      \       /
-       D ----
+```mermaid
+flowchart TD
+    A["A"] --> B["B"]
+    A --> D["D"]
+    B --> C["C"]
+    D --> E["E"]
+    C --> E
 ```
 
 This is a simplified graph showing two lines of development that later converge.

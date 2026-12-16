@@ -153,13 +153,13 @@ Open the Elements tab and inspect the root element.
 Typical React root:
 
 ```html
-<div id="root"></div>
+<div></div>
 ```
 
 Typical Next.js application root:
 
 ```html
-<div id="__next"></div>
+<div></div>
 ```
 
 If the root element is empty, investigate JavaScript execution and rendering.
@@ -424,7 +424,7 @@ Potential problems:
 Verify that the HTML root element exists:
 
 ```html
-<div id="root"></div>
+<div></div>
 ```
 
 Verify that the entry point references the correct component and that the component is exported properly.
@@ -600,7 +600,7 @@ createApp(App).mount("#app");
 Verify that the HTML contains:
 
 ```html
-<div id="app"></div>
+<div></div>
 ```
 
 Common problems:

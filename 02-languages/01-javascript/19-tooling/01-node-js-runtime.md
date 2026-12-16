@@ -54,7 +54,30 @@ JavaScript language features such as variables, functions, classes, promises, an
 
 Node.js uses several important technologies to execute JavaScript and handle asynchronous operations.
 
-<AsyncImage query="Node.js runtime architecture diagram V8 event loop libuv thread pool operating system" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TB
+    A["JavaScript Application"] --> B["Node.js Runtime"]
+
+    B --> C["V8 JavaScript Engine"]
+    B --> D["Node.js APIs"]
+    B --> E["Event Loop"]
+    B --> F["libuv"]
+
+    C --> G["JavaScript Execution"]
+    D --> H["File System, HTTP, Streams"]
+    E --> I["Event and Callback Processing"]
+    F --> J["Asynchronous I/O"]
+
+    F --> K["Thread Pool"]
+    K --> L["File System Operations"]
+    K --> M["DNS Lookup and Other Tasks"]
+
+    J --> N["Operating System"]
+    N --> O["Network and System Resources"]
+
+    I --> P["Callback Execution"]
+    G --> P
+```
 
 The main components include:
 
@@ -96,7 +119,27 @@ The operating system provides lower-level capabilities such as file access, netw
 
 A simplified execution flow:
 
-<AsyncImage query="Node.js JavaScript execution flow V8 event loop libuv asynchronous operations architecture diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["JavaScript Code"] --> B["Node.js Runtime"]
+    B --> C["V8 Engine"]
+    C --> D["Execute JavaScript"]
+
+    D --> E{"Operation Type?"}
+
+    E -->|Synchronous| F["Execute on Main Thread"]
+    E -->|Asynchronous| G["Delegate Operation"]
+
+    G --> H["Operating System / libuv"]
+    H --> I["I/O Operation or Thread Pool Task"]
+    I --> J["Operation Completed"]
+    J --> K["Callback / Promise Resolution"]
+
+    K --> L["Event Loop"]
+    F --> L
+    L --> M["Execute Ready Callbacks"]
+    M --> N["Continue JavaScript Execution"]
+```
 
 * Node.js loads the JavaScript application.
 * V8 parses and executes JavaScript.

@@ -84,9 +84,9 @@ This is the fundamental NAT444 architecture.
 
 RFC 6598 defines a special IPv4 address block for shared address space used in service-provider networks.
 
-<badge color="success">RFC 6598</badge>
+**✅ RFC 6598**
 
-<title size="2xl" color="default" tabularNums>100.64.0.0/10</title>
+### 🖆 100.64.0.0/10
 
 The address range is:
 
@@ -132,7 +132,7 @@ A typical outbound connection follows these steps:
 
 Example:
 
-<text weight="semibold" color="default">Before CGNAT</text>
+**Before CGNAT**
 
 ```text
 Source IP:       100.64.10.20
@@ -142,7 +142,7 @@ Destination Port: 443
 Protocol:        TCP
 ```
 
-<text weight="semibold" color="default">After CGNAT</text>
+**After CGNAT**
 
 ```text
 Source IP:       203.0.113.10

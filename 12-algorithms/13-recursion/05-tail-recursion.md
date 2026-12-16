@@ -79,9 +79,9 @@ The recursive call is followed by an addition operation.
 
 Conceptually:
 
-\[
+$$
 S(n)=n+S(n-1)
-\]
+$$
 
 The current invocation must preserve `n` until the recursive result becomes available.
 
@@ -130,9 +130,9 @@ Instead of waiting for recursive calls to return before performing calculations,
 
 The factorial definition is:
 
-\[
+$$
 n! = n \times (n-1)!
-\]
+$$
 
 The accumulator stores the multiplication result as recursion progresses.
 
@@ -253,9 +253,9 @@ The recursive call is the final operation.
 
 The Euclidean algorithm calculates the greatest common divisor using repeated remainder operations.
 
-\[
+$$
 gcd(a,b)=gcd(b,a\bmod b)
-\]
+$$
 
 The base case is reached when `b` becomes zero.
 

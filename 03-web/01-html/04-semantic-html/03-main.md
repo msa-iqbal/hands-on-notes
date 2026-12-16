@@ -272,7 +272,7 @@ A skip link allows keyboard users to bypass repeated navigation and move directl
     </nav>
   </header>
 
-  <main id="main-content">
+  <main>
     <h1>Welcome</h1>
     <p>This is the primary content.</p>
   </main>

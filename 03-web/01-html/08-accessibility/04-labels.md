@@ -24,7 +24,7 @@ Example:
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -67,7 +67,7 @@ Clicking a label activates or focuses its associated form control.
 
 <input
   type="checkbox"
-  id="terms"
+
   name="terms"
 >
 ```
@@ -91,7 +91,7 @@ The basic syntax is:
   Descriptive Text
 </label>
 
-<input id="control-id" type="text">
+<input type="text">
 ```
 
 ### 🖆 Important Attributes
@@ -128,7 +128,7 @@ Explicit association connects a label to a form control using the `for` and `id`
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -142,7 +142,7 @@ The value of the label's `for` attribute must exactly match the control's `id`.
         |
         | Matches
         |
-<input id="email">
+<input>
 ```
 
 When the user clicks the label, the browser focuses the associated input.
@@ -156,7 +156,7 @@ When the user clicks the label, the browser focuses the associated input.
 
     <input
       type="text"
-      id="first-name"
+
       name="firstName"
     >
   </div>
@@ -166,7 +166,7 @@ When the user clicks the label, the browser focuses the associated input.
 
     <input
       type="text"
-      id="last-name"
+
       name="lastName"
     >
   </div>
@@ -176,7 +176,7 @@ When the user clicks the label, the browser focuses the associated input.
 
     <input
       type="email"
-      id="email"
+
       name="email"
     >
   </div>
@@ -260,7 +260,7 @@ The `<label>` element can be associated with different types of form controls.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -272,7 +272,7 @@ The `<label>` element can be associated with different types of form controls.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -284,7 +284,7 @@ The `<label>` element can be associated with different types of form controls.
 
 <input
   type="password"
-  id="password"
+
   name="password"
 >
 ```
@@ -296,7 +296,7 @@ The `<label>` element can be associated with different types of form controls.
 
 <input
   type="number"
-  id="age"
+
   name="age"
   min="18"
 >
@@ -309,7 +309,7 @@ The `<label>` element can be associated with different types of form controls.
 
 <input
   type="date"
-  id="birth-date"
+
   name="birthDate"
 >
 ```
@@ -329,7 +329,7 @@ Checkboxes and radio buttons benefit significantly from properly associated labe
 
 <input
   type="checkbox"
-  id="newsletter"
+
   name="newsletter"
   value="yes"
 >
@@ -346,7 +346,7 @@ The user can activate the checkbox by clicking its label.
   <label for="html">
     <input
       type="checkbox"
-      id="html"
+
       name="interests"
       value="html"
     >
@@ -356,7 +356,7 @@ The user can activate the checkbox by clicking its label.
   <label for="css">
     <input
       type="checkbox"
-      id="css"
+
       name="interests"
       value="css"
     >
@@ -366,7 +366,7 @@ The user can activate the checkbox by clicking its label.
   <label for="javascript">
     <input
       type="checkbox"
-      id="javascript"
+
       name="interests"
       value="javascript"
     >
@@ -388,7 +388,7 @@ Radio buttons allow users to select one option from a group.
   <label for="male">
     <input
       type="radio"
-      id="male"
+
       name="gender"
       value="male"
     >
@@ -398,7 +398,7 @@ Radio buttons allow users to select one option from a group.
   <label for="female">
     <input
       type="radio"
-      id="female"
+
       name="gender"
       value="female"
     >
@@ -408,7 +408,7 @@ Radio buttons allow users to select one option from a group.
   <label for="other">
     <input
       type="radio"
-      id="other"
+
       name="gender"
       value="other"
     >
@@ -432,7 +432,7 @@ A `<select>` element should have a descriptive label.
   Select Your Country
 </label>
 
-<select id="country" name="country">
+<select name="country">
   <option value="">Choose a country</option>
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
@@ -454,7 +454,7 @@ A `<textarea>` should also have an associated label.
 </label>
 
 <textarea
-  id="message"
+
   name="message"
   rows="5"
   cols="40"
@@ -476,7 +476,7 @@ For example:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 
@@ -496,12 +496,12 @@ For supporting information, a more predictable approach is to use `aria-describe
 
 <input
   type="email"
-  id="email"
+
   name="email"
   aria-describedby="email-help"
 >
 
-<p id="email-help">
+<p>
   We will use this address for account notifications.
 </p>
 ```
@@ -523,7 +523,7 @@ The `<fieldset>` element groups related controls, while `<legend>` provides a ca
   <label for="contact-email">
     <input
       type="radio"
-      id="contact-email"
+
       name="contact"
       value="email"
     >
@@ -533,7 +533,7 @@ The `<fieldset>` element groups related controls, while `<legend>` provides a ca
   <label for="contact-phone">
     <input
       type="radio"
-      id="contact-phone"
+
       name="contact"
       value="phone"
     >
@@ -565,7 +565,7 @@ A label identifies the purpose of a form control.
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -581,7 +581,7 @@ A placeholder provides a short example or hint inside an empty input.
 
 <input
   type="text"
-  id="username"
+
   name="username"
   placeholder="e.g. john123"
 >
@@ -626,7 +626,7 @@ However, visible labels are generally preferable because they help all users, no
 `aria-labelledby` references an existing element to provide an accessible name.
 
 ```html
-<h2 id="search-heading">Search Products</h2>
+<h2>Search Products</h2>
 
 <input
   type="search"
@@ -646,12 +646,12 @@ However, visible labels are generally preferable because they help all users, no
 
 <input
   type="password"
-  id="password"
+
   name="password"
   aria-describedby="password-help"
 >
 
-<p id="password-help">
+<p>
   Use at least 12 characters.
 </p>
 ```
@@ -679,7 +679,7 @@ Labels can be styled using ordinary CSS selectors.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -702,7 +702,7 @@ Labels can be styled using ordinary CSS selectors.
 
 <input
   type="text"
-  id="username"
+
   name="username"
   required
 >
@@ -725,7 +725,7 @@ When using a visual required indicator, also communicate the requirement program
 
   <input
     type="email"
-    id="email"
+
     name="email"
   >
 </div>
@@ -773,7 +773,7 @@ Better:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -787,7 +787,7 @@ Incorrect:
 
 <input
   type="text"
-  id="user-name"
+
   name="username"
 >
 ```
@@ -799,7 +799,7 @@ Better:
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -810,10 +810,10 @@ Incorrect:
 
 ```html
 <label for="email">Email</label>
-<input type="email" id="email">
+<input type="email">
 
 <label for="email">Work Email</label>
-<input type="email" id="email">
+<input type="email">
 ```
 
 IDs must be unique within the document.
@@ -822,10 +822,10 @@ Better:
 
 ```html
 <label for="personal-email">Personal Email</label>
-<input type="email" id="personal-email">
+<input type="email">
 
 <label for="work-email">Work Email</label>
-<input type="email" id="work-email">
+<input type="email">
 ```
 
 ### 🖆 Using Placeholder as the Only Label
@@ -846,7 +846,7 @@ Better:
 
 <input
   type="text"
-  id="name"
+
   name="name"
   placeholder="e.g. John Smith"
 >
@@ -868,10 +868,10 @@ Better:
 
 ```html
 <label for="first-name">First Name</label>
-<input type="text" id="first-name" name="firstName">
+<input type="text" name="firstName">
 
 <label for="last-name">Last Name</label>
-<input type="text" id="last-name" name="lastName">
+<input type="text" name="lastName">
 ```
 
 ### 🖆 Hiding Labels Without Providing an Accessible Name

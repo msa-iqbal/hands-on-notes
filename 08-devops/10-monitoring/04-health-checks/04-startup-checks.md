@@ -495,9 +495,9 @@ The startup probe provides a failure budget that determines how long Kubernetes 
 
 A useful approximation is:
 
-\[
+$$
 T \approx \text{failureThreshold} \times \text{periodSeconds}
-\]
+$$
 
 For example:
 
@@ -508,9 +508,9 @@ failureThreshold: 30
 
 Approximate startup failure budget:
 
-\[
+$$
 T \approx 30 \times 10 = 300 \text{ seconds}
-\]
+$$
 
 This provides approximately five minutes of probe-failure budget.
 

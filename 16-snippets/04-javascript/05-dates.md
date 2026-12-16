@@ -1128,7 +1128,7 @@ Use a known schema or explicit field names when converting JSON values into date
 HTML date inputs return date strings rather than JavaScript `Date` objects.
 
 ```html
-<input type="date" id="birthDate">
+<input type="date">
 ```
 
 Read the selected value:
@@ -1186,7 +1186,7 @@ For an HTML date input, `valueAsDate` represents the selected date at midnight U
 HTML provides a `datetime-local` input for selecting a local date and time without a time-zone offset.
 
 ```html
-<input type="datetime-local" id="appointment">
+<input type="datetime-local">
 ```
 
 Read its value:

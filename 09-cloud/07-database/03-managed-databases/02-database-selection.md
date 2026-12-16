@@ -361,7 +361,7 @@ Common cost components include:
 
 A simplified monthly cost model:
 
-\[
+$$
 C_{total} =
 C_{compute} +
 C_{storage} +
@@ -369,7 +369,7 @@ C_{backup} +
 C_{network} +
 C_{replicas} +
 C_{operations}
-\]
+$$
 
 The lowest infrastructure price may not produce the lowest total cost of ownership.
 
@@ -405,7 +405,7 @@ The goal is to make vendor dependencies intentional and understood.
 
 A structured selection process reduces subjective decisions.
 
-```mermaid id="j1n6qr"
+```mermaid
 flowchart TD
     A[Define Application Requirements] --> B[Analyze Data Model]
     B --> C[Identify Query Patterns]
@@ -458,9 +458,9 @@ Use a consistent scoring scale, such as 1 to 5.
 
 The weighted score is calculated as:
 
-\[
+$$
 S = \sum_{i=1}^{n} w_i s_i
-\]
+$$
 
 Where:
 
@@ -470,7 +470,7 @@ Where:
 
 For example, Candidate A:
 
-\[
+$$
 S_A =
 (0.20 \times 5) +
 (0.20 \times 4) +
@@ -479,11 +479,11 @@ S_A =
 (0.10 \times 4) +
 (0.10 \times 5) +
 (0.10 \times 4)
-\]
+$$
 
-\[
+$$
 S_A = 4.45
-\]
+$$
 
 Candidate scores are illustrative. A decision matrix supports structured comparison but does not replace technical validation.
 
@@ -499,7 +499,7 @@ For example, an e-commerce platform may use:
 * OpenSearch for product search.
 * A data warehouse for analytics.
 
-```mermaid id="8g8aj5"
+```mermaid
 flowchart TB
     A[Application Platform] --> B[Order Service]
     A --> C[Catalog Service]

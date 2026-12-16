@@ -16,7 +16,39 @@ RabbitMQ is commonly used for:
 
 For example, an e-commerce application can use RabbitMQ to process orders, send notifications, generate invoices, and update inventory without performing every operation inside the original HTTP request.
 
-<AsyncImage query="RabbitMQ message broker architecture producer exchange queue consumer technical diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart LR
+    P1["Producer 1"]
+    P2["Producer 2"]
+
+    subgraph RMQ["RabbitMQ Message Broker"]
+        E["Exchange"]
+        Q1["Queue 1"]
+        Q2["Queue 2"]
+        Q3["Queue 3"]
+
+        E -->|Routing Key A| Q1
+        E -->|Routing Key B| Q2
+        E -->|Routing Key C| Q3
+    end
+
+    C1["Consumer 1"]
+    C2["Consumer 2"]
+    C3["Consumer 3"]
+
+    P1 -->|Publish Message| E
+    P2 -->|Publish Message| E
+
+    Q1 --> C1
+    Q2 --> C2
+    Q3 --> C3
+
+    style RMQ fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+    style E fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style Q1 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style Q2 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style Q3 fill:#d1fae5,stroke:#059669,color:#064e3b
+```
 
 # 🗁 Why RabbitMQ?
 

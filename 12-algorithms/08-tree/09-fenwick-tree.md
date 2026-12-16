@@ -39,9 +39,9 @@ const values = [3, 2, -1, 6, 5, 4, -3, 3];
 
 A conventional prefix sum array stores:
 
-\[
+$$
 prefix[i] = \sum_{j=0}^{i} values[j]
-\]
+$$
 
 A Fenwick Tree stores selected cumulative ranges determined by the binary representation of each index.
 
@@ -95,9 +95,9 @@ The **Least Significant Set Bit (LSB)** is the rightmost bit equal to `1` in a b
 
 For a positive integer `i`, it can be calculated using:
 
-\[
+$$
 LSB(i) = i \ \&\ (-i)
-\]
+$$
 
 In TypeScript:
 
@@ -122,9 +122,9 @@ Examples:
 
 A Fenwick Tree node at index `i` stores the sum of:
 
-\[
+$$
 [i - LSB(i) + 1,\ i]
-\]
+$$
 
 These intervals use one-based array indexing.
 
@@ -177,9 +177,9 @@ const values = [3, 2, -1, 6, 5, 4, -3, 3];
 
 The prefix sum through original index `5` is:
 
-\[
+$$
 3 + 2 - 1 + 6 + 5 + 4 = 19
-\]
+$$
 
 The Fenwick Tree calculates this by repeatedly removing the least significant set bit from the current internal index.
 
@@ -242,17 +242,17 @@ Update original index `2` from `-1` to `4`.
 
 The difference is:
 
-\[
+$$
 difference = 4 - (-1) = 5
-\]
+$$
 
 The Fenwick Tree updates every node whose represented interval includes that element.
 
 The next affected internal index is calculated by adding the least significant set bit:
 
-\[
+$$
 i = i + LSB(i)
-\]
+$$
 
 The algorithm:
 
@@ -304,9 +304,9 @@ The linear construction works by:
 
 For an internal index `i`, its parent is:
 
-\[
+$$
 parent(i) = i + LSB(i)
-\]
+$$
 
 If the parent is within the tree, add the current node's value to it.
 
@@ -459,9 +459,9 @@ The `rangeSum(left, right)` method uses inclusive boundaries.
 
 It calculates:
 
-\[
+$$
 rangeSum(l,r) = prefixSum(r) - prefixSum(l-1)
-\]
+$$
 
 For `l = 0`, the left prefix is treated as zero.
 
@@ -471,9 +471,9 @@ A range sum query can be calculated using two prefix sums.
 
 For an inclusive interval `[left, right]`:
 
-\[
+$$
 S(left,right) = P(right) - P(left-1)
-\]
+$$
 
 Where `P(i)` represents the prefix sum through index `i`.
 
@@ -490,9 +490,9 @@ console.log(bit.rangeSum(1, 3));
 
 Calculation:
 
-\[
+$$
 4 + 6 + 8 = 18
-\]
+$$
 
 Both prefix queries take O(log n), so the total query complexity remains O(log n).
 
@@ -547,10 +547,10 @@ Maintain two structures:
 
 For a difference array `D`, the prefix sum through index `x` is:
 
-\[
+$$
 P(x) = (x+1)\sum_{i=0}^{x}D(i)
 -\sum_{i=0}^{x}iD(i)
-\]
+$$
 
 The first Fenwick Tree maintains the cumulative sum of `D(i)`.
 
@@ -558,15 +558,15 @@ The second maintains the cumulative sum of `i * D(i)`.
 
 Therefore:
 
-\[
+$$
 P(x) = (x+1)B1(x) - B2(x)
-\]
+$$
 
 A range sum is then:
 
-\[
+$$
 S(l,r) = P(r) - P(l-1)
-\]
+$$
 
 This technique supports range addition and range sum queries in O(log n).
 

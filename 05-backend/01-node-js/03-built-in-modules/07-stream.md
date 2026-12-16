@@ -136,7 +136,31 @@ Node.js provides four fundamental stream types.
 
 Each type has a different responsibility.
 
-<AsyncImage query="Node.js streams readable writable duplex transform technical diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Node.js Streams"]
+
+    A --> B["Readable Stream"]
+    A --> C["Writable Stream"]
+    A --> D["Duplex Stream"]
+    A --> E["Transform Stream"]
+
+    B --> B1["Produces data"]
+    C --> C1["Consumes data"]
+    D --> D1["Reads and writes data"]
+    E --> E1["Reads, transforms,<br/>and writes data"]
+
+    B1 --> F["Data Chunks"]
+    C1 --> F
+    D1 --> F
+    E1 --> F
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#d1fae5,stroke:#059669,color:#064e3b
+    style C fill:#fef3c7,stroke:#d97706,color:#78350f
+    style D fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style E fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+```
 
 # 🗁 Readable Streams
 

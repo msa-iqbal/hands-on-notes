@@ -334,12 +334,12 @@ The browser exposes the `HTMLAudioElement` API through the DOM.
 ### 🖆 Using an Audio Element
 
 ```html
-<audio id="player" controls>
+<audio controls>
     <source src="audio/music.mp3" type="audio/mpeg">
 </audio>
 
-<button id="play-button" type="button">Play</button>
-<button id="pause-button" type="button">Pause</button>
+<button type="button">Play</button>
+<button type="button">Pause</button>
 
 <script>
     const player = document.querySelector("#player");
@@ -382,14 +382,14 @@ The `play()` method returns a Promise. Playback may fail because of browser poli
 ### 🖆 Example: Custom Audio Controls
 
 ```html
-<audio id="audio-player">
+<audio>
     <source src="audio/podcast.mp3" type="audio/mpeg">
 </audio>
 
 <div class="audio-controls">
-    <button id="play" type="button">Play</button>
-    <button id="pause" type="button">Pause</button>
-    <button id="restart" type="button">Restart</button>
+    <button type="button">Play</button>
+    <button type="button">Pause</button>
+    <button type="button">Restart</button>
 </div>
 
 <script>
@@ -432,11 +432,11 @@ Audio elements provide events that allow developers to respond to playback chang
 ### 🖆 Example: Listening to Audio Events
 
 ```html
-<audio id="player" controls>
+<audio controls>
     <source src="audio/podcast.mp3" type="audio/mpeg">
 </audio>
 
-<p id="status">Waiting for audio...</p>
+<p>Waiting for audio...</p>
 
 <script>
     const player = document.querySelector("#player");

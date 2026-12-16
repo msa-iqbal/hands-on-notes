@@ -27,7 +27,7 @@ Example:
     </label>
 
     <input
-      id="name"
+
       name="name"
       type="text"
       placeholder="Enter your name"
@@ -41,7 +41,7 @@ Example:
     </label>
 
     <input
-      id="email"
+
       name="email"
       type="email"
       placeholder="Enter your email"
@@ -114,7 +114,7 @@ Always associate labels with their corresponding controls using matching `for` a
   </label>
 
   <input
-    id="username"
+
     name="username"
     type="text"
     class="w-full rounded-lg border border-gray-300 px-4 py-2"
@@ -137,7 +137,7 @@ Example:
   </label>
 
   <textarea
-    id="message"
+
     name="message"
     rows="5"
     placeholder="Write your message..."
@@ -169,7 +169,7 @@ Example:
   </label>
 
   <select
-    id="country"
+
     name="country"
     class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
   >
@@ -307,7 +307,7 @@ Example:
   </label>
 
   <input
-    id="email"
+
     type="email"
     placeholder="Enter your email"
     class="w-full outline-none"
@@ -375,7 +375,7 @@ Example:
   </label>
 
   <input
-    id="email"
+
     name="email"
     type="email"
     aria-invalid="true"
@@ -383,7 +383,7 @@ Example:
     class="w-full rounded-lg border border-red-500 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-100"
   />
 
-  <p id="email-error" class="mt-2 text-sm text-red-600">
+  <p class="mt-2 text-sm text-red-600">
     Please enter a valid email address.
   </p>
 </div>
@@ -438,7 +438,7 @@ Example:
   </label>
 
   <input
-    id="avatar"
+
     name="avatar"
     type="file"
     accept="image/*"
@@ -470,7 +470,7 @@ Tailwind utility classes make it easy to create different form layouts.
       First Name
     </label>
     <input
-      id="first-name"
+
       type="text"
       class="w-full rounded-lg border border-gray-300 px-4 py-2"
     />
@@ -481,7 +481,7 @@ Tailwind utility classes make it easy to create different form layouts.
       Last Name
     </label>
     <input
-      id="last-name"
+
       type="text"
       class="w-full rounded-lg border border-gray-300 px-4 py-2"
     />
@@ -502,7 +502,7 @@ Tailwind utility classes make it easy to create different form layouts.
       First Name
     </label>
     <input
-      id="first"
+
       type="text"
       class="w-full rounded-lg border border-gray-300 px-4 py-2"
     />
@@ -513,7 +513,7 @@ Tailwind utility classes make it easy to create different form layouts.
       Last Name
     </label>
     <input
-      id="last"
+
       type="text"
       class="w-full rounded-lg border border-gray-300 px-4 py-2"
     />
@@ -524,7 +524,7 @@ Tailwind utility classes make it easy to create different form layouts.
       Address
     </label>
     <input
-      id="address"
+
       type="text"
       class="w-full rounded-lg border border-gray-300 px-4 py-2"
     />
@@ -577,7 +577,7 @@ export default function LoginForm() {
         </label>
 
         <input
-          id="email"
+
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -595,7 +595,7 @@ export default function LoginForm() {
         </label>
 
         <input
-          id="password"
+
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}

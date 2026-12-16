@@ -803,17 +803,17 @@ Ethernet Payload
 
 If the IPv4 header is 20 bytes:
 
-\[
+$$
 1500 - 20 = 1480 \text{ bytes}
-\]
+$$
 
 The remaining 1480 bytes are available for the transport-layer payload, assuming no additional IP options.
 
 For a typical TCP connection without additional TCP options:
 
-\[
+$$
 1500 - 20 - 20 = 1460 \text{ bytes}
-\]
+$$
 
 This is the commonly encountered TCP Maximum Segment Size (MSS) for a 1500-byte IPv4 MTU with standard IP and TCP headers.
 
@@ -1151,9 +1151,9 @@ The packet contains:
 
 Total:
 
-\[
+$$
 1472 + 8 + 20 = 1500 \text{ bytes}
-\]
+$$
 
 The test may fail if an intermediate network path has a smaller MTU or blocks the required ICMP messages.
 

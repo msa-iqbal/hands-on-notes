@@ -47,7 +47,35 @@ Most operations performed through the Console interact with Google Cloud APIs be
 
 # 🗁 Google Cloud Console Interface
 
-<AsyncImage query="Google Cloud Console dashboard current interface project selector navigation menu screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Cloud Console Dashboard"]
+
+    B --> C["Project Selector"]
+    B --> D["Navigation Menu"]
+    B --> E["Search Resources"]
+    B --> F["Notifications"]
+    B --> G["Cloud Shell"]
+
+    D --> H["Compute Engine"]
+    D --> I["Cloud Storage"]
+    D --> J["Networking"]
+    D --> K["IAM and Admin"]
+    D --> L["Security"]
+    D --> M["Monitoring"]
+
+    C --> N["Select Active Project"]
+    H --> O["Manage Cloud Resources"]
+    I --> O
+    J --> O
+    K --> O
+    L --> O
+    M --> O
+
+    N --> O
+    G --> P["Execute gcloud Commands"]
+    P --> O
+```
 
 The Cloud Console interface contains several important areas.
 
@@ -119,7 +147,27 @@ To switch projects:
 3. Select the project.
 4. Confirm that the project name is displayed in the Console.
 
-<AsyncImage query="Google Cloud Console project selector select project dialog screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Open Project Selector"]
+
+    B --> C["Project Selection Dialog"]
+    C --> D["Recent Projects"]
+    C --> E["All Projects"]
+    C --> F["Search Projects"]
+
+    F --> G["Find Project"]
+    D --> H["Select Project"]
+    E --> H
+    G --> H
+
+    H --> I["Set Active Project"]
+    I --> J["Load Project Dashboard"]
+
+    J --> K["Manage Project Resources"]
+    J --> L["Access Project Services"]
+    J --> M["Configure IAM Permissions"]
+```
 
 Always verify the selected project before performing operations that create, modify, or delete resources.
 
@@ -223,7 +271,33 @@ The Console allows you to:
 * Start, stop, and reset instances.
 * Monitor instance performance.
 
-<AsyncImage query="Google Cloud Console Compute Engine VM instances page screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Compute Engine"]
+
+    B --> C["VM Instances"]
+    C --> D["Create Instance"]
+    C --> E["Existing VM Instances"]
+
+    D --> F["Machine Configuration"]
+    D --> G["Boot Disk"]
+    D --> H["Networking"]
+    D --> I["Security and Access"]
+
+    F --> J["Select Machine Type"]
+    G --> K["Choose Operating System Image"]
+    H --> L["Configure VPC and Firewall"]
+    I --> M["Configure SSH and Service Accounts"]
+
+    J --> N["Create Virtual Machine"]
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O["Running VM Instance"]
+    E --> P["Manage VM Lifecycle"]
+    O --> P
+```
 
 A typical virtual machine creation workflow:
 
@@ -255,7 +329,31 @@ The Console allows you to:
 * Review object metadata.
 * Manage retention settings.
 
-<AsyncImage query="Google Cloud Console Cloud Storage buckets browser screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Cloud Storage"]
+
+    B --> C["Buckets"]
+    C --> D["Create Bucket"]
+    C --> E["Existing Buckets"]
+
+    D --> F["Bucket Name"]
+    D --> G["Location and Storage Class"]
+    D --> H["Access Control"]
+    D --> I["Data Protection"]
+
+    F --> J["Create Storage Bucket"]
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K["Upload Objects"]
+    E --> L["Browse Objects"]
+    K --> M["Object Management"]
+    L --> M
+
+    M --> N["Store and Retrieve Cloud Data"]
+```
 
 Typical workflow:
 
@@ -285,7 +383,36 @@ The Console can be used to:
 * Configure backups.
 * Monitor database performance.
 
-<AsyncImage query="Google Cloud Console Cloud SQL instances dashboard screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Cloud SQL"]
+
+    B --> C["SQL Instances"]
+    C --> D["Create Instance"]
+    C --> E["Existing Instances"]
+
+    D --> F["Database Engine"]
+    D --> G["Instance Configuration"]
+    D --> H["Storage Configuration"]
+    D --> I["Connectivity and Security"]
+    D --> J["Backup Configuration"]
+
+    F --> K["MySQL, PostgreSQL or SQL Server"]
+    G --> L["CPU, Memory and Availability"]
+    H --> M["Storage Type and Capacity"]
+    I --> N["Private IP, Public IP and Authorized Networks"]
+    J --> O["Automated Backups and Point-in-Time Recovery"]
+
+    K --> P["Create Cloud SQL Instance"]
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+
+    P --> Q["Managed Database Instance"]
+    E --> R["Monitor and Manage Database"]
+    Q --> R
+```
 
 Cloud SQL supports database engines such as:
 
@@ -309,7 +436,29 @@ Common operations include:
 * Managing VPN connectivity.
 * Reviewing network topology.
 
-<AsyncImage query="Google Cloud Console VPC networks page screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["VPC Networks"]
+
+    B --> C["VPC Network"]
+    C --> D["Subnets"]
+    C --> E["Firewall Rules"]
+    C --> F["Routes"]
+    C --> G["Peering Connections"]
+
+    D --> H["IP Address Ranges"]
+    D --> I["Regional Network Segments"]
+
+    E --> J["Ingress and Egress Traffic Rules"]
+    F --> K["Network Traffic Routing"]
+    G --> L["Connect VPC Networks"]
+
+    H --> M["Private Cloud Networking"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
 
 Google Cloud VPC networks are global resources, while subnetworks are regional resources.
 
@@ -329,7 +478,34 @@ The Console provides interfaces for managing:
 * Permissions.
 * Access recommendations.
 
-<AsyncImage query="Google Cloud Console IAM permissions page screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["IAM and Admin"]
+
+    B --> C["IAM Permissions"]
+    C --> D["Principals"]
+    C --> E["Roles"]
+    C --> F["Permissions"]
+
+    D --> G["Users"]
+    D --> H["Groups"]
+    D --> I["Service Accounts"]
+
+    E --> J["Basic Roles"]
+    E --> K["Predefined Roles"]
+    E --> L["Custom Roles"]
+
+    G --> M["Assign Roles"]
+    H --> M
+    I --> M
+
+    J --> N["Access Control"]
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O["Manage Access to Google Cloud Resources"]
+```
 
 To grant a user project access:
 
@@ -393,7 +569,29 @@ Cloud Shell is a browser-based command-line environment integrated into Google C
 
 It provides access to Google Cloud CLI and other preinstalled development utilities.
 
-<AsyncImage query="Google Cloud Console Cloud Shell terminal open screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Activate Cloud Shell"]
+
+    B --> C["Cloud Shell Environment"]
+    C --> D["Bash Terminal"]
+    C --> E["Cloud SDK (gcloud CLI)"]
+    C --> F["Preconfigured Development Tools"]
+    C --> G["Persistent Home Directory"]
+
+    D --> H["Execute Shell Commands"]
+    E --> I["Manage Google Cloud Resources"]
+    F --> J["Run Scripts and Applications"]
+
+    H --> K["Cloud Resource Management"]
+    I --> K
+    J --> K
+
+    K --> L["Compute Engine"]
+    K --> M["Cloud Storage"]
+    K --> N["VPC Networks"]
+    K --> O["IAM and Admin"]
+```
 
 Cloud Shell can be opened from the Console's top navigation area.
 
@@ -444,7 +642,7 @@ Use the Console for visual inspection and interactive administration. Use the CL
 
 Google Cloud Console, Google Cloud CLI, and client libraries interact with Google Cloud APIs.
 
-```mermaid id="s1zqvp"
+```mermaid
 flowchart TD
     A["Cloud Administrator"]
 
@@ -481,7 +679,30 @@ Common billing features include:
 * Cost breakdowns.
 * Billing exports.
 
-<AsyncImage query="Google Cloud Console billing reports cost management dashboard screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Billing"]
+
+    B --> C["Billing Reports"]
+    B --> D["Cost Management"]
+    B --> E["Budgets and Alerts"]
+    B --> F["Cost Breakdown"]
+    B --> G["Billing Export"]
+
+    C --> H["Daily and Monthly Costs"]
+    D --> I["Analyze Resource Spending"]
+    E --> J["Budget Threshold Notifications"]
+    F --> K["Service and Project Costs"]
+    G --> L["Export Billing Data"]
+
+    H --> M["Cloud Cost Monitoring"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+
+    M --> N["Optimize Cloud Spending"]
+```
 
 A typical billing workflow:
 
@@ -511,7 +732,35 @@ Collects, stores, searches, and analyzes log entries.
 
 Groups and analyzes application errors.
 
-<AsyncImage query="Google Cloud Console Cloud Monitoring dashboard metrics screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Cloud Monitoring"]
+
+    B --> C["Dashboards"]
+    B --> D["Metrics Explorer"]
+    B --> E["Alerting"]
+    B --> F["Uptime Checks"]
+    B --> G["Service Monitoring"]
+
+    C --> H["CPU Utilization"]
+    C --> I["Memory Utilization"]
+    C --> J["Disk Usage"]
+    C --> K["Network Traffic"]
+
+    D --> L["Collect and Analyze Metrics"]
+    E --> M["Configure Alert Policies"]
+    F --> N["Monitor Service Availability"]
+    G --> O["Track Application Performance"]
+
+    H --> P["Infrastructure Monitoring"]
+    I --> P
+    J --> P
+    K --> P
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+```
 
 These services help administrators investigate:
 

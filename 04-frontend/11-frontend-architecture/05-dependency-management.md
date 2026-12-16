@@ -152,8 +152,6 @@ A package manager installs and manages project dependencies.
 
 Common JavaScript package managers include:
 
-<text></text>
-
 **npm**
 
 The default package manager commonly included with Node.js.

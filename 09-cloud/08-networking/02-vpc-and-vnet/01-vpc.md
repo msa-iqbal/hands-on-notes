@@ -40,7 +40,7 @@ Within a VPC, you can configure:
 
 A VPC is a regional resource. Its subnets are associated with individual Availability Zones.
 
-```mermaid id="h4p8zc"
+```mermaid
 flowchart TD
     AWS["AWS Region"] --> VPC["Amazon VPC"]
     VPC --> A["Availability Zone A"]
@@ -55,7 +55,7 @@ flowchart TD
 
 A typical AWS VPC contains multiple subnets distributed across availability zones.
 
-```mermaid id="n6q4tm"
+```mermaid
 flowchart TD
     Internet["Internet"] --> IGW["Internet Gateway"]
     IGW --> VPC["Production VPC: 10.0.0.0/16"]
@@ -465,7 +465,7 @@ They commonly use private DNS to allow service access through private addresses.
 
 Example architecture:
 
-```mermaid id="d4r6vs"
+```mermaid
 flowchart TD
     EC2["Private EC2 Instance"] --> Endpoint["VPC Endpoint"]
     Endpoint --> S3["Amazon S3"]
@@ -481,7 +481,7 @@ VPC peering establishes private IP connectivity between two VPCs.
 
 Peering connections can connect VPCs in the same or different AWS Regions, subject to supported configurations.
 
-```mermaid id="b8m3qw"
+```mermaid
 flowchart LR
     A["VPC A: 10.0.0.0/16"] <-->|"VPC Peering"| B["VPC B: 10.1.0.0/16"]
 ```
@@ -648,7 +648,7 @@ Check:
 
 **Step 8: Document the architecture**
 
-```mermaid id="y7m2pc"
+```mermaid
 flowchart TD
     Internet["Internet"] --> IGW["Internet Gateway"]
     IGW --> VPC["Production VPC"]

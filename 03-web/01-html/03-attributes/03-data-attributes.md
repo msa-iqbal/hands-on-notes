@@ -30,7 +30,7 @@ The attribute name must begin with `data-`, followed by a name.
 
 ```html
 <div
-  id="product"
+
   data-product-id="101"
   data-product-name="Laptop"
   data-price="1200"
@@ -102,7 +102,7 @@ The `dataset` property returns a `DOMStringMap` containing the element's data at
 
 ```html
 <div
-  id="user"
+
   data-user-id="101"
   data-user-name="Muhammad"
 >
@@ -143,7 +143,7 @@ The conversion removes the hyphen and capitalizes the following lowercase letter
 You can assign new values through `dataset`.
 
 ```html
-<button id="save-button" data-status="pending">
+<button data-status="pending">
   Save
 </button>
 ```
@@ -165,7 +165,7 @@ completed
 The DOM attribute is updated as well:
 
 ```html
-<button id="save-button" data-status="completed">
+<button data-status="completed">
   Save
 </button>
 ```
@@ -212,7 +212,7 @@ You can also access data attributes using standard DOM attribute methods.
 ### 🖆 Reading an Attribute
 
 ```html
-<div id="product" data-price="1200">
+<div data-price="1200">
   Laptop
 </div>
 ```
@@ -257,7 +257,7 @@ One important detail: data attribute values are always exposed as strings throug
 
 ```html
 <div
-  id="product"
+
   data-price="1200"
   data-available="true"
   data-quantity="5"
@@ -321,7 +321,7 @@ You can store JSON as a data attribute and parse it when needed.
 
 ```html
 <div
-  id="settings"
+
   data-config='{"theme":"dark","language":"en"}'
 >
   Application Settings
@@ -398,7 +398,7 @@ Data attributes are useful for connecting HTML elements with JavaScript behavior
 ### 🖆 Example: Toggle a Button State
 
 ```html
-<button id="toggle-button" data-state="closed">
+<button data-state="closed">
   Open
 </button>
 
@@ -479,7 +479,7 @@ Example:
 
 ```html
 <div
-  id="featured-product"
+
   class="product-card featured"
   data-product-id="101"
   data-price="1200"

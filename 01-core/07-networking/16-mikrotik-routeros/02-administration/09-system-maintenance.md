@@ -114,11 +114,11 @@ Important memory fields include:
 
 Calculate approximate memory utilization:
 
-\[
+$$
 \text{Memory Usage} =
 \frac{\text{Total Memory}-\text{Free Memory}}
 {\text{Total Memory}}\times100
-\]
+$$
 
 A router with consistently low free memory may experience instability or service interruptions.
 

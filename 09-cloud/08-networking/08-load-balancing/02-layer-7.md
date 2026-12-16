@@ -371,7 +371,7 @@ Health checks should avoid expensive operations that unnecessarily overload the 
 
 AWS provides application-aware load balancing through the Application Load Balancer (ALB).
 
-<text>AWS documentation: <Link url="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" title="Application Load Balancers"/></text>
+AWS documentation: <Link url="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" title="Application Load Balancers"/>
 
 An ALB operates at Layer 7 and supports HTTP and HTTPS traffic.
 
@@ -467,7 +467,7 @@ Production HTTPS listeners should use an appropriate certificate from AWS Certif
 
 Azure provides Layer 7 load balancing through Azure Application Gateway.
 
-<text>Azure documentation: <Link url="https://learn.microsoft.com/en-us/azure/application-gateway/overview" title="Azure Application Gateway overview"/></text>
+Azure documentation: <Link url="https://learn.microsoft.com/en-us/azure/application-gateway/overview" title="Azure Application Gateway overview"/>
 
 Application Gateway is a web traffic load balancer and reverse proxy.
 
@@ -527,7 +527,7 @@ The gateway requires a dedicated subnet and valid network configuration. Backend
 
 Google Cloud provides application-aware load balancing through its Application Load Balancers.
 
-<text>Google Cloud documentation: <Link url="https://cloud.google.com/load-balancing/docs/https" title="Application Load Balancers"/></text>
+Google Cloud documentation: <Link url="https://cloud.google.com/load-balancing/docs/https" title="Application Load Balancers"/>
 
 Depending on the required scope and architecture, Google Cloud offers different Application Load Balancer configurations.
 

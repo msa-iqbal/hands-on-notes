@@ -371,9 +371,9 @@ Suppose an application supports:
 
 Testing every combination requires:
 
-\[
+$$
 3 \times 3 \times 2 = 18
-\]
+$$
 
 A pairwise test suite can cover all pairs with fewer test cases.
 
@@ -596,11 +596,11 @@ Coverage is useful for identifying untested areas, but high coverage does not au
 
 Line coverage measures the percentage of executable lines that are executed by tests.
 
-\[
+$$
 \text{Line Coverage} =
 \frac{\text{Executed Lines}}{\text{Total Executable Lines}}
 \times 100
-\]
+$$
 
 ### 🖆 Statement Coverage
 

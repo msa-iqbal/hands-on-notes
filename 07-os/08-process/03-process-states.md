@@ -116,7 +116,7 @@ Typical activities include:
 
 The five-state model is a simplified representation commonly used to explain process scheduling.
 
-```mermaid id="r8k2wp"
+```mermaid
 stateDiagram-v2
     [*] --> New
     New --> Ready: Admitted
@@ -187,7 +187,7 @@ After resumption, it still needs the required event to complete before becoming 
 
 ### 🖆 Extended State Diagram
 
-```mermaid id="s5zv5x"
+```mermaid
 stateDiagram-v2
     [*] --> New
     New --> Ready: Initialization
@@ -243,7 +243,7 @@ The scheduler determines which runnable task should execute.
 
 The dispatcher performs the work required to transfer CPU execution to the selected task.
 
-```mermaid id="m5sgb8"
+```mermaid
 flowchart TD
     A["Runnable Tasks"] --> B["Ready Queue"]
     B --> C["CPU Scheduler"]

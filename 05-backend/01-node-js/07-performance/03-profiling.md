@@ -185,7 +185,26 @@ A flame graph is a visual representation of sampled execution stacks.
 
 It helps developers understand where CPU time is being spent.
 
-<AsyncImage query="CPU profiling flame graph software performance stack visualization example" aspectRatio="16:9" width="100%" maxHeight={280} fit="contain"/>
+```mermaid
+flowchart TD
+    A["Application Execution"]
+    B["CPU Profiler"]
+    C["Collect Stack Samples"]
+    D["Aggregate Function Calls"]
+    E["Generate Flame Graph"]
+    F["Analyze Performance"]
+
+    A --> B --> C --> D --> E --> F
+
+    F --> G["Identify Hot Functions"]
+    F --> H["Find Performance Bottlenecks"]
+    F --> I["Optimize Expensive Operations"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#d1fae5,stroke:#059669,color:#064e3b
+    style E fill:#fef3c7,stroke:#d97706,color:#78350f
+    style F fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+```
 
 Important concepts:
 

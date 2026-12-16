@@ -217,17 +217,17 @@ Adaptiveness matters when the input frequently contains partially sorted data.
 
 For general comparison-based sorting, the worst-case number of comparisons has a lower bound of:
 
-\[
+$$
 \Omega(n\log n)
-\]
+$$
 
 This bound can be understood using a decision tree.
 
 For \(n\) distinct elements, there are:
 
-\[
+$$
 n!
-\]
+$$
 
 Possible input permutations.
 
@@ -235,35 +235,35 @@ A comparison decision tree must distinguish among all these permutations.
 
 A binary decision tree with height \(h\) can have at most:
 
-\[
+$$
 2^h
-\]
+$$
 
 Leaves.
 
 Therefore:
 
-\[
+$$
 2^h\ge n!
-\]
+$$
 
 Taking logarithms:
 
-\[
+$$
 h\ge\log_2(n!)
-\]
+$$
 
 Using the asymptotic approximation:
 
-\[
+$$
 \log(n!)=\Theta(n\log n)
-\]
+$$
 
 The lower bound becomes:
 
-\[
+$$
 \Omega(n\log n)
-\]
+$$
 
 This explains why general comparison-based sorting algorithms cannot guarantee better than \(O(n\log n)\) worst-case time.
 

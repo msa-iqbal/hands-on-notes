@@ -48,7 +48,7 @@ If the API returns 10 products per page, the collection is divided into 10 pages
 
 The consumer requests each page independently.
 
-```mermaid id="p8x7vj"
+```mermaid
 flowchart TD
     A["Collection: 100 Products"] --> B["Pagination"]
     B --> C["Page 1: Products 1–10"]
@@ -289,7 +289,7 @@ GET /api/v1/products?limit=10&cursor=eyJpZCI6MTAyfQ
 
 The server uses the cursor to identify the next position.
 
-```mermaid id="q8x5ka"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant A as API
@@ -975,7 +975,7 @@ The logical processing order is:
 4. Apply pagination.
 5. Construct the response.
 
-```mermaid id="3fx5t8"
+```mermaid
 flowchart TD
     A["Product Collection"] --> B["Apply Filters"]
     B --> C["Sort Results"]

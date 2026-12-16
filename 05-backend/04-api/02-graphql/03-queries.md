@@ -736,7 +736,6 @@ A production client should also account for network failures, authentication, ca
 
 A GraphQL query typically passes through several stages.
 
-<escape>
 ```text
 Client
   |
@@ -764,7 +763,6 @@ Build Response
   v
 Return JSON Result
 ```
-</escape>
 
 **Parsing**
 

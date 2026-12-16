@@ -246,9 +246,9 @@ The application may experience a commit latency that includes local processing a
 
 A simplified model:
 
-\[
+$$
 T_{commit} \approx T_{local} + T_{ack}
-\]
+$$
 
 Where:
 
@@ -279,7 +279,6 @@ Acknowledgement
    |
    v
 Commit Success
-
 
 Replica Failure:
 

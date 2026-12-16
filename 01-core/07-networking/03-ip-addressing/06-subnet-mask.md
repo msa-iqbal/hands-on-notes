@@ -200,9 +200,9 @@ The number of host bits determines the number of possible address combinations.
 
 For a conventional IPv4 subnet with network and broadcast addresses reserved:
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
 Where:
 
@@ -212,9 +212,9 @@ Where:
 
 For `/24`:
 
-\[
+$$
 2^8 - 2 = 254
-\]
+$$
 
 Therefore, a conventional `/24` subnet supports 254 usable host addresses.
 
@@ -243,9 +243,9 @@ Each bit in an octet represents a power of two:
 
 A complete octet containing eight `1` bits equals:
 
-\[
+$$
 128+64+32+16+8+4+2+1=255
-\]
+$$
 
 ### 🖆 Valid Subnet Mask Octets
 
@@ -320,7 +320,7 @@ The following table shows commonly used IPv4 subnet masks and their correspondin
 | `/31` | `255.255.255.254` | 31 | 1 | 2* |
 | `/32` | `255.255.255.255` | 32 | 0 | 1* |
 
-<text>*Conventional usable-host counts subtract network and broadcast addresses. `/31` point-to-point networks use both addresses as endpoint addresses under RFC 3021. A `/32` identifies one individual IPv4 address and does not represent a conventional multi-host subnet.</text>
+Conventional usable-host counts subtract network and broadcast addresses. `/31` point-to-point networks use both addresses as endpoint addresses under RFC 3021. A `/32` identifies one individual IPv4 address and does not represent a conventional multi-host subnet.
 
 ### 🖆 Important Observations
 
@@ -464,21 +464,21 @@ Last Usable IP:  192.168.10.126
 
 Number of host bits:
 
-\[
+$$
 h=32-26=6
-\]
+$$
 
 Total address combinations:
 
-\[
+$$
 2^6=64
-\]
+$$
 
 Conventional usable hosts:
 
-\[
+$$
 2^6-2=62
-\]
+$$
 
 ### 🖆 Complete Subnet Information
 

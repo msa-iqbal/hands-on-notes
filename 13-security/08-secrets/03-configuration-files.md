@@ -31,7 +31,7 @@ Instead of embedding settings directly into source code, an application reads th
 
 For example:
 
-```json id="j0w3pn"
+```json
 {
   "application": {
     "name": "inventory-api",
@@ -88,7 +88,7 @@ JSON is a structured data format commonly used for application configuration.
 
 Example:
 
-```json id="ct5vzw"
+```json
 {
   "app": {
     "name": "inventory-api",
@@ -122,7 +122,7 @@ Limitations:
 
 Load JSON in Node.js:
 
-```typescript id="w8zih4"
+```typescript
 import config from "./config.json" with {
   type: "json",
 };
@@ -138,7 +138,7 @@ YAML is commonly used for infrastructure and deployment configuration.
 
 Example:
 
-```yaml id="mbjfgw"
+```yaml
 application:
   name: inventory-api
   environment: development
@@ -178,7 +178,7 @@ TOML is designed to be easy to read and write.
 
 Example:
 
-```toml id="k53f4g"
+```toml
 [application]
 name = "inventory-api"
 environment = "development"
@@ -202,7 +202,7 @@ INI is a traditional format that organizes settings into sections.
 
 Example:
 
-```ini id="e5b0cq"
+```ini
 [application]
 name=inventory-api
 environment=development
@@ -224,7 +224,7 @@ XML is used in many enterprise systems, Java applications, and legacy platforms.
 
 Example:
 
-```xml id="cc9m7j"
+```xml
 <configuration>
     <application>
         <name>inventory-api</name>
@@ -265,7 +265,7 @@ A configuration file may contain a reference to a secret without containing the 
 
 Example:
 
-```yaml id="f70e8j"
+```yaml
 database:
   host: db.internal
   port: 5432
@@ -281,7 +281,7 @@ A configuration file may accidentally become a credential repository.
 
 Example of an insecure configuration:
 
-```json id="q61w6q"
+```json
 {
   "database": {
     "host": "db.internal",
@@ -324,7 +324,7 @@ config/
 
 Example development configuration:
 
-```json id="4n8wtf"
+```json
 {
   "app": {
     "environment": "development",
@@ -342,7 +342,7 @@ Example development configuration:
 
 Example production configuration:
 
-```json id="zfdq81"
+```json
 {
   "app": {
     "environment": "production",
@@ -372,7 +372,7 @@ A common precedence model is:
 4. External secrets manager.
 5. Explicit runtime overrides.
 
-```mermaid id="6dhvvs"
+```mermaid
 flowchart TD
     A[Application Defaults] --> E[Configuration Resolver]
     B[Environment Configuration] --> E
@@ -393,7 +393,7 @@ Node.js applications can load configuration files using built-in modules.
 
 Example using JSON:
 
-```typescript id="w5b74q"
+```typescript
 import { readFile } from "node:fs/promises";
 
 interface AppConfig {
@@ -428,13 +428,13 @@ Zod can validate parsed configuration before the application starts.
 
 Install:
 
-```bash id="zv1vph"
+```bash
 npm install zod
 ```
 
 Define a schema:
 
-```typescript id="d46ogk"
+```typescript
 import { z } from "zod";
 
 const configSchema = z.object({
@@ -574,7 +574,7 @@ Docker Compose commonly uses YAML configuration files to define services and dep
 
 Example:
 
-```yaml id="v0zwxa"
+```yaml
 services:
   api:
     image: inventory-api
@@ -603,7 +603,7 @@ ConfigMaps are suitable for non-confidential configuration.
 
 Example:
 
-```yaml id="qcxzcd"
+```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:

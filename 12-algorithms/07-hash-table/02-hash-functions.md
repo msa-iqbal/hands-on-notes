@@ -29,15 +29,15 @@ A hash function maps an input of arbitrary or supported size to a fixed-size num
 
 Conceptually:
 
-\[
+$$
 h(key) = hashValue
-\]
+$$
 
 For a hash table with a fixed capacity, the hash value is converted into a valid bucket index.
 
-\[
+$$
 index = h(key) \bmod capacity
-\]
+$$
 
 For example:
 
@@ -95,9 +95,9 @@ A hash function used by a hash table should have several important properties.
 
 A hash function must produce the same result whenever it receives the same key under the same hashing configuration.
 
-\[
+$$
 h(key) = h(key)
-\]
+$$
 
 For example:
 
@@ -172,15 +172,15 @@ If two keys are considered equal by the hash table, they must produce the same h
 
 Formally:
 
-\[
+$$
 a = b \Rightarrow h(a) = h(b)
-\]
+$$
 
 The reverse is not required:
 
-\[
+$$
 h(a) = h(b) \not\Rightarrow a = b
-\]
+$$
 
 Different keys can have identical hash values. This is a collision.
 
@@ -200,9 +200,9 @@ Different hash functions use different mathematical techniques to transform keys
 
 The division method calculates a hash using the remainder operator.
 
-\[
+$$
 h(key) = key \bmod capacity
-\]
+$$
 
 Example:
 
@@ -259,9 +259,9 @@ The multiplication method multiplies the key by a constant fractional value.
 
 A common mathematical form is:
 
-\[
+$$
 h(k) = \lfloor m \times (kA \bmod 1) \rfloor
-\]
+$$
 
 Where:
 
@@ -414,9 +414,9 @@ t → 116
 
 A simple hash function can add these values:
 
-\[
+$$
 h(s) = \sum_{i=0}^{n-1} code(s_i)
-\]
+$$
 
 TypeScript implementation:
 
@@ -452,9 +452,9 @@ A polynomial rolling hash combines character codes using a multiplier.
 
 A common mathematical representation is:
 
-\[
+$$
 h(s) = \sum_{i=0}^{n-1} s_i \times p^{n-1-i}
-\]
+$$
 
 Where:
 
@@ -464,9 +464,9 @@ Where:
 
 A practical implementation uses iterative multiplication:
 
-\[
+$$
 h_{i+1} = (h_i \times p + code(s_i)) \bmod M
-\]
+$$
 
 Where \(M\) is a chosen modulus.
 
@@ -786,9 +786,9 @@ The actual cost depends on the key representation and hashing algorithm.
 
 An iterative hash function that maintains only a fixed number of variables generally uses:
 
-\[
+$$
 O(1)
-\]
+$$
 
 Auxiliary space.
 
@@ -800,9 +800,9 @@ For a key requiring O(k) time to hash, a hash table lookup is not necessarily O(
 
 A more precise expected lookup complexity can be expressed as:
 
-\[
+$$
 O(k + 1)
-\]
+$$
 
 assuming expected constant-time bucket access and key comparison after hashing.
 

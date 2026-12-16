@@ -935,7 +935,7 @@ function MobileNavigation() {
       </button>
 
       {isOpen && (
-        <nav id="mobile-menu" aria-label="Mobile navigation">
+        <nav aria-label="Mobile navigation">
           <NavLink to="/" onClick={closeMenu}>
             Home
           </NavLink>

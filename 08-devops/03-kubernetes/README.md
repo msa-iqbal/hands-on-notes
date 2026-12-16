@@ -54,7 +54,7 @@ Kubernetes automates these responsibilities.
 
 Consider an application consisting of three services:
 
-```mermaid id="j8fk2c"
+```mermaid
 flowchart TD
     A["User"] --> B["Web Server"]
     B --> C["Application Container"]
@@ -71,7 +71,7 @@ As traffic increases, manually starting additional containers and distributing t
 
 Kubernetes manages workloads across a cluster of machines.
 
-```mermaid id="m7f2qv"
+```mermaid
 flowchart TD
     A["Users"] --> B["Load Balancer"]
     B --> C["Kubernetes Cluster"]
@@ -103,7 +103,7 @@ The control plane manages the cluster and makes scheduling and orchestration dec
 
 Worker nodes execute application workloads.
 
-```mermaid id="c3k9wa"
+```mermaid
 flowchart TD
     U["Administrator"] --> K["kubectl"]
     K --> API["API Server"]
@@ -214,7 +214,7 @@ For example, a Deployment specifies three replicas.
 
 If one Pod disappears, the controller detects the difference and creates a replacement.
 
-```mermaid id="qf5h7a"
+```mermaid
 flowchart TD
     A["Desired State: 3 Pods"] --> B["Controller"]
     C["Actual State: 2 Pods"] --> B

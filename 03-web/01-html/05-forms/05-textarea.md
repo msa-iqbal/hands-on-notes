@@ -21,7 +21,7 @@ The `<textarea>` element defines a multi-line text input control.
 <label for="message">Your Message:</label>
 
 <textarea
-    id="message"
+
     name="message"
     rows="5"
     cols="40"
@@ -68,7 +68,7 @@ The `required` attribute makes the textarea mandatory.
     <label for="message">Message:</label>
 
     <textarea
-        id="message"
+
         name="message"
         required
     ></textarea>
@@ -166,7 +166,7 @@ The `placeholder` attribute displays a short hint when the textarea is empty.
 <label for="message">Message:</label>
 
 <textarea
-    id="message"
+
     name="message"
     placeholder="Write your message here..."
 ></textarea>
@@ -183,7 +183,7 @@ The default value of a textarea is written between its opening and closing tags.
 ```html
 <label for="bio">Biography:</label>
 
-<textarea id="bio" name="bio">
+<textarea name="bio">
 I am a software developer interested in web technologies.
 </textarea>
 ```
@@ -219,7 +219,7 @@ A textarea can be used inside a form to collect longer user input.
 
         <input
             type="text"
-            id="name"
+
             name="name"
             required
         >
@@ -230,7 +230,7 @@ A textarea can be used inside a form to collect longer user input.
 
         <input
             type="email"
-            id="email"
+
             name="email"
             required
         >
@@ -240,7 +240,7 @@ A textarea can be used inside a form to collect longer user input.
         <label for="message">Message:</label>
 
         <textarea
-            id="message"
+
             name="message"
             rows="6"
             placeholder="Write your message..."
@@ -320,7 +320,7 @@ The user cannot normally enter more than 500 characters through the browser's st
     <label for="feedback">Feedback:</label>
 
     <textarea
-        id="feedback"
+
         name="feedback"
         rows="5"
         minlength="10"
@@ -337,11 +337,11 @@ The user cannot normally enter more than 500 characters through the browser's st
 The Constraint Validation API can be used to provide custom validation messages.
 
 ```html
-<form id="messageForm">
+<form>
     <label for="message">Message:</label>
 
     <textarea
-        id="message"
+
         name="message"
         required
     ></textarea>
@@ -384,7 +384,7 @@ JavaScript provides several ways to read, update, and monitor textarea values.
 Use the `value` property.
 
 ```html
-<textarea id="message">Hello World</textarea>
+<textarea>Hello World</textarea>
 
 <script>
     const message = document.querySelector("#message");
@@ -414,9 +414,9 @@ This updates the current value of the textarea.
 The `input` event fires whenever the user changes the value through an editing action.
 
 ```html
-<textarea id="message"></textarea>
+<textarea></textarea>
 
-<p>Character count: <span id="count">0</span></p>
+<p>Character count: <span>0</span></p>
 
 <script>
     const message = document.querySelector("#message");
@@ -434,12 +434,12 @@ The `input` event fires whenever the user changes the value through an editing a
 <label for="description">Description:</label>
 
 <textarea
-    id="description"
+
     maxlength="200"
 ></textarea>
 
 <p>
-    <span id="count">0</span>/200 characters
+    <span>0</span>/200 characters
 </p>
 
 <script>
@@ -477,7 +477,7 @@ CSS can be used to customize the appearance of textarea controls.
 <label for="message">Your Message:</label>
 
 <textarea
-    id="message"
+
     name="message"
     placeholder="Write something..."
 ></textarea>
@@ -549,7 +549,7 @@ This helps prevent a textarea from extending beyond its containing element.
 <label for="comments">Comments:</label>
 
 <textarea
-    id="comments"
+
     name="comments"
 ></textarea>
 ```
@@ -563,12 +563,12 @@ Use descriptive text when users need additional guidance.
 ```html
 <label for="username">Short Biography:</label>
 
-<p id="bio-help">
+<p>
     Write a short biography using no more than 200 characters.
 </p>
 
 <textarea
-    id="username"
+
     name="bio"
     maxlength="200"
     aria-describedby="bio-help"
@@ -584,7 +584,7 @@ Use descriptive text when users need additional guidance.
     <label for="feedback">Your Feedback:</label>
 
     <textarea
-        id="feedback"
+
         name="feedback"
         required
     ></textarea>
@@ -637,13 +637,13 @@ The initial textarea content belongs between the opening and closing tags.
 Incorrect:
 
 ```html
-<textarea id="message"></textarea>
+<textarea></textarea>
 ```
 
 Correct:
 
 ```html
-<textarea id="message" name="message"></textarea>
+<textarea name="message"></textarea>
 ```
 
 Without `name`, the value is not included as a named field in normal form submission.
@@ -665,7 +665,7 @@ Correct:
 <label for="message">Message:</label>
 
 <textarea
-    id="message"
+
     name="message"
     placeholder="Enter your message"
 ></textarea>

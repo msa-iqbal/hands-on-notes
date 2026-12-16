@@ -62,7 +62,7 @@ Important benefits include:
 
 A circuit breaker sits between an application and an external dependency.
 
-```mermaid id="h2v6kp"
+```mermaid
 flowchart LR
     A["Application"] --> B["Circuit Breaker"]
     B --> C{"Circuit State"}
@@ -97,7 +97,7 @@ The circuit breaker monitors operation outcomes, including:
 
 If the failure rate or another configured condition exceeds the threshold, the circuit breaker transitions to the open state.
 
-```mermaid id="w7n4fa"
+```mermaid
 flowchart TD
     A["Closed State"] --> B["Allow Requests"]
     B --> C["Monitor Results"]
@@ -122,7 +122,7 @@ The application may:
 
 After a configured waiting period, the circuit breaker may transition to the half-open state.
 
-```mermaid id="w0q8ja"
+```mermaid
 flowchart TD
     A["Open State"] --> B["Reject Requests"]
     B --> C["Return Fallback or Error"]
@@ -145,7 +145,7 @@ If the dependency recovers, the circuit breaker returns to the closed state.
 
 If failures continue, it returns to the open state.
 
-```mermaid id="m8x6wb"
+```mermaid
 flowchart TD
     A["Half-Open State"] --> B["Allow Limited Requests"]
     B --> C{"Test Results"}
@@ -157,7 +157,7 @@ flowchart TD
 
 The complete state transition model is:
 
-```mermaid id="z7r2pu"
+```mermaid
 stateDiagram-v2
     [*] --> Closed
     Closed --> Open: Failure Threshold Reached
@@ -185,7 +185,7 @@ A typical circuit breaker workflow operates as follows:
 9. Limited test requests are allowed.
 10. The circuit closes after successful recovery or opens again after further failures.
 
-```mermaid id="v6q1mh"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Check Circuit State"]
     B --> C{"State"}
@@ -315,7 +315,7 @@ A failure in one service can affect its callers.
 
 Consider an e-commerce application:
 
-```mermaid id="g3k2xd"
+```mermaid
 flowchart TD
     A["API Gateway"] --> B["Order Service"]
     B --> C["Payment Service"]
@@ -494,7 +494,7 @@ For example:
 
 A circuit breaker can interrupt repeated calls to the failing payment service and help isolate the failure.
 
-```mermaid id="w2j5km"
+```mermaid
 flowchart TD
     A["Payment Service Failure"] --> B["Order Service Requests Fail"]
     B --> C["Circuit Breaker Opens"]

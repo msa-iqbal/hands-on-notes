@@ -16,7 +16,7 @@ A common approach uses asymmetric cryptography.
 
 Each participant generates private and public key material. They exchange public information and perform mathematical operations to derive matching shared secret material.
 
-```mermaid id="q0a7mt"
+```mermaid
 sequenceDiagram
     participant A as Alice
     participant B as Bob
@@ -63,7 +63,7 @@ A simplified key-exchange process involves several steps:
 5. Both derive matching shared secret material.
 6. A key derivation function produces application-specific cryptographic keys.
 
-```mermaid id="f2d5mv"
+```mermaid
 flowchart TD
     A["Participant A Generates Private Key"] --> B["Participant A Calculates Public Key"]
     C["Participant B Generates Private Key"] --> D["Participant B Calculates Public Key"]
@@ -101,37 +101,37 @@ A simplified finite-field Diffie-Hellman exchange uses:
 
 Alice calculates:
 
-\[
+$$
 A = g^a \bmod p
-\]
+$$
 
 Bob calculates:
 
-\[
+$$
 B = g^b \bmod p
-\]
+$$
 
 They exchange \(A\) and \(B\).
 
 Alice calculates:
 
-\[
+$$
 S_A = B^a \bmod p
-\]
+$$
 
 Bob calculates:
 
-\[
+$$
 S_B = A^b \bmod p
-\]
+$$
 
 Both obtain the same shared secret:
 
-\[
+$$
 S = g^{ab} \bmod p
-\]
+$$
 
-```mermaid id="j8r4cp"
+```mermaid
 sequenceDiagram
     participant A as Alice
     participant B as Bob
@@ -224,7 +224,7 @@ A Key Derivation Function (KDF) processes the shared secret and associated conte
 
 HKDF is commonly used for this purpose.
 
-```mermaid id="9z6h6j"
+```mermaid
 flowchart TD
     A["Shared Secret Material"] --> D["HKDF"]
     B["Salt"] --> D
@@ -325,7 +325,7 @@ A basic key exchange does not automatically establish the identity of the partic
 
 An attacker may perform a man-in-the-middle attack by establishing separate shared secrets with each participant.
 
-```mermaid id="n0vz9j"
+```mermaid
 sequenceDiagram
     participant A as Alice
     participant M as Attacker
@@ -361,7 +361,7 @@ With ephemeral key exchange, participants generate temporary key material for in
 
 If a long-term authentication key is compromised later, previously established session secrets should remain protected, assuming ephemeral secrets were properly generated and erased and the protocol was implemented correctly.
 
-```mermaid id="h8f2pu"
+```mermaid
 flowchart TD
     A["Long-Term Authentication Key"] --> B["Authenticate Key Exchange"]
     C["Ephemeral Private Key A"] --> D["Session Key Agreement"]
@@ -406,7 +406,7 @@ A simplified handshake includes:
 5. The server authenticates itself using a certificate and CertificateVerify signature.
 6. The handshake completes with cryptographic confirmation.
 
-```mermaid id="m1g3vn"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as TLS Server

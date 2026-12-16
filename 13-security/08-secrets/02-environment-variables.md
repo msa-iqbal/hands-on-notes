@@ -65,7 +65,7 @@ An operating system maintains an environment for each process.
 
 When a process starts, it typically receives an environment derived from its parent process, with modifications made by the process launcher or runtime.
 
-```mermaid id="n1bf2x"
+```mermaid
 flowchart TD
     A[Operating System] --> B[Parent Process]
     B --> C[Set Environment Variables]

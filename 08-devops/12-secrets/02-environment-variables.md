@@ -993,7 +993,7 @@ This improves portability and makes deployments easier to automate.
 
 A typical application deployment can follow this workflow:
 
-```mermaid id="m74s8j"
+```mermaid
 flowchart TD
     A["Define Configuration Schema"] --> B["Prepare Environment Values"]
     B --> C["Inject Configuration"]

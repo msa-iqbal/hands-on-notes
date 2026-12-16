@@ -20,7 +20,27 @@ Understanding these APIs is essential for building:
 
 HTTP follows a request-response communication model.
 
-<AsyncImage query="HTTP request response client server communication diagram browser server request response" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Client (Browser / Application)"]
+    B["HTTP Request"]
+    C["Web Server"]
+    D["Request Processing"]
+    E["Application / Backend Logic"]
+    F["Database (Optional)"]
+    G["HTTP Response"]
+    H["Client Receives Response"]
+    I["Browser Renders Content"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E <--> F
+    E --> G
+    G --> H
+    H --> I
+```
 
 The basic process:
 

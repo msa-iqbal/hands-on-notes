@@ -748,7 +748,7 @@ A practical starter template for a modern website:
 
     <main>
         <section aria-labelledby="page-title">
-            <h1 id="page-title">Welcome to My Website</h1>
+            <h1>Welcome to My Website</h1>
 
             <p>
                 This is a well-structured HTML5 document.

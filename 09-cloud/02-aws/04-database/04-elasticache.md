@@ -76,12 +76,12 @@ The application retrieves the data from the database and may store it in the cac
 
 The cache hit ratio measures how frequently requested data is found in the cache.
 
-\[
+$$
 \text{Hit Ratio} =
 \frac{\text{Cache Hits}}
 {\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 For example:
 

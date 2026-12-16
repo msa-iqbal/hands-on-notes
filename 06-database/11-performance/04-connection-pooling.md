@@ -290,9 +290,9 @@ Do not choose pool size using application instance count alone.
 
 Little's Law provides a useful relationship between concurrency, throughput, and time.
 
-\[
+$$
 L = \lambda W
-\]
+$$
 
 Where:
 

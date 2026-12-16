@@ -437,7 +437,7 @@ These scripts make common development tasks easier to execute.
 
 # 🗁 Install TypeScript in Visual Studio Code
 
-<text>Visual Studio Code</text> provides built-in TypeScript language support.
+**Visual Studio Code** provides built-in TypeScript language support.
 
 Download:
 

@@ -37,7 +37,28 @@ Their main differences involve storage pricing, minimum storage duration, retrie
 
 # 🗁 Storage Class Overview
 
-<AsyncImage query="Google Cloud Storage classes Standard Nearline Coldline Archive comparison infographic" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Storage Classes"] --> B["Standard"]
+    A --> C["Nearline"]
+    A --> D["Coldline"]
+    A --> E["Archive"]
+
+    B --> F["Frequently Accessed Data"]
+    C --> G["Accessed Approximately Monthly"]
+    D --> H["Accessed Approximately Quarterly"]
+    E --> I["Rarely Accessed Long-Term Data"]
+
+    F --> J["Active Applications and Websites"]
+    G --> K["Backups and Infrequent Access"]
+    H --> L["Disaster Recovery Backups"]
+    I --> M["Long-Term Archival"]
+
+    J --> N["Choose Storage Class Based on Access Frequency and Cost"]
+    K --> N
+    L --> N
+    M --> N
+```
 
 | Storage Class | Typical Access Pattern | Minimum Storage Duration |
 |---|---|---:|

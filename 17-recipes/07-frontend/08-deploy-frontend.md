@@ -258,7 +258,7 @@ Useful references:
 
 # 🗁 Deploy Using Netlify
 
-<Netlify> is a platform for deploying static websites and frontend applications.</Netlify>
+**Netlify** is a platform for deploying static websites and frontend applications.
 
 Deployment steps:
 

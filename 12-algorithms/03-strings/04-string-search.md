@@ -274,9 +274,9 @@ Let:
 
 The worst-case time complexity is commonly expressed as:
 
-\[
+$$
 O(nm)
-\]
+$$
 
 The algorithm is simple and useful for short patterns or small inputs, but it can perform many unnecessary comparisons.
 
@@ -473,14 +473,14 @@ This avoids recomputing the entire hash for every window.
 
 For a polynomial rolling hash:
 
-\[
+$$
 H(s) =
 (s_0 \times b^{m-1}
 
 * s_1 \times b^{m-2}
 * \cdots
 * s_{m-1}) \bmod q
-\]
+$$
 
 Where:
 

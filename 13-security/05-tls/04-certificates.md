@@ -58,7 +58,7 @@ During a TLS handshake:
 5. The server proves possession of the associated private key.
 6. The TLS handshake completes if the required checks succeed.
 
-```mermaid id="v8q2xm"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -170,7 +170,7 @@ TLS certificates contain public keys.
 
 The corresponding private key is kept separately and must remain confidential.
 
-```mermaid id="f7j3kp"
+```mermaid
 flowchart TD
     A["Generate Key Pair"] --> B["Public Key"]
     A --> C["Private Key"]
@@ -330,7 +330,7 @@ A TLS server commonly sends its leaf certificate along with intermediate CA cert
 
 The client validates this chain using its configured trust store.
 
-```mermaid id="x2k9wv"
+```mermaid
 flowchart TD
     A["Trusted Root CA"] --> B["Intermediate CA"]
     B --> C["Server Certificate"]
@@ -396,7 +396,7 @@ Certificates require ongoing management.
 
 A typical lifecycle includes:
 
-```mermaid id="m3z7qa"
+```mermaid
 flowchart TD
     A["Generate Private Key"] --> B["Create CSR"]
     B --> C["Submit Certificate Request"]

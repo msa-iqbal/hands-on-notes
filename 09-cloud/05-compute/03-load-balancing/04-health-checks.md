@@ -583,9 +583,9 @@ The precise detection time depends on when the failure occurs relative to the ne
 
 A simplified estimate for regularly scheduled checks is:
 
-\[
+$$
 T_{\text{detect}} \approx (N-1)I + T
-\]
+$$
 
 Where:
 
@@ -595,9 +595,9 @@ Where:
 
 For the example:
 
-\[
+$$
 T_{\text{detect}} \approx (3-1)\times10+5=25\text{ seconds}
-\]
+$$
 
 This is an approximation, not a universal provider guarantee.
 

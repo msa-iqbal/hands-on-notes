@@ -128,7 +128,7 @@ A container restart may be an appropriate recovery action.
 
 ### 🖆 Combined Health Architecture
 
-```mermaid id="m4z8vp"
+```mermaid
 flowchart TD
     A[Application Running] --> B[Liveness Probe]
     A --> C[Readiness Probe]
@@ -496,7 +496,7 @@ Actual timing depends on probe scheduling and execution.
 
 ### 🖆 Probe Execution Sequence
 
-```mermaid id="n3e4vw"
+```mermaid
 flowchart TD
     A[Container Starts] --> B[Startup Probe]
     B --> C{Startup Successful?}

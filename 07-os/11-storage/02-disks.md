@@ -60,13 +60,13 @@ The operating system may display a different numerical capacity because manufact
 
 For example:
 
-\[
+$$
 1\ \text{TB} = 1{,}000{,}000{,}000{,}000\ \text{bytes}
-\]
+$$
 
-\[
+$$
 1\ \text{TiB} = 1{,}099{,}511{,}627{,}776\ \text{bytes}
-\]
+$$
 
 Additional space may be consumed by partition tables, filesystem metadata, and reserved areas.
 
@@ -90,7 +90,29 @@ A Hard Disk Drive is a magnetic storage device that records data on rotating pla
 
 An HDD contains mechanical components that move during read and write operations.
 
-<AsyncImage query="hard disk drive internal components platters actuator arm read write heads labeled technical photograph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Hard Disk Drive (HDD)"] --> B["Mechanical Components"]
+
+    B --> C["Platters"]
+    B --> D["Spindle Motor"]
+    B --> E["Actuator Arm"]
+    B --> F["Read/Write Heads"]
+    B --> G["Actuator"]
+
+    D --> H["Rotate Platters"]
+    C --> I["Store Magnetic Data"]
+    E --> J["Position Read/Write Heads"]
+    G --> J
+    F --> K["Read Data"]
+    F --> L["Write Data"]
+
+    H --> M["Magnetic Data Storage and Retrieval"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
 
 ### 🖆 HDD Components
 
@@ -167,7 +189,33 @@ A Solid-State Drive stores data using non-volatile semiconductor memory, typical
 
 Unlike HDDs, SSDs do not contain rotating platters or mechanical read/write heads.
 
-<AsyncImage query="internal solid state drive SSD circuit board NAND flash controller components technical photograph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Solid State Drive (SSD)"] --> B["Electronic Components"]
+
+    B --> C["NAND Flash Memory"]
+    B --> D["SSD Controller"]
+    B --> E["DRAM Cache"]
+    B --> F["Firmware"]
+    B --> G["Interface Connector"]
+
+    D --> H["Read and Write Operations"]
+    D --> I["Wear Leveling"]
+    D --> J["Garbage Collection"]
+    D --> K["Error Correction (ECC)"]
+
+    C --> L["Non-Volatile Data Storage"]
+    E --> M["Temporary Data Buffer"]
+    F --> N["Drive Management"]
+    G --> O["SATA or NVMe Communication"]
+
+    H --> P["SSD Data Storage and Retrieval"]
+    I --> P
+    J --> P
+    K --> P
+    L --> P
+    M --> P
+```
 
 ### 🖆 SSD Components
 
@@ -250,7 +298,26 @@ Non-Volatile Memory Express (NVMe) is a storage protocol designed for non-volati
 
 NVMe commonly operates over PCI Express and provides an efficient interface between the operating system and high-performance storage devices.
 
-<AsyncImage query="M.2 NVMe SSD drive PCI Express storage module product photograph" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["M.2 NVMe SSD"] --> B["M.2 Form Factor"]
+    A --> C["NVMe Protocol"]
+    A --> D["PCI Express Interface"]
+
+    B --> E["Compact Storage Module"]
+    C --> F["High-Speed Storage Communication"]
+    D --> G["PCIe Lanes"]
+
+    G --> H["Motherboard M.2 Slot"]
+    H --> I["PCIe Connection"]
+
+    I --> J["SSD Controller"]
+    J --> K["NAND Flash Memory"]
+    J --> L["DRAM or HMB Cache"]
+
+    K --> M["High-Speed Data Storage and Retrieval"]
+    L --> M
+```
 
 ### 🖆 NVMe Architecture
 

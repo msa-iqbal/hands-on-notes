@@ -316,7 +316,7 @@ Example SVG:
     text-anchor="middle"
   >
     SVG
-  </text>
+  
 </svg>
 ```
 

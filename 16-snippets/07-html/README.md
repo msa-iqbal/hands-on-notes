@@ -232,7 +232,7 @@ Global attributes can be used on most HTML elements.
 
 ```html
 <div
-    id="main-content"
+
     class="container"
     title="Main content area"
     data-section="homepage"
@@ -320,7 +320,7 @@ Forms collect information from users.
     <label for="username">Username</label>
     <input
         type="text"
-        id="username"
+
         name="username"
         required
     >
@@ -328,7 +328,7 @@ Forms collect information from users.
     <label for="email">Email</label>
     <input
         type="email"
-        id="email"
+
         name="email"
         required
     >
@@ -374,7 +374,7 @@ Example:
 
 <input
     type="email"
-    id="email"
+
     name="email"
     autocomplete="email"
     required
@@ -412,11 +412,11 @@ Example:
     </style>
 </head>
 <body>
-    <p class="message" id="message">
+    <p class="message">
         Welcome!
     </p>
 
-    <button type="button" id="change-message">
+    <button type="button">
         Change Message
     </button>
 

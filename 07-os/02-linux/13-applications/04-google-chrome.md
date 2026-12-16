@@ -1126,7 +1126,7 @@ Open the Chrome Web Store:
 
 ### 🖆 uBlock Origin Lite
 
-<text>uBlock Origin Lite</text> is a lightweight content blocker designed for Chrome's Manifest V3 extension architecture.
+uBlock Origin Lite is a lightweight content blocker designed for Chrome's Manifest V3 extension architecture.
 
 Benefits:
 

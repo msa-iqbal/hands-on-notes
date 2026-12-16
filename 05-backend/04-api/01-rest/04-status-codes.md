@@ -75,23 +75,23 @@ HTTP status codes are divided into five categories.
 
 Each category represents a different class of response.
 
-<text weight="semibold">Informational responses (1xx)</text>
+**Informational responses (1xx)**
 
 The request has been received and the process is continuing.
 
-<text weight="semibold">Successful responses (2xx)</text>
+**Successful responses (2xx)**
 
 The request was successfully received, understood, and accepted.
 
-<text weight="semibold">Redirection responses (3xx)</text>
+**Redirection responses (3xx)**
 
 Additional action is required to complete the request, often involving a different resource location or cached representation.
 
-<text weight="semibold">Client error responses (4xx)</text>
+**Client error responses (4xx)**
 
 The server cannot or will not process the request because of an issue associated with the request.
 
-<text weight="semibold">Server error responses (5xx)</text>
+**Server error responses (5xx)**
 
 The server failed to fulfill an apparently valid request.
 

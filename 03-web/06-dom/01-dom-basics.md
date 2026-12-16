@@ -213,7 +213,7 @@ The DOM tree provides relationships between nodes.
 Consider:
 
 ```html
-<div id="parent">
+<div>
   <h1>Title</h1>
   <p>Description</p>
   <button>Submit</button>
@@ -398,8 +398,8 @@ For example, JavaScript can:
 Example:
 
 ```html
-<h1 id="heading">Original Heading</h1>
-<button id="change-button">Change Heading</button>
+<h1>Original Heading</h1>
+<button>Change Heading</button>
 
 <script>
   const heading = document.querySelector("#heading");
@@ -495,7 +495,7 @@ For a regular script placed at the end of the body, the preceding HTML has alrea
 
 ```html
 <body>
-  <h1 id="heading">Hello</h1>
+  <h1>Hello</h1>
 
   <script src="app.js"></script>
 </body>

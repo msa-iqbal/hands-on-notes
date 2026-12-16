@@ -244,7 +244,7 @@ Multiple containers can be created from the same image.
 
 Docker containers and virtual machines provide isolation, but they use different architectures.
 
-<text weight="medium">Virtual machine architecture</text>
+Virtual machine architecture
 
 ```mermaid
 flowchart TD
@@ -258,7 +258,7 @@ flowchart TD
     G --> I["Application"]
 ```
 
-<text weight="medium">Container architecture</text>
+Container architecture
 
 ```mermaid
 flowchart TD

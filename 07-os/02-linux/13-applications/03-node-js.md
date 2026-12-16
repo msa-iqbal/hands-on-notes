@@ -37,7 +37,7 @@ Node.js uses the V8 JavaScript engine to execute JavaScript and an event-driven 
 Important components include:
 
 | Component | Responsibility |
-|---|---|
+| --- | --- |
 | V8 | Executes JavaScript |
 | libuv | Provides asynchronous I/O and the event loop |
 | Event Loop | Coordinates asynchronous callbacks and tasks |
@@ -109,7 +109,55 @@ which node
 
 If the commands are unavailable, Node.js may not be installed or may not be included in your `PATH`.
 
-# 🗁 Installing Node.js Through Ubuntu APT
+# 🗁 Why is NVM more suitable than APT for installing Node.js?
+
+Both methods work, but **NVM is more suitable for professional JavaScript and Node.js development.**
+
+### 🖆 NVM vs APT
+
+| Feature                   | NVM          | APT                          |
+| ------------------------- | ------------ | ---------------------------- |
+| Installation scope        | User-level   | System-wide                  |
+| Multiple Node.js versions | Yes          | Not easily                   |
+| Switch Node.js versions   | Yes          | No                           |
+| Version management        | Excellent    | Limited                      |
+| Root privileges           | Not required | Required                     |
+| Project compatibility     | Excellent    | Depends on installed version |
+| Developer friendly        | Recommended  | Basic                        |
+
+### 🖆 Why Choose NVM?
+
+Suppose you work on three different projects:
+
+```text
+Project A → Node.js 20
+Project B → Node.js 22
+Project C → Node.js 24
+```
+
+With NVM, you can easily switch between versions:
+
+```bash
+nvm install 20
+nvm install 22
+nvm install 24
+
+nvm use 20
+nvm use 22
+nvm use 24
+```
+
+You can also set a default version:
+
+```bash
+nvm alias default 24
+```
+
+APT does not provide this flexibility.
+
+# 🗁 Installing Node.js Through Ubuntu APT (Not Recommended)
+
+### 🖆 Install Node.js via APT
 
 Ubuntu provides Node.js packages through its configured repositories.
 
@@ -140,7 +188,30 @@ npm --version
 
 This method is straightforward, but the repository version may be older than the version required by a modern JavaScript project.
 
-# 🗁 Installing Node.js Using NVM
+### 🖆 Remove Node.js via APT
+
+**Step 1: Remove Node.js and npm**
+
+```bash
+sudo apt purge -y nodejs npm
+```
+
+**Step 2: Remove unused dependencies**
+
+```bash
+sudo apt autoremove -y
+```
+
+**Verify removal**
+
+```bash
+node --version
+npm --version
+```
+
+Both should report `command not found` if no other installation is available.
+
+# 🗁 Installing Node.js Using NVM (Highly Recommended)
 
 NVM stands for Node Version Manager.
 
@@ -159,7 +230,7 @@ Official repository:
 
 For most development environments, NVM is a convenient way to manage Node.js.
 
-# 🗁 Install NVM
+### 🖆 Install NVM
 
 Install the dependencies:
 
@@ -198,7 +269,7 @@ source ~/.zshrc
 
 NVM is a shell function, so checking it with `command -v` is more appropriate than using `which`.
 
-# 🗁 Install Node.js LTS
+### 🖆 Install Node.js LTS
 
 Install the latest LTS release recognized by NVM:
 
@@ -230,7 +301,7 @@ Verify npm:
 npm --version
 ```
 
-# 🗁 Install a Specific Node.js Version
+### 🖆 Install a Specific Node.js Version
 
 You can install a particular Node.js release when a project requires it.
 
@@ -260,7 +331,7 @@ nvm install 22.14.0
 
 Use a version that is still supported and compatible with your project.
 
-# 🗁 List Installed Node.js Versions
+### 🖆 List Installed Node.js Versions
 
 Show all versions installed through NVM:
 
@@ -280,7 +351,7 @@ Show available LTS releases:
 nvm ls-remote --lts
 ```
 
-# 🗁 Switch Between Node.js Versions
+### 🖆 Switch Between Node.js Versions
 
 Switch to Node.js 22:
 
@@ -442,7 +513,7 @@ Example:
 Important fields:
 
 | Field | Purpose |
-|---|---|
+| --- | --- |
 | name | Project package name |
 | version | Project version |
 | description | Project description |
@@ -626,7 +697,7 @@ Alternatively, use the `.mjs` extension for ES modules and `.cjs` for CommonJS f
 Useful tools for Node.js development include:
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | npm | Package management |
 | npx | Execute package binaries |
 | TypeScript | Static typing for JavaScript |

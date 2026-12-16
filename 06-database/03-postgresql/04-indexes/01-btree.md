@@ -69,7 +69,40 @@ The structure contains:
 * Internal pages.
 * Leaf pages.
 
-<AsyncImage query="B tree database index structure root internal leaf nodes sorted keys clean technical educational diagram" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    R["Root Node<br/>[30 | 60]"]
+
+    R --> N1["Internal Node<br/>[10 | 20]"]
+    R --> N2["Internal Node<br/>[40 | 50]"]
+    R --> N3["Internal Node<br/>[70 | 80]"]
+
+    N1 --> L1["Leaf<br/>[5 | 8]"]
+    N1 --> L2["Leaf<br/>[12 | 15]"]
+    N1 --> L3["Leaf<br/>[22 | 25]"]
+
+    N2 --> L4["Leaf<br/>[32 | 35]"]
+    N2 --> L5["Leaf<br/>[42 | 45]"]
+    N2 --> L6["Leaf<br/>[52 | 55]"]
+
+    N3 --> L7["Leaf<br/>[62 | 65]"]
+    N3 --> L8["Leaf<br/>[72 | 75]"]
+    N3 --> L9["Leaf<br/>[82 | 90]"]
+
+    style R fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style N1 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style N2 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style N3 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style L1 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L2 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L3 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L4 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L5 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L6 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L7 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L8 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style L9 fill:#d1fae5,stroke:#059669,color:#064e3b
+```
 
 **Root page**
 

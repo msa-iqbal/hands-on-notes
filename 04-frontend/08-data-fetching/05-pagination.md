@@ -151,21 +151,21 @@ The calculation determines which records belong to the selected page.
 
 The starting index is calculated using:
 
-\[
+$$
 startIndex = (currentPage - 1) \times pageSize
-\]
+$$
 
 The ending index is:
 
-\[
+$$
 endIndex = startIndex + pageSize
-\]
+$$
 
 The number of pages is:
 
-\[
+$$
 totalPages = \left\lceil \frac{totalItems}{pageSize} \right\rceil
-\]
+$$
 
 For example:
 
@@ -180,9 +180,9 @@ console.log(totalPages); // 10
 
 The number of records on a particular page can be calculated as:
 
-\[
+$$
 itemsOnPage = \min(pageSize,\ totalItems - startIndex)
-\]
+$$
 
 For the final page, the number of records may be smaller than the configured page size.
 
@@ -505,9 +505,9 @@ This request skips the first 20 records and returns up to 10 records.
 
 The relationship between page-based and offset-based pagination is:
 
-\[
+$$
 offset = (page - 1) \times limit
-\]
+$$
 
 For example:
 

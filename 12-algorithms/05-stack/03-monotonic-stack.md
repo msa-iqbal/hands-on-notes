@@ -54,9 +54,9 @@ Bottom                 Top
 
 The values satisfy:
 
-\[
+$$
 2 \leq 4 \leq 6 \leq 9
-\]
+$$
 
 When a new value is inserted, larger elements at the top are removed until the ordering condition is satisfied.
 
@@ -95,9 +95,9 @@ Bottom                 Top
 
 The values satisfy:
 
-\[
+$$
 9 \geq 7 \geq 5 \geq 2
-\]
+$$
 
 When a smaller value is inserted, larger elements at the top are removed until the ordering condition is satisfied.
 
@@ -766,9 +766,9 @@ Heights:
 
 The maximum rectangle has height `5`, width `2`, and area:
 
-\[
+$$
 5 \times 2 = 10
-\]
+$$
 
 ### 🖆 Monotonic Stack Approach
 
@@ -784,9 +784,9 @@ For every popped bar:
 
 The rectangle width is:
 
-\[
+$$
 \text{width} = i - \text{leftBoundary} - 1
-\]
+$$
 
 If the stack becomes empty, the left boundary is `-1`.
 
@@ -928,15 +928,15 @@ Therefore, the total number of stack operations is bounded by a constant multipl
 
 Consequently:
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 Auxiliary space:
 
-\[
+$$
 S(n) = O(n)
-\]
+$$
 
 The result array, when present, also requires O(n) space.
 
@@ -976,9 +976,9 @@ Always check whether the stack contains an element before accessing its top.
 
 When calculating histogram areas, remember that the width is:
 
-\[
+$$
 i - \text{leftBoundary} - 1
-\]
+$$
 
 The popped bar itself is excluded from the boundary indices.
 

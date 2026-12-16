@@ -301,7 +301,7 @@ Avoid obsolete suites rather than attempting to compensate for their weaknesses 
 
 During TLS negotiation, the client advertises supported cipher suites and the server selects a compatible option.
 
-```mermaid id="6p4w2q"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -321,7 +321,7 @@ The handshake fails if the parties cannot agree on compatible cryptographic para
 
 TLS 1.3 separates several cryptographic negotiation parameters.
 
-```mermaid id="1swg1v"
+```mermaid
 flowchart TD
     A["TLS ClientHello"] --> B["Supported Cipher Suites"]
     A --> C["Supported Key Exchange Groups"]

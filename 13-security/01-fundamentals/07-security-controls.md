@@ -64,7 +64,7 @@ Example:
 
 An API requires authentication before allowing a user to access protected resources.
 
-```mermaid id="p4k8wd"
+```mermaid
 flowchart TD
     A["Incoming API Request"] --> B{"Authenticated?"}
     B -->|"No"| C["Reject Request"]
@@ -90,7 +90,7 @@ Example:
 
 A monitoring system detects repeated failed login attempts and generates an alert.
 
-```mermaid id="k6v2xm"
+```mermaid
 flowchart TD
     A["Login Attempts"] --> B["Authentication Monitoring"]
     B --> C{"Suspicious Activity?"}
@@ -237,7 +237,7 @@ An online banking application may use:
 
 Security controls should be implemented throughout the software development lifecycle rather than added only after deployment.
 
-```mermaid id="c5n8qj"
+```mermaid
 flowchart TD
     A["Requirements"] --> B["Security Requirements"]
     B --> C["Architecture and Design"]
@@ -503,7 +503,7 @@ If one control fails, additional controls should reduce the probability or impac
 
 Example:
 
-```mermaid id="w8f3qa"
+```mermaid
 flowchart TD
     A["External Threat"] --> B["Network Firewall"]
     B --> C["Web Application Firewall"]

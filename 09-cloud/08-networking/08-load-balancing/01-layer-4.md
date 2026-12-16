@@ -312,7 +312,7 @@ Existing connection handling depends on the implementation and failure scenario.
 
 AWS provides Layer 4 load balancing through the Network Load Balancer (NLB).
 
-<text>AWS documentation: <Link url="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html" title="Network Load Balancers"/></text>
+AWS documentation: <Link url="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html" title="Network Load Balancers"/>
 
 An NLB operates at the connection level and supports TCP, UDP, TLS, and TCP_UDP listeners where supported by the service configuration.
 
@@ -380,7 +380,7 @@ The target group's health-check protocol, port, thresholds, and path should matc
 
 Azure provides Layer 4 load balancing through Azure Load Balancer.
 
-<text>Azure documentation: <Link url="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview" title="Azure Load Balancer overview"/></text>
+Azure documentation: <Link url="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview" title="Azure Load Balancer overview"/>
 
 Azure Load Balancer distributes TCP and UDP traffic across backend resources.
 
@@ -473,7 +473,7 @@ Actual deployment also requires appropriate backend pool membership, network int
 
 Google Cloud provides several Layer 4 load balancing options.
 
-<text>Google Cloud documentation: <Link url="https://cloud.google.com/load-balancing/docs" title="Cloud Load Balancing documentation"/></text>
+Google Cloud documentation: <Link url="https://cloud.google.com/load-balancing/docs" title="Cloud Load Balancing documentation"/>
 
 Depending on the required architecture, available services include:
 

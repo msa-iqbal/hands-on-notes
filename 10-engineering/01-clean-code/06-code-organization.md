@@ -234,7 +234,7 @@ src/
 
 A typical request moves through the layers:
 
-```mermaid id="n3r9tx"
+```mermaid
 flowchart TD
     A["HTTP Request"] --> B["Controller"]
     B --> C["Application Service"]
@@ -403,7 +403,7 @@ A maintainable architecture should establish clear dependency directions.
 
 For example:
 
-```mermaid id="v70y2k"
+```mermaid
 flowchart TD
     A["Presentation Layer"] --> B["Application Layer"]
     B --> C["Domain Layer"]
@@ -418,7 +418,7 @@ Avoid circular dependencies.
 
 A circular dependency occurs when two or more modules depend on one another directly or indirectly.
 
-```mermaid id="v0mj7v"
+```mermaid
 flowchart TD
     A["Module A"] --> B["Module B"]
     B --> C["Module C"]
@@ -740,7 +740,7 @@ Choose the simplest structure that clearly communicates responsibilities and sup
 
 Use the following process when organizing a new or existing project:
 
-```mermaid id="j7a2mz"
+```mermaid
 flowchart TD
     A["Understand application requirements"] --> B["Identify major responsibilities"]
     B --> C["Identify business features"]

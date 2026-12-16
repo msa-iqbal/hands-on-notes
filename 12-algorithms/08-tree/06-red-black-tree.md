@@ -29,7 +29,7 @@ A regular BST can become skewed when values are inserted in sorted order.
 
 For example:
 
-```mermaid id="f5m5du"
+```mermaid
 flowchart TD
     A["10"] --> B["20"]
     B --> C["30"]
@@ -43,7 +43,7 @@ A red-black tree prevents excessive imbalance by enforcing color-based structura
 
 A balanced representation of the same values could be:
 
-```mermaid id="f7ct7n"
+```mermaid
 flowchart TD
     A["30 · Black"] --> B["20 · Red"]
     A --> C["40 · Red"]
@@ -91,7 +91,7 @@ Red-black trees conceptually treat every missing child as a black NIL leaf.
 
 For example:
 
-```mermaid id="ry8lvy"
+```mermaid
 flowchart TD
     A["20 · Black"] --> B["10 · Red"]
     A --> C["30 · Black"]
@@ -152,7 +152,7 @@ A typical node stores:
 
 TypeScript representation:
 
-```typescript id="z82f7m"
+```typescript
 enum Color {
   Red,
   Black
@@ -192,7 +192,7 @@ A left rotation promotes the right child of a node.
 
 Before:
 
-```mermaid id="0ofmnh"
+```mermaid
 flowchart TD
     A["20"] --> B["10"]
     A --> C["30"]
@@ -201,7 +201,7 @@ flowchart TD
 
 After:
 
-```mermaid id="xg1y8k"
+```mermaid
 flowchart TD
     A["30"] --> B["20"]
     A --> C["40"]
@@ -216,7 +216,7 @@ A right rotation promotes the left child.
 
 Before:
 
-```mermaid id="qqx2iz"
+```mermaid
 flowchart TD
     A["30"] --> B["20"]
     A --> C["40"]
@@ -225,7 +225,7 @@ flowchart TD
 
 After:
 
-```mermaid id="a4gdq2"
+```mermaid
 flowchart TD
     A["20"] --> B["10"]
     A --> C["30"]
@@ -236,7 +236,7 @@ flowchart TD
 
 The following implementation uses nullable child references. It is a structural rotation helper, not a complete red-black tree implementation.
 
-```typescript id="jqz8vs"
+```typescript
 class RedBlackTree<T> {
   root: RedBlackNode<T> | null = null;
 
@@ -336,7 +336,7 @@ If the new node's parent is black, inserting a red node does not violate the red
 
 No rotation or recoloring is required.
 
-```mermaid id="v60chm"
+```mermaid
 flowchart TD
     A["20 · Black"] --> B["10 · Red"]
     A --> C["30 · Black"]
@@ -359,7 +359,7 @@ Solution:
 
 Before:
 
-```mermaid id="2zfd7u"
+```mermaid
 flowchart TD
     A["40 · Black"] --> B["20 · Red"]
     A --> C["60 · Red"]
@@ -368,7 +368,7 @@ flowchart TD
 
 After recoloring:
 
-```mermaid id="2t6n4y"
+```mermaid
 flowchart TD
     A["40 · Red"] --> B["20 · Black"]
     A --> C["60 · Black"]
@@ -398,7 +398,7 @@ The new node is inserted into the left subtree of its parent, and the parent is 
 
 Before:
 
-```mermaid id="w7p6ef"
+```mermaid
 flowchart TD
     A["30 · Black"] --> B["20 · Red"]
     A --> C["40 · Black"]
@@ -413,7 +413,7 @@ Solution:
 
 After:
 
-```mermaid id="9x7jz2"
+```mermaid
 flowchart TD
     A["20 · Black"] --> B["10 · Red"]
     A --> C["30 · Red"]
@@ -469,7 +469,7 @@ The balancing algorithm continues until no red-red violation remains.
 
 The following is a complete insertion fix-up routine for a red-black tree using a shared black NIL sentinel.
 
-```typescript id="2wtdjv"
+```typescript
 enum Color {
   Red,
   Black
@@ -701,7 +701,7 @@ The process is mirrored when the double-black node is on the right side instead 
 
 The following implementation extends the sentinel-based `RedBlackTree` class above. It can be added inside that class.
 
-```typescript id="b07grf"
+```typescript
 delete(value: T): void {
   let target = this.root;
 

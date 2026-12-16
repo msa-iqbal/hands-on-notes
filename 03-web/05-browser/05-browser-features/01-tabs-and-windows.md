@@ -129,7 +129,7 @@ This helps prevent unwanted popups.
 A user-triggered operation is usually permitted:
 
 ```html
-<button id="openButton">Open Documentation</button>
+<button>Open Documentation</button>
 
 <script>
   document
@@ -490,7 +490,7 @@ It is generally preferable for ordinary navigation.
 The following example opens a report page and reuses the same named browsing context.
 
 ```html
-<button id="openReport">Open Report</button>
+<button>Open Report</button>
 
 <script>
   let reportWindow = null;

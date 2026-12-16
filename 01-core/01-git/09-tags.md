@@ -31,10 +31,12 @@ Unlike branches, tags are generally intended to remain fixed after creation.
 
 Example Git history:
 
-```text
-A --- B --- C --- D --- E
-          |       |
-        v1.0.0  v1.1.0
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"] --> E["Commit E"]
+
+    V1["v1.0.0"] --> C
+    V11["v1.1.0"] --> D
 ```
 
 In this example:

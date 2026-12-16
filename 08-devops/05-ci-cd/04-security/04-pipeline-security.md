@@ -568,10 +568,10 @@ Policy as Code expresses security and compliance requirements in machine-readabl
 
 Tools include:
 
-* <Entity value="Open Policy Agent (OPA)" category="software" disambig="Open-source policy engine for policy-as-code decisions"/>.
-* <Entity value="Conftest" category="software" disambig="Policy testing tool using Open Policy Agent"/>.
-* <Entity value="Kyverno" category="software" disambig="Kubernetes policy engine"/>.
-* <Entity value="Checkov" category="software" disambig="Infrastructure-as-code security and compliance scanner"/>.
+* [Open Policy Agent (OPA)](https://www.openpolicyagent.org/)
+* [Conftest](https://www.conftest.dev/)
+* [Kyverno](https://kyverno.io/)
+* [Checkov](https://www.checkov.io/)
 
 Example OPA policy:
 

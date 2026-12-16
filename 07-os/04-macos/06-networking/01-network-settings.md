@@ -78,7 +78,29 @@ To open them:
 
 The exact appearance and navigation may differ between macOS versions.
 
-<AsyncImage query="macOS System Settings Network Wi-Fi Ethernet settings screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["Network Settings"]
+
+    B --> C["Wi-Fi"]
+    B --> D["Ethernet"]
+    B --> E["VPN"]
+    B --> F["Firewall"]
+
+    C --> G["Wireless Network Configuration"]
+    D --> H["Wired Network Configuration"]
+    E --> I["VPN Connection Management"]
+    F --> J["Network Traffic Protection"]
+
+    G --> K["IP Address and DNS"]
+    H --> K
+    I --> L["Secure Network Connection"]
+    J --> M["Control Incoming Connections"]
+
+    K --> N["Network Connectivity"]
+    L --> N
+    M --> N
+```
 
 The Network interface provides access to available network services and their configuration.
 
@@ -113,7 +135,25 @@ To connect:
 4. Select an available wireless network.
 5. Enter its password when required.
 
-<AsyncImage query="macOS Wi-Fi network selection settings screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["Wi-Fi Settings"]
+
+    B --> C["Available Wi-Fi Networks"]
+    C --> D["Select Network"]
+
+    D --> E{"Network Security"}
+
+    E -->|Secured| F["Enter Wi-Fi Password"]
+    E -->|Open| G["Connect to Network"]
+
+    F --> H["Authenticate"]
+    H --> G
+
+    G --> I["Obtain IP Address"]
+    I --> J["Establish Network Connection"]
+    J --> K["Internet Access"]
+```
 
 Wi-Fi configuration commonly includes:
 
@@ -154,7 +194,28 @@ Common Ethernet connection methods include:
 * Thunderbolt Ethernet.
 * Docking station Ethernet adapters.
 
-<AsyncImage query="macOS System Settings Ethernet network configuration screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["Network Settings"]
+    B --> C["Ethernet"]
+
+    C --> D["Configure IPv4"]
+    C --> E["Configure IPv6"]
+    C --> F["DNS Settings"]
+    C --> G["Proxy Settings"]
+
+    D --> H["DHCP or Manual IP Address"]
+    E --> I["Automatic or Manual IPv6"]
+    F --> J["DNS Server Addresses"]
+    G --> K["HTTP, HTTPS and SOCKS Proxies"]
+
+    H --> L["Ethernet Connection"]
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M["Network Connectivity"]
+```
 
 Ethernet generally provides a stable connection and can offer lower latency than wireless connections.
 
@@ -416,7 +477,30 @@ macOS supports several proxy configuration methods.
 | Automatic Proxy Configuration | Uses a PAC configuration file |
 | Automatic Proxy Discovery | Discovers proxy settings automatically |
 
-<AsyncImage query="macOS Network Details Proxies configuration settings screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["Network Settings"]
+    B --> C["Network Details"]
+    C --> D["Proxies Configuration"]
+
+    D --> E["Web Proxy (HTTP)"]
+    D --> F["Secure Web Proxy (HTTPS)"]
+    D --> G["SOCKS Proxy"]
+    D --> H["Automatic Proxy Configuration"]
+    D --> I["Automatic Proxy Discovery"]
+
+    E --> J["Proxy Server Address and Port"]
+    F --> J
+    G --> J
+    H --> K["Proxy Configuration URL"]
+    I --> L["Discover Proxy Automatically"]
+
+    J --> M["Apply Proxy Settings"]
+    K --> M
+    L --> M
+
+    M --> N["Route Network Traffic Through Proxy"]
+```
 
 Proxy settings are configured under the network service's Details and Proxies options.
 

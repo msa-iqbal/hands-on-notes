@@ -894,35 +894,35 @@ Priorities should consider savings, implementation effort, operational risk, and
 
 Cost savings measure the reduction in expenditure after an optimization.
 
-\[
+$$
 \text{Savings} =
 \text{Previous Cost} - \text{New Cost}
-\]
+$$
 
 Example:
 
 * Previous monthly cost: $1,000.
 * New monthly cost: $800.
 
-\[
+$$
 1000 - 800 = \$200
-\]
+$$
 
 Monthly savings: $200.
 
 ### 🖆 Savings Percentage
 
-\[
+$$
 \text{Savings Percentage} =
 \frac{\text{Previous Cost} - \text{New Cost}}
 {\text{Previous Cost}} \times 100
-\]
+$$
 
 Using the previous example:
 
-\[
+$$
 \frac{1000-800}{1000}\times100 = 20\%
-\]
+$$
 
 The expenditure decreased by 20%.
 
@@ -930,30 +930,30 @@ The expenditure decreased by 20%.
 
 Cost per transaction helps evaluate the efficiency of an application.
 
-\[
+$$
 \text{Cost per Transaction} =
 \frac{\text{Total Infrastructure Cost}}
 {\text{Number of Transactions}}
-\]
+$$
 
 Example:
 
 * Monthly infrastructure cost: $2,000.
 * Monthly transactions: 100,000.
 
-\[
+$$
 \frac{2000}{100000} = \$0.02
-\]
+$$
 
 The infrastructure cost is $0.02 per transaction.
 
 ### 🖆 Cost per User
 
-\[
+$$
 \text{Cost per User} =
 \frac{\text{Total Cloud Cost}}
 {\text{Number of Active Users}}
-\]
+$$
 
 This metric can help evaluate infrastructure efficiency as user adoption changes.
 

@@ -30,9 +30,9 @@ An operation is idempotent when repeating it does not change the intended result
 
 Mathematically:
 
-\[
+$$
 f(f(x)) = f(x)
-\]
+$$
 
 For an API, this means repeating an operation with the same relevant input should not repeatedly apply its intended effect.
 

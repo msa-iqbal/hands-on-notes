@@ -58,7 +58,7 @@ Common operations include:
 For example:
 
 ```html
-<h1 id="heading">Original Heading</h1>
+<h1>Original Heading</h1>
 
 <script>
     const heading = document.getElementById("heading");
@@ -307,7 +307,7 @@ HTML and DOM are related but different concepts.
 For example:
 
 ```html
-<h1 id="title">Hello</h1>
+<h1>Hello</h1>
 ```
 
 The browser parses this HTML and creates an element object.
@@ -369,7 +369,7 @@ DOM manipulation means changing the document structure, content, or properties t
 Example:
 
 ```html
-<h1 id="title">Old Title</h1>
+<h1>Old Title</h1>
 ```
 
 ```javascript
@@ -397,7 +397,7 @@ DOM selection means finding HTML elements through JavaScript.
 For example:
 
 ```html
-<h1 id="title">Hello</h1>
+<h1>Hello</h1>
 <p class="description">Learning DOM</p>
 ```
 
@@ -431,7 +431,7 @@ DOM manipulation changes the document representation currently managed by the br
 Example HTML:
 
 ```html
-<p id="message">Hello</p>
+<p>Hello</p>
 ```
 
 JavaScript:
@@ -640,7 +640,7 @@ The following properties are frequently used when working with DOM nodes.
 Example:
 
 ```html
-<div id="container">
+<div>
     <h1>Title</h1>
     <p>Description</p>
 </div>

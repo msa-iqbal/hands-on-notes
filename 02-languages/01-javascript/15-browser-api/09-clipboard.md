@@ -128,11 +128,11 @@ Clipboard operations are commonly triggered by user interactions.
 HTML:
 
 ```html
-<button id="copyButton">
+<button>
   Copy Text
 </button>
 
-<p id="status"></p>
+<p></p>
 ```
 
 JavaScript:
@@ -163,11 +163,11 @@ A user-triggered action can also read clipboard content.
 HTML:
 
 ```html
-<button id="pasteButton">
+<button>
   Paste Text
 </button>
 
-<p id="output"></p>
+<p></p>
 ```
 
 JavaScript:

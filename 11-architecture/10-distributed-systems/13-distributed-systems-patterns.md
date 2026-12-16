@@ -570,15 +570,15 @@ Let:
 
 A common quorum intersection condition is:
 
-\[
+$$
 R + W > N
-\]
+$$
 
 For example:
 
-\[
+$$
 N = 3,\quad R = 2,\quad W = 2
-\]
+$$
 
 This configuration creates an intersection between read and write replica sets under the assumed replica-selection model.
 

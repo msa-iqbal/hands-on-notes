@@ -41,7 +41,7 @@ Capacity estimation helps engineers:
 
 ### 🖆 Capacity Estimation in System Design
 
-```mermaid id="w9m7kd"
+```mermaid
 flowchart TD
     A["Understand Requirements"] --> B["Estimate Users"]
     B --> C["Estimate Traffic"]
@@ -622,7 +622,7 @@ Sequential operations add to the total response time.
 
 Parallel operations may reduce the overall duration because independent operations execute simultaneously.
 
-```mermaid id="9z5fdq"
+```mermaid
 flowchart TD
     A["API Request"] --> B["Sequential Processing"]
     B --> C["Database Query"]

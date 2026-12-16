@@ -60,7 +60,7 @@ Remote notifications are delivered through APNs.
 
 A simplified remote notification process is:
 
-```mermaid id="r9c4kx"
+```mermaid
 flowchart TD
     A["Application Backend"] --> B["Apple Push Notification Service"]
     B --> C["iPhone or iPad"]
@@ -669,7 +669,7 @@ APNs acceptance is not equivalent to confirmed user-visible notification deliver
 
 # 🗁 Troubleshooting Workflow
 
-```mermaid id="j7x3pv"
+```mermaid
 flowchart TD
     A["iOS Notification Not Working"] --> B["Identify Affected Application"]
     B --> C{"One Application or Multiple?"}

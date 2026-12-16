@@ -131,9 +131,9 @@ The `0` bits identify the host portion.
 
 For a conventional IPv4 subnet, the number of usable host addresses is:
 
-\[
+$$
 2^h - 2
-\]
+$$
 
 Where:
 
@@ -149,21 +149,21 @@ Example:
 
 Host bits:
 
-\[
+$$
 32 - 24 = 8
-\]
+$$
 
 Total addresses:
 
-\[
+$$
 2^8 = 256
-\]
+$$
 
 Traditional usable hosts:
 
-\[
+$$
 256 - 2 = 254
-\]
+$$
 
 # 🗁 Exercise: Identify Network and Host Bits
 
@@ -330,13 +330,13 @@ Calculate the total number of addresses and conventional usable hosts for differ
 
 Use:
 
-\[
+$$
 \text{Total Addresses} = 2^{32-p}
-\]
+$$
 
-\[
+$$
 \text{Usable Hosts} = 2^{32-p} - 2
-\]
+$$
 
 Where \(p\) represents the prefix length.
 
@@ -363,9 +363,9 @@ Determine the subnet increment, commonly called the block size.
 
 For the relevant octet:
 
-\[
+$$
 \text{Block Size} = 256 - \text{Subnet Mask Octet}
-\]
+$$
 
 Example:
 
@@ -414,9 +414,9 @@ Required Subnets: 4
 
 To create four equal subnets, borrow two host bits:
 
-\[
+$$
 2^2 = 4
-\]
+$$
 
 New prefix:
 

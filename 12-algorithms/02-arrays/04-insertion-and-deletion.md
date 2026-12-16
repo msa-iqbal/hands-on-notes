@@ -510,15 +510,15 @@ The time complexity depends on the position where the operation occurs and wheth
 
 When inserting at index zero, all \(n\) existing elements may need to move.
 
-\[
+$$
 T(n) = n + 1
-\]
+$$
 
 Ignoring constant factors:
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 ### 🖆 Why End Deletion Is O(1)
 
@@ -526,9 +526,9 @@ Removing the last element does not require shifting any remaining elements.
 
 Only the logical length needs to be updated.
 
-\[
+$$
 T(n) = O(1)
-\]
+$$
 
 # 🗁 Optimizing Array Insertion and Deletion
 

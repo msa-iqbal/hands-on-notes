@@ -85,7 +85,7 @@ IAM users can be created through the AWS Management Console or AWS CLI.
 8. Review the configuration.
 9. Create the user.
 
-<text color="secondary">Console labels and available options may change as AWS updates its interface.</text>
+Console labels and available options may change as AWS updates its interface.
 
 **Using AWS CLI**
 

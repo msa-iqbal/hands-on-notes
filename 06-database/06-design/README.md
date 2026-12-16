@@ -124,8 +124,6 @@ It helps identify opportunities for:
 
 Database design typically follows several stages.
 
-<text></text>
-
 ```text
 Business Requirements
         |

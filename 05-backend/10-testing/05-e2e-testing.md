@@ -23,7 +23,7 @@ Consider an e-commerce order workflow:
 
 An E2E test verifies that this complete workflow produces the expected result.
 
-<text color="secondary">Example E2E workflow</text>
+**Example E2E workflow**
 
 ```text
 Client

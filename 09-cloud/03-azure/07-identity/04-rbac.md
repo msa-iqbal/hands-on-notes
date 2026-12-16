@@ -27,7 +27,7 @@ It answers three fundamental questions:
 
 Example:
 
-```text id="x6k5zc"
+```text
 Principal:
   Backend-Developers Group
 
@@ -57,7 +57,7 @@ Azure RBAC consists of four primary components.
 
 Architecture:
 
-```mermaid id="x5q0qs"
+```mermaid
 flowchart TD
     Principal["Security Principal"]
     Assignment["Role Assignment"]
@@ -88,7 +88,7 @@ Supported principal types include:
 
 Example:
 
-```text id="r2n9zx"
+```text
 Azure Subscription
     |
     +---- User: administrator@company.com
@@ -191,7 +191,7 @@ Azure RBAC supports four primary scope levels:
 3. Resource group.
 4. Individual resource.
 
-```mermaid id="p3r8fr"
+```mermaid
 flowchart TD
     MG["Management Group"]
     SUB["Subscription"]
@@ -217,7 +217,7 @@ RBAC assignments at management group scope can provide inherited access across d
 
 Example:
 
-```text id="8m2yqg"
+```text
 Management Group: Company
     |
     +---- Subscription: Production
@@ -237,7 +237,7 @@ A subscription is a common boundary for Azure resource access management.
 
 Example:
 
-```text id="s4r5sz"
+```text
 Subscription: Production
 
 Role:
@@ -261,7 +261,7 @@ RBAC assignments at resource group scope apply to supported resources within tha
 
 Example:
 
-```text id="5fqj6f"
+```text
 Resource Group: Development
 
 Resources:
@@ -284,7 +284,7 @@ A role can be assigned to an individual resource.
 
 Example:
 
-```text id="p80a1p"
+```text
 Storage Account:
   companyfiles
 
@@ -309,7 +309,7 @@ A role assignment connects:
 
 Example:
 
-```text id="az3f7b"
+```text
 Principal:
   Backend-Developers
 
@@ -330,7 +330,7 @@ A role assignment at a parent scope generally applies to supported child resourc
 
 Example:
 
-```mermaid id="a8fz4d"
+```mermaid
 flowchart TD
     SUB["Subscription"]
     RG1["Development Resource Group"]
@@ -382,7 +382,7 @@ Examples:
 
 Example:
 
-```mermaid id="6y6h0d"
+```mermaid
 flowchart TD
     User["Application or User"]
     Azure["Azure Resource"]
@@ -458,7 +458,7 @@ A custom role can define:
 
 Example:
 
-```json id="5v6d2p"
+```json
 {
   "Name": "Custom VM Operator",
   "IsCustom": true,
@@ -484,7 +484,7 @@ This example is illustrative. A production role must be validated against the ac
 
 Create a JSON definition:
 
-```json id="v9tzxv"
+```json
 {
   "Name": "Custom VM Operator",
   "IsCustom": true,
@@ -505,20 +505,20 @@ Create a JSON definition:
 
 Save the file as:
 
-```text id="1i3zbh"
+```text
 custom-vm-operator.json
 ```
 
 Create the role:
 
-```bash id="v7x4by"
+```bash
 az role definition create \
   --role-definition custom-vm-operator.json
 ```
 
 Verify the role:
 
-```bash id="u2pj0v"
+```bash
 az role definition list \
   --name "Custom VM Operator" \
   --output table
@@ -549,7 +549,7 @@ Azure CLI provides the `az role assignment create` command.
 
 Example:
 
-```bash id="3caz0g"
+```bash
 az role assignment create \
   --assignee-object-id "<principal-object-id>" \
   --assignee-principal-type Group \
@@ -559,7 +559,7 @@ az role assignment create \
 
 For a user:
 
-```bash id="l5eqs8"
+```bash
 az role assignment create \
   --assignee "<user-principal-name>" \
   --role "Reader" \
@@ -568,7 +568,7 @@ az role assignment create \
 
 For a managed identity, use its principal ID:
 
-```bash id="3t9qkn"
+```bash
 az role assignment create \
   --assignee-object-id "<managed-identity-principal-id>" \
   --assignee-principal-type ServicePrincipal \
@@ -582,7 +582,7 @@ The principal type for a managed identity is represented as a service principal 
 
 List assignments in the current subscription:
 
-```bash id="i7d0ub"
+```bash
 az role assignment list \
   --all \
   --output table
@@ -590,7 +590,7 @@ az role assignment list \
 
 List assignments at a resource group scope:
 
-```bash id="w2y1od"
+```bash
 az role assignment list \
   --resource-group "<resource-group>" \
   --output table
@@ -598,7 +598,7 @@ az role assignment list \
 
 List assignments for a principal:
 
-```bash id="4j3mfp"
+```bash
 az role assignment list \
   --assignee "<principal-object-id>" \
   --all \
@@ -613,7 +613,7 @@ Remove a role assignment when access is no longer required.
 
 Example:
 
-```bash id="m3v8fq"
+```bash
 az role assignment delete \
   --assignee-object-id "<principal-object-id>" \
   --role "Reader" \
@@ -658,7 +658,7 @@ When Azure evaluates access, it considers applicable role assignments across the
 
 A simplified model:
 
-```mermaid id="6v4qjp"
+```mermaid
 flowchart TD
     Request["Resource Operation Request"]
     Principal["Identify Principal"]
@@ -692,7 +692,7 @@ It helps administrators avoid unnecessary permanent access.
 
 Example:
 
-```text id="n4j2tr"
+```text
 Administrator
      |
      v
@@ -793,14 +793,14 @@ Check:
 
 **Step 1: Set the Subscription**
 
-```bash id="8u6p2z"
+```bash
 az account set \
   --subscription "<subscription-id>"
 ```
 
 **Step 2: Retrieve the Resource Group Scope**
 
-```bash id="0n8f7j"
+```bash
 RESOURCE_GROUP="development-rg"
 
 SCOPE=$(az group show \
@@ -813,7 +813,7 @@ echo "$SCOPE"
 
 **Step 3: Retrieve the Group Object ID**
 
-```bash id="3y7s9d"
+```bash
 GROUP_ID="<security-group-object-id>"
 ```
 
@@ -821,7 +821,7 @@ Use a security group created in your test tenant.
 
 **Step 4: Assign Reader**
 
-```bash id="0y3i7q"
+```bash
 az role assignment create \
   --assignee-object-id "$GROUP_ID" \
   --assignee-principal-type Group \
@@ -831,7 +831,7 @@ az role assignment create \
 
 **Step 5: Verify the Assignment**
 
-```bash id="8j3p6u"
+```bash
 az role assignment list \
   --scope "$SCOPE" \
   --all \
@@ -846,7 +846,7 @@ Confirm that the user can view supported resource information but cannot perform
 
 **Step 7: Remove the Assignment**
 
-```bash id="3d5k1m"
+```bash
 az role assignment delete \
   --assignee-object-id "$GROUP_ID" \
   --role "Reader" \

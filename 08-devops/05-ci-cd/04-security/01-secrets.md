@@ -143,10 +143,10 @@ Dedicated secrets management systems provide centralized credential storage, acc
 
 Examples include:
 
-* <Entity value="HashiCorp Vault" category="software" disambig="Secrets management and identity-based security platform"/>.
-* <Entity value="AWS Secrets Manager" category="software" disambig="Amazon Web Services managed secrets service"/>.
-* <Entity value="Azure Key Vault" category="software" disambig="Microsoft Azure cloud secrets and key management service"/>.
-* <Entity value="Google Secret Manager" category="software" disambig="Google Cloud secrets management service"/>.
+* [HashiCorp Vault](https://www.hashicorp.com/products/vault)
+* [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)
+* [Azure Key Vault](https://azure.microsoft.com/en-us/products/key-vault)
+* [Google Secret Manager](https://cloud.google.com/security/products/secret-manager)
 
 A dedicated secrets manager is useful when multiple applications and deployment pipelines need centralized credential management.
 

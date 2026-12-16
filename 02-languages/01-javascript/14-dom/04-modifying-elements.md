@@ -22,7 +22,7 @@ The `textContent` property gets or sets the text content of an element and its d
 Example HTML:
 
 ```html
-<div id="container">
+<div>
   <h1>Hello World</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -52,7 +52,7 @@ container.textContent = "New content";
 Result:
 
 ```html
-<div id="container">New content</div>
+<div>New content</div>
 ```
 
 Important behavior:
@@ -71,7 +71,7 @@ container.textContent = "<strong>Hello</strong>";
 Result:
 
 ```html
-<div id="container">&lt;strong&gt;Hello&lt;/strong&gt;</div>
+<div>&lt;strong&gt;Hello&lt;/strong&gt;</div>
 ```
 
 The browser displays the literal text rather than creating a `strong` element.
@@ -83,7 +83,7 @@ The `innerHTML` property gets or sets the HTML markup inside an element.
 Example HTML:
 
 ```html
-<div id="container">
+<div>
   <h1>Hello World</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -109,7 +109,7 @@ container.innerHTML = `
 Result:
 
 ```html
-<div id="container">
+<div>
   <h2>New Heading</h2>
   <p>New paragraph.</p>
 </div>
@@ -133,7 +133,7 @@ The `outerHTML` property gets or replaces an element's complete HTML representat
 Example HTML:
 
 ```html
-<div id="container">
+<div>
   <p>Hello World</p>
 </div>
 ```
@@ -149,7 +149,7 @@ console.log(container.outerHTML);
 Output:
 
 ```html
-<div id="container">
+<div>
   <p>Hello World</p>
 </div>
 ```
@@ -158,7 +158,7 @@ Replacing:
 
 ```javascript
 container.outerHTML = `
-  <section id="new-container">
+  <section>
     <h2>New Section</h2>
   </section>
 `;
@@ -180,7 +180,7 @@ The `innerText` property gets or sets the rendered text of an element.
 Example HTML:
 
 ```html
-<div id="container">
+<div>
   <h1>Hello World</h1>
   <p>Welcome to JavaScript.</p>
 </div>
@@ -219,7 +219,7 @@ The `style` property provides access to an element's inline CSS declarations.
 Example HTML:
 
 ```html
-<p id="message">Hello World</p>
+<p>Hello World</p>
 ```
 
 JavaScript:
@@ -240,7 +240,7 @@ The resulting inline styles are equivalent to:
 
 ```html
 <p
-  id="message"
+
   style="
     color: blue;
     background-color: lightgray;
@@ -297,7 +297,7 @@ Computed styles include values resulting from stylesheets, inheritance, and the 
 Example HTML:
 
 ```html
-<p id="message" class="message">Hello World</p>
+<p class="message">Hello World</p>
 ```
 
 CSS:
@@ -339,7 +339,7 @@ The `classList` property provides methods for managing an element's CSS classes.
 Consider:
 
 ```html
-<div id="container" class="box"></div>
+<div class="box"></div>
 ```
 
 ```javascript
@@ -409,7 +409,7 @@ The `className` property gets or sets the complete class attribute of an element
 Example:
 
 ```html
-<div id="container" class="box active"></div>
+<div class="box active"></div>
 ```
 
 ```javascript
@@ -445,7 +445,7 @@ DOM elements expose methods for managing HTML attributes.
 Consider:
 
 ```html
-<input id="username" type="text" placeholder="Enter username">
+<input type="text" placeholder="Enter username">
 ```
 
 Selecting the element:
@@ -495,7 +495,7 @@ HTML allows custom data attributes using the `data-*` naming convention.
 Example:
 
 ```html
-<button id="delete-button" data-user-id="42">
+<button data-user-id="42">
   Delete User
 </button>
 ```
@@ -547,11 +547,11 @@ Form elements expose properties for reading and updating their current values.
 Example HTML:
 
 ```html
-<input id="username" type="text" value="Alice">
+<input type="text" value="Alice">
 
-<input id="subscribe" type="checkbox">
+<input type="checkbox">
 
-<select id="country">
+<select>
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
 </select>
@@ -600,8 +600,8 @@ The `remove()` method removes an element from the DOM.
 Example:
 
 ```html
-<div id="container">
-  <p id="message">Hello World</p>
+<div>
+  <p>Hello World</p>
 </div>
 ```
 
@@ -632,8 +632,8 @@ The `replaceWith()` method replaces an element with one or more nodes or strings
 Example:
 
 ```html
-<div id="container">
-  <p id="old-message">Old Message</p>
+<div>
+  <p>Old Message</p>
 </div>
 ```
 
@@ -742,14 +742,14 @@ These properties are useful when modifying DOM structures without repeatedly sea
 HTML:
 
 ```html
-<div id="app">
-  <h1 id="title">Original Title</h1>
+<div>
+  <h1>Original Title</h1>
 
-  <p id="description">Original description.</p>
+  <p>Original description.</p>
 
-  <button id="update">Update Content</button>
+  <button>Update Content</button>
 
-  <button id="reset">Reset Content</button>
+  <button>Reset Content</button>
 </div>
 ```
 

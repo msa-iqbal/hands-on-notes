@@ -58,9 +58,9 @@ ACE
 
 Its length is:
 
-\[
+$$
 LCS("ABCDE", "ACE") = 3
-\]
+$$
 
 Another example:
 
@@ -77,9 +77,9 @@ BCBA
 
 Its length is:
 
-\[
+$$
 LCS("ABCBDAB", "BDCABA") = 4
-\]
+$$
 
 There can be multiple valid longest common subsequences with the same maximum length.
 
@@ -87,13 +87,13 @@ There can be multiple valid longest common subsequences with the same maximum le
 
 Given two sequences:
 
-\[
+$$
 X = x_1, x_2, \ldots, x_m
-\]
+$$
 
-\[
+$$
 Y = y_1, y_2, \ldots, y_n
-\]
+$$
 
 Find a sequence `Z` such that:
 
@@ -103,28 +103,28 @@ Find a sequence `Z` such that:
 
 The objective is:
 
-\[
+$$
 \max |Z|
-\]
+$$
 
 # 🗁 Dynamic Programming State
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{length of the LCS of the first } i
 \text{ elements of } X
 \text{ and first } j \text{ elements of } Y
-\]
+$$
 
 The two dimensions represent prefixes of the input sequences.
 
 The table has:
 
-\[
+$$
 (m+1) \times (n+1)
-\]
+$$
 
 entries because it includes empty prefixes.
 
@@ -136,53 +136,53 @@ There are two possible situations.
 
 If:
 
-\[
+$$
 X[i-1] = Y[j-1]
-\]
+$$
 
 The matching elements can extend the LCS of the previous prefixes.
 
-\[
+$$
 DP[i][j] = DP[i-1][j-1] + 1
-\]
+$$
 
 **Current elements do not match**
 
 If:
 
-\[
+$$
 X[i-1] \neq Y[j-1]
-\]
+$$
 
 The optimal solution must exclude at least one of the current elements.
 
-\[
+$$
 DP[i][j] =
 \max(DP[i-1][j], DP[i][j-1])
-\]
+$$
 
 The complete recurrence is:
 
-\[
+$$
 DP[i][j] =
 \begin{cases}
 0 & i=0 \text{ or } j=0\\
 DP[i-1][j-1]+1 & X[i-1]=Y[j-1]\\
 \max(DP[i-1][j],DP[i][j-1]) & \text{otherwise}
 \end{cases}
-\]
+$$
 
 # 🗁 Base Cases
 
 If either sequence is empty, the LCS length is zero.
 
-\[
+$$
 DP[0][j] = 0
-\]
+$$
 
-\[
+$$
 DP[i][0] = 0
-\]
+$$
 
 Implementation initialization:
 
@@ -209,7 +209,7 @@ flowchart TD
 
 The following implementation calculates the length of the longest common subsequence.
 
-```typescript id="j7cwca"
+```typescript
 function longestCommonSubsequence(
   first: string,
   second: string
@@ -281,9 +281,9 @@ The DP table is:
 
 The final answer is:
 
-\[
+$$
 DP[3][2] = 2
-\]
+$$
 
 The longest common subsequence is:
 
@@ -297,9 +297,9 @@ The DP table contains enough information to recover an actual longest common sub
 
 Start from:
 
-\[
+$$
 (i,j) = (m,n)
-\]
+$$
 
 Follow these rules:
 
@@ -312,7 +312,7 @@ The collected elements are in reverse order, so reverse them before returning.
 
 Implementation:
 
-```typescript id="0b8ncu"
+```typescript
 function getLongestCommonSubsequence(
   first: string,
   second: string
@@ -402,7 +402,7 @@ Therefore, two arrays are sufficient.
 
 Implementation:
 
-```typescript id="wq4qrx"
+```typescript
 function longestCommonSubsequenceOptimized(
   first: string,
   second: string
@@ -474,7 +474,7 @@ It can be applied to arrays, numeric sequences, and other ordered collections.
 
 A generic implementation can accept a comparison function.
 
-```typescript id="k1axjs"
+```typescript
 function longestCommonSubsequenceGeneric<T>(
   first: T[],
   second: T[],
@@ -621,9 +621,9 @@ LCS and Edit Distance both compare two sequences, but their objectives differ.
 
 For sequences of lengths `m` and `n`, the insertion-deletion-only edit distance is related to LCS:
 
-\[
+$$
 D = m+n-2L
-\]
+$$
 
 Where:
 

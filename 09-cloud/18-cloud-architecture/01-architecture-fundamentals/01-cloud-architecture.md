@@ -650,11 +650,11 @@ Two primary approaches:
 
 Availability measures how often a service is operational and accessible.
 
-\[
+$$
 Availability =
 \frac{Uptime}{Total\ Time}
 \times 100
-\]
+$$
 
 A system with redundancy, health checks, and failover mechanisms can reduce the impact of infrastructure failures.
 

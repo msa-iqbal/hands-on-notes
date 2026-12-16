@@ -194,8 +194,6 @@ Common visual characteristics include:
 
 Popular theme projects may include WhiteSur and other macOS-inspired GTK themes.
 
-<text></text>
-
 ### 🖆 Download a GTK Theme
 
 Choose a maintained theme repository and inspect its installation instructions.

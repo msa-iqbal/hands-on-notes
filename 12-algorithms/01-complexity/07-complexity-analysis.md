@@ -695,7 +695,7 @@ Operations such as TypeScript array `slice()` create shallow copies and may requ
 
 The following workflow can be used when evaluating a new algorithm.
 
-```mermaid id="4e50tm"
+```mermaid
 flowchart TD
     A["Understand the algorithm"] --> B["Identify input dimensions"]
     B --> C["Identify basic operations"]

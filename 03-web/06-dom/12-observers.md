@@ -185,9 +185,9 @@ const observer = new MutationObserver((mutations) => {
 Monitor dynamically added elements:
 
 ```html
-<div id="container"></div>
+<div></div>
 
-<button id="add-button">Add Item</button>
+<button>Add Item</button>
 ```
 
 ```javascript
@@ -477,8 +477,8 @@ Infinite scrolling loads additional content when a user approaches the end of a 
 A sentinel element can be observed to detect when more content should load.
 
 ```html
-<div id="items"></div>
-<div id="sentinel"></div>
+<div></div>
+<div></div>
 ```
 
 ```javascript
@@ -673,7 +673,7 @@ The device-pixel option is useful for applications such as high-resolution canva
 A component can change its layout based on its own width.
 
 ```html
-<div id="card-container">
+<div>
   <div class="card">
     Responsive Card
   </div>

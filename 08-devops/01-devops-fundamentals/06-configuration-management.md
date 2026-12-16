@@ -79,7 +79,7 @@ A typical configuration management process includes:
 7. Correct unexpected differences.
 8. Update configuration definitions when requirements change.
 
-```mermaid id="k4v8ym"
+```mermaid
 flowchart TD
     A["Define Desired Configuration"] --> B["Store in Version Control"]
     B --> C["Validate Configuration"]
@@ -525,7 +525,7 @@ Configuration drift can be detected through:
 
 A configuration management tool can reapply the desired configuration to correct unexpected differences.
 
-```mermaid id="3fz9ko"
+```mermaid
 flowchart TD
     A["Desired Configuration"] --> B["Compare Actual State"]
     C["Actual Server State"] --> B
@@ -605,7 +605,7 @@ Ansible installs and configures Nginx on an existing server.
 
 Terraform can provision infrastructure, while Ansible configures the operating systems and software running on that infrastructure.
 
-```mermaid id="r29pm8"
+```mermaid
 flowchart TD
     A["Infrastructure Definition"] --> B["Terraform"]
     B --> C["Provision Infrastructure"]

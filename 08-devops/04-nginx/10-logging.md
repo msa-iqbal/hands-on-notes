@@ -24,7 +24,7 @@ In Nginx, logging records information about HTTP requests, responses, connection
 
 A typical logging flow:
 
-```mermaid id="4d8x2m"
+```mermaid
 flowchart TD
     A["Client Request"] --> B["Nginx"]
     B --> C["Process Request"]
@@ -738,7 +738,7 @@ Benefits include:
 
 ### 🖆 Common Logging Architecture
 
-```mermaid id="g4d8qs"
+```mermaid
 flowchart TD
     A["Nginx Server 1"] --> D["Log Collector"]
     B["Nginx Server 2"] --> D

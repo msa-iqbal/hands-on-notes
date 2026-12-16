@@ -443,13 +443,13 @@ This example displays the current URL components.
 <div>
   <h2>Current URL Information</h2>
 
-  <p>Full URL: <span id="href"></span></p>
-  <p>Protocol: <span id="protocol"></span></p>
-  <p>Hostname: <span id="hostname"></span></p>
-  <p>Pathname: <span id="pathname"></span></p>
-  <p>Search: <span id="search"></span></p>
-  <p>Hash: <span id="hash"></span></p>
-  <p>Origin: <span id="origin"></span></p>
+  <p>Full URL: <span></span></p>
+  <p>Protocol: <span></span></p>
+  <p>Hostname: <span></span></p>
+  <p>Pathname: <span></span></p>
+  <p>Search: <span></span></p>
+  <p>Hash: <span></span></p>
+  <p>Origin: <span></span></p>
 </div>
 
 <script>

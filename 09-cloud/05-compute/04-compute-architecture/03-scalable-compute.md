@@ -748,9 +748,9 @@ Safe instance capacity: 200 requests/second
 
 Required instance count:
 
-\[
+$$
 N = \frac{1000}{200} = 5
-\]
+$$
 
 Five instances provide the estimated raw capacity.
 

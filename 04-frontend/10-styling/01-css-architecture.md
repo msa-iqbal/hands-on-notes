@@ -108,7 +108,7 @@ p {
 Consider this HTML:
 
 ```html
-<p id="description" class="description">
+<p class="description">
   Example text
 </p>
 ```

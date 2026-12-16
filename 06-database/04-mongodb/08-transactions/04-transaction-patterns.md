@@ -443,12 +443,12 @@ This pattern is appropriate when a business invariant spans multiple documents.
 
 For example:
 
-\[
+$$
 \text{Total money before transfer}
 =
 
 \text{Total money after transfer}
-\]
+$$
 
 The application must also consider transaction retries, duplicate transfer requests, and idempotency.
 

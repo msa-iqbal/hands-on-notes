@@ -69,7 +69,7 @@ Password hashing does not make a compromised database harmless. Weak passwords c
 
 ### 🖆 Password Hashing Workflow
 
-```mermaid id="y3k9sw"
+```mermaid
 flowchart TD
     A["User Creates Password"] --> B["Generate Unique Salt"]
     B --> C["Password Hashing Algorithm"]

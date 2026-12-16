@@ -22,7 +22,7 @@ A GTK theme does not necessarily change the GNOME Shell interface, icons, cursor
 GTK themes can be installed for an individual user or system-wide.
 
 | Location | Purpose |
-|---|---|
+| --- | --- |
 | `~/.themes/` | User-specific themes; supported by many theme installers and tools |
 | `~/.local/share/themes/` | User-specific themes using the XDG data directory |
 | `/usr/share/themes/` | Themes available system-wide |
@@ -118,6 +118,14 @@ rm -rf Orchis-theme
 ```
 
 **Source:** <https://github.com/vinceliuice/Orchis-theme>
+
+#### 🗎 Orchis GTK theme: Green version
+
+**Orchis Green** is the green-accent variant of Orchis, a Material Design–inspired theme for GNOME and other GTK-based desktops. The installer can create it alongside dark or light styles and standard or compact sizing.
+
+```bash
+sudo apt update && sudo apt install -y git sassc libglib2.0-dev-bin gnome-tweaks && git clone https://github.com/vinceliuice/Orchis-theme.git && cd Orchis-theme && ./install.sh -c dark -t green
+```
 
 ### 🖆 Adwaita (Default GNOME Theme)
 

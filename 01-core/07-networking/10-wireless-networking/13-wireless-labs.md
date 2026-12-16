@@ -35,7 +35,7 @@ You can perform these labs using physical wireless routers, access points, Mikro
 
 The following topology represents a small wireless network with a router, switch, access point, and wireless clients.
 
-```mermaid id="x6h9pk"
+```mermaid
 flowchart TD
     A[Internet] --> B[Main Router]
     B --> C[Managed Switch]
@@ -171,7 +171,7 @@ Convert a wireless router into a dedicated access point.
 
 **Topology**
 
-```mermaid id="3q5v9c"
+```mermaid
 flowchart TD
     A[Internet] --> B[Main Router]
     B --> C[Ethernet Switch]
@@ -202,7 +202,7 @@ Connect two remote LAN segments using a wireless link.
 
 **Topology**
 
-```mermaid id="2z6vna"
+```mermaid
 flowchart LR
     A[Main Router] --> B[Main Switch]
     B --> C[Wireless Bridge A]
@@ -252,7 +252,7 @@ Connect multiple remote locations to a central wireless access point.
 
 **Topology**
 
-```mermaid id="6q2w9d"
+```mermaid
 flowchart TD
     A[Main Router] --> B[Central Switch]
     B --> C[Central Wireless AP]
@@ -288,7 +288,7 @@ Understand how wireless clients move between access points.
 
 **Topology**
 
-```mermaid id="e4q1y9"
+```mermaid
 flowchart TD
     A[Main Router] --> B[Managed Switch]
     B --> C[Access Point 1]
@@ -545,7 +545,7 @@ Design and deploy a small wireless network that includes routing, switching, wir
 
 **Topology**
 
-```mermaid id="d9s5k2"
+```mermaid
 flowchart TD
     A[Internet / ISP] --> B[Main Router]
     B --> C[Managed Switch]

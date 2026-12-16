@@ -11,12 +11,12 @@ Understanding these APIs helps developers build reliable, accessible, and mainta
 HTML forms are represented by the `HTMLFormElement` interface.
 
 ```html
-<form id="registration-form">
+<form>
   <label for="username">Username</label>
-  <input id="username" name="username" type="text" required>
+  <input name="username" type="text" required>
 
   <label for="email">Email</label>
-  <input id="email" name="email" type="email" required>
+  <input name="email" type="email" required>
 
   <button type="submit">Register</button>
 </form>
@@ -59,7 +59,7 @@ console.log(form.elements.length);
 Access controls by their `name`:
 
 ```html
-<form id="profile-form">
+<form>
   <input type="text" name="username">
   <input type="email" name="email">
 </form>
@@ -89,7 +89,7 @@ Use `form.elements` when working with controls belonging to a particular form. I
 Most form controls expose their current value through the `value` property.
 
 ```html
-<form id="login-form">
+<form>
   <input type="text" name="username">
   <input type="password" name="password">
 </form>
@@ -137,8 +137,8 @@ Controls without a `name` are generally excluded from form submission.
 
 ```html
 <form>
-  <input id="username" name="username" value="alex">
-  <input id="email" value="alex@example.com">
+  <input name="username" value="alex">
+  <input value="alex@example.com">
 </form>
 ```
 
@@ -149,7 +149,7 @@ The submitted form data contains `username`, but not the email input because it 
 The `submit` event fires when a form is submitted through an eligible submission mechanism.
 
 ```html
-<form id="login-form">
+<form>
   <input type="email" name="email" required>
   <input type="password" name="password" required>
 
@@ -219,7 +219,7 @@ form.requestSubmit();
 To submit using a specific submit button:
 
 ```html
-<form id="order-form">
+<form>
   <button type="submit" name="action" value="save">
     Save
   </button>
@@ -246,7 +246,7 @@ A form can contain multiple submit buttons with different actions.
 The `SubmitEvent` exposes the button responsible for submission through its `submitter` property.
 
 ```html
-<form id="document-form">
+<form>
   <input name="title" required>
 
   <button type="submit" name="action" value="draft">
@@ -320,7 +320,7 @@ Checkboxes expose their current selection state through the `checked` property.
 
 ```html
 <label>
-  <input type="checkbox" id="terms" name="terms">
+  <input type="checkbox" name="terms">
   Accept terms and conditions
 </label>
 ```
@@ -348,7 +348,7 @@ checkbox.addEventListener("change", (event) => {
 Multiple checkboxes can share the same name.
 
 ```html
-<form id="preferences-form">
+<form>
   <label>
     <input type="checkbox" name="skills" value="html">
     HTML
@@ -385,7 +385,7 @@ Radio buttons allow users to select one option from a group.
 Radio buttons belong to the same group when they share the same `name` within the relevant form or group context.
 
 ```html
-<form id="payment-form">
+<form>
   <label>
     <input type="radio" name="payment" value="card">
     Card
@@ -430,7 +430,7 @@ cardOption.checked = true;
 The `HTMLSelectElement` interface provides properties for accessing selected options.
 
 ```html
-<select id="country" name="country">
+<select name="country">
   <option value="">Select a country</option>
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
@@ -464,7 +464,7 @@ country.value = "bd";
 For a multiple-selection control:
 
 ```html
-<select id="technologies" name="technologies" multiple>
+<select name="technologies" multiple>
   <option value="html">HTML</option>
   <option value="css">CSS</option>
   <option value="javascript">JavaScript</option>
@@ -488,7 +488,7 @@ console.log(selectedValues);
 The `FormData` interface provides a convenient way to collect form values into a key-value structure.
 
 ```html
-<form id="registration-form">
+<form>
   <input name="username" value="alex">
   <input name="email" value="alex@example.com">
 
@@ -626,7 +626,7 @@ Common validation attributes include:
 Example:
 
 ```html
-<form id="signup-form">
+<form>
   <input
     type="text"
     name="username"
@@ -725,7 +725,7 @@ Use `setCustomValidity()` to define custom validation messages.
 ```html
 <input
   type="password"
-  id="password"
+
   name="password"
   required
 >
@@ -754,7 +754,7 @@ Always clear a custom error when the input becomes valid. Otherwise, the control
 The `novalidate` attribute disables automatic constraint validation when the form is submitted.
 
 ```html
-<form id="custom-form" novalidate>
+<form novalidate>
   <input type="email" name="email" required>
 
   <button type="submit">Submit</button>
@@ -803,7 +803,7 @@ It does not simply clear every control.
 For example:
 
 ```html
-<form id="profile-form">
+<form>
   <input name="username" value="developer">
   <input type="checkbox" name="active" checked>
 
@@ -841,7 +841,7 @@ form.addEventListener("reset", (event) => {
 File inputs allow users to select files from their device.
 
 ```html
-<input type="file" id="avatar" name="avatar">
+<input type="file" name="avatar">
 ```
 
 Access the selected files through the `files` property.
@@ -883,7 +883,7 @@ input.addEventListener("change", () => {
 Allow multiple files:
 
 ```html
-<input type="file" id="documents" name="documents" multiple>
+<input type="file" name="documents" multiple>
 ```
 
 ```javascript
@@ -901,7 +901,7 @@ files.forEach((file) => {
 `FormData` supports uploading files together with other form fields.
 
 ```html
-<form id="upload-form">
+<form>
   <input type="text" name="title" required>
   <input type="file" name="document" required>
 
@@ -941,8 +941,8 @@ When sending `FormData` with `fetch()`, do not manually set the `Content-Type` h
 The `URL.createObjectURL()` method creates a temporary URL representing a local file or blob.
 
 ```html
-<input type="file" id="image-input" accept="image/*">
-<img id="preview" alt="Selected image preview">
+<input type="file" accept="image/*">
+<img alt="Selected image preview">
 ```
 
 ```javascript
@@ -1013,18 +1013,18 @@ Form validation should provide clear feedback to users, including users who rely
 Use labels, descriptive error messages, and appropriate accessibility attributes.
 
 ```html
-<form id="contact-form" novalidate>
+<form novalidate>
   <label for="email">Email address</label>
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
     aria-describedby="email-error"
   >
 
-  <p id="email-error" aria-live="polite"></p>
+  <p aria-live="polite"></p>
 
   <button type="submit">Send</button>
 </form>
@@ -1072,28 +1072,28 @@ The following example combines input handling, validation, `FormData`, and async
 **HTML**
 
 ```html
-<form id="registration-form" novalidate>
+<form novalidate>
   <div>
     <label for="username">Username</label>
     <input
       type="text"
-      id="username"
+
       name="username"
       minlength="3"
       required
     >
-    <p id="username-error" aria-live="polite"></p>
+    <p aria-live="polite"></p>
   </div>
 
   <div>
     <label for="email">Email</label>
     <input
       type="email"
-      id="email"
+
       name="email"
       required
     >
-    <p id="email-error" aria-live="polite"></p>
+    <p aria-live="polite"></p>
   </div>
 
   <label>

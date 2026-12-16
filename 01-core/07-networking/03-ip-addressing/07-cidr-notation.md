@@ -232,33 +232,33 @@ Visual representation:
 
 The number of host bits determines the total address capacity:
 
-\[
+$$
 \text{Total Addresses} = 2^h
-\]
+$$
 
 Where \(h\) represents the number of host bits.
 
 For `/26`:
 
-\[
+$$
 h = 32 - 26 = 6
-\]
+$$
 
-\[
+$$
 2^6 = 64
-\]
+$$
 
 Therefore, the subnet contains 64 IPv4 addresses.
 
 For a conventional IPv4 subnet:
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
-\[
+$$
 2^6 - 2 = 62
-\]
+$$
 
 # 🗁 CIDR Address Capacity
 
@@ -294,19 +294,19 @@ The CIDR prefix determines how many IPv4 addresses belong to a network block.
 | `/31` | 2 | 2* |
 | `/32` | 1 | 1* |
 
-<text>*`/31` uses both addresses as endpoint addresses on point-to-point links under RFC 3021. `/32` represents one individual address rather than a conventional multi-host subnet.</text>
+`/31` uses both addresses as endpoint addresses on point-to-point links under RFC 3021. `/32` represents one individual address rather than a conventional multi-host subnet.
 
 ### 🖆 Important Formula
 
 For an IPv4 prefix:
 
-\[
+$$
 h = 32 - p
-\]
+$$
 
-\[
+$$
 \text{Total Addresses} = 2^h
-\]
+$$
 
 Where:
 
@@ -315,9 +315,9 @@ Where:
 
 For conventional subnets with network and broadcast addresses:
 
-\[
+$$
 \text{Usable Hosts} = 2^h - 2
-\]
+$$
 
 Special cases such as `/31` and `/32` must be handled separately.
 
@@ -433,9 +433,9 @@ The block size determines where each subnet begins and ends.
 
 For a subnet mask with a partially used octet:
 
-\[
+$$
 \text{Block Size} = 256 - \text{Mask Octet}
-\]
+$$
 
 For example, a `/26` prefix has this subnet mask:
 
@@ -445,9 +445,9 @@ For example, a `/26` prefix has this subnet mask:
 
 Calculate the block size:
 
-\[
+$$
 256 - 192 = 64
-\]
+$$
 
 Therefore, the subnet boundaries in the final octet are:
 
@@ -479,9 +479,9 @@ A `/27` subnet has this mask:
 
 Block size:
 
-\[
+$$
 256 - 224 = 32
-\]
+$$
 
 Network boundaries:
 
@@ -782,9 +782,9 @@ is a valid network boundary, while `192.168.1.75/26` identifies a host address i
 
 The conventional formula:
 
-\[
+$$
 2^h - 2
-\]
+$$
 
 does not apply universally to every prefix.
 

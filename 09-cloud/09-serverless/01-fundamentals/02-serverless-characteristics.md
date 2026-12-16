@@ -294,15 +294,15 @@ Consider a hypothetical function with these measurements:
 
 Total execution time:
 
-\[
+$$
 100000 \times 0.2 = 20000 \text{ seconds}
-\]
+$$
 
 Convert seconds to hours:
 
-\[
+$$
 \frac{20000}{3600} \approx 5.56 \text{ hours}
-\]
+$$
 
 This represents the aggregate execution duration, not necessarily the wall-clock time of the application.
 

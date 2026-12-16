@@ -157,11 +157,11 @@ A secrets manager is a dedicated service for securely storing and controlling ac
 
 Examples include:
 
-* <Entity value="HashiCorp Vault" category="software" disambig="Secrets management and identity-based access platform"/>.
-* <Entity value="AWS Secrets Manager" category="software" disambig="Amazon Web Services secrets storage and rotation service"/>.
-* <Entity value="Azure Key Vault" category="software" disambig="Microsoft cloud service for secrets, keys, and certificates"/>.
-* <Entity value="Google Secret Manager" category="software" disambig="Google Cloud secrets storage service"/>.
-* <Entity value="Doppler" category="software" disambig="Developer secrets and configuration management platform"/>.
+* [HashiCorp Vault](https://www.hashicorp.com/products/vault)
+* [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)
+* [Azure Key Vault](https://azure.microsoft.com/en-us/products/key-vault)
+* [Google Secret Manager](https://cloud.google.com/security/products/secret-manager)
+* [Doppler](https://www.doppler.com/)
 
 Common capabilities include:
 
@@ -638,10 +638,10 @@ Secret scanning tools detect potentially exposed credentials in source code and 
 
 Examples include:
 
-* <Entity value="Gitleaks" category="software" disambig="Open-source secret detection tool"/>.
-* <Entity value="TruffleHog" category="software" disambig="Credential and secret scanning tool"/>.
-* <Entity value="GitHub Secret Scanning" category="software" disambig="GitHub repository credential detection feature"/>.
-* <Entity value="GitGuardian" category="software" disambig="Secrets detection and remediation platform"/>.
+* [Gitleaks](https://github.com/gitleaks/gitleaks)
+* [TruffleHog](https://github.com/trufflesecurity/trufflehog)
+* [GitHub Secret Scanning](https://docs.github.com/en/code-security/secret-scanning)
+* [GitGuardian](https://www.gitguardian.com/)
 
 Example using Gitleaks:
 

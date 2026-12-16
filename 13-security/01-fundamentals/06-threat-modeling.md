@@ -113,7 +113,7 @@ Examples:
 
 A practical threat modeling workflow can be organized into the following stages.
 
-```mermaid id="7x4m2n"
+```mermaid
 flowchart TD
     A["Define System Scope"] --> B["Identify Assets"]
     B --> C["Understand Architecture"]
@@ -178,7 +178,7 @@ Consider an e-commerce application with:
 
 Example architecture:
 
-```mermaid id="8m2w5k"
+```mermaid
 flowchart TD
     U["Customer"] --> W["Web Frontend"]
     W --> A["API Gateway"]
@@ -201,7 +201,7 @@ A trust boundary is important because data crossing it may require additional va
 
 Example:
 
-```mermaid id="f2j9qk"
+```mermaid
 flowchart TD
     subgraph Public["Untrusted Environment"]
         A["Browser"]
@@ -492,7 +492,7 @@ The root node represents the attacker's goal, while child nodes describe possibl
 
 Example: Stealing customer information.
 
-```mermaid id="j3v7mw"
+```mermaid
 flowchart TD
     A["Steal Customer Information"]
     A --> B["Compromise User Account"]

@@ -24,22 +24,22 @@ The `id` attribute assigns a unique identifier to an HTML element.
 ### 🖆 Syntax
 
 ```html
-<element id="unique-name">Content</element>
+<element>Content</element>
 ```
 
 ### 🖆 Example
 
 ```html
-<header id="site-header">
+<header>
   <h1>My Website</h1>
 </header>
 
-<main id="main-content">
+<main>
   <h2>Welcome</h2>
   <p>This is the main content.</p>
 </main>
 
-<footer id="site-footer">
+<footer>
   <p>Copyright 2026</p>
 </footer>
 ```
@@ -64,8 +64,8 @@ CSS ID selectors target elements using the `#` symbol followed by the ID value.
 ### 🖆 Example
 
 ```html
-<h1 id="page-title">Welcome to My Website</h1>
-<p id="description">Learn HTML and CSS.</p>
+<h1>Welcome to My Website</h1>
+<p>Learn HTML and CSS.</p>
 ```
 
 ```css
@@ -100,7 +100,7 @@ h1 {
 ```
 
 ```html
-<h1 id="main-title" class="title">
+<h1 class="title">
   Hello World
 </h1>
 ```
@@ -120,17 +120,17 @@ IDs allow users to navigate directly to a specific section of a page.
   <a href="#contact">Contact</a>
 </nav>
 
-<section id="about">
+<section>
   <h2>About Us</h2>
   <p>Learn more about our company.</p>
 </section>
 
-<section id="services">
+<section>
   <h2>Our Services</h2>
   <p>Explore our services.</p>
 </section>
 
-<section id="contact">
+<section>
   <h2>Contact Us</h2>
   <p>Get in touch with us.</p>
 </section>
@@ -161,7 +161,7 @@ JavaScript provides several methods for selecting elements by their IDs.
 Returns the first element with the specified ID.
 
 ```html
-<h1 id="heading">Hello World</h1>
+<h1>Hello World</h1>
 ```
 
 ```javascript
@@ -448,7 +448,7 @@ element.classList.remove("featured");
 ### 🖆 Use IDs for Unique Elements
 
 ```html
-<header id="main-header">
+<header>
   Website Header
 </header>
 ```
@@ -470,7 +470,7 @@ Classes are ideal for reusable styles and component states.
 Good examples:
 
 ```html
-<div id="main-content"></div>
+<div></div>
 
 <div class="product-card"></div>
 
@@ -480,7 +480,7 @@ Good examples:
 Avoid unclear names:
 
 ```html
-<div id="x"></div>
+<div></div>
 
 <div class="box1"></div>
 
@@ -494,7 +494,7 @@ Prefer names that describe the element's purpose rather than only its visual app
 Kebab-case is a common naming convention for HTML IDs and classes.
 
 ```html
-<section id="user-profile">
+<section>
   <div class="profile-card">
     <h2 class="profile-title">User Profile</h2>
   </div>
@@ -518,12 +518,12 @@ IDs are important when connecting HTML elements through accessibility-related at
 
 <input
   type="email"
-  id="email"
+
   name="email"
   aria-describedby="email-help"
 >
 
-<p id="email-help">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -541,7 +541,7 @@ HTML IDs can contain characters that require escaping when used in CSS selectors
 For example:
 
 ```html
-<div id="user:profile">
+<div>
   User Profile
 </div>
 ```
@@ -569,15 +569,15 @@ Using simple identifiers containing letters, digits, hyphens, and underscores ma
 Incorrect:
 
 ```html
-<div id="card">First Card</div>
-<div id="card">Second Card</div>
+<div>First Card</div>
+<div>Second Card</div>
 ```
 
 Correct:
 
 ```html
-<div id="first-card">First Card</div>
-<div id="second-card">Second Card</div>
+<div>First Card</div>
+<div>Second Card</div>
 ```
 
 If both elements need the same styling, use a class instead.
@@ -703,7 +703,7 @@ The following example demonstrates how IDs and classes work together with HTML, 
 </head>
 <body>
 
-  <h1 id="page-title">Product List</h1>
+  <h1>Product List</h1>
 
   <div class="card">
     <h2>Laptop</h2>

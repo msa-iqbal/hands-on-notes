@@ -472,7 +472,7 @@ A common use case is saving a user's theme preference.
 HTML:
 
 ```html
-<button id="themeToggle">Toggle Theme</button>
+<button>Toggle Theme</button>
 ```
 
 CSS:

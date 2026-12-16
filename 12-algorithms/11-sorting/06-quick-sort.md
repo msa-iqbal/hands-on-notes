@@ -863,23 +863,23 @@ Each partition divides the array into approximately equal halves.
 
 The recurrence is:
 
-\[
+$$
 T(n)=2T\left(\frac{n}{2}\right)+O(n)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Average Case**
 
 With reasonably balanced partitions over the execution, the expected time complexity is:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Randomized pivot selection helps achieve this expected behavior across arbitrary fixed input arrangements.
 
@@ -889,21 +889,21 @@ Each partition produces one empty portion and one portion containing the remaini
 
 The recurrence becomes:
 
-\[
+$$
 T(n)=T(n-1)+O(n)
-\]
+$$
 
 Expanding:
 
-\[
+$$
 T(n)=O(n+(n-1)+\cdots+1)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 This can happen with poor pivot selection, such as choosing the last element for an already sorted array.
 

@@ -200,10 +200,10 @@ Scoring can use a scale from 1 to 5.
 
 Weighted score:
 
-\[
+$$
 \text{Weighted Score} =
 \sum_{i=1}^{n} \left(\text{Weight}_i \times \text{Score}_i\right)
-\]
+$$
 
 If weights are expressed as percentages, divide the result by 100 to obtain the weighted average.
 
@@ -277,9 +277,9 @@ However, implementation, migration, training, contract terms, and future subscri
 
 A basic ROI calculation is:
 
-\[
+$$
 ROI = \frac{\text{Benefits} - \text{Costs}}{\text{Costs}} \times 100
-\]
+$$
 
 For a meaningful comparison, calculate ROI over a defined period and include one-time implementation costs and recurring operational costs.
 

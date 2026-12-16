@@ -74,9 +74,9 @@ Greedy selection:
 
 Total:
 
-\[
+$$
 2 + 1 + 3 = 6
-\]
+$$
 
 For this denomination system, the greedy solution is optimal.
 
@@ -438,9 +438,9 @@ Let \(n\) be the number of trains.
 
 Total time:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 # 🗁 Gas Station Circuit
 
@@ -526,9 +526,9 @@ Starting at station 3 allows the vehicle to complete the circular route.
 
 First, the total fuel supplied must be at least the total fuel required:
 
-\[
+$$
 \sum gas[i] \geq \sum cost[i]
-\]
+$$
 
 Otherwise, no starting station can complete the circuit.
 
@@ -637,9 +637,9 @@ Let \(n\) be the number of children and \(m\) the number of cookies.
 
 Total time:
 
-\[
+$$
 O(n\log n + m\log m)
-\]
+$$
 
 # 🗁 Jump Game
 

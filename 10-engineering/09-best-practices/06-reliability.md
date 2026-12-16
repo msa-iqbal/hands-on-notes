@@ -114,9 +114,9 @@ Example:
 
 A traditional FMEA may calculate a Risk Priority Number:
 
-\[
+$$
 RPN = Severity \times Occurrence \times Detection
-\]
+$$
 
 The score helps prioritize investigation, but it should not replace engineering judgment or quantitative risk analysis.
 
@@ -158,9 +158,9 @@ Identify SPOFs through architecture reviews, dependency analysis, and failure te
 
 Mean Time to Failure (MTTF) measures the average operating time before a component experiences a failure.
 
-\[
+$$
 MTTF = \frac{\text{Total Operating Time}}{\text{Number of Failures}}
-\]
+$$
 
 MTTF is commonly used for components treated as non-repairable during the measurement period.
 
@@ -168,17 +168,17 @@ Example:
 
 If a device operates for 10,000 hours before five failures are observed:
 
-\[
+$$
 MTTF = \frac{10000}{5} = 2000 \text{ hours}
-\]
+$$
 
 ### 🖆 Mean Time to Repair
 
 Mean Time to Repair (MTTR) measures the average time required to repair a failed component and restore it to service.
 
-\[
+$$
 MTTR = \frac{\text{Total Repair Time}}{\text{Number of Repairs}}
-\]
+$$
 
 A lower MTTR generally indicates faster recovery.
 
@@ -188,9 +188,9 @@ In operational reporting, MTTR is sometimes used to mean Mean Time to Recovery o
 
 Mean Time Between Failures (MTBF) measures the average time between failures for a repairable system.
 
-\[
+$$
 MTBF = MTTF + MTTR
-\]
+$$
 
 This relationship is commonly used in simplified repairable-system models.
 
@@ -206,15 +206,15 @@ Be careful when interpreting MTBF: it is an average, not a guarantee that a syst
 
 Failure rate measures how frequently failures occur relative to operating time.
 
-\[
+$$
 \lambda = \frac{\text{Number of Failures}}{\text{Total Operating Time}}
-\]
+$$
 
 For a constant failure-rate model:
 
-\[
+$$
 MTTF \approx \frac{1}{\lambda}
-\]
+$$
 
 The constant-rate assumption does not apply to every system or lifecycle phase.
 
@@ -224,21 +224,21 @@ Availability measures the proportion of time a service is operational and usable
 
 A commonly used steady-state approximation is:
 
-\[
+$$
 A = \frac{MTBF}{MTBF + MTTR}
-\]
+$$
 
 Example:
 
 If a system has an MTBF of 1,000 hours and an MTTR of 2 hours:
 
-\[
+$$
 A = \frac{1000}{1000 + 2}
-\]
+$$
 
-\[
+$$
 A \approx 99.80\%
-\]
+$$
 
 Availability is often expressed using the number of nines.
 
@@ -256,15 +256,15 @@ These are mathematical estimates assuming a 30-day month and continuous measurem
 
 Error rate measures the proportion of operations that fail.
 
-\[
+$$
 Error\ Rate = \frac{\text{Failed Operations}}{\text{Total Operations}} \times 100
-\]
+$$
 
 For example, if 250 requests fail out of 10,000 requests:
 
-\[
+$$
 Error\ Rate = \frac{250}{10000} \times 100 = 2.5\%
-\]
+$$
 
 An error-rate metric should define which failures count. For example, expected validation errors may not represent service reliability failures.
 
@@ -285,10 +285,10 @@ Common SLIs include:
 
 Example:
 
-\[
+$$
 Availability\ SLI =
 \frac{\text{Successful Valid Requests}}{\text{Total Valid Requests}}
-\]
+$$
 
 An SLI must have a clearly defined measurement source, scope, and evaluation window.
 
@@ -325,15 +325,15 @@ An error budget represents the amount of unreliability permitted by an SLO.
 
 For a 99.9% availability SLO:
 
-\[
+$$
 Error\ Budget = 100\% - 99.9\% = 0.1\%
-\]
+$$
 
 During a 30-day period:
 
-\[
+$$
 Error\ Budget = 43200 \times 0.001 = 43.2 \text{ minutes}
-\]
+$$
 
 Error budgets help engineering teams balance feature delivery with reliability improvements.
 
@@ -500,9 +500,9 @@ Do not retry every failure. Invalid input, authorization errors, and permanent b
 
 Exponential backoff increases the delay between retry attempts.
 
-\[
+$$
 Delay = \min(MaxDelay, BaseDelay \times 2^{Attempt})
-\]
+$$
 
 Random jitter prevents many clients from retrying simultaneously.
 

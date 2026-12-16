@@ -136,9 +136,9 @@ A generated API key may have high character randomness, while an ordinary variab
 
 Shannon entropy is commonly expressed as:
 
-\[
+$$
 H(X) = -\sum_{i=1}^{n} p(x_i)\log_2 p(x_i)
-\]
+$$
 
 Where:
 

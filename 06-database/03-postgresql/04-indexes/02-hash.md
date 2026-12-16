@@ -37,7 +37,32 @@ These hash codes are used to locate entries in the index.
 
 Unlike B-tree indexes, Hash indexes do not maintain values in sorted order.
 
-<AsyncImage query="database hash index data structure hash function buckets collision handling technical educational diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Search Key: user_id = 105"]
+    B["Hash Function<br/>hash(105)"]
+    C["Bucket Index: 5"]
+
+    subgraph H["Hash Index"]
+        direction LR
+        B1["Bucket 0"]
+        B2["Bucket 1"]
+        B3["Bucket 2"]
+        B4["Bucket 3"]
+        B5["Bucket 5"]
+    end
+
+    D["Record Pointer<br/>Row ID: 105"]
+    E["Database Record"]
+
+    A --> B --> C
+    C --> B5
+    B5 --> D --> E
+
+    style H fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B5 fill:#d1fae5,stroke:#059669,color:#064e3b
+    style E fill:#fef3c7,stroke:#d97706,color:#78350f
+```
 
 # 🗁 How Hash Indexes Work
 

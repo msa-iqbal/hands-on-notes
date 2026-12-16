@@ -51,9 +51,9 @@ The search space is the collection of possible candidates that an algorithm must
 
 For an array containing \(n\) elements:
 
-\[
+$$
 S=\{A[0],A[1],\ldots,A[n-1]\}
-\]
+$$
 
 Initially, the entire collection may be a candidate.
 

@@ -251,7 +251,7 @@ The corresponding `index.html` contains the mounting element:
   </head>
 
   <body>
-    <div id="root"></div>
+    <div></div>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>

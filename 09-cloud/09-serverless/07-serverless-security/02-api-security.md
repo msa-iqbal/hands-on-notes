@@ -12,7 +12,7 @@ API security requires multiple layers of protection, including authentication, a
 
 A secure serverless API uses several controls before allowing requests to reach application logic.
 
-```mermaid id="9v3jkl"
+```mermaid
 flowchart TD
     A["Client Application"] --> B["HTTPS"]
     B --> C["API Gateway"]
@@ -175,7 +175,7 @@ Use schema validation where appropriate.
 
 Example request:
 
-```json id="s2p8v4"
+```json
 {
   "name": "John",
   "email": "john@example.com",
@@ -251,7 +251,7 @@ Common strategies include:
 
 Example:
 
-```text id="f7b3e1"
+```text
 Maximum requests: 100
 Time window: 1 minute
 Scope: Authenticated client
@@ -435,7 +435,7 @@ The correct combination depends on the API's authentication model, caller types,
 
 Consider a serverless user management API.
 
-```mermaid id="t4z7r2"
+```mermaid
 flowchart TD
     A["Client"] --> B["HTTPS Request"]
     B --> C["API Gateway"]

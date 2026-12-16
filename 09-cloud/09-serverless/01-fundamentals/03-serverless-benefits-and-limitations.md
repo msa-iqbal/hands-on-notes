@@ -52,7 +52,7 @@ Developers primarily manage:
 
 **Traditional infrastructure workflow**
 
-```mermaid id="9k30bx"
+```mermaid
 flowchart TD
     A["Provision Server"] --> B["Install Operating System"]
     B --> C["Configure Runtime"]
@@ -64,7 +64,7 @@ flowchart TD
 
 **Serverless workflow**
 
-```mermaid id="w2d7mx"
+```mermaid
 flowchart TD
     A["Develop Function"] --> B["Configure Runtime"]
     B --> C["Configure Permissions and Trigger"]
@@ -91,7 +91,7 @@ A serverless platform can increase execution capacity as demand rises and reduce
 
 **Scaling example**
 
-```mermaid id="xk5g1p"
+```mermaid
 flowchart TD
     A["Incoming Workload"] --> B["Serverless Platform"]
     B --> C{"Demand"}
@@ -160,7 +160,7 @@ This allows teams to concentrate on business requirements instead of implementin
 
 **Development workflow**
 
-```mermaid id="9bdqhj"
+```mermaid
 flowchart TD
     A["Business Requirement"] --> B["Application Logic"]
     B --> C["Select Managed Services"]
@@ -188,7 +188,7 @@ Common use cases include:
 
 **Example: Order processing**
 
-```mermaid id="z0r7dr"
+```mermaid
 flowchart TD
     A["Customer Places Order"] --> B["Order Service"]
     B --> C["Order Created Event"]
@@ -338,7 +338,7 @@ This initialization may add latency to the first request handled by a new enviro
 
 **Cold start vs warm execution**
 
-```mermaid id="q64y4j"
+```mermaid
 flowchart TD
     A["Function Invocation"] --> B{"Environment Available?"}
     B -->|"No"| C["Create Execution Environment"]
@@ -410,7 +410,7 @@ Examples include:
 
 An application using several provider-specific services may require significant changes before it can move to another cloud platform.
 
-```mermaid id="n2g6td"
+```mermaid
 flowchart TD
     A["Application"] --> B["Cloud Provider APIs"]
     B --> C["Managed Database"]
@@ -468,7 +468,7 @@ When a failure occurs, developers must identify:
 
 **Distributed request example**
 
-```mermaid id="q2tqkv"
+```mermaid
 flowchart TD
     A["Client Request"] --> B["API Gateway"]
     B --> C["Authentication Function"]
@@ -730,7 +730,7 @@ Before selecting serverless, evaluate the following factors:
 
 **Decision flow**
 
-```mermaid id="p3wh7f"
+```mermaid
 flowchart TD
     A["Evaluate Application Workload"] --> B{"Event-Driven or Request-Driven?"}
     B -->|"Yes"| C{"Execution Fits Platform Limits?"}
@@ -768,7 +768,7 @@ A hybrid serverless architecture could use:
 
 This design uses serverless where it provides operational benefits while allowing other compute models where they better satisfy workload requirements.
 
-```mermaid id="0qzq9p"
+```mermaid
 flowchart TD
     A["E-commerce Application"] --> B["API Gateway"]
     B --> C["Product and Order Services"]

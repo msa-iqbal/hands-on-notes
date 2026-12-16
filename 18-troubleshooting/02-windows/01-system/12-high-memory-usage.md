@@ -53,7 +53,7 @@ Important memory concepts include:
 
 A simplified memory-management process:
 
-```mermaid id="p3x6qv"
+```mermaid
 flowchart TD
     A["Application Requests Memory"] --> B["Windows Memory Manager"]
     B --> C{"Physical Memory Available?"}

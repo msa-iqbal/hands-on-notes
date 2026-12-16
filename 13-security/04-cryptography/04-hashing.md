@@ -25,7 +25,7 @@ A 256-bit digest
 
 Regardless of whether the input contains a few characters or a large file, SHA-256 always produces a 256-bit digest.
 
-```mermaid id="n2xg7a"
+```mermaid
 flowchart LR
     A["Input Data"] --> B["Cryptographic Hash Function"]
     B --> C["Fixed-Length Hash Digest"]
@@ -45,7 +45,7 @@ A simplified process:
 4. Produce a fixed-length digest.
 5. Return the digest.
 
-```mermaid id="jz9e2w"
+```mermaid
 flowchart TD
     A["Input Data"] --> B["Preprocessing"]
     B --> C["Hash Processing"]
@@ -239,7 +239,7 @@ Hashing can help determine whether data has changed.
 
 A sender calculates a digest and shares it through a trusted channel. The receiver calculates the digest independently and compares the results.
 
-```mermaid id="0r2y3z"
+```mermaid
 sequenceDiagram
     participant A as Sender
     participant B as Receiver
@@ -361,7 +361,7 @@ Unlike a salt, a pepper is not stored alongside each password hash in the databa
 
 It should be stored separately, such as in a secrets manager or HSM.
 
-```mermaid id="zj1e9m"
+```mermaid
 flowchart TD
     A["User Password"] --> D["Password Hashing Process"]
     B["Unique Salt"] --> D
@@ -391,7 +391,7 @@ It combines a cryptographic hash function with a shared secret key to provide me
 
 Unlike ordinary hashing, HMAC requires a secret key.
 
-```mermaid id="t7ewj3"
+```mermaid
 flowchart TD
     A["Message"] --> C["HMAC Algorithm"]
     B["Shared Secret Key"] --> C
@@ -517,7 +517,7 @@ Digital signature systems commonly use hashing as part of the signing process.
 
 Instead of signing an entire large document directly, a signature scheme generally processes a digest or an equivalent representation of the message.
 
-```mermaid id="afc5dz"
+```mermaid
 flowchart TD
     A["Original Document"] --> B["Hash Function"]
     B --> C["Message Digest"]

@@ -47,7 +47,7 @@ DBaaS does not eliminate database administration. It changes which operational t
 
 A typical DBaaS architecture includes an application layer, managed database endpoint, database compute, storage, and provider-managed operational services.
 
-```mermaid id="n2x8ap"
+```mermaid
 flowchart TB
     A[Application] --> B[Database Driver]
     B --> C[Managed Database Endpoint]
@@ -96,7 +96,7 @@ The service model determines the level of control, scaling behavior, operational
 
 # 🗁 Major Cloud DBaaS Providers
 
-<text color="secondary">Examples of widely used managed database services.</text>
+Examples of widely used managed database services.
 
 | Cloud provider | Service | Database model |
 |---|---|---|
@@ -130,7 +130,7 @@ A typical workflow includes:
 9. Enable monitoring and logging.
 10. Create the database and verify connectivity.
 
-```mermaid id="i6tk9m"
+```mermaid
 flowchart TD
     A[Select Database Service] --> B[Choose Engine]
     B --> C[Select Region]
@@ -190,7 +190,7 @@ The database is accessed through private networking mechanisms such as VPC netwo
 
 Applications running in on-premises environments connect through VPN or dedicated private connectivity.
 
-```mermaid id="2p6n3b"
+```mermaid
 flowchart TB
     A[Application in Cloud VPC] --> B[Private Network]
     B --> C[Managed Database]
@@ -260,7 +260,7 @@ Managed databases can provide high-availability configurations using standby ins
 
 A simplified architecture:
 
-```mermaid id="n83mqp"
+```mermaid
 flowchart TB
     A[Application] --> B[Database Endpoint]
     B --> C[Primary Database]
@@ -353,7 +353,7 @@ Applications that create excessive connections can exhaust database connection l
 
 Use connection pooling to reuse established connections.
 
-```mermaid id="v3mx6a"
+```mermaid
 flowchart TD
     A[Application Requests] --> B[Connection Pool]
     B --> C[Managed Database]

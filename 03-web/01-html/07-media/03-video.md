@@ -464,12 +464,12 @@ The browser exposes the `HTMLVideoElement` API through the DOM.
 ### 🖆 Basic Video Control
 
 ```html
-<video id="video-player" width="640">
+<video width="640">
     <source src="videos/tutorial.mp4" type="video/mp4">
 </video>
 
-<button id="play-button" type="button">Play</button>
-<button id="pause-button" type="button">Pause</button>
+<button type="button">Play</button>
+<button type="button">Pause</button>
 
 <script>
     const video = document.querySelector("#video-player");
@@ -514,14 +514,14 @@ The `play()` method returns a Promise because playback may be asynchronous and c
 ### 🖆 Example: Custom Video Controls
 
 ```html
-<video id="player" width="640">
+<video width="640">
     <source src="videos/tutorial.mp4" type="video/mp4">
 </video>
 
 <div class="video-controls">
-    <button id="play" type="button">Play</button>
-    <button id="pause" type="button">Pause</button>
-    <button id="restart" type="button">Restart</button>
+    <button type="button">Play</button>
+    <button type="button">Pause</button>
+    <button type="button">Restart</button>
 </div>
 
 <script>
@@ -565,11 +565,11 @@ Video elements support media events that allow developers to respond to playback
 ### 🖆 Example: Listening to Video Events
 
 ```html
-<video id="player" controls width="640">
+<video controls width="640">
     <source src="videos/tutorial.mp4" type="video/mp4">
 </video>
 
-<p id="status">Waiting for video...</p>
+<p>Waiting for video...</p>
 
 <script>
     const video = document.querySelector("#player");

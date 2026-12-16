@@ -438,9 +438,9 @@ Little's Law is a fundamental relationship between concurrency, throughput, and 
 
 The formula is:
 
-\[
+$$
 L = \lambda W
-\]
+$$
 
 Where:
 

@@ -316,7 +316,7 @@ This design separates data encryption from key-encryption responsibilities.
 
 # 🗁 HashiCorp Vault Fundamentals
 
-<text> <escape>HashiCorp Vault</escape> </text> is a widely used secret-management platform that provides centralized secret storage, identity-based access control, dynamic credentials, and encryption services.
+ HashiCorp Vault  is a widely used secret-management platform that provides centralized secret storage, identity-based access control, dynamic credentials, and encryption services.
 
 Official documentation:
 
@@ -457,9 +457,9 @@ Major cloud providers offer managed secret-management services.
 
 **AWS Secrets Manager**
 
-<text color="secondary" size="xs">AWS</text>
+**AWS**
 
-<text> <Entity value="AWS Secrets Manager" category="software" disambig="Cloud secret management service"/> </text> stores, retrieves, and rotates supported secrets.
+[AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) stores, retrieves, and rotates supported secrets.
 
 Common use cases:
 
@@ -474,9 +474,9 @@ Documentation:
 
 **Azure Key Vault**
 
-<text color="secondary" size="xs">Microsoft Azure</text>
+**Microsoft Azure**
 
-<text> <Entity value="Azure Key Vault" category="software" disambig="Cloud key, secret, and certificate management service"/> </text> provides centralized management of secrets, cryptographic keys, and certificates.
+[Azure Key Vault](https://azure.microsoft.com/en-us/products/key-vault) provides centralized management of secrets, cryptographic keys, and certificates.
 
 Common use cases:
 
@@ -491,9 +491,9 @@ Documentation:
 
 **Google Cloud Secret Manager**
 
-<text color="secondary" size="xs">Google Cloud</text>
+**Google Cloud**
 
-<text> <Entity value="Google Cloud Secret Manager" category="software" disambig="Google Cloud managed secret storage service"/> </text> provides secure storage, versioning, and controlled access to application secrets.
+[Google Cloud Secret Manager](https://cloud.google.com/security/products/secret-manager) provides secure storage, versioning, and controlled access to application secrets.
 
 Common use cases:
 

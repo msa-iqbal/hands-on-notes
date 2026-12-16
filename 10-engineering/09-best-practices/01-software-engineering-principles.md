@@ -485,7 +485,7 @@ A common design goal is:
 * High cohesion within modules.
 * Low unnecessary coupling between modules.
 
-```mermaid id="q4pq8d"
+```mermaid
 flowchart TD
     A["Good Module Design"] --> B["High Cohesion"]
     A --> C["Low Unnecessary Coupling"]
@@ -777,7 +777,7 @@ The function validates its input before creating the user.
 
 ### 🖆 Fail-Fast Workflow
 
-```mermaid id="8n6zce"
+```mermaid
 flowchart TD
     A["Receive Input"] --> B["Validate Input"]
     B --> C{"Valid?"}
@@ -1122,7 +1122,7 @@ A good engineer evaluates:
 
 ### 🖆 Decision-Making Model
 
-```mermaid id="m3p8hc"
+```mermaid
 flowchart TD
     A["Identify Engineering Problem"] --> B["Understand Requirements"]
     B --> C["Consider Applicable Principles"]
@@ -1178,7 +1178,7 @@ Give the authentication service only the permissions it requires.
 
 ### 🖆 Example Architecture
 
-```mermaid id="d3q5fg"
+```mermaid
 flowchart TD
     A["HTTP Request"] --> B["Authentication Controller"]
     B --> C["Authentication Service"]

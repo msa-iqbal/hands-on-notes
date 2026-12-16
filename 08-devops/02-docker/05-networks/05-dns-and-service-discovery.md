@@ -43,7 +43,7 @@ For example:
 
 Instead of hardcoding IP addresses, applications use service names.
 
-```mermaid id="q7m2xv"
+```mermaid
 flowchart TD
     A[Frontend]
     B[Backend API]
@@ -108,7 +108,7 @@ For a name associated with a Docker network, Docker's embedded DNS service resol
 
 For external domain names, Docker's embedded DNS server forwards queries to configured upstream DNS servers.
 
-```mermaid id="u2x8ka"
+```mermaid
 flowchart TD
     A[Application in Container]
     B[Container DNS Resolver]
@@ -362,7 +362,7 @@ networks:
 
 The resulting architecture is:
 
-```mermaid id="w8p3mj"
+```mermaid
 flowchart TD
     A[Frontend]
     B[Frontend Network]
@@ -596,7 +596,7 @@ Each service needs a reliable way to locate other services.
 
 A typical architecture might include:
 
-```mermaid id="z1v8qa"
+```mermaid
 flowchart TD
     A[API Gateway]
     B[User Service]

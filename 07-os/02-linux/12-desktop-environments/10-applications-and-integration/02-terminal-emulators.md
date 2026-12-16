@@ -270,7 +270,7 @@ Linux offers several terminal emulators with different interfaces and feature se
 
 **Konsole**
 
-<text>Konsole is the default terminal emulator associated with KDE Plasma.</text>
+Konsole is the default terminal emulator associated with KDE Plasma.
 
 Features include:
 

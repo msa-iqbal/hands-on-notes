@@ -26,7 +26,7 @@ A typical shadow deployment follows these steps:
 
 ### 🖆 Shadow Deployment Diagram
 
-```mermaid id="f2w9qs"
+```mermaid
 flowchart TD
     U[Users] --> P[Traffic Proxy]
     P -->|Original Request| S[Stable Application]
@@ -47,7 +47,7 @@ The stable application remains responsible for serving users. The shadow applica
 
 Only the stable application receives production traffic.
 
-```text id="1n3v8p"
+```text
              Users
                |
           Traffic Proxy
@@ -62,7 +62,7 @@ Only the stable application receives production traffic.
 
 Production requests are duplicated.
 
-```text id="u8s4fd"
+```text
               Users
                 |
            Traffic Proxy
@@ -84,7 +84,7 @@ Production requests are duplicated.
 
 After evaluating the new version, the team decides whether to promote it.
 
-```text id="6x7t4j"
+```text
         Shadow Testing
               |
         Result Analysis
@@ -130,7 +130,7 @@ Analyzes differences between stable and shadow responses.
 
 ### 🖆 Architecture Overview
 
-```text id="4f2x9m"
+```text
                        Users
                          |
                          v
@@ -205,7 +205,7 @@ Shadow responses must not interfere with the original production response.
 
 For example:
 
-```text id="0q5g1b"
+```text
 Stable Response:
 HTTP 201 Created
 
@@ -233,7 +233,7 @@ Assume:
 
 Example:
 
-```nginx id="s8fx7z"
+```nginx
 server {
     listen 80;
 
@@ -384,7 +384,7 @@ Both versions are deployed separately.
 
 Example:
 
-```yaml id="az4v3m"
+```yaml
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 
@@ -412,7 +412,7 @@ spec:
 
 The corresponding DestinationRule defines the subsets:
 
-```yaml id="g6pkb1"
+```yaml
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
 
@@ -436,7 +436,7 @@ The shadow subset must correspond to actual Kubernetes workloads with matching l
 
 ### 🖆 Apply the Configuration
 
-```bash id="a5p9fz"
+```bash
 kubectl apply -f destination-rule.yaml
 
 kubectl apply -f virtual-service.yaml
@@ -444,7 +444,7 @@ kubectl apply -f virtual-service.yaml
 
 Inspect resources:
 
-```bash id="7g5w4n"
+```bash
 kubectl get virtualservices
 
 kubectl get destinationrules

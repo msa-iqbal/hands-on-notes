@@ -239,7 +239,7 @@ For example:
 ```html
 <body>
 
-  <h1 id="heading">Original Heading</h1>
+  <h1>Original Heading</h1>
 
   <script>
     const heading = document.getElementById("heading");

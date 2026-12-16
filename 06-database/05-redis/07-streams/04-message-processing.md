@@ -307,9 +307,9 @@ This is exponential backoff.
 
 The delay can be calculated as:
 
-\[
+$$
 delay = \min(baseDelay \times 2^{attempt-1}, maxDelay)
-\]
+$$
 
 A random jitter can be added to prevent many workers from retrying simultaneously.
 

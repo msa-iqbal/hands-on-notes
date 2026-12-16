@@ -29,7 +29,7 @@ A typical blue-green deployment follows these steps:
 
 ### 🖆 Blue-Green Architecture
 
-```mermaid id="v5nq0p"
+```mermaid
 flowchart TD
     U[Users] --> LB[Load Balancer]
     LB -->|Production Traffic| B[Blue Environment]
@@ -51,7 +51,7 @@ The load balancer or routing layer controls which environment receives productio
 
 Blue is active and green is inactive.
 
-```text id="p9df0x"
+```text
                  Users
                    |
              Load Balancer
@@ -75,7 +75,7 @@ Blue is active and green is inactive.
 
 The new version is deployed to green while blue continues serving users.
 
-```text id="z0m7qd"
+```text
                  Users
                    |
              Load Balancer
@@ -96,7 +96,7 @@ The new version is deployed to green while blue continues serving users.
 
 Green becomes the active production environment.
 
-```text id="kqj3zc"
+```text
                  Users
                    |
              Load Balancer
@@ -131,7 +131,7 @@ Each environment may include:
 
 Example:
 
-```text id="8cb13f"
+```text
 Production Infrastructure
 |
 +-- Blue Environment
@@ -537,7 +537,7 @@ Both environments may access the same production database.
 
 During the transition:
 
-```text id="5o5x7s"
+```text
           BLUE v1.0
               |
               |

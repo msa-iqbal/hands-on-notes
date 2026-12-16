@@ -34,7 +34,7 @@ Keyboard shortcuts:
 | Firefox | `F12` or `Ctrl + Shift + I` | `Cmd + Option + I` |
 | Edge | `F12` or `Ctrl + Shift + I` | `Cmd + Option + I` |
 
-<text>Keep Developer Tools open while reloading the page to capture the initial navigation and resource-loading activity.</text>
+Keep Developer Tools open while reloading the page to capture the initial navigation and resource-loading activity.
 
 # 🗁 Network Request Lifecycle
 

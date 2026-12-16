@@ -346,12 +346,12 @@ Cache hit rate measures how frequently requested data is found in the cache.
 
 Formula:
 
-\[
+$$
 \text{Hit Rate} =
 \frac{\text{Cache Hits}}
 {\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -367,9 +367,9 @@ Hit Rate: 80%
 
 Calculation:
 
-\[
+$$
 \frac{800}{800+200}\times100=80\%
-\]
+$$
 
 A higher hit rate generally indicates that the cache is serving a larger proportion of requests.
 
@@ -381,12 +381,12 @@ Cache miss rate measures how frequently requested data is not found in the cache
 
 Formula:
 
-\[
+$$
 \text{Miss Rate} =
 \frac{\text{Cache Misses}}
 {\text{Cache Hits}+\text{Cache Misses}}
 \times 100
-\]
+$$
 
 Example:
 
@@ -402,9 +402,9 @@ Miss Rate: 20%
 
 Calculation:
 
-\[
+$$
 \frac{200}{1000}\times100=20\%
-\]
+$$
 
 Hit rate and miss rate should total 100% when measured over the same requests.
 

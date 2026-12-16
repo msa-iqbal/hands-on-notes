@@ -635,9 +635,9 @@ As the number of boolean properties increases, the number of possible configurat
 
 For example, eight independent boolean properties allow up to:
 
-\[
+$$
 2^8 = 256
-\]
+$$
 
 possible combinations.
 

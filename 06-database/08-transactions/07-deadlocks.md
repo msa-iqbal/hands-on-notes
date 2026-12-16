@@ -21,7 +21,7 @@ Neither transaction can continue.
 
 This creates a deadlock.
 
-<text weight="semibold" size="sm">Deadlock scenario</text>
+Deadlock scenario
 
 ```text
 Transaction A                  Transaction B

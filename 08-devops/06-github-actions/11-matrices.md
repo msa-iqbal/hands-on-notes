@@ -160,9 +160,9 @@ GitHub generates every possible combination.
 
 The total number of combinations is:
 
-\[
+$$
 2 \times 2 = 4
-\]
+$$
 
 ### 🖆 Three-Dimensional Matrix
 
@@ -184,9 +184,9 @@ strategy:
 
 Total combinations:
 
-\[
+$$
 2 \times 2 \times 2 = 8
-\]
+$$
 
 Each combination creates a separate job execution.
 
@@ -893,9 +893,9 @@ strategy:
 
 Total jobs:
 
-\[
+$$
 3 \times 3 \times 3 = 27
-\]
+$$
 
 ### 🖆 Matrix Execution Time
 

@@ -182,13 +182,13 @@ Total recovery time can include:
 
 A simplified recovery time model is:
 
-\[
+$$
 T_{\text{recovery}} =
 T_{\text{provisioning}} +
 T_{\text{restoration}} +
 T_{\text{deployment}} +
 T_{\text{validation}}
-\]
+$$
 
 Some tasks can execute in parallel, so actual elapsed recovery time depends on the dependency graph rather than simply adding every task duration.
 

@@ -23,7 +23,7 @@ A basic HTML form uses `<form>`, `<label>`, `<input>`, and `<button>` elements.
   <label for="username">Username:</label>
   <input
     type="text"
-    id="username"
+
     name="username"
   >
 
@@ -70,7 +70,7 @@ Example:
   <label for="email">Email:</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     autocomplete="email"
     required
@@ -93,7 +93,7 @@ The GET method appends form data to the URL as query parameters.
   <label for="query">Search:</label>
   <input
     type="search"
-    id="query"
+
     name="q"
   >
 
@@ -124,7 +124,7 @@ The POST method sends form data in the HTTP request body.
   <label for="username">Username:</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   >
@@ -132,7 +132,7 @@ The POST method sends form data in the HTTP request body.
   <label for="password">Password:</label>
   <input
     type="password"
-    id="password"
+
     name="password"
     required
   >
@@ -176,7 +176,7 @@ Basic syntax:
 <input
   type="text"
   name="username"
-  id="username"
+
 >
 ```
 
@@ -217,7 +217,7 @@ The `text` input accepts a single line of plain text.
 <label for="fullname">Full Name:</label>
 <input
   type="text"
-  id="fullname"
+
   name="fullname"
   placeholder="Enter your full name"
   required
@@ -232,7 +232,7 @@ The `password` input masks the entered characters visually.
 <label for="password">Password:</label>
 <input
   type="password"
-  id="password"
+
   name="password"
   minlength="8"
   required
@@ -249,7 +249,7 @@ The `email` input provides basic browser validation for email address formatting
 <label for="email">Email:</label>
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="user@example.com"
   required
@@ -274,7 +274,7 @@ The `search` input is intended for search queries.
 <label for="search">Search:</label>
 <input
   type="search"
-  id="search"
+
   name="q"
   placeholder="Search documentation"
 >
@@ -288,7 +288,7 @@ The `url` input provides basic validation for URL formatting.
 <label for="website">Website:</label>
 <input
   type="url"
-  id="website"
+
   name="website"
   placeholder="https://example.com"
 >
@@ -302,7 +302,7 @@ The `tel` input is designed for telephone numbers.
 <label for="phone">Phone Number:</label>
 <input
   type="tel"
-  id="phone"
+
   name="phone"
   placeholder="+8801700000000"
   autocomplete="tel"
@@ -323,7 +323,7 @@ The `number` input accepts numeric values.
 <label for="age">Age:</label>
 <input
   type="number"
-  id="age"
+
   name="age"
   min="18"
   max="100"
@@ -339,7 +339,7 @@ The `range` input provides a slider control.
 <label for="volume">Volume:</label>
 <input
   type="range"
-  id="volume"
+
   name="volume"
   min="0"
   max="100"
@@ -365,35 +365,35 @@ Examples:
 <label for="birthdate">Date of Birth:</label>
 <input
   type="date"
-  id="birthdate"
+
   name="birthdate"
 >
 
 <label for="meeting-time">Meeting Time:</label>
 <input
   type="time"
-  id="meeting-time"
+
   name="meeting-time"
 >
 
 <label for="appointment">Appointment:</label>
 <input
   type="datetime-local"
-  id="appointment"
+
   name="appointment"
 >
 
 <label for="billing-month">Billing Month:</label>
 <input
   type="month"
-  id="billing-month"
+
   name="billing-month"
 >
 
 <label for="week">Week:</label>
 <input
   type="week"
-  id="week"
+
   name="week"
 >
 ```
@@ -493,7 +493,7 @@ The `file` input allows users to select files from their devices.
 
   <input
     type="file"
-    id="document"
+
     name="document"
     accept=".pdf,.doc,.docx"
     required
@@ -544,7 +544,7 @@ The `color` input provides a color picker.
 <label for="theme-color">Choose Theme Color:</label>
 <input
   type="color"
-  id="theme-color"
+
   name="theme_color"
   value="#3366ff"
 >
@@ -574,7 +574,7 @@ Explicit association:
 
 <input
   type="text"
-  id="username"
+
   name="username"
 >
 ```
@@ -603,7 +603,7 @@ The `<textarea>` element creates a multiline text input.
 <label for="message">Message:</label>
 
 <textarea
-  id="message"
+
   name="message"
   rows="5"
   cols="40"
@@ -647,7 +647,7 @@ The `<select>` element creates a dropdown list.
 ```html
 <label for="department">Department:</label>
 
-<select id="department" name="department">
+<select name="department">
   <option value="">Select Department</option>
   <option value="engineering">Engineering</option>
   <option value="design">Design</option>
@@ -685,7 +685,7 @@ The `<optgroup>` element groups related options.
 ```html
 <label for="technology">Choose Technology:</label>
 
-<select id="technology" name="technology">
+<select name="technology">
   <optgroup label="Frontend">
     <option value="html">HTML</option>
     <option value="css">CSS</option>
@@ -708,7 +708,7 @@ The `multiple` attribute allows users to select more than one option.
 <label for="languages">Programming Languages:</label>
 
 <select
-  id="languages"
+
   name="languages"
   multiple
   size="4"
@@ -731,12 +731,12 @@ The `<datalist>` element provides suggested values for an input.
 
 <input
   type="text"
-  id="browser"
+
   name="browser"
   list="browser-options"
 >
 
-<datalist id="browser-options">
+<datalist>
   <option value="Chrome">
   <option value="Firefox">
   <option value="Edge">
@@ -758,14 +758,14 @@ The `<fieldset>` element groups related form controls. The `<legend>` element pr
     <label for="name">Full Name:</label>
     <input
       type="text"
-      id="name"
+
       name="name"
     >
 
     <label for="email">Email:</label>
     <input
       type="email"
-      id="email"
+
       name="email"
     >
   </fieldset>
@@ -776,14 +776,14 @@ The `<fieldset>` element groups related form controls. The `<legend>` element pr
     <label for="username">Username:</label>
     <input
       type="text"
-      id="username"
+
       name="username"
     >
 
     <label for="password">Password:</label>
     <input
       type="password"
-      id="password"
+
       name="password"
     >
   </fieldset>
@@ -817,11 +817,11 @@ A `<button>` placed inside a form defaults to `submit` when no type is specified
 Buttons can also be associated with a form using the `form` attribute, even when they are outside the form element.
 
 ```html
-<form id="profile-form" action="/profile" method="post">
+<form action="/profile" method="post">
   <label for="display-name">Display Name:</label>
   <input
     type="text"
-    id="display-name"
+
     name="display_name"
   >
 </form>
@@ -858,7 +858,7 @@ The `required` attribute prevents submission when a required control is empty.
 
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   >
@@ -876,7 +876,7 @@ Use `minlength` and `maxlength` to constrain text length.
 
 <input
   type="text"
-  id="username"
+
   name="username"
   minlength="3"
   maxlength="20"
@@ -893,7 +893,7 @@ Use `min`, `max`, and `step` for numeric values.
 
 <input
   type="number"
-  id="quantity"
+
   name="quantity"
   min="1"
   max="100"
@@ -923,7 +923,7 @@ The `pattern` attribute accepts a regular expression used to validate text input
 
 <input
   type="text"
-  id="code"
+
   name="employee_code"
   pattern="[A-Z]{3}-[0-9]{4}"
   title="Use the format ABC-1234"
@@ -1013,7 +1013,7 @@ The `autocomplete` attribute controls browser suggestions and autofill behavior.
   <label for="fullname">Full Name:</label>
   <input
     type="text"
-    id="fullname"
+
     name="fullname"
     autocomplete="name"
   >
@@ -1021,7 +1021,7 @@ The `autocomplete` attribute controls browser suggestions and autofill behavior.
   <label for="email">Email:</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     autocomplete="email"
   >
@@ -1029,7 +1029,7 @@ The `autocomplete` attribute controls browser suggestions and autofill behavior.
   <label for="phone">Phone:</label>
   <input
     type="tel"
-    id="phone"
+
     name="phone"
     autocomplete="tel"
   >
@@ -1080,7 +1080,7 @@ For file uploads, use `multipart/form-data`.
 
   <input
     type="file"
-    id="file"
+
     name="file"
     required
   >
@@ -1094,12 +1094,12 @@ For file uploads, use `multipart/form-data`.
 A form control does not always need to be physically inside its form element. The `form` attribute associates it with a form by ID.
 
 ```html
-<form id="registration" action="/register" method="post">
+<form action="/register" method="post">
   <label for="username">Username:</label>
 
   <input
     type="text"
-    id="username"
+
     name="username"
   >
 </form>
@@ -1108,7 +1108,7 @@ A form control does not always need to be physically inside its form element. Th
 
 <input
   type="email"
-  id="email"
+
   name="email"
   form="registration"
 >
@@ -1140,7 +1140,7 @@ Example:
 
   <input
     type="text"
-    id="title"
+
     name="title"
     required
   >
@@ -1171,7 +1171,7 @@ CSS can make forms easier to read and interact with.
   <label for="name">Name</label>
   <input
     type="text"
-    id="name"
+
     name="name"
     required
   >
@@ -1179,14 +1179,14 @@ CSS can make forms easier to read and interact with.
   <label for="email">Email</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
 
   <label for="message">Message</label>
   <textarea
-    id="message"
+
     name="message"
     rows="5"
     required
@@ -1311,11 +1311,11 @@ JavaScript can handle form submission without performing the browser's default n
 The `submit` event fires when a form is submitted. The `FormData` interface provides access to successful form controls.
 
 ```html
-<form id="contact-form">
+<form>
   <label for="name">Name:</label>
   <input
     type="text"
-    id="name"
+
     name="name"
     required
   >
@@ -1323,7 +1323,7 @@ The `submit` event fires when a form is submitted. The `FormData` interface prov
   <label for="email">Email:</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -1368,11 +1368,11 @@ console.log(skills);
 The Fetch API can submit form data to a server without a full-page navigation.
 
 ```html
-<form id="registration-form">
+<form>
   <label for="username">Username:</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   >
@@ -1380,7 +1380,7 @@ The Fetch API can submit form data to a server without a full-page navigation.
   <label for="email">Email:</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -1388,7 +1388,7 @@ The Fetch API can submit form data to a server without a full-page navigation.
   <button type="submit">Register</button>
 </form>
 
-<p id="status" role="status"></p>
+<p role="status"></p>
 
 <script>
   const form = document.querySelector("#registration-form");
@@ -1429,12 +1429,12 @@ For JSON APIs, convert the form values into an appropriate JavaScript object and
 JavaScript provides the Constraint Validation API for custom validation behavior.
 
 ```html
-<form id="password-form">
+<form>
   <label for="password">Password:</label>
 
   <input
     type="password"
-    id="password"
+
     name="password"
     required
   >
@@ -1443,7 +1443,7 @@ JavaScript provides the Constraint Validation API for custom validation behavior
 
   <input
     type="password"
-    id="confirm-password"
+
     name="confirm_password"
     required
   >
@@ -1493,12 +1493,12 @@ Important Constraint Validation API methods and properties:
 A file input can be combined with JavaScript and FormData to upload files asynchronously.
 
 ```html
-<form id="upload-form">
+<form>
   <label for="document">Select Document:</label>
 
   <input
     type="file"
-    id="document"
+
     name="document"
     accept=".pdf,.doc,.docx"
     required
@@ -1563,13 +1563,13 @@ Example:
 
   <input
     type="email"
-    id="email"
+
     name="email"
     aria-describedby="email-help"
     required
   >
 
-  <small id="email-help">
+  <small>
     Enter a valid email address.
   </small>
 
@@ -1584,13 +1584,13 @@ For validation errors, associate the error message with the relevant field and u
 
 <input
   type="text"
-  id="username"
+
   name="username"
   aria-invalid="true"
   aria-describedby="username-error"
 >
 
-<p id="username-error">
+<p>
   Username must contain at least three characters.
 </p>
 ```
@@ -1717,7 +1717,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="text"
-          id="fullname"
+
           name="fullname"
           autocomplete="name"
           required
@@ -1729,7 +1729,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="email"
-          id="email"
+
           name="email"
           autocomplete="email"
           required
@@ -1741,7 +1741,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="tel"
-          id="phone"
+
           name="phone"
           autocomplete="tel"
         >
@@ -1752,7 +1752,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="date"
-          id="birthdate"
+
           name="birthdate"
         >
       </div>
@@ -1766,7 +1766,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="text"
-          id="username"
+
           name="username"
           minlength="3"
           maxlength="20"
@@ -1779,7 +1779,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
 
         <input
           type="password"
-          id="password"
+
           name="password"
           autocomplete="new-password"
           minlength="8"
@@ -1791,7 +1791,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
         <label for="department">Department</label>
 
         <select
-          id="department"
+
           name="department"
           required
         >
@@ -1841,7 +1841,7 @@ This example combines multiple HTML form controls, semantic grouping, validation
       <label for="bio">Short Biography</label>
 
       <textarea
-        id="bio"
+
         name="bio"
         rows="4"
         maxlength="500"

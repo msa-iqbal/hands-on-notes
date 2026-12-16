@@ -202,7 +202,7 @@ It can be used for:
 ### 🖆 Basic Dialog
 
 ```html
-<dialog id="myDialog">
+<dialog>
   <p>Hello! This is a dialog.</p>
   <button type="button">Close</button>
 </dialog>
@@ -215,14 +215,14 @@ A dialog without the `open` attribute is initially closed.
 Use JavaScript's `show()` or `showModal()` method.
 
 ```html
-<button id="openDialog" type="button">
+<button type="button">
   Open Dialog
 </button>
 
-<dialog id="myDialog">
+<dialog>
   <p>Welcome to the website!</p>
 
-  <button id="closeDialog" type="button">
+  <button type="button">
     Close
   </button>
 </dialog>
@@ -259,7 +259,7 @@ A modal dialog prevents interaction with the rest of the page while it is open.
 The `method="dialog"` form submission method closes the dialog when the form is submitted.
 
 ```html
-<dialog id="confirmDialog">
+<dialog>
   <form method="dialog">
     <h2>Confirm Action</h2>
 
@@ -344,7 +344,7 @@ A determinate progress bar has a known maximum and current value.
 ```html
 <label for="download">Download Progress:</label>
 
-<progress id="download" value="70" max="100">
+<progress value="70" max="100">
   70%
 </progress>
 ```
@@ -363,7 +363,7 @@ Remove the `value` attribute to indicate that progress is ongoing but cannot cur
 ```html
 <label for="loading">Loading:</label>
 
-<progress id="loading"></progress>
+<progress></progress>
 ```
 
 ### 🖆 Updating Progress with JavaScript
@@ -371,9 +371,9 @@ Remove the `value` attribute to indicate that progress is ongoing but cannot cur
 ```html
 <label for="upload">Upload Progress:</label>
 
-<progress id="upload" value="0" max="100"></progress>
+<progress value="0" max="100"></progress>
 
-<p id="progressText">0%</p>
+<p>0%</p>
 
 <script>
   const progress = document.querySelector("#upload");
@@ -415,7 +415,7 @@ It is useful for:
 <label for="storage">Storage Usage:</label>
 
 <meter
-  id="storage"
+
   value="75"
   min="0"
   max="100"
@@ -441,7 +441,7 @@ It is useful for:
 <label for="disk">Disk Usage:</label>
 
 <meter
-  id="disk"
+
   min="0"
   max="100"
   low="30"
@@ -474,9 +474,9 @@ It is commonly used with forms and JavaScript calculations.
 
 ```html
 <form oninput="result.value = Number(a.value) + Number(b.value)">
-  <input type="number" id="a" value="10">
+  <input type="number" value="10">
   +
-  <input type="number" id="b" value="20">
+  <input type="number" value="20">
   =
   <output name="result" for="a b">30</output>
 </form>
@@ -485,14 +485,14 @@ It is commonly used with forms and JavaScript calculations.
 ### 🖆 Using JavaScript
 
 ```html
-<form id="calculator">
+<form>
   <label for="numberOne">First Number:</label>
-  <input type="number" id="numberOne" value="10">
+  <input type="number" value="10">
 
   <label for="numberTwo">Second Number:</label>
-  <input type="number" id="numberTwo" value="20">
+  <input type="number" value="20">
 
-  <output id="result">30</output>
+  <output>30</output>
 </form>
 
 <script>
@@ -590,7 +590,7 @@ It is useful for creating reusable HTML structures that JavaScript can clone and
 ### 🖆 Basic Example
 
 ```html
-<template id="userTemplate">
+<template>
   <div class="user-card">
     <h2 class="user-name"></h2>
     <p class="user-email"></p>
@@ -603,9 +603,9 @@ The template's content is stored separately and is not displayed by default.
 ### 🖆 Using Template with JavaScript
 
 ```html
-<div id="userList"></div>
+<div></div>
 
-<template id="userTemplate">
+<template>
   <div class="user-card">
     <h2 class="user-name"></h2>
     <p class="user-email"></p>
@@ -664,7 +664,7 @@ It allows content supplied by the component consumer to appear at a defined loca
 A simplified custom element might use this template:
 
 ```html
-<template id="userCardTemplate">
+<template>
   <div class="card">
     <h2>
       <slot name="name">Default Name</slot>

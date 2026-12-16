@@ -238,7 +238,7 @@ Use `async` when:
   <script src="analytics.js" async></script>
 </head>
 <body>
-  <h1 id="heading">Hello World</h1>
+  <h1>Hello World</h1>
 </body>
 </html>
 ```

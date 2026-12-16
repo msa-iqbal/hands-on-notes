@@ -127,10 +127,10 @@ A severity score is useful for prioritization, but actual remediation priority s
 
 Dependency scanners use vulnerability information from sources such as:
 
-* <Entity value="National Vulnerability Database (NVD)" category="organization" disambig="U.S. government vulnerability database"/>.
-* <Entity value="GitHub Advisory Database" category="software" disambig="Database of security advisories for software dependencies"/>.
-* <Entity value="OSV" category="software" disambig="Open Source Vulnerabilities database"/>.
-* <Entity value="CVE Program" category="organization" disambig="Common Vulnerabilities and Exposures identification program"/>.
+* [National Vulnerability Database (NVD)](https://nvd.nist.gov/)
+* [GitHub Advisory Database](https://github.com/advisories)
+* [OSV (Open Source Vulnerabilities)](https://osv.dev/)
+* [CVE Program](https://www.cve.org/)
 
 These sources provide information about affected packages, versions, severity, and remediation.
 
@@ -239,7 +239,7 @@ This can be useful in CI/CD pipelines where selected vulnerability severities sh
 
 ### 🖆 Snyk
 
-<Entity value="Snyk" category="software" disambig="Developer security platform for application dependencies, code, containers, and infrastructure"/> provides dependency vulnerability scanning and remediation guidance.
+[Snyk](https://snyk.io/) provides dependency vulnerability scanning and remediation guidance.
 
 Example:
 
@@ -271,7 +271,7 @@ The `snyk monitor` command submits a dependency snapshot for ongoing monitoring.
 
 ### 🖆 OWASP Dependency-Check
 
-<Entity value="OWASP Dependency-Check" category="software" disambig="Open-source software composition analysis vulnerability scanner"/> identifies project dependencies and checks them against known vulnerability information.
+[OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/) identifies project dependencies and checks them against known vulnerability information.
 
 Example using the CLI:
 
@@ -289,7 +289,7 @@ It supports multiple programming languages and build ecosystems, although detect
 
 ### 🖆 Trivy
 
-<Entity value="Trivy" category="software" disambig="Open-source vulnerability and security scanner for software artifacts and infrastructure"/> can scan repositories, container images, and filesystem contents.
+[Trivy](https://trivy.dev/) can scan repositories, container images, and filesystem contents.
 
 Scan a repository:
 
@@ -322,7 +322,7 @@ trivy fs \
 
 ### 🖆 Dependabot
 
-<Entity value="Dependabot" category="software" disambig="GitHub dependency update and security alert automation"/> helps identify vulnerable dependencies and create update pull requests.
+[Dependabot](https://github.com/dependabot) helps identify vulnerable dependencies and create update pull requests.
 
 It supports:
 

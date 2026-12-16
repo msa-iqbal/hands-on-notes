@@ -381,7 +381,7 @@ Best practices:
 
 Example network segmentation:
 
-```mermaid id="x9r4za"
+```mermaid
 flowchart TD
     A["Internet"] --> B["Perimeter Firewall"]
     B --> C["DMZ"]
@@ -549,7 +549,7 @@ The principle is a starting point, not a complete disaster recovery strategy. De
 
 Security should be integrated into every development stage.
 
-```mermaid id="d8w2kf"
+```mermaid
 flowchart TD
     A["Planning"] --> B["Security Requirements"]
     B --> C["Secure Architecture"]
@@ -635,7 +635,7 @@ Security incidents require a structured response process.
 
 A common incident response lifecycle includes:
 
-```mermaid id="a2p7vn"
+```mermaid
 flowchart TD
     A["Preparation"] --> B["Detection and Analysis"]
     B --> C["Containment"]

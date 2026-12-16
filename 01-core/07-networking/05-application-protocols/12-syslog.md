@@ -234,9 +234,9 @@ PRI combines two values:
 
 The calculation is:
 
-\[
+$$
 PRI = (Facility \times 8) + Severity
-\]
+$$
 
 ### 🖆 Example
 
@@ -249,13 +249,13 @@ Severity = 6
 
 Then:
 
-\[
+$$
 PRI = (16 \times 8) + 6
-\]
+$$
 
-\[
+$$
 PRI = 134
-\]
+$$
 
 The resulting priority field is:
 
@@ -1114,9 +1114,9 @@ Syslog transports event messages, while SNMP provides structured management info
 
 PRI is calculated by multiplying the facility code by eight and adding the severity code.
 
-\[
+$$
 PRI = (Facility \times 8) + Severity
-\]
+$$
 
 **What is the difference between Syslog and NetFlow?**
 

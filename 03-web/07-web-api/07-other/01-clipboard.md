@@ -105,7 +105,7 @@ The method returns a Promise that resolves when the clipboard write operation su
 A common implementation connects it to a button:
 
 ```html
-<button id="copyButton">
+<button>
   Copy Text
 </button>
 ```
@@ -149,11 +149,11 @@ async function readClipboard() {
 A practical example:
 
 ```html
-<button id="pasteButton">
+<button>
   Paste Text
 </button>
 
-<textarea id="editor"></textarea>
+<textarea></textarea>
 ```
 
 ```javascript

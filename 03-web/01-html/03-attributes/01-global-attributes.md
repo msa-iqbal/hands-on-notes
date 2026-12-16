@@ -32,7 +32,7 @@ They provide functionality that is not limited to a particular element type.
 
 ```html
 <div
-  id="main-content"
+
   class="container"
   title="Main content area"
   lang="en"
@@ -55,7 +55,7 @@ HTML attributes can be broadly understood as global attributes and element-speci
 
 | Attribute | Type | Example |
 | --- | --- | --- |
-| `id` | Global | `<div id="content">` |
+| `id` | Global | `<div>` |
 | `class` | Global | `<p class="text">` |
 | `title` | Global | `<span title="Information">` |
 | `hidden` | Global | `<div hidden>` |
@@ -113,7 +113,7 @@ Identification attributes help developers select and organize HTML elements.
 The `id` attribute assigns a unique identifier to an HTML element within a document.
 
 ```html
-<div id="main-content">
+<div>
   <h1>Welcome</h1>
 </div>
 ```
@@ -140,7 +140,7 @@ An ID can also be used as a fragment identifier in a URL:
 ```html
 <a href="#contact">Go to Contact</a>
 
-<section id="contact">
+<section>
   <h2>Contact Information</h2>
 </section>
 ```
@@ -241,11 +241,11 @@ The `hidden` attribute indicates that an element is not currently relevant and s
 JavaScript can control its visibility:
 
 ```html
-<p id="message" hidden>
+<p hidden>
   Welcome back!
 </p>
 
-<button id="showMessage" type="button">
+<button type="button">
   Show Message
 </button>
 
@@ -611,7 +611,7 @@ Example:
   Open Menu
 </button>
 
-<nav id="menu" hidden>
+<nav hidden>
   <a href="/">Home</a>
   <a href="/about">About</a>
 </nav>
@@ -644,7 +644,7 @@ Custom data attributes:
 
 ```html
 <div
-  id="product"
+
   data-product-id="101"
   data-product-name="Laptop"
   data-category="electronics"
@@ -713,7 +713,7 @@ Global attributes can be combined on a single element.
 
 ```html
 <article
-  id="article-101"
+
   class="article featured"
   lang="en"
   data-category="technology"
@@ -739,7 +739,7 @@ Each attribute serves a different purpose:
 
 ```html
 <div
-  id="user"
+
   class="profile"
   data-user-id="101"
   data-role="admin"
@@ -827,8 +827,8 @@ Some attributes have specialized support or applicability requirements. Consult 
 Incorrect:
 
 ```html
-<div id="content">First</div>
-<div id="content">Second</div>
+<div>First</div>
+<div>Second</div>
 ```
 
 IDs should be unique within the document.
@@ -836,8 +836,8 @@ IDs should be unique within the document.
 Correct:
 
 ```html
-<div id="content-one">First</div>
-<div id="content-two">Second</div>
+<div>First</div>
+<div>Second</div>
 ```
 
 ### 🖆 Using Inline Styles Everywhere
@@ -888,7 +888,7 @@ Prefer natural document order and native interactive elements.
 Data attributes are exposed as strings.
 
 ```html
-<div id="item" data-count="10"></div>
+<div data-count="10"></div>
 ```
 
 ```javascript

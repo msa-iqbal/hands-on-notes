@@ -30,7 +30,7 @@ Although each format requires different parsing logic, the overall import workfl
 
 A straightforward implementation might duplicate the entire workflow in separate classes.
 
-```typescript id="xk0z3j"
+```typescript
 class CsvImporter {
   import(): void {
     console.log("Reading CSV");
@@ -84,7 +84,7 @@ The template method usually controls the execution sequence and may be marked as
 
 # 🗁 Class Diagram
 
-```mermaid id="3yn9rw"
+```mermaid
 classDiagram
     class DataImporter {
         <<abstract>>
@@ -116,7 +116,7 @@ classDiagram
 
 # 🗁 Execution Flow
 
-```mermaid id="x9x8op"
+```mermaid
 sequenceDiagram
     participant Client
     participant Importer as DataImporter
@@ -139,7 +139,7 @@ Consider an application that imports customer records from different file format
 
 **Abstract base class**
 
-```typescript id="i0f7bk"
+```typescript
 abstract class DataImporter {
   import(): void {
     this.readFile();
@@ -183,7 +183,7 @@ abstract class DataImporter {
 
 **CSV implementation**
 
-```typescript id="ib0gpc"
+```typescript
 class CsvImporter extends DataImporter {
   protected parse(): unknown[] {
     console.log("Parsing CSV file");
@@ -198,7 +198,7 @@ class CsvImporter extends DataImporter {
 
 **JSON implementation**
 
-```typescript id="r2vwle"
+```typescript
 class JsonImporter extends DataImporter {
   protected parse(): unknown[] {
     console.log("Parsing JSON file");
@@ -213,7 +213,7 @@ class JsonImporter extends DataImporter {
 
 **Client code**
 
-```typescript id="o9t8va"
+```typescript
 function runImport(importer: DataImporter): void {
   importer.import();
 }
@@ -233,7 +233,7 @@ Hooks allow customization without requiring every subclass to implement addition
 
 For example:
 
-```typescript id="g44qzd"
+```typescript
 abstract class ReportGenerator {
   generate(): void {
     this.collectData();

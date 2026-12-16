@@ -128,7 +128,7 @@ Not every attribute is valid on every element. Attribute applicability depends o
 The `id` attribute assigns an identifier to an element.
 
 ```html
-<h1 id="page-title">Welcome</h1>
+<h1>Welcome</h1>
 ```
 
 An ID can be used by CSS, JavaScript, and URL fragment navigation.
@@ -297,7 +297,7 @@ Example:
 
 ```html
 <section
-    id="about"
+
     class="content-section"
     lang="en"
 >
@@ -482,7 +482,7 @@ Requirements:
 Example structure:
 
 ```html
-<div id="profile-card" class="card profile">
+<div class="card profile">
     <img src="profile.jpg" alt="Profile photograph">
 
     <h2>John Doe</h2>

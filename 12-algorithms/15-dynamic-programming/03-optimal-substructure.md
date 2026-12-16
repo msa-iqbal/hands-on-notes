@@ -34,31 +34,31 @@ This is an example of optimal substructure.
 
 Suppose a problem has an optimal solution \(S\), constructed from smaller subproblems:
 
-\[
+$$
 S = Combine(S_1, S_2, \ldots, S_k)
-\]
+$$
 
 If the problem has optimal substructure, the relevant smaller solutions \(S_1, S_2, \ldots, S_k\) can be chosen optimally for their respective subproblems.
 
 For a minimization problem:
 
-\[
+$$
 OptimalCost(n) =
 \min_{c \in Choices(n)}
 \left(
 Cost(c) + OptimalCost(Subproblem(c))
 \right)
-\]
+$$
 
 For a maximization problem:
 
-\[
+$$
 OptimalValue(n) =
 \max_{c \in Choices(n)}
 \left(
 Value(c) + OptimalValue(Subproblem(c))
 \right)
-\]
+$$
 
 These expressions describe a common DP structure:
 
@@ -98,9 +98,9 @@ A → B → C → D
 
 Its total cost is:
 
-\[
+$$
 2 + 1 + 2 = 5
-\]
+$$
 
 The subpath from `B` to `D` is:
 
@@ -110,9 +110,9 @@ B → C → D
 
 Its cost is:
 
-\[
+$$
 1 + 2 = 3
-\]
+$$
 
 This is also the shortest path from `B` to `D`.
 
@@ -122,16 +122,16 @@ The optimal solution contains an optimal solution to its subproblem.
 
 For a directed graph with non-negative edge weights, define:
 
-\[
+$$
 dist(v) = \text{shortest distance from source } s \text{ to } v
-\]
+$$
 
 A shortest-path relaxation considers an edge from `u` to `v`:
 
-\[
+$$
 dist(v) =
 \min(dist(v), dist(u) + weight(u,v))
-\]
+$$
 
 This recurrence-like update uses a known shortest distance to extend a path.
 
@@ -147,19 +147,19 @@ Consider a staircase where each position has a cost. A person can move one or tw
 
 Define:
 
-\[
+$$
 DP[i] = \text{minimum cost to reach position } i
-\]
+$$
 
 The person can reach position `i` from either `i - 1` or `i - 2`.
 
 Therefore:
 
-\[
+$$
 DP[i] =
 cost[i] +
 \min(DP[i-1], DP[i-2])
-\]
+$$
 
 The minimum-cost solution for position `i` is constructed from the minimum-cost solutions for its predecessor positions.
 
@@ -217,42 +217,42 @@ The objective is to maximize total value without exceeding the capacity.
 
 Define:
 
-\[
+$$
 DP[i][w] =
 \text{maximum value using the first } i
 \text{ items with capacity } w
-\]
+$$
 
 For an item with weight \(weight_i\) and value \(value_i\), there are two choices.
 
 **Exclude the item**
 
-\[
+$$
 DP[i-1][w]
-\]
+$$
 
 **Include the item**
 
-\[
+$$
 value_i + DP[i-1][w-weight_i]
-\]
+$$
 
 The transition becomes:
 
-\[
+$$
 DP[i][w] =
 \max
 \begin{cases}
 DP[i-1][w] \\
 value_i + DP[i-1][w-weight_i]
 \end{cases}
-\]
+$$
 
 The inclusion choice is only valid when:
 
-\[
+$$
 weight_i \leq w
-\]
+$$
 
 This works because an optimal solution either includes the current item or excludes it. In either case, the remaining problem must also be solved optimally.
 
@@ -345,21 +345,21 @@ Consider 0/1 knapsack:
 
 Capacity:
 
-\[
+$$
 W = 50
-\]
+$$
 
 Choosing items by the highest value-to-weight ratio selects A and B:
 
-\[
+$$
 60 + 100 = 160
-\]
+$$
 
 However, choosing B and C gives:
 
-\[
+$$
 100 + 120 = 220
-\]
+$$
 
 The ratio-based greedy choice is not optimal for this 0/1 knapsack instance.
 

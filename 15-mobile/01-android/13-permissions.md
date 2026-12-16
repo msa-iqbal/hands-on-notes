@@ -25,7 +25,7 @@ Android permissions define which protected resources an application can access.
 
 An application must declare required permissions and, when applicable, request user authorization at runtime.
 
-```mermaid id="p7x9wq"
+```mermaid
 flowchart TD
     A["Application Needs Resource"] --> B["Declare Permission in Manifest"]
     B --> C{"Permission Type?"}
@@ -267,7 +267,7 @@ Only request permissions that are necessary for the selected feature.
 
 A typical runtime permission workflow follows these steps:
 
-```mermaid id="r7n4q2"
+```mermaid
 flowchart TD
     A["User Activates Feature"] --> B["Check Permission"]
     B --> C{"Already Granted?"}

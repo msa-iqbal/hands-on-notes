@@ -64,7 +64,7 @@ Event-driven architecture is a software architecture in which components communi
 
 Instead of requiring one service to directly invoke every other service, a producer publishes an event and interested consumers process it independently.
 
-```mermaid id="v8p4xk"
+```mermaid
 flowchart TD
     A["Order Service"] --> B["Publish Order Created Event"]
     B --> C["Event Broker"]
@@ -137,7 +137,7 @@ In production systems, independent responsibilities are generally better handled
 
 # 🗁 Event Producer and Consumer Flow
 
-```mermaid id="p7k3mz"
+```mermaid
 sequenceDiagram
     participant P as Producer
     participant B as Event Broker
@@ -253,7 +253,7 @@ In synchronous processing, the caller waits for the operation to complete or for
 
 Example:
 
-```mermaid id="f4y7tw"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant A as API
@@ -287,7 +287,7 @@ In asynchronous processing, the producer publishes an event without waiting for 
 
 An event broker or messaging service delivers the event to consumers.
 
-```mermaid id="x8d2rp"
+```mermaid
 sequenceDiagram
     participant P as Producer
     participant B as Event Broker
@@ -446,7 +446,7 @@ Event filtering allows consumers or event routers to receive only events relevan
 
 For example, an inventory service may subscribe only to order creation and cancellation events.
 
-```mermaid id="t8v3qa"
+```mermaid
 flowchart TD
     A["Event Producer"] --> B["Event Router"]
     B --> C{"Event Type"}
@@ -543,7 +543,7 @@ Instead of directly publishing an event during a database transaction, the appli
 
 A separate publisher sends pending outbox records to the event broker.
 
-```mermaid id="v5n8qk"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Database Transaction"]
     B --> C["Update Business Record"]

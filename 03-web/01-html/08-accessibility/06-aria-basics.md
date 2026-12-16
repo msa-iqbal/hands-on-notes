@@ -137,7 +137,7 @@ ARIA can establish relationships between elements.
   Navigation
 </button>
 
-<nav id="navigation-menu" hidden>
+<nav hidden>
   <a href="/">Home</a>
   <a href="/about">About</a>
 </nav>
@@ -382,7 +382,7 @@ Indicates whether a collapsible component is expanded or collapsed.
   What is HTML?
 </button>
 
-<div id="faq-answer" hidden>
+<div hidden>
   HTML is the standard markup language for web documents.
 </div>
 ```
@@ -398,7 +398,7 @@ When the answer becomes visible, update the state:
   What is HTML?
 </button>
 
-<div id="faq-answer">
+<div>
   HTML is the standard markup language for web documents.
 </div>
 ```
@@ -504,13 +504,13 @@ Indicates that the current value does not satisfy the expected input requirement
 
 <input
   type="email"
-  id="email"
+
   name="email"
   aria-invalid="true"
   aria-describedby="email-error"
 >
 
-<p id="email-error">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -549,7 +549,7 @@ The `aria-label` attribute provides an accessible name.
 ### 🖆 Using `aria-labelledby`
 
 ```html
-<h2 id="dialog-heading">
+<h2>
   Delete Account
 </h2>
 
@@ -587,12 +587,12 @@ The `aria-describedby` attribute connects an element to one or more descriptive 
 
 <input
   type="password"
-  id="password"
+
   name="password"
   aria-describedby="password-help"
 >
 
-<p id="password-help">
+<p>
   Use at least 12 characters, including letters and numbers.
 </p>
 ```
@@ -606,15 +606,15 @@ An element can reference multiple IDs.
 ```html
 <input
   type="password"
-  id="password"
+
   aria-describedby="password-help password-error"
 >
 
-<p id="password-help">
+<p>
   Use at least 12 characters.
 </p>
 
-<p id="password-error">
+<p>
   Your password is too short.
 </p>
 ```
@@ -665,7 +665,7 @@ However, ARIA communicates semantics; JavaScript must implement the interaction.
   Show Details
 </button>
 
-<div id="details" hidden>
+<div hidden>
   Additional information appears here.
 </div>
 ```
@@ -698,9 +698,9 @@ When toggled, update `aria-pressed` to reflect the actual state.
   aria-describedby="dialog-description"
   aria-modal="true"
 >
-  <h2 id="dialog-title">Confirm Action</h2>
+  <h2>Confirm Action</h2>
 
-  <p id="dialog-description">
+  <p>
     Are you sure you want to continue?
   </p>
 
@@ -728,7 +728,7 @@ A tab interface uses several related ARIA roles:
   <button
     type="button"
     role="tab"
-    id="profile-tab"
+
     aria-selected="true"
     aria-controls="profile-panel"
     tabindex="0"
@@ -739,7 +739,7 @@ A tab interface uses several related ARIA roles:
   <button
     type="button"
     role="tab"
-    id="security-tab"
+
     aria-selected="false"
     aria-controls="security-panel"
     tabindex="-1"
@@ -750,7 +750,7 @@ A tab interface uses several related ARIA roles:
 
 <section
   role="tabpanel"
-  id="profile-panel"
+
   aria-labelledby="profile-tab"
 >
   Profile settings appear here.
@@ -758,7 +758,7 @@ A tab interface uses several related ARIA roles:
 
 <section
   role="tabpanel"
-  id="security-panel"
+
   aria-labelledby="security-tab"
   hidden
 >
@@ -786,7 +786,7 @@ They are useful for:
 A polite live region generally waits for an appropriate opportunity before announcing an update.
 
 ```html
-<div aria-live="polite" id="status">
+<div aria-live="polite">
   Ready.
 </div>
 ```
@@ -798,7 +798,7 @@ When the content changes, assistive technologies can announce the update.
 An assertive live region requests a higher-priority announcement.
 
 ```html
-<div aria-live="assertive" id="error-message">
+<div aria-live="assertive">
   A critical error occurred.
 </div>
 ```
@@ -810,7 +810,7 @@ Use assertive announcements sparingly because they can interrupt other speech.
 The `status` role provides a polite live region by default.
 
 ```html
-<div role="status" id="save-status">
+<div role="status">
   Changes saved successfully.
 </div>
 ```
@@ -840,7 +840,7 @@ Example:
 <div
   aria-live="polite"
   aria-atomic="true"
-  id="notification"
+
 >
   Your profile has been updated.
 </div>

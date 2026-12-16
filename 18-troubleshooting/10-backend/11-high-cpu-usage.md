@@ -433,9 +433,9 @@ function processItems(items) {
 
 The second example has quadratic time complexity:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 As the number of elements increases, execution time can grow rapidly.
 

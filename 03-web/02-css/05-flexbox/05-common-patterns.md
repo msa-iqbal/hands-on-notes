@@ -508,12 +508,12 @@ Flexbox can be used to organize form controls and labels.
 <form class="form">
     <div class="form-group">
         <label for="name">Name</label>
-        <input type="text" id="name">
+        <input type="text">
     </div>
 
     <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email">
+        <input type="email">
     </div>
 
     <button type="submit">Submit</button>

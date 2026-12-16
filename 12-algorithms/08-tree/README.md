@@ -139,9 +139,9 @@ An edge is a connection between two nodes.
 
 For a tree containing `n` nodes:
 
-\[
+$$
 E = n - 1
-\]
+$$
 
 Where `E` represents the number of edges.
 

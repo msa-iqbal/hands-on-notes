@@ -723,11 +723,11 @@ A policy engine separates authorization decisions from application business code
 
 Examples include:
 
-* **<Entity value="Open Policy Agent (OPA)" category="software" disambig="Policy engine for authorization and policy evaluation"/>:** Uses declarative policies written in Rego.
-* **<Entity value="Casbin" category="software" disambig="Authorization library supporting RBAC, ABAC, and other models"/>:** Supports multiple authorization models.
-* **<Entity value="Cerbos" category="software" disambig="Policy-based authorization system"/>:** Provides centralized authorization policies.
-* **<Entity value="SpiceDB" category="software" disambig="Relationship-based authorization database"/>:** Evaluates relationship-based permissions.
-* **<Entity value="OpenFGA" category="software" disambig="Relationship-based authorization system"/>:** Models and evaluates relationships between users and resources.
+* **[Open Policy Agent (OPA)](https://www.openpolicyagent.org/):** Uses declarative policies written in Rego.
+* **[Casbin](https://casbin.org/):** Supports multiple authorization models.
+* **[Cerbos](https://www.cerbos.dev/):** Provides centralized authorization policies.
+* **[SpiceDB](https://authzed.com/spicedb):** Evaluates relationship-based permissions.
+* **[OpenFGA](https://openfga.dev/):** Models and evaluates relationships between users and resources.
 
 These tools solve different authorization problems.
 

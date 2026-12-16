@@ -393,7 +393,7 @@ List elements also support global attributes such as:
 **Example:**
 
 ```html
-<ul id="skills" class="skill-list">
+<ul class="skill-list">
     <li data-level="advanced">HTML</li>
     <li data-level="intermediate">CSS</li>
     <li data-level="beginner">JavaScript</li>

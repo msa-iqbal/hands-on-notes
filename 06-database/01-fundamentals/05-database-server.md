@@ -211,8 +211,6 @@ Different database servers support different data models and workloads.
 
 **PostgreSQL**
 
-<text id="unused" color="secondary"> </text>
-
 PostgreSQL is an open-source relational database management system.
 
 Characteristics:

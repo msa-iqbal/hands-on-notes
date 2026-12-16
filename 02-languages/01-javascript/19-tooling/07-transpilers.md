@@ -68,7 +68,23 @@ Common reasons to use transpilers include:
 
 A typical transpilation process involves several stages.
 
-<AsyncImage query="JavaScript Babel transpiler compilation pipeline source code parser AST transformation generator diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Modern JavaScript Source Code"] --> B["Babel Compiler"]
+
+    B --> C["Parsing"]
+    C --> D["Abstract Syntax Tree (AST)"]
+
+    D --> E["Transformation"]
+    E --> F["Plugins and Presets"]
+
+    F --> G["Transformed AST"]
+    G --> H["Code Generation"]
+
+    H --> I["Transpiled JavaScript"]
+
+    I --> J["Target Browser / JavaScript Runtime"]
+```
 
 **Source code**
 
@@ -122,13 +138,33 @@ Modern JavaScript engines also use compilation techniques internally, including 
 
 Several tools are used to transform JavaScript and JavaScript-related languages.
 
-<AsyncImageGroup query={["Babel JavaScript compiler logo","TypeScript programming language logo","SWC JavaScript compiler logo","Sucrase JavaScript compiler logo"]} aspectRatio="5:3" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["JavaScript / TypeScript Source Code"] --> B["Compiler / Transformer"]
+
+    B --> C["Babel"]
+    B --> D["TypeScript (tsc)"]
+    B --> E["SWC"]
+    B --> F["Sucrase"]
+
+    C --> G["Syntax Transformation"]
+    D --> H["Type Checking and JavaScript Emission"]
+    E --> I["Fast Compilation and Transformation"]
+    F --> J["Fast Syntax Transformation"]
+
+    G --> K["JavaScript Output"]
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Browser / JavaScript Runtime"]
+```
 
 **Babel**
 
-<text color="secondary" size="sm">JavaScript compiler and transformation toolchain</text>
+*JavaScript compiler and transformation toolchain*
 
-<text color="default"> <Entity value="Babel" category="software" disambig="JavaScript compiler and source transformation tool"/> </text> is a widely used JavaScript compiler that transforms modern JavaScript syntax into code compatible with specified target environments.
+**Babel** is a widely used JavaScript compiler that transforms modern JavaScript syntax into code compatible with specified target environments.
 
 Key features:
 
@@ -150,9 +186,9 @@ Documentation: <https://babeljs.io/>
 
 **TypeScript Compiler**
 
-<text color="secondary" size="sm">Compiler for TypeScript</text>
+*Compiler for TypeScript*
 
-<text color="default"><Entity value="TypeScript" category="software" disambig="Typed superset of JavaScript"/> </text> provides a compiler named `tsc` that checks TypeScript types and emits JavaScript.
+**TypeScript** provides a compiler named `tsc` that checks TypeScript types and emits JavaScript.
 
 TypeScript:
 
@@ -191,9 +227,9 @@ Documentation: <https://www.typescriptlang.org/>
 
 **SWC**
 
-<text color="secondary" size="sm">High-performance JavaScript and TypeScript compiler</text>
+*High-performance JavaScript and TypeScript compiler*
 
-<text color="default"><Entity value="SWC" category="software" disambig="Rust-based JavaScript and TypeScript compiler"/> </text> is a fast compiler written in Rust.
+**SWC** is a fast compiler written in Rust.
 
 Key features:
 
@@ -214,9 +250,9 @@ Documentation: <https://swc.rs/>
 
 **Sucrase**
 
-<text color="secondary" size="sm">Fast development-oriented JavaScript transformer</text>
+*Fast development-oriented JavaScript transformer*
 
-<text color="default"><Entity value="Sucrase" category="software" disambig="JavaScript and TypeScript syntax transformer"/> </text> transforms TypeScript, JSX, and selected modern JavaScript syntax with a focus on development speed.
+**Sucrase** transforms TypeScript, JSX, and selected modern JavaScript syntax with a focus on development speed.
 
 It is designed primarily for development workflows rather than comprehensive production compilation.
 

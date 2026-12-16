@@ -88,15 +88,15 @@ The parent-child relationship must satisfy the selected ordering rule.
 
 For a Min-Heap:
 
-\[
+$$
 parent \leq child
-\]
+$$
 
 For a Max-Heap:
 
-\[
+$$
 parent \geq child
-\]
+$$
 
 The Heap Property does not guarantee that the entire tree is sorted.
 
@@ -180,9 +180,9 @@ The final level is filled from left to right.
 
 This property keeps the tree height logarithmic:
 
-\[
+$$
 h = O(\log n)
-\]
+$$
 
 # 🗁 Heap Height
 
@@ -190,9 +190,9 @@ For a complete binary tree containing `n` nodes, the height is logarithmic.
 
 The maximum height is:
 
-\[
+$$
 h = \lfloor \log_2(n) \rfloor
-\]
+$$
 
 when height is measured in edges for a nonempty Heap.
 

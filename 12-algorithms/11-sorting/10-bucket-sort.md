@@ -15,9 +15,9 @@ Bucket Sort is particularly effective when input values are distributed relative
 
 Its expected time complexity can approach:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 Where:
 
@@ -26,9 +26,9 @@ Where:
 
 However, its worst-case time complexity can reach:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 This happens when most or all elements are placed into a single bucket and that bucket is sorted using an \(O(n^2)\) algorithm.
 
@@ -133,9 +133,9 @@ The distribution formula determines which bucket receives an element.
 
 For values normalized to the interval \([0,1]\), a common formula is:
 
-\[
+$$
 bucketIndex=\lfloor n \times value\rfloor
-\]
+$$
 
 Where:
 
@@ -145,13 +145,13 @@ Where:
 
 For example, with five buckets:
 
-\[
+$$
 bucketIndex=\lfloor 5\times0.42\rfloor
-\]
+$$
 
-\[
+$$
 bucketIndex=2
-\]
+$$
 
 Therefore, `0.42` belongs in bucket index `2`.
 
@@ -284,10 +284,10 @@ For arbitrary finite numbers, the input can first be normalized using its minimu
 
 The normalized value is:
 
-\[
+$$
 normalized=
 \frac{value-min}{max-min}
-\]
+$$
 
 The normalized value belongs to the interval \([0,1]\).
 
@@ -540,9 +540,9 @@ The number of buckets affects both memory usage and sorting performance.
 
 A common choice is:
 
-\[
+$$
 k=n
-\]
+$$
 
 Where \(k\) is the number of buckets.
 
@@ -574,17 +574,17 @@ The total work consists of:
 
 Creating \(k\) buckets:
 
-\[
+$$
 O(k)
-\]
+$$
 
 **Distribution**
 
 Every input element is assigned to a bucket:
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Individual Sorting**
 
@@ -592,25 +592,25 @@ The cost depends on the sorting algorithm and bucket sizes.
 
 If Insertion Sort is used:
 
-\[
+$$
 O\left(\sum_{i=1}^{k}m_i^2\right)
-\]
+$$
 
 **Concatenation**
 
 Combining all bucket contents:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 Therefore, the general complexity with Insertion Sort is:
 
-\[
+$$
 O\left(
 n+k+\sum_{i=1}^{k}m_i^2
 \right)
-\]
+$$
 
 # 🗁 Best-Case Complexity
 
@@ -618,15 +618,15 @@ If elements are distributed evenly and bucket sizes remain small, the total sort
 
 For example, when \(k=n\) and most buckets contain at most a constant number of elements:
 
-\[
+$$
 O(n+k)=O(n)
-\]
+$$
 
 Therefore, the best-case complexity can be:
 
-\[
+$$
 O(n)
-\]
+$$
 
 # 🗁 Average-Case Complexity
 
@@ -636,9 +636,9 @@ For uniformly distributed values across \(n\) buckets, the expected number of el
 
 With Insertion Sort, the expected total work is:
 
-\[
+$$
 O(n)
-\]
+$$
 
 This is the reason Bucket Sort is often described as having expected linear time under uniform-distribution assumptions.
 
@@ -648,9 +648,9 @@ If all elements are placed in one bucket, Insertion Sort must process all \(n\) 
 
 Its worst-case cost becomes:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 Therefore, Bucket Sort does not guarantee linear time for arbitrary input distributions.
 
@@ -664,9 +664,9 @@ Bucket Sort requires additional memory for:
 
 The overall auxiliary space complexity is:
 
-\[
+$$
 O(n+k)
-\]
+$$
 
 The implementation that creates `n` buckets and returns a separate flattened output uses additional memory proportional to the input size and number of buckets.
 

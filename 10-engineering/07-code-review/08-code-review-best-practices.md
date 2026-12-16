@@ -157,7 +157,7 @@ A practical review workflow:
 7. Required approvals are collected.
 8. The pull request is merged.
 
-```mermaid id="j6p3xq"
+```mermaid
 flowchart TD
     A["Pull Request Created"] --> B["Automated Validation"]
     B --> C{"Checks Passed?"}
@@ -250,7 +250,7 @@ Trace how important data moves through the application.
 
 For example:
 
-```mermaid id="q6e4vm"
+```mermaid
 flowchart LR
     A["Client Input"] --> B["Request Validation"]
     B --> C["Controller"]
@@ -618,7 +618,7 @@ Use metrics to identify bottlenecks and opportunities for improvement.
 
 ### 🖆 Continuous Improvement Cycle
 
-```mermaid id="d7k5zf"
+```mermaid
 flowchart TD
     A["Collect Review Process Data"] --> B["Identify Bottlenecks"]
     B --> C["Analyze Root Causes"]

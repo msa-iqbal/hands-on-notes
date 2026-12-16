@@ -970,7 +970,7 @@ Interactive debugging is particularly useful when the container's configured sta
 
 # 🗁 Diagnose Container Startup Problems
 
-```mermaid id="x9f4qn"
+```mermaid
 flowchart TD
     A["Container Does Not Start"] --> B["Run docker ps -a"]
     B --> C["Inspect Container State"]

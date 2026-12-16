@@ -218,7 +218,7 @@ Example:
     </label>
 
     <input
-      id="email"
+
       type="email"
       placeholder="you@example.com"
       class="w-full rounded-lg border-gray-300"
@@ -234,7 +234,7 @@ Example:
     </label>
 
     <textarea
-      id="message"
+
       rows="4"
       class="w-full rounded-lg border-gray-300"
     ></textarea>

@@ -51,7 +51,7 @@ Explore advanced orchestration concepts and practical implementation patterns, i
 
 A typical serverless workflow coordinates multiple functions and managed services.
 
-```mermaid id="4b9y9w"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Workflow Orchestrator"]
     B --> C["Validate Request"]
@@ -84,7 +84,7 @@ The orchestrator manages the execution sequence and tracks workflow progress. In
 
 # 🗁 Workflow Execution Lifecycle
 
-```mermaid id="x5gqbw"
+```mermaid
 flowchart TD
     A["Workflow Started"] --> B["Initialize Execution"]
     B --> C["Execute Current State"]
@@ -107,7 +107,7 @@ The actual lifecycle and available execution controls depend on the orchestratio
 
 Operations execute one after another.
 
-```mermaid id="q6g2zj"
+```mermaid
 flowchart LR
     A["Task A"] --> B["Task B"]
     B --> C["Task C"]
@@ -118,7 +118,7 @@ flowchart LR
 
 Independent operations execute concurrently.
 
-```mermaid id="1z8jcp"
+```mermaid
 flowchart TD
     A["Start"] --> B["Parallel Branch"]
     B --> C["Task A"]
@@ -134,7 +134,7 @@ flowchart TD
 
 A workflow selects its next step based on a condition.
 
-```mermaid id="j9v1ue"
+```mermaid
 flowchart TD
     A["Evaluate Condition"] --> B{"Payment Approved?"}
     B -->|Yes| C["Create Shipment"]

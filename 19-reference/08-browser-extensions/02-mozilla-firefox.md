@@ -276,8 +276,8 @@ The following example defines a simple Firefox extension with a toolbar popup.
 </head>
 <body>
   <h1>Hello, Firefox!</h1>
-  <button id="clickButton">Click Me</button>
-  <p id="message"></p>
+  <button>Click Me</button>
+  <p></p>
 </body>
 </html>
 ```

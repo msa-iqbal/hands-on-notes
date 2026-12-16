@@ -42,9 +42,9 @@ Suppose a machine needs a processing capacity between `1` and `100` units per ho
 
 The possible answers are:
 
-\[
+$$
 S=\{1,2,3,\ldots,100\}
-\]
+$$
 
 Testing each candidate individually would require up to 100 checks.
 
@@ -52,15 +52,15 @@ Binary Search can reduce this range logarithmically if feasibility is monotonic.
 
 For a search range:
 
-\[
+$$
 low\le answer\le high
-\]
+$$
 
 the midpoint is:
 
-\[
+$$
 mid=low+\left\lfloor\frac{high-low}{2}\right\rfloor
-\]
+$$
 
 The algorithm tests whether `mid` is feasible and eliminates the appropriate half.
 
@@ -70,9 +70,9 @@ A feasibility function determines whether a candidate answer satisfies the probl
 
 It is commonly represented as:
 
-\[
+$$
 feasible(x)\in\{true,false\}
-\]
+$$
 
 For example:
 
@@ -144,9 +144,9 @@ When feasibility changes from `false` to `true`, the objective is to find the sm
 
 The search interval is half-open:
 
-\[
+$$
 [left,right)
-\]
+$$
 
 Implementation:
 
@@ -265,21 +265,21 @@ A candidate capacity is feasible if all packages can be delivered within the ava
 
 The minimum possible capacity is the heaviest package:
 
-\[
+$$
 low=\max(weights)
-\]
+$$
 
 The maximum possible capacity is the sum of all package weights:
 
-\[
+$$
 high=\sum weights
-\]
+$$
 
 Therefore:
 
-\[
+$$
 10\le capacity\le55
-\]
+$$
 
 **Implement the Feasibility Function**
 
@@ -400,15 +400,15 @@ The search range contains at most \(W-M+1\) integer candidates.
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log(W-M+1))
-\]
+$$
 
 Auxiliary space:
 
-\[
+$$
 S(n)=O(1)
-\]
+$$
 
 The implementation uses an iterative search and does not allocate additional data structures proportional to the input size.
 
@@ -422,22 +422,22 @@ The objective is to find the minimum speed that completes all piles within the a
 
 For a pile containing \(p\) items and speed \(k\), required hours are:
 
-\[
+$$
 hours=\left\lceil\frac{p}{k}\right\rceil
-\]
+$$
 
 The total hours are:
 
-\[
+$$
 H(k)=\sum_{i=1}^{n}
 \left\lceil\frac{p_i}{k}\right\rceil
-\]
+$$
 
 The candidate speed is feasible if:
 
-\[
+$$
 H(k)\le h
-\]
+$$
 
 Implementation:
 
@@ -528,15 +528,15 @@ Each feasibility check takes \(O(n)\) time.
 
 The search range contains \(P\) possible speeds.
 
-\[
+$$
 T(n)=O(n\log P)
-\]
+$$
 
 Auxiliary space:
 
-\[
+$$
 S(n)=O(1)
-\]
+$$
 
 # 🗁 Problem: Allocate Books
 
@@ -815,27 +815,27 @@ Let:
 
 Sorting requires:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Each feasibility check requires:
 
-\[
+$$
 O(n)
-\]
+$$
 
 The binary search requires:
 
-\[
+$$
 O(\log(R+1))
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log n+n\log(R+1))
-\]
+$$
 
 The sorted copy requires \(O(n)\) auxiliary space.
 
@@ -914,9 +914,9 @@ Search on Answer implementations often use one of two approaches.
 
 Both boundaries are valid candidates:
 
-\[
+$$
 low\le answer\le high
-\]
+$$
 
 This is appropriate when a feasible answer is guaranteed to exist within the range.
 
@@ -924,9 +924,9 @@ This is appropriate when a feasible answer is guaranteed to exist within the ran
 
 The lower boundary is included and the upper boundary is excluded:
 
-\[
+$$
 low\le answer<high
-\]
+$$
 
 The upper boundary can act as a sentinel when no feasible answer exists below it.
 
@@ -973,21 +973,21 @@ Binary Search performs \(O(\log R)\) feasibility checks.
 
 Therefore:
 
-\[
+$$
 T(n)=O(F(n)\log R)
-\]
+$$
 
 If feasibility requires a linear traversal:
 
-\[
+$$
 F(n)=O(n)
-\]
+$$
 
 Then:
 
-\[
+$$
 T(n)=O(n\log R)
-\]
+$$
 
 The total auxiliary space depends on the feasibility implementation and any preprocessing.
 

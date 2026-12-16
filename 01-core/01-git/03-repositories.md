@@ -715,28 +715,10 @@ git commit -m "Add initial project structure"
 
 **Git's Three Main Areas**
 
-```text
-┌────────────────────┐
-│    Working Tree    │
-│                    │
-│   Edit files       │
-└─────────┬──────────┘
-          |
-          | git add
-          v
-┌────────────────────┐
-│    Staging Area    │
-│                    │
-│   Prepare changes  │
-└─────────┬──────────┘
-          |
-          | git commit
-          v
-┌────────────────────┐
-│ Repository History │
-│                    │
-│   Store commits    │
-└────────────────────┘
+```mermaid
+flowchart TD
+    A["Working Tree<br/>Edit files"] -->|git add| B["Staging Area<br/>Prepare changes"]
+    B -->|git commit| C["Repository History<br/>Store commits"]
 ```
 
 This separation allows developers to choose exactly which changes belong in a commit.

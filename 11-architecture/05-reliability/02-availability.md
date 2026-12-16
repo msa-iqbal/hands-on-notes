@@ -182,31 +182,21 @@ The practical cost and complexity of achieving each additional nine should be ev
 
 Availability targets are often described using the number of nines.
 
-<box gap={3}>
-  <box gap={1}>
-    **99% — Two Nines**
-    <title size="xl" color="default" tabularNums>7h 12m</title>
-    <caption>Maximum downtime per 30-day month</caption>
-  </box>
-  <divider color="subtle"/>
-  <box gap={1}>
-    **99.9% — Three Nines**
-    <title size="xl" color="default" tabularNums>43m 12s</title>
-    <caption>Maximum downtime per 30-day month</caption>
-  </box>
-  <divider color="subtle"/>
-  <box gap={1}>
-    **99.99% — Four Nines**
-    <title size="xl" color="default" tabularNums>4m 19s</title>
-    <caption>Maximum downtime per 30-day month</caption>
-  </box>
-  <divider color="subtle"/>
-  <box gap={1}>
-    **99.999% — Five Nines**
-    <title size="xl" color="default" tabularNums>25.9s</title>
-    <caption>Maximum downtime per 30-day month</caption>
-  </box>
-</box>
+**99% — Two Nines**
+
+* **Maximum downtime:** 7h 12m per 30-day month
+
+**99.9% — Three Nines**
+
+* **Maximum downtime:** 43m 12s per 30-day month
+
+**99.99% — Four Nines**
+
+* **Maximum downtime:** 4m 19s per 30-day month
+
+**99.999% — Five Nines**
+
+* **Maximum downtime:** 25.9s per 30-day month
 
 Five-nines availability is a demanding objective. It typically requires significant investment in architecture, infrastructure, operations, monitoring, and recovery capabilities.
 
@@ -214,36 +204,28 @@ Five-nines availability is a demanding objective. It typically requires signific
 
 Use this calculator to estimate availability from measured uptime and downtime.
 
-{@body const [uptime,setUptime] = DIL.useState("719")}
-{@body const [downtime,setDowntime] = DIL.useState("1")}
-{@body const u = Number(uptime)}
-{@body const d = Number(downtime)}
-{@body const valid = uptime.trim() !== "" && downtime.trim() !== "" && Number.isFinite(u) && Number.isFinite(d) && u >= 0 && d >= 0 && u+d > 0}
-{@body const availability = valid ? u/(u+d)*100 : 0}
-{@body const format = n => n.toFixed(5).replace(/0+$/,"").replace(/\.$/,"")}
-<box border radius="lg" padding={3} gap={3}>
-  <title size="lg">Availability calculator</title>
-  <text color="secondary" size="xs">Enter uptime and downtime in the same unit, such as hours.</text>
-  <box gap={1}>
-    <label>Uptime</label>
-    <input value={uptime} onChange={setUptime} inputType="number" placeholder="Enter uptime"/>
-  </box>
-  <box gap={1}>
-    <label>Downtime</label>
-    <input value={downtime} onChange={setDowntime} inputType="number" placeholder="Enter downtime"/>
-  </box>
-  {#if valid}
-    <box background="surface-secondary" radius="md" padding={3} gap={1}>
-      <caption>Calculated availability</caption>
-      <title size="2xl" color="success" tabularNums>{format(availability)}%</title>
-      <text color="secondary" size="sm">Total measured time: {format(u+d)} units</text>
-    </box>
-    <text color="secondary" size="xs">Calculation: uptime ÷ (uptime + downtime) × 100</text>
-  {:else}
-    <text color="danger" size="sm">Enter valid non-negative numbers with a positive total time.</text>
-  {/if}
-  <button color="secondary" variant="outline" block onClick={() => {setUptime("719");setDowntime("1")}}>Reset values</button>
-</box>
+**Availability Calculator**
+
+Enter uptime and downtime in the same unit, such as hours.
+
+* **Uptime:** 719
+* **Downtime:** 1
+
+**Calculated availability:**
+
+99.86111%
+
+**Total measured time:** 720 units
+
+**Formula:**
+
+Availability (%) = Uptime ÷ (Uptime + Downtime) × 100
+
+**Example:**
+
+Availability = 719 ÷ (719 + 1) × 100
+
+Availability = 99.86111%
 
 # 🗁 Measuring Availability in Production
 

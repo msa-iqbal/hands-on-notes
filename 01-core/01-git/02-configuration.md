@@ -368,16 +368,12 @@ When the same configuration key is defined at multiple scopes, Git determines wh
 
 For the standard scopes, the general order from lower to higher precedence is:
 
-```text
-System
-  ↓
-Global
-  ↓
-Local
-  ↓
-Worktree
-  ↓
-Command
+```mermaid
+flowchart TD
+    A["System"] --> B["Global"]
+    B --> C["Local"]
+    C --> D["Worktree"]
+    D --> E["Command"]
 ```
 
 For ordinary single-valued settings, the higher-precedence value generally takes effect.

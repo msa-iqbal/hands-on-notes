@@ -125,7 +125,7 @@ This topology is used for BGP.
 
 # 🗁 Lab: Configure Router Interfaces
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -200,7 +200,7 @@ ping -c 4 192.168.10.1
 
 # 🗁 Lab: Configure Connected Routes
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -275,7 +275,7 @@ You should understand that connected routes are automatically installed based on
 
 # 🗁 Lab: Configure Static Routing
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -407,7 +407,7 @@ sudo ip route add 192.168.10.0/24 via 192.0.2.1
 
 # 🗁 Lab: Configure Default Routing
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -480,7 +480,7 @@ R1 should forward destinations without a more specific route through R2.
 
 # 🗁 Lab: Understand Longest Prefix Match
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -532,7 +532,7 @@ The most specific matching prefix wins.
 
 # 🗁 Lab: Configure Floating Static Routes
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -596,7 +596,7 @@ Reliable failover may require recursive next-hop resolution, route monitoring, N
 
 # 🗁 Lab: Configure OSPF Routing with FRRouting
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -752,7 +752,7 @@ Both routers should establish an OSPF adjacency and exchange their connected LAN
 
 # 🗁 Lab: Configure OSPF on MikroTik RouterOS v7
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -857,7 +857,7 @@ The exact RouterOS v7 menu behavior and available properties can vary by release
 
 # 🗁 Lab: Configure OSPF on Cisco IOS
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -933,7 +933,7 @@ show ip protocols
 
 # 🗁 Lab: Configure BGP Routing with FRRouting
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1085,7 +1085,7 @@ Both routers should establish an eBGP session and exchange their advertised IPv4
 
 # 🗁 Lab: Configure BGP on MikroTik RouterOS v7
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1178,7 +1178,7 @@ The exact RouterOS v7 BGP properties and filter syntax should be checked against
 
 # 🗁 Lab: Configure ECMP Routing
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1262,7 +1262,7 @@ A single flow commonly remains on one path to avoid packet reordering.
 
 # 🗁 Lab: Configure Route Redistribution
 
-<badge color="danger">Advanced</badge>
+**Advanced**
 
 ### 🖆 Objective
 
@@ -1336,7 +1336,7 @@ Routes from one routing domain should become available in the other domain accor
 
 # 🗁 Lab: Configure IPv6 Routing on Linux
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 
@@ -1409,7 +1409,7 @@ ping -6 2001:db8:2::1
 
 # 🗁 Lab: Configure OSPFv3 with FRRouting
 
-<badge color="danger">Advanced</badge>
+**Advanced**
 
 ### 🖆 Objective
 
@@ -1532,7 +1532,7 @@ The exact FRR OSPFv3 command syntax can vary by release. Consult the installed F
 
 # 🗁 Lab: Configure IPv6 Static Routing on MikroTik
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1593,7 +1593,7 @@ Test communication with a host on the remote LAN.
 
 # 🗁 Lab: Troubleshoot Routing Problems
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1695,7 +1695,7 @@ You should be able to identify whether a routing failure originates from address
 
 # 🗁 Lab: Analyze Routing with Packet Capture
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1769,7 +1769,7 @@ You should be able to relate routing-table decisions to the actual packets obser
 
 # 🗁 Lab: Build a Multi-Router Network
 
-<badge color="danger">Advanced</badge>
+**Advanced**
 
 ### 🖆 Objective
 
@@ -1842,7 +1842,7 @@ When a link fails, OSPF should recalculate paths where an alternate route exists
 
 # 🗁 Lab: Configure Routing Between VLANs
 
-<badge color="warning">Intermediate</badge>
+**Intermediate**
 
 ### 🖆 Objective
 
@@ -1893,7 +1893,7 @@ Devices in different VLANs should communicate through the router when routing an
 
 # 🗁 Lab: Configure Routing Failover
 
-<badge color="danger">Advanced</badge>
+**Advanced**
 
 ### 🖆 Objective
 
@@ -1944,7 +1944,7 @@ Traffic should use the backup path when the primary route becomes unavailable ac
 
 # 🗁 Lab: Routing Verification and Documentation
 
-<badge color="success">Beginner</badge>
+**Beginner**
 
 ### 🖆 Objective
 

@@ -25,7 +25,7 @@ Event handling involves three main concepts:
 Example:
 
 ```html
-<button id="clickButton">Click Me</button>
+<button>Click Me</button>
 
 <script>
   const button = document.querySelector("#clickButton");
@@ -111,8 +111,8 @@ These properties have different meanings.
 Example:
 
 ```html
-<div id="container">
-  <button id="button">Click Me</button>
+<div>
+  <button>Click Me</button>
 </div>
 
 <script>
@@ -221,7 +221,7 @@ Form events respond to interactions with form controls.
 Example:
 
 ```html
-<input id="username" type="text">
+<input type="text">
 
 <script>
   const input = document.querySelector("#username");
@@ -401,8 +401,8 @@ For events that participate in propagation, the browser processes three phases:
 Example:
 
 ```html
-<div id="parent">
-  <button id="child">Click Me</button>
+<div>
+  <button>Click Me</button>
 </div>
 
 <script>
@@ -482,7 +482,7 @@ The `preventDefault()` method prevents the browser's default action for a cancel
 Example: Preventing form submission.
 
 ```html
-<form id="loginForm">
+<form>
   <input type="text" required>
   <button type="submit">Login</button>
 </form>
@@ -591,7 +591,7 @@ It relies on event bubbling and reduces the need to attach separate listeners to
 Example:
 
 ```html
-<ul id="list">
+<ul>
   <li>JavaScript</li>
   <li>TypeScript</li>
   <li>Python</li>
@@ -633,11 +633,11 @@ Create an interactive counter using DOM events.
 
 ```html
 <div>
-  <h2>Counter: <span id="count">0</span></h2>
+  <h2>Counter: <span>0</span></h2>
 
-  <button id="increment">Increment</button>
-  <button id="decrement">Decrement</button>
-  <button id="reset">Reset</button>
+  <button>Increment</button>
+  <button>Decrement</button>
+  <button>Reset</button>
 </div>
 
 <script>

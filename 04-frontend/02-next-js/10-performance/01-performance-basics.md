@@ -53,8 +53,6 @@ LCP measures when the largest visible content element in the viewport finishes r
 
 It commonly measures a large image, video poster, or text block.
 
-<text></text>
-
 | LCP | Assessment |
 | --- | --- |
 | 2.5 seconds or less | Good |

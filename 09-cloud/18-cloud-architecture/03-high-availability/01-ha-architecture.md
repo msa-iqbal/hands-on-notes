@@ -46,9 +46,9 @@ A highly available architecture can deploy multiple application instances across
 
 Availability is commonly calculated as:
 
-\[
+$$
 Availability = \frac{Uptime}{Uptime + Downtime} \times 100
-\]
+$$
 
 Where:
 
@@ -57,9 +57,9 @@ Where:
 
 Another representation is:
 
-\[
+$$
 Availability = \frac{Total\ Time - Downtime}{Total\ Time} \times 100
-\]
+$$
 
 ### 🖆 Availability Levels
 
@@ -81,19 +81,19 @@ Assume an application operates for 30 days.
 
 Total time:
 
-\[
+$$
 30 \times 24 \times 60 = 43200\ minutes
-\]
+$$
 
 Suppose the application experiences 30 minutes of downtime.
 
-\[
+$$
 Availability = \frac{43200 - 30}{43200} \times 100
-\]
+$$
 
-\[
+$$
 Availability \approx 99.9306\%
-\]
+$$
 
 The application's availability for that period is approximately 99.93%.
 
@@ -845,15 +845,15 @@ An error budget represents the amount of unreliability permitted by an SLO.
 
 For a 99.9% availability target:
 
-\[
+$$
 Error\ Budget = 100\% - 99.9\% = 0.1\%
-\]
+$$
 
 Over a 30-day period:
 
-\[
+$$
 30 \times 24 \times 60 \times 0.001 = 43.2\ minutes
-\]
+$$
 
 The service has approximately 43.2 minutes of downtime budget for that period, assuming the SLO is measured using availability time.
 
@@ -1126,9 +1126,9 @@ Calculate its availability.
 
 Use:
 
-\[
+$$
 Availability = \frac{Total\ Time - Downtime}{Total\ Time} \times 100
-\]
+$$
 
 Compare the result with 99.9% and 99.95% targets.
 

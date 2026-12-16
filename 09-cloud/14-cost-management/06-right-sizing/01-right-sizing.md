@@ -804,39 +804,39 @@ Combine monitoring data with Recommender suggestions before making infrastructur
 
 CPU utilization is commonly expressed as a percentage.
 
-\[
+$$
 \text{CPU Utilization} =
 \frac{\text{Used CPU Capacity}}
 {\text{Available CPU Capacity}} \times 100
-\]
+$$
 
 Example:
 
 * Available CPU capacity: 8 vCPUs.
 * Average consumed capacity: 2 vCPUs.
 
-\[
+$$
 \frac{2}{8}\times100 = 25\%
-\]
+$$
 
 Average CPU utilization is 25%.
 
 ### 🖆 Memory Utilization
 
-\[
+$$
 \text{Memory Utilization} =
 \frac{\text{Used Memory}}
 {\text{Allocated Memory}} \times 100
-\]
+$$
 
 Example:
 
 * Allocated memory: 16 GB.
 * Used memory: 8 GB.
 
-\[
+$$
 \frac{8}{16}\times100 = 50\%
-\]
+$$
 
 Memory utilization is 50%.
 
@@ -844,11 +844,11 @@ Memory utilization is 50%.
 
 A simplified resource efficiency measure is:
 
-\[
+$$
 \text{Efficiency} =
 \frac{\text{Useful Work Completed}}
 {\text{Allocated Resources}}
-\]
+$$
 
 The numerator and denominator must use consistent and meaningful measurements.
 
@@ -858,47 +858,47 @@ Higher resource efficiency can indicate better infrastructure utilization, provi
 
 ### 🖆 Cost Savings
 
-\[
+$$
 \text{Cost Savings} =
 \text{Original Monthly Cost} -
 \text{Optimized Monthly Cost}
-\]
+$$
 
 Example:
 
 * Original monthly cost: $800.
 * Optimized monthly cost: $560.
 
-\[
+$$
 800 - 560 = \$240
-\]
+$$
 
 Estimated monthly savings: $240.
 
 ### 🖆 Savings Percentage
 
-\[
+$$
 \text{Savings Percentage} =
 \frac{\text{Original Cost} - \text{Optimized Cost}}
 {\text{Original Cost}} \times 100
-\]
+$$
 
-\[
+$$
 \frac{800-560}{800}\times100 = 30\%
-\]
+$$
 
 Estimated savings: 30%.
 
 ### 🖆 Annualized Savings
 
-\[
+$$
 \text{Annual Savings} =
 \text{Monthly Savings} \times 12
-\]
+$$
 
-\[
+$$
 240 \times 12 = \$2,880
-\]
+$$
 
 Estimated annual savings: $2,880, assuming the optimized configuration and pricing remain unchanged.
 

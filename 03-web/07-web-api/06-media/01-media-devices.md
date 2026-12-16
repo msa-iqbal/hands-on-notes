@@ -601,11 +601,11 @@ A browser permission grant does not override restrictions imposed by the embeddi
 The following example retrieves available cameras and allows a user to select one.
 
 ```html
-<select id="cameraSelect">
+<select>
   <option value="">Select a camera</option>
 </select>
 
-<video id="preview" autoplay playsinline></video>
+<video autoplay playsinline></video>
 ```
 
 JavaScript:

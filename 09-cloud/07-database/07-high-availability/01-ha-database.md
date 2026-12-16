@@ -86,25 +86,25 @@ Database availability is commonly expressed as a percentage of time that a servi
 
 The availability formula is:
 
-\[
+$$
 Availability = \frac{Uptime}{Total\ Time} \times 100
-\]
+$$
 
 Another useful representation is:
 
-\[
+$$
 Availability = 1 - \frac{Downtime}{Total\ Time}
-\]
+$$
 
 For example, if a database is unavailable for 30 minutes during a 30-day month:
 
-\[
+$$
 Availability = \frac{43,170}{43,200} \times 100
-\]
+$$
 
-\[
+$$
 Availability \approx 99.93\%
-\]
+$$
 
 # 🗁 Availability Targets
 

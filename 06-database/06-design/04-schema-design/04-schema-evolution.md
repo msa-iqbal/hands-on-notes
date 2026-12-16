@@ -322,7 +322,7 @@ Consider renaming `name` to `display_name`.
 
 Instead of immediately dropping `name`, use multiple stages.
 
-<text color="secondary" size="sm">The sequence below shows how the application and database evolve together.</text>
+The sequence below shows how the application and database evolve together.
 
 ```text
 Initial schema
@@ -750,7 +750,7 @@ Migration tools manage schema changes, versioning, execution order, and migratio
 
 ### 🖆 Prisma Migrate
 
-<text color="secondary" size="sm">ORM-oriented migration workflow for Prisma projects.</text>
+ORM-oriented migration workflow for Prisma projects.
 
 Typical commands:
 

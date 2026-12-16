@@ -38,7 +38,7 @@ WCAG 3.0 is a separate developing initiative and should not be treated as a fina
 
 WCAG is organized around four fundamental principles known as **POUR**.
 
-<escape>POUR</escape> stands for:
+POUR stands for:
 
 * Perceivable.
 * Operable.
@@ -81,12 +81,12 @@ The alternative text communicates the image's meaning to users who cannot see it
 
 <input
   type="email"
-  id="email"
+
   aria-invalid="true"
   aria-describedby="email-error"
 >
 
-<p id="email-error">
+<p>
   Please enter a valid email address.
 </p>
 ```
@@ -131,7 +131,7 @@ Native buttons support keyboard interaction without requiring custom JavaScript.
   <a href="/about">About</a>
 </nav>
 
-<main id="main-content">
+<main>
   <h1>Welcome</h1>
 </main>
 ```
@@ -163,7 +163,7 @@ Important considerations:
 
 <input
   type="text"
-  id="username"
+
   name="username"
   autocomplete="username"
 >

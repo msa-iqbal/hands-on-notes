@@ -62,7 +62,7 @@ The `p` separates the namespace name from the partition number.
 
 Different storage technologies provide different performance and hardware characteristics.
 
-<text color="secondary" size="sm">Storage technology comparison</text>
+Storage technology comparison
 
 | Technology | Characteristics |
 |---|---|

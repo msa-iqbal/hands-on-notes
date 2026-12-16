@@ -166,7 +166,44 @@ gcloud services enable compute.googleapis.com
 
 # 🗁 Creating a VM Using Google Cloud Console
 
-<AsyncImage query="Google Cloud Console Compute Engine create VM instance configuration screen" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Compute Engine"]
+    B --> C["Create VM Instance"]
+
+    C --> D["Machine Configuration"]
+    C --> E["Operating System and Storage"]
+    C --> F["Networking"]
+    C --> G["Security"]
+    C --> H["Management"]
+
+    D --> I["Region and Zone"]
+    D --> J["Machine Family and Type"]
+
+    E --> K["Boot Disk Image"]
+    E --> L["Disk Type and Size"]
+
+    F --> M["VPC Network and Subnet"]
+    F --> N["Firewall Rules"]
+
+    G --> O["SSH Keys and Service Account"]
+    G --> P["Access Scopes"]
+
+    H --> Q["Automation and Availability"]
+
+    I --> R["Review Configuration"]
+    J --> R
+    K --> R
+    L --> R
+    M --> R
+    N --> R
+    O --> R
+    P --> R
+    Q --> R
+
+    R --> S["Create VM Instance"]
+    S --> T["Running Virtual Machine"]
+```
 
 Follow these steps:
 

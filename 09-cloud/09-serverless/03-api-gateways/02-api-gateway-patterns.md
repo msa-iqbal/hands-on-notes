@@ -27,7 +27,7 @@ The single API gateway pattern uses one centralized gateway as the entry point f
 
 All clients send requests through the same gateway, which routes each request to the appropriate backend.
 
-```mermaid id="j81x0n"
+```mermaid
 flowchart TD
     A["Web Client"] --> G["API Gateway"]
     B["Mobile Client"] --> G
@@ -69,7 +69,7 @@ The multiple API gateways pattern uses separate gateways for different applicati
 
 For example, an organization may have separate gateways for public APIs, internal APIs, and administrative APIs.
 
-```mermaid id="8k2j6b"
+```mermaid
 flowchart TD
     A["Clients"] --> B["Public API Gateway"]
     A --> C["Internal API Gateway"]
@@ -115,7 +115,7 @@ For example:
 
 Instead of forcing every client to consume the same backend API, each client receives a tailored interface.
 
-```mermaid id="r9e0pk"
+```mermaid
 flowchart TD
     A["Web Application"] --> B["Web BFF"]
     C["Mobile Application"] --> D["Mobile BFF"]
@@ -159,7 +159,7 @@ For example:
 | `PATCH /users/{id}` | `updateUser` |
 | `DELETE /users/{id}` | `deleteUser` |
 
-```mermaid id="r6v3jv"
+```mermaid
 flowchart TD
     A["API Gateway"] --> B["GET /users"]
     A --> C["GET /users/{id}"]
@@ -197,7 +197,7 @@ Service-based routing groups related API operations around backend services or b
 
 For example, a product service may handle all product-related routes instead of deploying a separate function for every operation.
 
-```mermaid id="m0p9uv"
+```mermaid
 flowchart TD
     A["API Gateway"] --> B["User Routes"]
     A --> C["Product Routes"]
@@ -242,7 +242,7 @@ For example, a dashboard may require:
 
 An aggregation layer collects these results and returns a unified response.
 
-```mermaid id="w8e9uq"
+```mermaid
 flowchart TD
     A["Client Request"] --> B["API Gateway"]
     B --> C["Aggregation Function"]
@@ -295,7 +295,7 @@ For example, an order summary may require:
 * Product information from the catalog service.
 * Customer information from the user service.
 
-```mermaid id="w8d2jq"
+```mermaid
 flowchart TD
     A["Order Summary Request"] --> B["Composition Layer"]
     B --> C["Order Service"]
@@ -326,7 +326,7 @@ For example, creating an order may require:
 5. Creating the order.
 6. Publishing an order confirmation event.
 
-```mermaid id="c7f7tk"
+```mermaid
 flowchart TD
     A["Create Order Request"] --> B["Validate Customer"]
     B --> C["Check Inventory"]
@@ -357,7 +357,7 @@ The gateway may validate:
 * Client certificates.
 * Identity-provider responses.
 
-```mermaid id="a7w5md"
+```mermaid
 flowchart TD
     A["API Request"] --> B["API Gateway"]
     B --> C["Authentication Layer"]
@@ -407,7 +407,7 @@ Accept: application/vnd.example.v2+json
 
 A gateway can route different API versions to different backend implementations.
 
-```mermaid id="k1xw4g"
+```mermaid
 flowchart TD
     A["API Request"] --> B["API Gateway"]
     B --> C{"API Version"}
@@ -432,7 +432,7 @@ The gateway caching pattern stores eligible API responses for reuse.
 
 A subsequent request with a matching cache key can receive the cached response without invoking the backend.
 
-```mermaid id="m2c4rw"
+```mermaid
 flowchart TD
     A["Client Request"] --> B["API Gateway"]
     B --> C["Check Cache"]
@@ -464,7 +464,7 @@ Useful resilience controls include:
 
 A circuit breaker prevents repeated calls to a failing backend for a configured period.
 
-```mermaid id="p0s9kt"
+```mermaid
 stateDiagram-v2
     [*] --> Closed
     Closed --> Open: Failure Threshold Reached
@@ -502,7 +502,7 @@ These are illustrative limits, not provider defaults.
 
 A token bucket is one common rate-limiting algorithm.
 
-```mermaid id="u7y0bx"
+```mermaid
 flowchart TD
     A["Incoming Request"] --> B["Check Token Bucket"]
     B --> C{"Token Available?"}
@@ -543,7 +543,7 @@ Restricts access to approved private networks or endpoints, depending on provide
 
 Connects public API consumers with services distributed across cloud and on-premises environments.
 
-```mermaid id="k2f4xn"
+```mermaid
 flowchart TD
     A["API Consumers"] --> B["Cloud API Gateway"]
     B --> C["Serverless Functions"]
@@ -640,7 +640,7 @@ The application has:
 
 **Reference Architecture**
 
-```mermaid id="h9p4ex"
+```mermaid
 flowchart TD
     A["Web Client"] --> B["Public API Gateway"]
     C["Mobile Client"] --> B

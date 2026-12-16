@@ -411,7 +411,7 @@ Example:
 <div>
   <input
     type="checkbox"
-    id="terms"
+
     class="peer sr-only"
   />
 
@@ -441,7 +441,7 @@ Named peers help distinguish between multiple peer elements.
   <input
     type="radio"
     name="plan"
-    id="basic"
+
     class="peer/basic sr-only"
   />
 
@@ -645,7 +645,7 @@ The following example combines several state variants in a realistic form.
     </label>
 
     <input
-      id="email"
+
       type="email"
       required
       placeholder="you@example.com"
@@ -665,7 +665,7 @@ The following example combines several state variants in a realistic form.
     </label>
 
     <input
-      id="password"
+
       type="password"
       required
       placeholder="Enter your password"

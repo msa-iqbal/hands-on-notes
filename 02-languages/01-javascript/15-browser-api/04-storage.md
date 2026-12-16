@@ -549,7 +549,7 @@ Use IndexedDB when an application needs structured storage, larger datasets, ind
 HTML:
 
 ```html
-<button id="themeToggle">
+<button>
   Toggle Theme
 </button>
 ```

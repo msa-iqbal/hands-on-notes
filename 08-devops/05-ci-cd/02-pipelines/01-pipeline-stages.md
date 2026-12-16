@@ -25,7 +25,7 @@ Stages provide a logical structure for organizing jobs and controlling execution
 
 ### 🖆 Basic Pipeline Flow
 
-```mermaid id="8a5v2k"
+```mermaid
 flowchart TD
     A["Source"] --> B["Build"]
     B --> C["Test"]
@@ -201,7 +201,7 @@ It can identify:
 
 ### 🖆 Code Quality Pipeline
 
-```mermaid id="5v4kn3"
+```mermaid
 flowchart TD
     A["Source Code"] --> B["Formatting"]
     B --> C["Linting"]
@@ -398,7 +398,7 @@ trivy image my-app:1.0.0
 
 A security gate defines whether identified issues prevent pipeline progression.
 
-```mermaid id="a9h2mc"
+```mermaid
 flowchart TD
     A["Security Scan"] --> B["Analyze Findings"]
     B --> C{"Acceptable Risk?"}
@@ -460,7 +460,7 @@ Useful artifact metadata includes:
 
 A validated artifact should be promoted through environments without rebuilding it.
 
-```mermaid id="h0y7dv"
+```mermaid
 flowchart TD
     A["Build Application"] --> B["Versioned Artifact"]
     B --> C["Artifact Registry"]
@@ -621,7 +621,7 @@ Observe:
 
 ### 🖆 Verification Workflow
 
-```mermaid id="m58g4z"
+```mermaid
 flowchart TD
     A["Deployment Completed"] --> B["Health Check"]
     B --> C["Smoke Tests"]
@@ -688,7 +688,7 @@ Sequential execution is appropriate when a stage requires the output of a previo
 
 Example:
 
-```mermaid id="b22v1m"
+```mermaid
 flowchart TD
     A["Source"] --> B["Build"]
     B --> C["Test"]
@@ -700,7 +700,7 @@ flowchart TD
 
 Independent validation stages can run simultaneously.
 
-```mermaid id="5s42qe"
+```mermaid
 flowchart TD
     A["Source"] --> B["Lint"]
     A --> C["Unit Tests"]

@@ -20,7 +20,7 @@ Where:
 
 For example:
 
-```mermaid id="6m4n8z"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -69,7 +69,7 @@ $$
 
 For example:
 
-```text id="4n89lp"
+```text
 Vertices = {A, B, C, D}
 
 Number of vertices = 4
@@ -93,7 +93,7 @@ $$
 
 Example:
 
-```mermaid id="k1n8fu"
+```mermaid
 graph LR
     A((A)) --- B((B))
     C((C)) --> D((D))
@@ -113,7 +113,7 @@ Two vertices are **Adjacent** if an edge directly connects them.
 
 Example:
 
-```mermaid id="aq6f1y"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -144,7 +144,7 @@ For a directed Graph, neighbors are usually distinguished by direction:
 
 Example:
 
-```mermaid id="r84j0z"
+```mermaid
 graph LR
     A((A)) --> B((B))
     C((C)) --> A
@@ -168,7 +168,7 @@ $$
 
 Example:
 
-```mermaid id="7q8b0u"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -200,7 +200,7 @@ $$
 
 Example:
 
-```mermaid id="h0sk8f"
+```mermaid
 graph LR
     A((A)) --> C((C))
     B((B)) --> C
@@ -225,7 +225,7 @@ $$
 
 Example:
 
-```mermaid id="x7v3m9"
+```mermaid
 graph LR
     A((A)) --> B((B))
     A --> C((C))
@@ -250,7 +250,7 @@ Every undirected edge contributes one degree to each of its two endpoints.
 
 Example:
 
-```mermaid id="0l4c1w"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -301,7 +301,7 @@ A **Path** is a sequence of vertices where consecutive vertices are connected by
 
 Example:
 
-```mermaid id="q2g4xv"
+```mermaid
 graph LR
     A((A)) --- B((B))
     B --- C((C))
@@ -312,7 +312,7 @@ graph LR
 
 Possible paths from A to D include:
 
-```text id="4j5a9z"
+```text
 A → B → C → D
 A → E → D
 ```
@@ -329,7 +329,7 @@ A **Walk** is a sequence of vertices connected by edges in which vertices and ed
 
 Example:
 
-```text id="x7x5m1"
+```text
 A → B → C → B → D
 ```
 
@@ -345,7 +345,7 @@ Vertices may be repeated, but each edge can appear only once.
 
 Example:
 
-```text id="x8r2a3"
+```text
 A → B → C → A → D
 ```
 
@@ -357,7 +357,7 @@ A **Cycle** is a closed path that starts and ends at the same vertex.
 
 Example:
 
-```mermaid id="n5p2lz"
+```mermaid
 graph LR
     A((A)) --- B((B))
     B --- C((C))
@@ -367,7 +367,7 @@ graph LR
 
 The sequence:
 
-```text id="x4g1qr"
+```text
 A → B → C → A
 ```
 
@@ -383,7 +383,7 @@ Connectivity describes whether vertices can reach one another.
 
 An undirected Graph is connected if every pair of vertices has a path between them.
 
-```mermaid id="o4u5lm"
+```mermaid
 graph LR
     A((A)) --- B((B))
     B --- C((C))
@@ -395,7 +395,7 @@ graph LR
 
 A disconnected Graph contains vertices that cannot reach some other vertices.
 
-```mermaid id="3d8z4y"
+```mermaid
 graph LR
     A((A)) --- B((B))
     B --- C((C))
@@ -410,7 +410,7 @@ A disconnected Graph may contain multiple connected components.
 
 Example:
 
-```mermaid id="f8m4wz"
+```mermaid
 graph TD
     subgraph Component1["Component 1"]
         A((A)) --- B((B))
@@ -442,7 +442,7 @@ A directed Graph is **Strongly Connected** if every vertex can reach every other
 
 Example:
 
-```mermaid id="g5c2zd"
+```mermaid
 graph LR
     A((A)) --> B((B))
     B --> C((C))
@@ -461,7 +461,7 @@ A directed Graph is **Weakly Connected** if it becomes connected after ignoring 
 
 Example:
 
-```mermaid id="u1v7df"
+```mermaid
 graph LR
     A((A)) --> B((B))
     C((C)) --> B
@@ -504,7 +504,7 @@ A **Simple Graph** is an undirected Graph that contains:
 
 Example:
 
-```mermaid id="5u6j1q"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -521,7 +521,7 @@ Depending on the formal convention being used, a multigraph may or may not permi
 
 Example:
 
-```mermaid id="8s4f1w"
+```mermaid
 graph LR
     A((A)) ---|Route 1| B((B))
     A ---|Route 2| B
@@ -538,7 +538,7 @@ A **Pseudograph** permits self-loops and may also permit multiple edges between 
 
 A self-loop connects a vertex to itself.
 
-```mermaid id="5j7k2m"
+```mermaid
 graph LR
     A((A)) --> A
     A --- B((B))
@@ -569,7 +569,7 @@ $$
 E=\frac{4(4-1)}{2}=6
 $$
 
-```mermaid id="t5j2xn"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -587,7 +587,7 @@ There must be no edge connecting two vertices within the same set.
 
 Example:
 
-```mermaid id="s7g1mh"
+```mermaid
 graph LR
     subgraph Users
         U1((User 1))
@@ -621,7 +621,7 @@ A **Directed Acyclic Graph (DAG)** is a directed Graph that contains no directed
 
 Example:
 
-```mermaid id="e4f6p9"
+```mermaid
 graph LR
     A((A)) --> B((B))
     A --> C((C))
@@ -646,7 +646,7 @@ A **Weighted Graph** assigns a numerical value to each edge.
 
 Example:
 
-```mermaid id="v5k2rz"
+```mermaid
 graph LR
     A((A)) ---|10| B((B))
     A ---|5| C((C))
@@ -680,7 +680,7 @@ A **Sparse Graph** contains relatively few edges compared with the maximum possi
 
 For example:
 
-```mermaid id="v3b7w2"
+```mermaid
 graph LR
     A((A)) --- B((B))
     B --- C((C))
@@ -703,7 +703,7 @@ A **Dense Graph** contains a relatively large number of edges.
 
 Example:
 
-```mermaid id="h2q6vx"
+```mermaid
 graph LR
     A((A)) --- B((B))
     A --- C((C))
@@ -752,7 +752,7 @@ These properties are useful in spanning-tree algorithms and connectivity problem
 
 The following example models a directed, unweighted Graph using an adjacency list.
 
-```typescript id="q9x3ma"
+```typescript
 class DirectedGraph<T> {
   private readonly adjacencyList =
     new Map<T, Set<T>>();
@@ -796,7 +796,7 @@ class DirectedGraph<T> {
 
 Usage:
 
-```typescript id="k7p3mc"
+```typescript
 const graph = new DirectedGraph<string>();
 
 graph.addEdge("A", "B");

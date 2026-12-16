@@ -647,9 +647,9 @@ The largest rectangle uses the bars with heights `5` and `6`.
 
 Its area is:
 
-\[
+$$
 5 \times 2 = 10
-\]
+$$
 
 ### 🖆 Algorithm
 

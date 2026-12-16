@@ -522,11 +522,11 @@ The following example combines several browser-specific APIs.
   <title>Browser APIs Example</title>
 </head>
 <body>
-  <h1 id="heading">Browser Information</h1>
+  <h1>Browser Information</h1>
 
-  <button id="show-info">Show Information</button>
+  <button>Show Information</button>
 
-  <pre id="output"></pre>
+  <pre></pre>
 
   <script>
     const button = document.querySelector("#show-info");

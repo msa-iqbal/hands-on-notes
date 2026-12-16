@@ -555,14 +555,14 @@ function EmailField() {
       <label htmlFor="email">Email address</label>
 
       <input
-        id="email"
+
         type="email"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? "email-error" : undefined}
       />
 
       {error && (
-        <p id="email-error" role="alert">
+        <p role="alert">
           {error}
         </p>
       )}
@@ -681,9 +681,9 @@ Attempt 5: Wait 8 seconds
 
 A typical formula is:
 
-\[
+$$
 delay = \min(maxDelay,\ baseDelay \times 2^{attempt})
-\]
+$$
 
 Random jitter can be added to prevent many clients from retrying simultaneously.
 

@@ -67,17 +67,17 @@ A state should contain enough information to describe a subproblem independently
 
 For example, in the Fibonacci sequence:
 
-\[
+$$
 DP[i] = F(i)
-\]
+$$
 
 Only the index is needed because the answer depends entirely on the requested position.
 
 In 0/1 Knapsack:
 
-\[
+$$
 DP[i][w]
-\]
+$$
 
 The state needs two dimensions:
 
@@ -86,9 +86,9 @@ The state needs two dimensions:
 
 In Longest Common Subsequence:
 
-\[
+$$
 DP[i][j]
-\]
+$$
 
 The state needs the prefix lengths of two sequences.
 
@@ -116,17 +116,17 @@ Common examples include:
 
 The Fibonacci sequence is defined as:
 
-\[
+$$
 F(0)=0
-\]
+$$
 
-\[
+$$
 F(1)=1
-\]
+$$
 
-\[
+$$
 F(n)=F(n-1)+F(n-2)
-\]
+$$
 
 A naive recursive implementation repeatedly solves the same subproblems.
 
@@ -180,21 +180,21 @@ Find the number of distinct ways to reach step `n`.
 
 The state is:
 
-\[
+$$
 DP[i] = \text{number of ways to reach step } i
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0]=1,\quad DP[1]=1
-\]
+$$
 
 ```typescript
 function climbStairs(n: number): number {
@@ -231,9 +231,9 @@ Adjacent houses cannot both be robbed.
 
 Define:
 
-\[
+$$
 DP[i] = \text{maximum amount obtainable from the first } i \text{ houses}
-\]
+$$
 
 For each house, there are two choices:
 
@@ -242,10 +242,10 @@ For each house, there are two choices:
 
 The recurrence is:
 
-\[
+$$
 DP[i] =
 \max(DP[i-1], DP[i-2]+A[i-1])
-\]
+$$
 
 ```typescript
 function robHouses(values: number[]): number {
@@ -281,9 +281,9 @@ The Maximum Subarray problem finds the largest sum among all non-empty contiguou
 
 Kadane's algorithm uses a DP-style recurrence:
 
-\[
+$$
 DP[i] = \max(A[i], DP[i-1]+A[i])
-\]
+$$
 
 The decision is whether to extend the previous subarray or start a new one.
 
@@ -344,16 +344,16 @@ Find the number of paths to the bottom-right cell.
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{number of paths reaching cell } (i,j)
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i][j] = DP[i-1][j] + DP[i][j-1]
-\]
+$$
 
 The first row and first column contain only one possible path.
 
@@ -400,21 +400,21 @@ Given two sequences, find the longest subsequence that appears in both while pre
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{LCS length of the first } i
 \text{ and first } j \text{ elements}
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i][j] =
 \begin{cases}
 DP[i-1][j-1]+1 & \text{if } A[i-1]=B[j-1] \\
 \max(DP[i-1][j],DP[i][j-1]) & \text{otherwise}
 \end{cases}
-\]
+$$
 
 ```typescript
 function longestCommonSubsequence(
@@ -471,22 +471,22 @@ The standard Levenshtein distance allows:
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{minimum operations to transform the first } i
 \text{ characters into the first } j \text{ characters}
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i][j] =
 \begin{cases}
 DP[i-1][j-1] & \text{if characters match} \\
 1+\min(DP[i-1][j],DP[i][j-1],DP[i-1][j-1])
 & \text{otherwise}
 \end{cases}
-\]
+$$
 
 ```typescript
 function editDistance(
@@ -542,15 +542,15 @@ Each item can be selected at most once.
 
 Define:
 
-\[
+$$
 DP[i][w] =
 \text{maximum value using the first } i
 \text{ items with capacity } w
-\]
+$$
 
 For an item with weight `weight[i - 1]` and value `value[i - 1]`:
 
-\[
+$$
 DP[i][w] =
 \begin{cases}
 DP[i-1][w] & weight[i-1] > w \\
@@ -558,7 +558,7 @@ DP[i-1][w] & weight[i-1] > w \\
 value[i-1]+DP[i-1][w-weight[i-1]])
 & \text{otherwise}
 \end{cases}
-\]
+$$
 
 ```typescript
 function knapsack01(
@@ -640,20 +640,20 @@ Each array element can be selected at most once.
 
 Define:
 
-\[
+$$
 DP[i][s] =
 \text{whether a subset of the first } i
 \text{ elements can produce sum } s
-\]
+$$
 
 For non-negative integers, the transition is:
 
-\[
+$$
 DP[i][s] =
 DP[i-1][s]
 \lor
 DP[i-1][s-A[i-1]]
-\]
+$$
 
 The second term is considered only when the current value does not exceed the target.
 
@@ -709,17 +709,17 @@ The Longest Increasing Subsequence problem finds the longest strictly increasing
 
 A quadratic DP state is:
 
-\[
+$$
 DP[i] =
 \text{length of the longest increasing subsequence ending at } i
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i] =
 1 + \max_{\substack{j < i\\A[j] < A[i]}}DP[j]
-\]
+$$
 
 The quadratic implementation takes \(O(n^2)\) time.
 
@@ -767,10 +767,10 @@ Interval DP solves problems where the state represents a contiguous interval of 
 
 A typical state is:
 
-\[
+$$
 DP[l][r] =
 \text{optimal answer for the interval } [l,r]
-\]
+$$
 
 The algorithm often evaluates shorter intervals before longer intervals.
 
@@ -787,13 +787,13 @@ Given a sequence of matrices, determine the minimum number of scalar multiplicat
 
 Suppose matrix dimensions are:
 
-\[
+$$
 A_1: p_0 \times p_1
-\]
+$$
 
-\[
+$$
 A_2: p_1 \times p_2
-\]
+$$
 
 and so on.
 
@@ -801,14 +801,14 @@ Matrix multiplication is associative, so different parenthesizations can have di
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{minimum multiplication cost for matrices } i \text{ through } j
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i][j] =
 \min_{i \leq k < j}
 \left(
@@ -816,13 +816,13 @@ DP[i][k] +
 DP[k+1][j] +
 p_{i-1}p_kp_j
 \right)
-\]
+$$
 
 Base case:
 
-\[
+$$
 DP[i][i] = 0
-\]
+$$
 
 ```typescript
 function matrixChainMultiplication(
@@ -891,19 +891,19 @@ Partition DP divides an array or string into smaller valid segments.
 
 A common state is:
 
-\[
+$$
 DP[i] =
 \text{minimum cost to partition the first } i
 \text{ elements}
-\]
+$$
 
 For every possible final segment beginning at `j`, evaluate:
 
-\[
+$$
 DP[i] =
 \min_{0 \leq j < i}
 (DP[j] + Cost(j,i))
-\]
+$$
 
 The exact recurrence depends on the segment validity rules and cost function.
 
@@ -913,25 +913,25 @@ Given a string and a dictionary of valid words, determine whether the string can
 
 Define:
 
-\[
+$$
 DP[i] =
 \text{whether the first } i
 \text{ characters can be segmented}
-\]
+$$
 
 Base case:
 
-\[
+$$
 DP[0] = true
-\]
+$$
 
 Transition:
 
-\[
+$$
 DP[i] =
 \bigvee_{0 \leq j < i}
 (DP[j] \land DictionaryContains(s[j:i]))
-\]
+$$
 
 ```typescript
 function wordBreak(
@@ -1071,23 +1071,23 @@ If a state depends only on a small number of earlier states, older states can be
 
 For example:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 Only two previous values are required.
 
 This changes space complexity from:
 
-\[
+$$
 O(n)
-\]
+$$
 
 to:
 
-\[
+$$
 O(1)
-\]
+$$
 
 However, space optimization can make reconstruction harder because the complete history is no longer available.
 
@@ -1178,12 +1178,12 @@ A reconstruction implementation must preserve enough information to identify an 
 
 DP complexity is usually determined by:
 
-\[
+$$
 \text{Total Time} =
 \text{Number of States}
 \times
 \text{Work Per State}
-\]
+$$
 
 For example:
 

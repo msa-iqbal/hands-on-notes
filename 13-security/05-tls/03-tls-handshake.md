@@ -52,7 +52,7 @@ Examples:
 * Database server.
 * Application gateway.
 
-```mermaid id="c9v3wp"
+```mermaid
 flowchart TD
     A["Client Application"] --> B["TLS Handshake"]
     C["Server Application"] --> B
@@ -93,7 +93,7 @@ A typical full certificate-authenticated handshake follows these steps:
 9. Client sends its Finished message.
 10. Protected application communication begins.
 
-```mermaid id="k2v6az"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -203,7 +203,7 @@ For example, using X25519:
 5. Each participant combines the received public key with its own private key.
 6. Both derive matching shared secret material.
 
-```mermaid id="m8p4zn"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -235,7 +235,7 @@ The resulting secrets are used to derive handshake and application traffic keys.
 
 TLS 1.3 derives separate traffic secrets for each communication direction.
 
-```mermaid id="y7d3qk"
+```mermaid
 flowchart TD
     A["ECDHE Shared Secret"] --> D["TLS 1.3 Key Schedule"]
     B["Optional PSK"] --> D
@@ -321,7 +321,7 @@ Examples include:
 * Database queries and results.
 * WebSocket messages.
 
-```mermaid id="z3v8cx"
+```mermaid
 flowchart TD
     A["TLS Handshake"] --> B["Authentication"]
     B --> C["Handshake Verification"]
@@ -348,7 +348,7 @@ A typical full handshake using an ephemeral Diffie-Hellman cipher suite follows 
 8. Both parties send ChangeCipherSpec and Finished messages.
 9. Protected application communication begins.
 
-```mermaid id="v8m2kp"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -469,7 +469,7 @@ TLS supports client certificate authentication through a CertificateRequest mess
 
 A simplified mutual TLS sequence:
 
-```mermaid id="x5q2ma"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server

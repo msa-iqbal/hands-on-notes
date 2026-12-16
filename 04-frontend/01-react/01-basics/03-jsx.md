@@ -64,7 +64,7 @@ HTML:
 ```html
 <div class="container">
   <label for="username">Username</label>
-  <input id="username">
+  <input>
 </div>
 ```
 
@@ -73,7 +73,7 @@ JSX:
 ```jsx
 <div className="container">
   <label htmlFor="username">Username</label>
-  <input id="username" />
+  <input />
 </div>
 ```
 
@@ -328,7 +328,7 @@ function App() {
   return (
     <div>
       <label htmlFor="email">Email</label>
-      <input id="email" type="email" />
+      <input type="email" />
     </div>
   );
 }

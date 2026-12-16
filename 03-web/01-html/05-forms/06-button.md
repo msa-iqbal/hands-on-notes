@@ -55,7 +55,7 @@ The `submit` type submits its associated form.
 
     <input
         type="text"
-        id="username"
+
         name="username"
         required
     >
@@ -76,7 +76,7 @@ The `reset` type resets the form controls to their initial values.
 
     <input
         type="text"
-        id="username"
+
         name="username"
         value="John"
     >
@@ -96,7 +96,7 @@ The `button` type creates a button without a default form-submission or reset ac
 It is commonly used with JavaScript.
 
 ```html
-<button type="button" id="showMessage">
+<button type="button">
     Show Message
 </button>
 
@@ -180,7 +180,7 @@ The clicked submit button can therefore communicate which action the user select
 The `form` attribute associates a button with a form elsewhere in the document.
 
 ```html
-<form id="registrationForm" action="/register" method="POST">
+<form action="/register" method="POST">
     <input type="text" name="username">
 </form>
 
@@ -256,7 +256,7 @@ Buttons are commonly used to control form submission and other form-related acti
 
         <input
             type="text"
-            id="name"
+
             name="name"
             required
         >
@@ -267,7 +267,7 @@ Buttons are commonly used to control form submission and other form-related acti
 
         <input
             type="email"
-            id="email"
+
             name="email"
             required
         >
@@ -277,7 +277,7 @@ Buttons are commonly used to control form submission and other form-related acti
         <label for="message">Message:</label>
 
         <textarea
-            id="message"
+
             name="message"
             required
         ></textarea>
@@ -354,7 +354,7 @@ JavaScript allows buttons to trigger custom behavior.
 ### 🖆 Handling Click Events
 
 ```html
-<button type="button" id="clickButton">
+<button type="button">
     Click Me
 </button>
 
@@ -370,7 +370,7 @@ JavaScript allows buttons to trigger custom behavior.
 ### 🖆 Changing Button Text
 
 ```html
-<button type="button" id="changeButton">
+<button type="button">
     Original Text
 </button>
 
@@ -386,7 +386,7 @@ JavaScript allows buttons to trigger custom behavior.
 ### 🖆 Disabling a Button
 
 ```html
-<button type="button" id="disableButton">
+<button type="button">
     Disable Me
 </button>
 
@@ -404,7 +404,7 @@ JavaScript allows buttons to trigger custom behavior.
 ```html
 <button
     type="button"
-    id="toggleButton"
+
     aria-pressed="false"
 >
     Enable Notifications
@@ -435,7 +435,7 @@ A regular button inside a form should use `type="button"` when it is not intende
 <form>
     <input type="text" name="username">
 
-    <button type="button" id="checkButton">
+    <button type="button">
         Check Username
     </button>
 </form>

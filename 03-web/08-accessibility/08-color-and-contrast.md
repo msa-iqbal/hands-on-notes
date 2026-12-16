@@ -110,19 +110,19 @@ For an sRGB color, first normalize each channel to a value between 0 and 1.
 
 Then convert each channel to linear RGB:
 
-\[
+$$
 C_{linear} =
 \begin{cases}
 \frac{C_{sRGB}}{12.92}, & C_{sRGB} \leq 0.04045 \\
 \left(\frac{C_{sRGB}+0.055}{1.055}\right)^{2.4}, & C_{sRGB} > 0.04045
 \end{cases}
-\]
+$$
 
 Calculate relative luminance:
 
-\[
+$$
 L = 0.2126R + 0.7152G + 0.0722B
-\]
+$$
 
 Where:
 
@@ -141,9 +141,9 @@ Relative luminance ranges from:
 
 The WCAG contrast ratio compares the relative luminance of two colors.
 
-\[
+$$
 Contrast\ Ratio = \frac{L_1 + 0.05}{L_2 + 0.05}
-\]
+$$
 
 Where:
 
@@ -281,13 +281,13 @@ Better approach:
 </label>
 
 <input
-  id="email"
+
   type="email"
   aria-invalid="true"
   aria-describedby="email-error"
 >
 
-<p id="email-error">
+<p>
   Error: Enter a valid email address.
 </p>
 ```

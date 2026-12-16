@@ -324,9 +324,9 @@ Example:
 
 Weighted score:
 
-\[
+$$
 S = \sum_{i=1}^{n} w_i r_i
-\]
+$$
 
 Where:
 

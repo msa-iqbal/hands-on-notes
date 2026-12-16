@@ -397,7 +397,7 @@ This is useful for dashboards, administrative panels, data tables, and applicati
 ### 🖆 Accessing Existing Rows
 
 ```html
-<table id="employeeTable">
+<table>
   <tr>
     <td>101</td>
     <td>John</td>

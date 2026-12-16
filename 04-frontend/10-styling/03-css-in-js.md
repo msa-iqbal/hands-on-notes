@@ -121,13 +121,10 @@ CSS-in-JS libraries provide APIs for expressing these more advanced styling rule
 
 # 🗁 Styled Components
 
-<text color="secondary" size="sm">Library: styled-components</text>
-
-<text color="secondary" size="sm">Documentation: https://styled-components.com/docs</text>
-
-<text color="secondary" size="sm">Package: `styled-components`</text>
-
-<text color="secondary" size="sm">Approach: Component-oriented CSS-in-JS</text>
+* **Library:** styled-components
+* **Documentation:** [styled-components](https://styled-components.com/docs)
+* **Package:** `styled-components`
+* **Approach:** Component-oriented CSS-in-JS
 
 Styled Components allows developers to create styled React components using tagged template literals.
 
@@ -249,11 +246,9 @@ In a TypeScript application, you can extend the library's `DefaultTheme` interfa
 
 # 🗁 Emotion
 
-<text color="secondary" size="sm">Library: Emotion</text>
-
-<text color="secondary" size="sm">Documentation: https://emotion.sh/docs/introduction</text>
-
-<text color="secondary" size="sm">Packages: `@emotion/react`, `@emotion/styled`</text>
+* **Library:** Emotion
+* **Documentation:** [Emotion](https://emotion.sh/docs/introduction)
+* **Packages:** `@emotion/react`, `@emotion/styled`
 
 Emotion is a CSS-in-JS library that provides flexible styling APIs.
 

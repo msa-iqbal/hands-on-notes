@@ -107,7 +107,7 @@ Priority-based scheduling selects runnable tasks according to their priority.
 
 In a simplified preemptive priority scheduler, a higher-priority runnable task can interrupt a lower-priority running task.
 
-```mermaid id="r3k8vp"
+```mermaid
 flowchart TD
     A["Runnable Tasks"] --> B["Priority Evaluation"]
     B --> C{"Highest Eligible Priority"}
@@ -182,7 +182,7 @@ Example:
 5. The low-priority task cannot release the mutex.
 6. The high-priority task remains blocked.
 
-```mermaid id="m8s4jx"
+```mermaid
 sequenceDiagram
     participant L as Low Priority
     participant M as Medium Priority

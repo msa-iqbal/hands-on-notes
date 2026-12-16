@@ -145,7 +145,7 @@ Example:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="com.example.MyApplication" path="/com/example/MyApplication/">
+  <schema path="/com/example/MyApplication/">
 
     <key name="enable-feature" type="b">
       <default>true</default>
@@ -230,7 +230,7 @@ For example:
 
 ```xml
 <schema
-  id="com.example.MyApplication"
+
   path="/com/example/MyApplication/">
 ```
 
@@ -258,7 +258,7 @@ A relocatable schema definition can look like this:
 
 ```xml
 <schemalist>
-  <schema id="com.example.MyApplication.Profile">
+  <schema>
     <key name="display-name" type="s">
       <default>'Default'</default>
       <summary>Profile display name</summary>

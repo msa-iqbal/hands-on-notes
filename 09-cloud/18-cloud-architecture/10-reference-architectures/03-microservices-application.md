@@ -74,7 +74,7 @@ For example, an e-commerce application may contain:
 
 An application is developed and deployed as one primary unit.
 
-```mermaid id="m7d2pq"
+```mermaid
 flowchart TD
     CLIENT[Client]
     MONOLITH[Monolithic Application]
@@ -100,7 +100,7 @@ flowchart TD
 
 Business capabilities are separated into independently deployable services.
 
-```mermaid id="v7ok1s"
+```mermaid
 flowchart TD
     CLIENT[Client]
     GATEWAY[API Gateway]
@@ -175,7 +175,7 @@ Microservices should be organized around business capabilities rather than arbit
 
 For an e-commerce system:
 
-```mermaid id="q4n5kb"
+```mermaid
 flowchart TD
     ECOMMERCE[E-Commerce Domain]
 
@@ -223,7 +223,7 @@ Avoid splitting an application into extremely small services without meaningful 
 
 Document dependencies before implementation.
 
-```mermaid id="r9j1pm"
+```mermaid
 flowchart TD
     ORDER[Order Service]
     USER[User Service]
@@ -266,7 +266,7 @@ Responsibilities include:
 
 ### 🖆 API Gateway Architecture
 
-```mermaid id="z8uxcq"
+```mermaid
 flowchart TD
     CLIENT[Web or Mobile Client]
     GATEWAY[API Gateway]
@@ -305,7 +305,7 @@ For example, an order details page may need:
 * Payment status.
 * Shipping status.
 
-```mermaid id="q3x5ep"
+```mermaid
 flowchart TD
     CLIENT[Client]
     GATEWAY[API Gateway]
@@ -358,7 +358,7 @@ Common protocols include:
 
 Example:
 
-```mermaid id="g9x2cv"
+```mermaid
 sequenceDiagram
     participant Client
     participant OrderService
@@ -396,7 +396,7 @@ Common technologies include:
 * Azure Service Bus.
 * Google Cloud Pub/Sub.
 
-```mermaid id="r8s4mb"
+```mermaid
 flowchart TD
     ORDER[Order Service]
     BROKER[Message Broker]
@@ -448,7 +448,7 @@ Service discovery avoids hardcoding changing instance addresses into application
 
 ### 🖆 Service Discovery Flow
 
-```mermaid id="g7n4sp"
+```mermaid
 flowchart TD
     CLIENT[Order Service]
     DISCOVERY[Service Discovery]
@@ -503,7 +503,7 @@ Service load balancing should account for instance health, connection behavior, 
 
 In a database-per-service design, each service owns its persistent data and controls access through its API or events.
 
-```mermaid id="h5w7qa"
+```mermaid
 flowchart TD
     ORDER[Order Service]
     PRODUCT[Product Service]
@@ -588,7 +588,7 @@ The Saga pattern manages a long-running business transaction as a sequence of lo
 
 Each successful step advances the workflow. If a later step fails, compensating actions may be executed.
 
-```mermaid id="x4z5rd"
+```mermaid
 flowchart TD
     START[Order Request]
     ORDER[Create Order]
@@ -618,7 +618,7 @@ The exact compensation sequence depends on which operations have completed and w
 
 A central coordinator controls the workflow.
 
-```mermaid id="s1b4zr"
+```mermaid
 flowchart TD
     ORCHESTRATOR[Saga Orchestrator]
     ORDER[Order Service]
@@ -648,7 +648,7 @@ Trade-offs:
 
 Services react to events and publish additional events.
 
-```mermaid id="d4g9sc"
+```mermaid
 flowchart TD
     ORDER[Order Created]
     INVENTORY[Inventory Reserved]
@@ -678,7 +678,7 @@ The transactional outbox pattern prevents a service from committing database sta
 
 The service writes both the business change and the outbox record within one local database transaction.
 
-```mermaid id="j2p4sk"
+```mermaid
 flowchart TD
     REQUEST[Incoming Request]
     SERVICE[Application Service]
@@ -717,7 +717,7 @@ Events should communicate meaningful business facts.
 
 ### 🖆 Event Flow
 
-```mermaid id="m9t3ks"
+```mermaid
 flowchart TD
     ORDER[Order Service]
     BROKER[Event Broker]
@@ -805,7 +805,7 @@ Common states:
 * Open: Requests are blocked temporarily.
 * Half-open: Limited test requests are allowed.
 
-```mermaid id="u3n6va"
+```mermaid
 stateDiagram-v2
     [*] --> Closed
     Closed --> Open: Failure threshold reached
@@ -885,7 +885,7 @@ Each service should have its own:
 
 ### 🖆 Kubernetes Architecture
 
-```mermaid id="n8q2dw"
+```mermaid
 flowchart TD
     USER[Client]
     INGRESS[Ingress Controller]
@@ -1078,7 +1078,7 @@ Measure numerical values over time.
 
 Show the path of a request across services.
 
-```mermaid id="v4k8yz"
+```mermaid
 flowchart TD
     REQUEST[User Request]
     GATEWAY[API Gateway]
@@ -1147,7 +1147,7 @@ These are illustrative values. Actual SLOs should reflect business impact, servi
 
 Each service should have an independently manageable build and deployment pipeline.
 
-```mermaid id="p3s8yn"
+```mermaid
 flowchart TD
     SOURCE[Service Source Code]
     TEST[Unit and Integration Tests]
@@ -1276,7 +1276,7 @@ For example:
 * Notification Service may require many background workers.
 * Payment Service may require strict concurrency and timeout controls.
 
-```mermaid id="k2r6jd"
+```mermaid
 flowchart TD
     TRAFFIC[Incoming Workload]
 

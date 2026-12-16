@@ -24,16 +24,16 @@ Packages can be public or private.
 
 Examples of popular npm packages include:
 
-* <Entity value="Express" category="software" disambig="Node.js web application framework"/>.
-* <Entity value="React" category="software" disambig="JavaScript UI library"/>.
-* <Entity value="Lodash" category="software" disambig="JavaScript utility library"/>.
-* <Entity value="Axios" category="software" disambig="JavaScript HTTP client"/>.
+* [Express](https://expressjs.com/)
+* [React](https://react.dev/)
+* [Lodash](https://lodash.com/)
+* [Axios](https://axios-http.com/)
 
 # 🗁 Understanding the NPM Registry
 
 The npm registry is a package distribution service that stores package metadata and downloadable package archives.
 
-<text color="secondary" size="sm">Official registry: https://registry.npmjs.org/</text>
+Official registry: <https://registry.npmjs.org/>
 
 The publishing workflow:
 
@@ -651,7 +651,7 @@ Before publishing, authenticate with an npm account.
 
 Create an account:
 
-<text color="secondary" size="sm">https://www.npmjs.com/signup</text>
+<https://www.npmjs.com/signup>
 
 Log in from the terminal:
 
@@ -683,7 +683,7 @@ Npm supports account and publishing security settings.
 
 Review account security settings:
 
-<text color="secondary" size="sm">https://www.npmjs.com/settings</text>
+[npm Account Settings](https://www.npmjs.com/settings)
 
 Depending on account configuration, publishing may require:
 

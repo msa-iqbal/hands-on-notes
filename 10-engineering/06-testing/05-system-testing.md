@@ -590,7 +590,7 @@ Select tools according to the application architecture, testing objectives, and 
 
 A practical system testing workflow:
 
-```mermaid id="o4z9vf"
+```mermaid
 flowchart TD
     A["Analyze System Requirements"] --> B["Define Testing Scope"]
     B --> C["Identify Risks"]

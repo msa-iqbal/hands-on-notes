@@ -73,9 +73,9 @@ The remaining 8 bits are available for host addressing.
 
 For IPv4:
 
-\[
+$$
 \text{Total addresses} = 2^{32-\text{prefix length}}
-\]
+$$
 
 Examples:
 

@@ -472,9 +472,9 @@ flowchart LR
 
 Total duration for this sequential example:
 
-\[
+$$
 5 + 8 + 6 + 4 + 3 = 26 \text{ days}
-\]
+$$
 
 Actual critical-path analysis must account for parallel activities, resource constraints, and dependencies.
 
@@ -818,19 +818,19 @@ Use measurable indicators to evaluate progress.
 
 ### 🖆 Migration Completion Formula
 
-\[
+$$
 \text{Completion Rate} =
 \frac{\text{Migrated Workloads}}{\text{Planned Workloads}}
 \times 100
-\]
+$$
 
 Example:
 
 If 36 out of 40 planned workloads have migrated:
 
-\[
+$$
 \frac{36}{40}\times100=90\%
-\]
+$$
 
 ### 🖆 Migration Dashboard
 

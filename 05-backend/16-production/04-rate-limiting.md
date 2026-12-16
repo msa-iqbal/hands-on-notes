@@ -306,10 +306,10 @@ It uses:
 
 Formula:
 
-\[
+$$
 C = C_{\text{current}} +
 C_{\text{previous}} \times (1 - \alpha)
-\]
+$$
 
 Where:
 

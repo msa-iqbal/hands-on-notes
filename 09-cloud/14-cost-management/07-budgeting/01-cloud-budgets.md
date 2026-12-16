@@ -108,7 +108,7 @@ A cloud budget commonly contains:
 
 ### 🖆 Cloud Budget Lifecycle
 
-```mermaid id="z8l2fm"
+```mermaid
 flowchart TD
     A["Define Financial Objectives"] --> B["Analyze Historical Costs"]
     B --> C["Forecast Future Spending"]
@@ -202,17 +202,17 @@ For example:
 * Expected monthly cost: $3,600.
 * Contingency allowance: 10%.
 
-\[
+$$
 \text{Contingency} = 3600 \times 0.10
-\]
+$$
 
-\[
+$$
 = \$360
-\]
+$$
 
-\[
+$$
 \text{Budget} = 3600 + 360 = \$3,960
-\]
+$$
 
 Contingency should be based on workload uncertainty and business requirements rather than applied without analysis.
 
@@ -289,7 +289,7 @@ This approach helps identify which services contribute most to total expenditure
 
 ### 🖆 Budget Hierarchy
 
-```mermaid id="8z44vh"
+```mermaid
 flowchart TD
     A["Organization Cloud Budget"] --> B["Department Budgets"]
     B --> C["Project Budgets"]
@@ -402,7 +402,7 @@ A practical alert classification:
 
 ### 🖆 Budget Alert Workflow
 
-```mermaid id="8m51pp"
+```mermaid
 flowchart TD
     A["Collect Billing Data"] --> B["Calculate Budget Usage"]
     B --> C{"Threshold Reached?"}
@@ -470,7 +470,7 @@ AWS Budgets can notify designated recipients through supported notification mech
 
 A common notification workflow uses Amazon SNS.
 
-```mermaid id="n3zk8h"
+```mermaid
 flowchart TD
     A["AWS Billing Data"] --> B["AWS Budgets"]
     B --> C["Evaluate Threshold"]
@@ -569,7 +569,7 @@ The budget owner can receive notifications when the configured conditions are re
 
 ### 🖆 Azure Budget Workflow
 
-```mermaid id="cr4t1b"
+```mermaid
 flowchart TD
     A["Azure Billing Data"] --> B["Cost Management"]
     B --> C["Budget Evaluation"]
@@ -651,7 +651,7 @@ Budget notifications can be integrated with supported notification workflows.
 
 A common architecture uses Pub/Sub for programmatic notification processing.
 
-```mermaid id="g4zn1u"
+```mermaid
 flowchart TD
     A["Google Cloud Billing"] --> B["Cloud Billing Budget"]
     B --> C["Threshold Reached"]
@@ -742,19 +742,19 @@ Negative variance indicates spending below budget. Positive variance indicates s
 
 Budget utilization measures the percentage of the allocated budget consumed.
 
-\[
+$$
 \text{Budget Utilization} =
 \frac{\text{Actual Cost}}{\text{Budget Amount}} \times 100
-\]
+$$
 
 Example:
 
 * Budget: $5,000.
 * Actual expenditure: $4,000.
 
-\[
+$$
 \frac{4000}{5000}\times100 = 80\%
-\]
+$$
 
 Budget utilization is 80%.
 
@@ -762,33 +762,33 @@ Budget utilization is 80%.
 
 Budget variance is the difference between actual expenditure and the budget.
 
-\[
+$$
 \text{Budget Variance} =
 \text{Actual Cost} - \text{Budget Amount}
-\]
+$$
 
 Example:
 
 * Actual cost: $5,400.
 * Budget: $5,000.
 
-\[
+$$
 5400 - 5000 = \$400
-\]
+$$
 
 The budget overrun is $400.
 
 ### 🖆 Variance Percentage
 
-\[
+$$
 \text{Variance Percentage} =
 \frac{\text{Actual Cost} - \text{Budget Amount}}
 {\text{Budget Amount}} \times 100
-\]
+$$
 
-\[
+$$
 \frac{5400-5000}{5000}\times100 = 8\%
-\]
+$$
 
 The organization exceeded its budget by 8%.
 
@@ -796,11 +796,11 @@ The organization exceeded its budget by 8%.
 
 A simple linear forecast can estimate monthly expenditure using the current spending rate.
 
-\[
+$$
 \text{Forecast} =
 \frac{\text{Current Spend}}{\text{Elapsed Days}}
 \times \text{Total Days}
-\]
+$$
 
 Example:
 
@@ -808,9 +808,9 @@ Example:
 * Elapsed days: 10.
 * Month length: 30 days.
 
-\[
+$$
 \frac{2000}{10}\times30 = \$6,000
-\]
+$$
 
 Estimated month-end expenditure: $6,000.
 
@@ -833,7 +833,7 @@ A cloud budget dashboard should display:
 
 ### 🖆 Budget Reporting Workflow
 
-```mermaid id="4jv5qk"
+```mermaid
 flowchart TD
     A["Collect Billing Data"] --> B["Aggregate Costs"]
     B --> C["Compare Against Budgets"]
@@ -921,7 +921,7 @@ An automated workflow can collect billing data and generate periodic reports.
 
 Example architecture:
 
-```mermaid id="17csac"
+```mermaid
 flowchart TD
     A["Cloud Billing Export"] --> B["Scheduled Job"]
     B --> C["Cost Analysis"]

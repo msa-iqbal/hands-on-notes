@@ -18,9 +18,9 @@ Consider the following HTML:
 
 ```html
 <div class="container">
-  <h1 id="title">Welcome</h1>
+  <h1>Welcome</h1>
   <p class="description">Learn JavaScript DOM.</p>
-  <button id="submit">Submit</button>
+  <button>Submit</button>
 </div>
 ```
 
@@ -47,7 +47,7 @@ document.getElementById(id);
 Example:
 
 ```html
-<h1 id="main-title">Hello, World!</h1>
+<h1>Hello, World!</h1>
 ```
 
 ```javascript
@@ -606,7 +606,7 @@ Some IDs and class names contain characters that have special meanings in CSS se
 Consider:
 
 ```html
-<div id="user:profile">Profile</div>
+<div>Profile</div>
 ```
 
 This selector may not work as expected:
@@ -653,7 +653,7 @@ HTML:
 
 ```html
 <div class="product-container">
-  <h1 id="page-title">Products</h1>
+  <h1>Products</h1>
 
   <div class="product-list">
     <article class="product" data-price="100">
@@ -672,7 +672,7 @@ HTML:
     </article>
   </div>
 
-  <p>Total products: <span id="total">0</span></p>
+  <p>Total products: <span>0</span></p>
 </div>
 ```
 

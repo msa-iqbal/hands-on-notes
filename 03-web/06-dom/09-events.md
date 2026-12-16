@@ -25,7 +25,7 @@ For example, when a user clicks a button, the browser generates a `click` event.
 HTML:
 
 ```html
-<button id="button" type="button">
+<button type="button">
   Click Me
 </button>
 ```
@@ -195,8 +195,8 @@ The `target` property identifies the original event target.
 Example:
 
 ```html
-<div id="container">
-  <button id="button">Click Me</button>
+<div>
+  <button>Click Me</button>
 </div>
 ```
 
@@ -388,7 +388,7 @@ Form events allow applications to respond to user input and form interactions.
 Example:
 
 ```html
-<input id="username" type="text" placeholder="Enter username">
+<input type="text" placeholder="Enter username">
 ```
 
 ```javascript
@@ -436,7 +436,7 @@ The `submit` event occurs when a form submission is initiated.
 Example:
 
 ```html
-<form id="registration-form">
+<form>
   <input type="text" name="username" required>
 
   <button type="submit">Register</button>
@@ -506,8 +506,8 @@ The DOM event model has three phases:
 Example:
 
 ```html
-<div id="parent">
-  <button id="child">Click Me</button>
+<div>
+  <button>Click Me</button>
 </div>
 ```
 
@@ -632,7 +632,7 @@ The `preventDefault()` method prevents the browser's default action associated w
 Example:
 
 ```html
-<a id="link" href="https://example.com">
+<a href="https://example.com">
   Visit Website
 </a>
 ```
@@ -887,14 +887,14 @@ HTML:
 
 ```html
 <div class="counter">
-  <button id="decrement" type="button">-</button>
+  <button type="button">-</button>
 
-  <span id="count">0</span>
+  <span>0</span>
 
-  <button id="increment" type="button">+</button>
+  <button type="button">+</button>
 </div>
 
-<button id="reset" type="button">Reset</button>
+<button type="button">Reset</button>
 ```
 
 JavaScript:
@@ -940,7 +940,7 @@ This example demonstrates event listeners, callbacks, state management, and DOM 
 HTML:
 
 ```html
-<div id="editor" contenteditable="true">
+<div contenteditable="true">
   Start typing...
 </div>
 ```

@@ -30,7 +30,7 @@ Use native HTML elements to communicate the purpose and structure of a form.
     <label for="name">Full name</label>
     <input
       type="text"
-      id="name"
+
       name="name"
       autocomplete="name"
       required
@@ -41,7 +41,7 @@ Use native HTML elements to communicate the purpose and structure of a form.
     <label for="email">Email address</label>
     <input
       type="email"
-      id="email"
+
       name="email"
       autocomplete="email"
       required
@@ -78,7 +78,7 @@ Connect the label's `for` attribute to the control's unique `id`.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 />
 ```
@@ -126,7 +126,7 @@ Prefer:
 
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="name@example.com"
 />
@@ -148,7 +148,7 @@ Placeholders can disappear when users enter information and may have insufficien
 `aria-labelledby` can reference existing text.
 
 ```html
-<h2 id="search-heading">Search documentation</h2>
+<h2>Search documentation</h2>
 
 <input
   type="search"
@@ -227,13 +227,13 @@ Use visible descriptive text and associate it with the control using `aria-descr
 ```html
 <label for="password">Password</label>
 
-<p id="password-help">
+<p>
   Use at least 12 characters.
 </p>
 
 <input
   type="password"
-  id="password"
+
   name="password"
   autocomplete="new-password"
   aria-describedby="password-help"
@@ -247,17 +247,17 @@ Multiple descriptive elements can be referenced using space-separated IDs.
 ```html
 <label for="username">Username</label>
 
-<p id="username-help">
+<p>
   Your username must be unique.
 </p>
 
-<p id="username-format">
+<p>
   Maximum 20 characters.
 </p>
 
 <input
   type="text"
-  id="username"
+
   name="username"
   aria-describedby="username-help username-format"
 />
@@ -278,7 +278,7 @@ Use the native `required` attribute to expose the requirement programmatically.
 
 <input
   type="email"
-  id="email"
+
   name="email"
   required
 />
@@ -295,7 +295,7 @@ If a form has many required fields, another approach is to explain the conventio
 
 <input
   type="text"
-  id="name"
+
   name="name"
   required
 />
@@ -411,7 +411,7 @@ Correct autocomplete values improve usability and support password managers.
 
 <input
   type="text"
-  id="verification-code"
+
   name="verificationCode"
   inputmode="numeric"
   autocomplete="one-time-code"
@@ -529,7 +529,7 @@ Custom validation example:
 
 <input
   type="password"
-  id="password"
+
   name="password"
   required
 />
@@ -540,7 +540,7 @@ Custom validation example:
 
 <input
   type="password"
-  id="confirm-password"
+
   name="confirmPassword"
   required
 />
@@ -587,14 +587,14 @@ Use text-based error messages associated with their controls.
 
 <input
   type="email"
-  id="email"
+
   name="email"
   required
   aria-invalid="true"
   aria-describedby="email-error"
 />
 
-<p id="email-error">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -615,11 +615,11 @@ For longer forms, provide a summary of errors near the beginning of the form aft
 
 ```html
 <div
-  id="error-summary"
+
   tabindex="-1"
   aria-labelledby="error-heading"
 >
-  <h2 id="error-heading">
+  <h2>
     There are 2 errors in your form
   </h2>
 
@@ -769,7 +769,7 @@ Native `<select>` elements provide built-in keyboard and assistive technology su
 <label for="country">Country</label>
 
 <select
-  id="country"
+
   name="country"
   required
 >
@@ -785,7 +785,7 @@ For larger forms, group related options using `<optgroup>`.
 ```html
 <label for="framework">Framework</label>
 
-<select id="framework" name="framework">
+<select name="framework">
   <option value="">Choose a framework</option>
 
   <optgroup label="Frontend">
@@ -869,13 +869,13 @@ File inputs should have visible labels and clear instructions.
 ```html
 <label for="avatar">Profile picture</label>
 
-<p id="avatar-help">
+<p>
   Upload a PNG or JPEG image up to 5 MB.
 </p>
 
 <input
   type="file"
-  id="avatar"
+
   name="avatar"
   accept="image/png, image/jpeg"
   aria-describedby="avatar-help"
@@ -914,7 +914,7 @@ Example:
   <section aria-labelledby="step-heading">
     <p>Step 2 of 4</p>
 
-    <h1 id="step-heading">
+    <h1>
       Contact Information
     </h1>
 
@@ -922,7 +922,7 @@ Example:
 
     <input
       type="email"
-      id="email"
+
       name="email"
       autocomplete="email"
       required
@@ -963,7 +963,7 @@ Example:
 ```html
 <dialog aria-labelledby="dialog-heading">
   <form method="dialog">
-    <h2 id="dialog-heading">
+    <h2>
       Update Profile
     </h2>
 
@@ -973,7 +973,7 @@ Example:
 
     <input
       type="text"
-      id="display-name"
+
       name="displayName"
     />
 
@@ -1027,7 +1027,7 @@ Use correct autocomplete tokens:
 
 <input
   type="text"
-  id="username"
+
   name="username"
   autocomplete="username"
 />
@@ -1036,7 +1036,7 @@ Use correct autocomplete tokens:
 
 <input
   type="password"
-  id="password"
+
   name="password"
   autocomplete="current-password"
 />

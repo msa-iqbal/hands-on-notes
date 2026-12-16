@@ -264,9 +264,9 @@ Exponential backoff increases the delay after each failed attempt.
 
 A common formula is:
 
-\[
+$$
 D_n = \min(D_{\max}, D_0 \times 2^{n-1})
-\]
+$$
 
 Where:
 
@@ -326,9 +326,9 @@ Jitter spreads retries across a time interval.
 
 A common full-jitter formula is:
 
-\[
+$$
 D_n = \operatorname{random}(0, \min(D_{\max}, D_0 \times 2^{n-1}))
-\]
+$$
 
 Implementation:
 

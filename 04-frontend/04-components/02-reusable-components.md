@@ -625,7 +625,7 @@ Usage:
 
 ```tsx
 <Input
-  id="email"
+
   label="Email address"
   type="email"
   placeholder="you@example.com"

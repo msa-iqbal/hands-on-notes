@@ -12,19 +12,19 @@ Tabulation is the process of constructing a dynamic programming table by calcula
 
 Consider the Fibonacci recurrence:
 
-\[
+$$
 F(n) = F(n-1) + F(n-2)
-\]
+$$
 
 With base cases:
 
-\[
+$$
 F(0) = 0
-\]
+$$
 
-\[
+$$
 F(1) = 1
-\]
+$$
 
 To calculate `F(5)`, first calculate the smaller states:
 
@@ -51,7 +51,7 @@ A typical tabulation algorithm follows these steps:
 6. Calculate each state using previously computed states.
 7. Return the state representing the original problem.
 
-```mermaid id="6hd7om"
+```mermaid
 flowchart TD
     A["Define DP State"] --> B["Identify Base Cases"]
     B --> C["Allocate DP Table"]
@@ -131,9 +131,9 @@ A state must be calculated only after all states required by its transition are 
 
 For example:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 This recurrence requires calculating indices in ascending order.
 
@@ -162,25 +162,25 @@ Consider counting the number of ways to climb a staircase when one or two steps 
 
 Define:
 
-\[
+$$
 DP[i] = \text{number of ways to reach step } i
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 Implementation:
 
@@ -219,9 +219,9 @@ Some problems require two state variables.
 
 For example, the 0/1 knapsack problem uses:
 
-\[
+$$
 DP[i][w]
-\]
+$$
 
 This represents the maximum value obtainable using the first `i` items with capacity `w`.
 
@@ -232,20 +232,20 @@ For each item, the algorithm considers:
 
 The recurrence is:
 
-\[
+$$
 DP[i][w] =
 \max
 \begin{cases}
 DP[i-1][w] \\
 value_i + DP[i-1][w-weight_i]
 \end{cases}
-\]
+$$
 
 When the item does not fit:
 
-\[
+$$
 DP[i][w] = DP[i-1][w]
-\]
+$$
 
 Implementation:
 
@@ -352,15 +352,15 @@ Suppose movement is allowed only right or down, and the objective is to count pa
 
 Define:
 
-\[
+$$
 DP[r][c] = \text{number of paths to cell } (r,c)
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[r][c] = DP[r-1][c] + DP[r][c-1]
-\]
+$$
 
 The first row and first column have one path each when no obstacles exist.
 
@@ -598,7 +598,7 @@ The general process is:
 4. Move to the corresponding predecessor state.
 5. Continue until reaching a base state.
 
-```mermaid id="v0ph8v"
+```mermaid
 flowchart TD
     A["Start at Final DP State"] --> B["Inspect Current State"]
     B --> C{"Was Current Choice Selected?"}
@@ -668,28 +668,28 @@ A compressed table may preserve the optimal value but not enough information to 
 
 A common DP complexity formula is:
 
-\[
+$$
 Time =
 NumberOfStates \times WorkPerState
-\]
+$$
 
 For a one-dimensional table:
 
-\[
+$$
 O(n)
-\]
+$$
 
 For a two-dimensional table:
 
-\[
+$$
 O(nm)
-\]
+$$
 
 For a three-dimensional table:
 
-\[
+$$
 O(nmk)
-\]
+$$
 
 The auxiliary space complexity is generally proportional to the number of stored states.
 

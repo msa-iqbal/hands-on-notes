@@ -84,7 +84,95 @@ After the update commits, transactions using newer snapshots can see the updated
 
 This allows readers and writers to work concurrently while preserving transaction consistency.
 
-<AsyncImage query="database MVCC multi version concurrency control transaction snapshots diagram" aspectRatio="16:9" width="100%"/>
+### 🖆 MVCC Architecture
+
+```mermaid
+flowchart TD
+    A["Database Record: Account Balance"]
+
+    A --> B["Version 1<br/>Balance: 1000"]
+    B --> C["Version 2<br/>Balance: 1500"]
+    C --> D["Version 3<br/>Balance: 2000"]
+
+    E["Transaction 1<br/>Snapshot: Version 1"]
+    F["Transaction 2<br/>Snapshot: Version 2"]
+    G["Transaction 3<br/>Current Version: 3"]
+
+    B -.-> E
+    C -.-> F
+    D -.-> G
+
+    style B fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#fef3c7,stroke:#d97706,color:#78350f
+    style D fill:#d1fae5,stroke:#059669,color:#064e3b
+```
+
+### 🖆 How MVCC Works
+
+1. **Transaction Starts:** The database establishes a transaction snapshot.
+2. **Read Operation:** The transaction reads the row version visible to its snapshot.
+3. **Write Operation:** An update creates a new row version rather than immediately replacing the old version.
+4. **Concurrent Access:** Other transactions can continue reading versions visible to their own snapshots.
+5. **Commit:** The database makes the new version visible to transactions whose snapshots include the committed change.
+6. **Cleanup:** Obsolete versions are eventually reclaimed when they are no longer needed.
+
+### 🖆 MVCC Transaction Workflow
+
+```mermaid
+sequenceDiagram
+    participant T1 as Transaction 1
+    participant DB as Database
+    participant T2 as Transaction 2
+
+    T1->>DB: Begin transaction
+    T1->>DB: Read balance = 1000
+
+    T2->>DB: Begin transaction
+    T2->>DB: Update balance = 1500
+    T2->>DB: Commit transaction
+
+    T1->>DB: Read balance again
+    DB-->>T1: Return snapshot-visible version
+
+    T1->>DB: Commit transaction
+```
+
+*The example illustrates snapshot-based reading. The exact visibility behavior depends on the database and transaction isolation level.*
+
+### 🖆 MVCC in PostgreSQL
+
+PostgreSQL uses MVCC to manage concurrent transactions.
+
+Each row version contains transaction metadata, including:
+
+* `xmin`: Transaction ID that created the row version.
+* `xmax`: Transaction ID that deleted or superseded the row version, when applicable.
+* Tuple visibility information: Helps determine whether a row version is visible to a transaction.
+
+PostgreSQL does not immediately remove obsolete row versions. Its `VACUUM` process reclaims space occupied by versions that are no longer needed.
+
+### 🖆 MVCC Advantages
+
+* **Concurrent Reads:** Readers generally do not block writers.
+* **Consistent Snapshots:** Transactions can read data according to their visibility rules.
+* **Reduced Lock Contention:** Many read operations avoid conflicting with write operations.
+* **Transaction Isolation:** Helps implement isolation levels such as Read Committed and Repeatable Read.
+
+### 🖆 MVCC vs Traditional Locking
+
+| Feature          | MVCC                                    | Traditional Locking                               |
+| ---------------- | --------------------------------------- | ------------------------------------------------- |
+| Read operations  | Read visible row versions               | May wait for conflicting locks                    |
+| Write operations | Create new row versions in MVCC systems | Modify data under locks                           |
+| Concurrent reads | Generally highly concurrent             | Can experience blocking                           |
+| Storage usage    | Requires version management             | Does not inherently require multiple row versions |
+| Cleanup          | Old versions require reclamation        | No equivalent version cleanup requirement         |
+
+### 🖆 Key Concept
+
+MVCC allows multiple transactions to access different visible versions of the same data without requiring every reader to wait for writers.
+
+**Remember:** MVCC improves concurrency through row versioning, snapshots, and transaction visibility rules. It does not eliminate all locking; databases still use locks to coordinate conflicting writes and other operations.
 
 # 🗁 Concurrency Problems
 

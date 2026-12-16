@@ -107,7 +107,24 @@ Steps:
 6. Add or remove DNS server addresses.
 7. Apply the changes.
 
-<AsyncImage query="macOS System Settings Network DNS servers configuration screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["macOS System Settings"] --> B["Network Settings"]
+    B --> C["Network Details"]
+    C --> D["DNS Configuration"]
+
+    D --> E["DNS Servers"]
+    D --> F["Search Domains"]
+
+    E --> G["Add or Remove DNS Server"]
+    F --> H["Add or Remove Search Domain"]
+
+    G --> I["DNS Resolver"]
+    H --> I
+
+    I --> J["Translate Domain Names into IP Addresses"]
+    J --> K["Network Communication"]
+```
 
 DNS servers can be configured separately for different network services.
 

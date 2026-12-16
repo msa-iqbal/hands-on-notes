@@ -63,12 +63,12 @@ Coverage analysis helps reveal this gap.
 
 Code coverage is usually expressed as a percentage.
 
-\[
+$$
 \text{Coverage} =
 \frac{\text{Executed Code Units}}
 {\text{Total Code Units}}
 \times 100
-\]
+$$
 
 The meaning of a code unit depends on the coverage metric.
 
@@ -698,7 +698,7 @@ Suppose an application has these requirements:
 
 Four of five requirements have corresponding tests.
 
-\[
+$$
 \text{Requirements Coverage}
 =
 
@@ -706,7 +706,7 @@ Four of five requirements have corresponding tests.
 =
 
 80\%
-\]
+$$
 
 Requirements coverage helps teams verify that important business requirements are represented in their test suites.
 
@@ -989,9 +989,9 @@ External tools can collect, visualize, and track coverage information across dev
 
 Examples include:
 
-* <Entity value="Codecov" category="software" disambig="Code coverage reporting and analytics platform"/>.
-* <Entity value="Coveralls" category="software" disambig="Automated code coverage reporting service"/>.
-* <Entity value="SonarQube" category="software" disambig="Code quality and security analysis platform"/>.
+* [Codecov](https://about.codecov.io/)
+* [Coveralls](https://coveralls.io/)
+* [SonarQube](https://www.sonarsource.com/products/sonarqube/)
 
 These tools can help teams:
 

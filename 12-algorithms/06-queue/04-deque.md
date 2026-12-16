@@ -210,9 +210,9 @@ The implementation maintains:
 
 The rear index is calculated using:
 
-\[
+$$
 rear = (front + count - 1) \bmod capacity
-\]
+$$
 
 When the deque is empty, `count` is zero and the rear index is not meaningful.
 
@@ -220,15 +220,15 @@ When the deque is empty, `count` is zero and the rear index is not meaningful.
 
 To move one position forward:
 
-\[
+$$
 next = (index + 1) \bmod capacity
-\]
+$$
 
 To move one position backward:
 
-\[
+$$
 previous = (index - 1 + capacity) \bmod capacity
-\]
+$$
 
 Adding the capacity before modulo ensures the result is non-negative.
 
@@ -658,9 +658,9 @@ Let \(n\) represent the number of elements and \(N\) represent the fixed array c
 
 Space complexity:
 
-\[
+$$
 O(N)
-\]
+$$
 
 ### 🖆 Doubly Linked List Deque
 
@@ -678,9 +678,9 @@ O(N)
 
 Space complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 The linked-list implementation uses one node per element, with additional memory for two references per node.
 
@@ -740,9 +740,9 @@ Older entries can be removed from one end while new entries are added at the oth
 
 When moving backward, use:
 
-\[
+$$
 (index - 1 + capacity) \bmod capacity
-\]
+$$
 
 Using `(index - 1) % capacity` directly can produce a negative index in languages where the remainder preserves the sign of the dividend.
 
@@ -754,9 +754,9 @@ After deleting the final element, ensure that the deque returns to a consistent 
 
 For a circular-array deque, the rear index is:
 
-\[
+$$
 (front + count - 1) \bmod capacity
-\]
+$$
 
 The formula must account for wrap-around.
 

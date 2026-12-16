@@ -231,15 +231,15 @@ Failure rate measures how frequently failures occur over a specified period.
 
 A simple observed failure rate is:
 
-\[
+$$
 \lambda = \frac{\text{Number of failures}}{\text{Total operating time}}
-\]
+$$
 
 For example, if a service experiences four failures during 2,000 operating hours:
 
-\[
+$$
 \lambda = \frac{4}{2000} = 0.002
-\]
+$$
 
 The observed failure rate is 0.002 failures per operating hour.
 
@@ -249,15 +249,15 @@ This calculation assumes that the observation period and operating conditions ar
 
 MTBF measures the average operating time between failures of a repairable system.
 
-\[
+$$
 MTBF = \frac{\text{Total operating time}}{\text{Number of failures}}
-\]
+$$
 
 For example, if a repairable server operates for 2,000 hours and experiences four failures:
 
-\[
+$$
 MTBF = \frac{2000}{4} = 500 \text{ hours}
-\]
+$$
 
 The average operating time between failures is 500 hours.
 
@@ -267,9 +267,9 @@ MTBF is a statistical measure, not a guarantee that the next failure will occur 
 
 MTTF measures the average time until failure for a non-repairable component or system.
 
-\[
+$$
 MTTF = \frac{\text{Total operating time}}{\text{Number of failed units}}
-\]
+$$
 
 It is commonly used when evaluating components that are replaced rather than repaired.
 
@@ -279,15 +279,15 @@ Examples include certain hardware components and disposable system elements.
 
 MTTR measures the average time required to repair a failed system and restore its operation.
 
-\[
+$$
 MTTR = \frac{\text{Total repair time}}{\text{Number of repairs}}
-\]
+$$
 
 For example, if four incidents require a total of eight hours to repair:
 
-\[
+$$
 MTTR = \frac{8}{4} = 2 \text{ hours}
-\]
+$$
 
 MTTR can be an important operational metric because shorter recovery times can improve availability.
 
@@ -297,9 +297,9 @@ Be precise about what MTTR means in a particular organization. It may refer to r
 
 For a system with a constant failure rate and an exponential time-to-failure distribution, reliability can be modeled as:
 
-\[
+$$
 R(t) = e^{-\lambda t}
-\]
+$$
 
 Where:
 
@@ -309,13 +309,13 @@ Where:
 
 For example, if the failure rate is 0.001 failures per hour and the system operates for 100 hours:
 
-\[
+$$
 R(100) = e^{-0.001 \times 100}
-\]
+$$
 
-\[
+$$
 R(100) \approx 0.9048
-\]
+$$
 
 The modeled probability of failure-free operation over 100 hours is approximately 90.48%.
 
@@ -327,9 +327,9 @@ Reliability and availability measure different properties.
 
 For a repairable system under a simplified steady-state model:
 
-\[
+$$
 Availability = \frac{MTBF}{MTBF + MTTR}
-\]
+$$
 
 Suppose:
 
@@ -338,13 +338,13 @@ Suppose:
 
 Then:
 
-\[
+$$
 Availability = \frac{500}{500 + 2}
-\]
+$$
 
-\[
+$$
 Availability \approx 0.9960 = 99.60\%
-\]
+$$
 
 The system has approximately 99.60% modeled steady-state availability.
 
@@ -371,9 +371,9 @@ If any required component fails, the complete system fails.
 
 For independent component failures:
 
-\[
+$$
 R_{series} = R_1 \times R_2 \times \cdots \times R_n
-\]
+$$
 
 For example, consider three independent components:
 
@@ -383,13 +383,13 @@ For example, consider three independent components:
 
 The overall series reliability is:
 
-\[
+$$
 R_{series} = 0.99 \times 0.98 \times 0.99
-\]
+$$
 
-\[
+$$
 R_{series} \approx 0.9605
-\]
+$$
 
 The overall reliability is approximately 96.05%.
 
@@ -408,19 +408,19 @@ A parallel system can continue operating when at least one of its redundant comp
 
 For independent components, where either component can independently satisfy the requirement:
 
-\[
+$$
 R_{parallel} = 1 - \prod_{i=1}^{n}(1-R_i)
-\]
+$$
 
 For two independent components with reliability of 0.90 each:
 
-\[
+$$
 R_{parallel} = 1 - (1-0.90)^2
-\]
+$$
 
-\[
+$$
 R_{parallel} = 0.99
-\]
+$$
 
 The modeled system reliability becomes 99%.
 
@@ -530,9 +530,9 @@ A typical FMEA considers:
 
 A commonly used risk priority number is:
 
-\[
+$$
 RPN = Severity \times Occurrence \times Detection
-\]
+$$
 
 Each factor is assigned a score according to the organization's assessment scale.
 

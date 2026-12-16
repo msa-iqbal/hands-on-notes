@@ -101,7 +101,7 @@ Set the router identity:
 
 Verify:
 
-```routeros id="f7z3lk"
+```routeros
 /system/identity/print
 ```
 
@@ -109,21 +109,21 @@ Verify:
 
 Create interface lists:
 
-```routeros id="w3d4km"
+```routeros
 /interface/list/add name=WAN
 /interface/list/add name=LAN
 ```
 
 Add both WAN interfaces:
 
-```routeros id="6qg6ga"
+```routeros
 /interface/list/member/add list=WAN interface=ether1
 /interface/list/member/add list=WAN interface=ether2
 ```
 
 Add the LAN interface:
 
-```routeros id="f9q5su"
+```routeros
 /interface/list/member/add list=LAN interface=ether3
 ```
 
@@ -133,31 +133,31 @@ These interface lists simplify NAT and firewall configuration.
 
 Assign a private IP address to the LAN interface:
 
-```routeros id="8w9qz4"
+```routeros
 /ip/address/add address=192.168.10.1/24 interface=ether3 comment="LAN Gateway"
 ```
 
 Create a DHCP pool:
 
-```routeros id="4f3v2q"
+```routeros
 /ip/pool/add name=lan-pool ranges=192.168.10.100-192.168.10.200
 ```
 
 Create a DHCP server:
 
-```routeros id="7z5g2m"
+```routeros
 /ip/dhcp-server/add name=lan-dhcp interface=ether3 address-pool=lan-pool lease-time=12h disabled=no
 ```
 
 Configure the DHCP network:
 
-```routeros id="w6k5nb"
+```routeros
 /ip/dhcp-server/network/add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=192.168.10.1
 ```
 
 Configure DNS:
 
-```routeros id="a3n8vm"
+```routeros
 /ip/dns/set servers=1.1.1.1,8.8.8.8 allow-remote-requests=yes
 ```
 
@@ -167,7 +167,7 @@ Protect recursive DNS access with an appropriate input firewall policy that perm
 
 Configure the primary ISP connection through DHCP:
 
-```routeros id="b6c7dn"
+```routeros
 /ip/dhcp-client/add interface=ether1 add-default-route=yes default-route-distance=1 use-peer-dns=no disabled=no comment="Primary WAN"
 ```
 
@@ -179,7 +179,7 @@ A lower route distance makes this route preferred over a competing route to the 
 
 Configure the backup ISP connection:
 
-```routeros id="v5x8qt"
+```routeros
 /ip/dhcp-client/add interface=ether2 add-default-route=yes default-route-distance=2 use-peer-dns=no disabled=no comment="Backup WAN"
 ```
 

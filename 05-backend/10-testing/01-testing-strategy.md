@@ -105,9 +105,9 @@ A practical risk assessment considers:
 
 A simple conceptual risk calculation is:
 
-\[
+$$
 Risk = Probability \times Impact
-\]
+$$
 
 The result is not necessarily a formal numerical measurement. It helps teams compare risks and prioritize their testing efforts.
 

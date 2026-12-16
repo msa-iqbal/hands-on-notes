@@ -14,15 +14,15 @@ Eventually, it must reach a problem that can be solved without further recursion
 
 Consider calculating a factorial:
 
-\[
+$$
 n! = n \times (n-1)!
-\]
+$$
 
 The recursive definition eventually reaches:
 
-\[
+$$
 0! = 1
-\]
+$$
 
 The base case is therefore `n === 0`.
 
@@ -75,9 +75,9 @@ function sumTo(n: number): number {
 
 For `sumTo(4)`:
 
-\[
+$$
 4 + 3 + 2 + 1 + 0 = 10
-\]
+$$
 
 The base case returns zero, allowing every pending call to calculate its result.
 
@@ -260,14 +260,14 @@ A base case must account for every valid input that can terminate the recursive 
 
 Consider Fibonacci numbers:
 
-\[
+$$
 F(n) =
 \begin{cases}
 0 & n = 0 \\
 1 & n = 1 \\
 F(n-1) + F(n-2) & n > 1
 \end{cases}
-\]
+$$
 
 Both zero and one are base cases.
 
@@ -527,9 +527,9 @@ First, prove that the function returns the correct result for its simplest input
 
 For factorial:
 
-\[
+$$
 0! = 1
-\]
+$$
 
 The implementation returns one when `n` is zero, so the base case is correct.
 
@@ -539,21 +539,21 @@ Next, assume the recursive function correctly solves a smaller input.
 
 For factorial, assume:
 
-\[
+$$
 factorial(n-1) = (n-1)!
-\]
+$$
 
 The recursive implementation calculates:
 
-\[
+$$
 n \times factorial(n-1)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 n \times (n-1)! = n!
-\]
+$$
 
 The recursive step produces the correct result if the smaller problem is correct.
 
@@ -563,9 +563,9 @@ Finally, prove that repeated recursive calls eventually reach the base case.
 
 For factorial, the argument decreases by one on each call:
 
-\[
+$$
 n,\ n-1,\ n-2,\ \ldots,\ 1,\ 0
-\]
+$$
 
 For a non-negative integer input, this sequence reaches zero after a finite number of calls.
 

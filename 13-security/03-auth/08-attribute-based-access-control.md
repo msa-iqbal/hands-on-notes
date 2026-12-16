@@ -37,7 +37,7 @@ ABAC is an authorization model that evaluates attributes and policies to determi
 
 A simplified authorization decision can be represented as:
 
-```text id="s2n9ar"
+```text
 Subject Attributes
        |
        |
@@ -58,7 +58,7 @@ Environment Attributes
 
 Example:
 
-```text id="9mk5dx"
+```text
 Subject:
     Department = Finance
     Clearance = Confidential
@@ -176,7 +176,7 @@ An action should represent the actual operation being performed, not merely the 
 
 For example, two endpoints using `POST` may represent completely different operations:
 
-```text id="p83lkv"
+```text
 POST /documents
     Action: document.create
 
@@ -210,7 +210,7 @@ They must be obtained from reliable sources rather than blindly trusting client-
 
 ABAC evaluates four primary attribute categories:
 
-```mermaid id="p3wqcu"
+```mermaid
 flowchart TD
     S["Subject Attributes"] --> P["ABAC Policy Engine"]
     R["Resource Attributes"] --> P
@@ -229,7 +229,7 @@ An ABAC policy defines the conditions under which access is permitted or denied.
 
 Example:
 
-```text id="xm4k5y"
+```text
 PERMIT access when:
 
 Subject.department == Resource.department
@@ -253,9 +253,9 @@ This policy allows access only when the subject, resource, and environment satis
 
 A simplified authorization function can be represented as:
 
-\[
+$$
 Decision = Policy(S, R, A, E)
-\]
+$$
 
 Where:
 
@@ -266,9 +266,9 @@ Where:
 
 The result may be:
 
-\[
+$$
 Decision \in \{Permit, Deny\}
-\]
+$$
 
 Real policy engines may also return additional outcomes, such as NotApplicable or Indeterminate.
 
@@ -293,7 +293,7 @@ An application can use RBAC to establish general permissions and ABAC to evaluat
 
 Example:
 
-```text id="z0ue9m"
+```text
 User Role:
     Manager
 
@@ -361,7 +361,7 @@ Examples:
 
 ### 🖆 ABAC Architecture Diagram
 
-```mermaid id="n1w8pr"
+```mermaid
 flowchart TD
     U["User or Service"] --> PEP["Policy Enforcement Point"]
     PEP --> PDP["Policy Decision Point"]
@@ -398,7 +398,7 @@ A policy typically defines:
 
 Example:
 
-```json id="d8bq7p"
+```json
 {
   "id": "finance-document-read",
   "description": "Allow finance employees to read finance documents",
@@ -420,7 +420,7 @@ A policy can compare subject and resource attributes.
 
 Example:
 
-```javascript id="1ycr22"
+```javascript
 const isSameDepartment =
   subject.department === resource.department;
 ```
@@ -433,7 +433,7 @@ Policies may compare numeric attributes.
 
 Example:
 
-```javascript id="2g7wex"
+```javascript
 const hasRequiredClearance =
   subject.clearanceLevel >= resource.classificationLevel;
 ```
@@ -448,7 +448,7 @@ A policy may restrict access according to the current time.
 
 Example:
 
-```javascript id="n6qkz4"
+```javascript
 function isWithinWorkingHours(date) {
   const hour = date.getHours();
 
@@ -466,7 +466,7 @@ An environment condition may require a managed device.
 
 Example:
 
-```javascript id="0p2qxr"
+```javascript
 const deviceIsTrusted =
   environment.deviceManaged === true;
 ```
@@ -475,7 +475,7 @@ The device-management assertion must come from a trusted device-management or id
 
 A client-provided field such as:
 
-```json id="h4u3qt"
+```json
 {
   "deviceManaged": true
 }
@@ -491,7 +491,7 @@ An authorization request contains the information needed to evaluate a policy.
 
 Example:
 
-```json id="n4b4yf"
+```json
 {
   "subject": {
     "id": "user-123",
@@ -516,7 +516,7 @@ The subject and resource attributes should be loaded or verified through trusted
 
 ### 🖆 Policy Evaluation Process
 
-```mermaid id="u2ax7c"
+```mermaid
 sequenceDiagram
     participant U as User
     participant PEP as Enforcement Point
@@ -573,7 +573,7 @@ Default deny means access is rejected unless an applicable policy explicitly per
 
 Example:
 
-```javascript id="c2s0bb"
+```javascript
 function authorize(decision) {
   if (decision === "Permit") {
     return true;
@@ -629,7 +629,7 @@ An application can send structured input to OPA and enforce the returned decisio
 
 ### 🖆 Example Policy Input
 
-```json id="3m4x1a"
+```json
 {
   "subject": {
     "department": "finance",
@@ -652,7 +652,7 @@ The application remains responsible for ensuring that the input attributes are t
 
 A simple ABAC implementation might use:
 
-```text id="z6r3vt"
+```text
 src/
 ├── auth/
 │   └── authentication.middleware.js
@@ -681,7 +681,7 @@ Responsibilities:
 
 A policy evaluation request can be represented as:
 
-```javascript id="i3mtj6"
+```javascript
 const request = {
   subject: {
     id: user.id,
@@ -711,7 +711,7 @@ All security-sensitive attributes should come from trusted sources.
 
 A basic policy evaluator:
 
-```javascript id="5d1l7w"
+```javascript
 function evaluateDocumentReadPolicy(input) {
   const {
     subject,
@@ -755,7 +755,7 @@ Complex or externally managed policies should use a maintained policy engine rat
 
 A simplified Express middleware:
 
-```javascript id="r2nyjm"
+```javascript
 function requireDocumentAccess(action) {
   return async (req, res, next) => {
     try {
@@ -806,7 +806,7 @@ function requireDocumentAccess(action) {
 
 Usage:
 
-```javascript id="r8r4s1"
+```javascript
 app.get(
   "/documents/:id",
   requireAuthentication,
@@ -823,7 +823,7 @@ Never accept sensitive authorization attributes directly from request bodies wit
 
 Unsafe example:
 
-```javascript id="v2j0mx"
+```javascript
 const subject = {
   department: req.body.department,
   clearanceLevel: req.body.clearanceLevel
@@ -834,7 +834,7 @@ A client could manipulate these values.
 
 Instead, retrieve the subject's authoritative attributes from a trusted identity or application data source.
 
-```javascript id="u5v1kt"
+```javascript
 const subject = await userRepository.findById(
   req.user.id
 );
@@ -857,7 +857,7 @@ ABAC attributes may be stored in:
 
 Example user table:
 
-```sql id="7d1z7v"
+```sql
 ALTER TABLE users
 ADD COLUMN department VARCHAR(100),
 ADD COLUMN clearance_level INTEGER,
@@ -866,7 +866,7 @@ ADD COLUMN employment_status VARCHAR(30);
 
 Example document table:
 
-```sql id="3z5dka"
+```sql
 ALTER TABLE documents
 ADD COLUMN department VARCHAR(100),
 ADD COLUMN classification_level INTEGER;
@@ -878,7 +878,7 @@ Policies may be stored as version-controlled files or managed in a database.
 
 A simplified policy table:
 
-```sql id="w4d4mb"
+```sql
 CREATE TABLE authorization_policies (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(150) NOT NULL UNIQUE,
@@ -918,7 +918,7 @@ Attribute spoofing occurs when an attacker manipulates an attribute to satisfy a
 
 Example:
 
-```text id="a5w6vg"
+```text
 Expected:
     department = finance
 
@@ -983,7 +983,7 @@ For sensitive operations, the application should not interpret an error as permi
 
 Recommended behavior:
 
-```text id="u6u5ap"
+```text
 Policy Evaluation
        |
        v

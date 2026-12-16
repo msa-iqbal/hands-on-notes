@@ -43,7 +43,7 @@ EXPIRE key seconds [NX | XX | GT | LT]
 
 Example:
 
-```redis id="j8n0fw"
+```redis
 SET session:1001 "authenticated"
 
 EXPIRE session:1001 3600
@@ -53,7 +53,7 @@ The key expires after 3,600 seconds (one hour).
 
 Check the remaining lifetime:
 
-```redis id="k2c6rq"
+```redis
 TTL session:1001
 ```
 
@@ -74,7 +74,7 @@ PEXPIRE key milliseconds [NX | XX | GT | LT]
 
 Example:
 
-```redis id="y0m2tv"
+```redis
 SET otp:1001 "482913"
 
 PEXPIRE otp:1001 300000
@@ -84,7 +84,7 @@ The key expires after 300,000 milliseconds (five minutes).
 
 Inspect its remaining lifetime:
 
-```redis id="b9j6xw"
+```redis
 PTTL otp:1001
 ```
 
@@ -118,7 +118,7 @@ EXPIREAT key unix-time-seconds [NX | XX | GT | LT]
 
 Example:
 
-```redis id="d9r6sq"
+```redis
 SET campaign:1001 "active"
 
 EXPIREAT campaign:1001 1790000000
@@ -128,7 +128,7 @@ The key expires at the specified Unix timestamp.
 
 Inspect its expiration timestamp:
 
-```redis id="2yx2zz"
+```redis
 EXPIRETIME campaign:1001
 ```
 
@@ -144,7 +144,7 @@ PEXPIREAT key unix-time-milliseconds [NX | XX | GT | LT]
 
 Example:
 
-```redis id="3g0ubf"
+```redis
 SET campaign:1002 "active"
 
 PEXPIREAT campaign:1002 1790000000000
@@ -172,7 +172,7 @@ These options are available with `EXPIRE`, `PEXPIRE`, `EXPIREAT`, and `PEXPIREAT
 
 Sets expiration only when the key does not already have an expiration.
 
-```redis id="n7f8cw"
+```redis
 SET session:1001 "active"
 
 EXPIRE session:1001 3600 NX
@@ -184,7 +184,7 @@ If the key already has a TTL, `NX` prevents the new expiration from being assign
 
 Sets expiration only when the key already has an expiration.
 
-```redis id="p6j7qu"
+```redis
 EXPIRE session:1001 3600 XX
 ```
 
@@ -194,7 +194,7 @@ If the key is persistent, the command does not assign an expiration.
 
 Changes expiration only when the new expiration deadline is greater than the existing expiration deadline.
 
-```redis id="n4k2rm"
+```redis
 EXPIRE session:1001 7200 GT
 ```
 
@@ -204,7 +204,7 @@ This is useful when extending a key's lifetime without accidentally shortening i
 
 Changes expiration only when the new expiration deadline is less than the existing expiration deadline.
 
-```redis id="x8v4pw"
+```redis
 EXPIRE session:1001 300 LT
 ```
 
@@ -231,7 +231,7 @@ Redis provides commands to retrieve the absolute expiration timestamp of a key.
 
 Returns the expiration timestamp in Unix seconds.
 
-```redis id="b8v2qp"
+```redis
 SET session:1001 "active" EX 3600
 
 EXPIRETIME session:1001
@@ -253,7 +253,7 @@ Return values:
 
 Returns the expiration timestamp in Unix milliseconds.
 
-```redis id="w7j4ds"
+```redis
 SET session:1001 "active" EX 3600
 
 PEXPIRETIME session:1001
@@ -296,31 +296,31 @@ PERSIST key
 
 Example:
 
-```redis id="u2p8nk"
+```redis
 SET session:1001 "active" EX 3600
 ```
 
 Inspect expiration:
 
-```redis id="e3n6fv"
+```redis
 TTL session:1001
 ```
 
 Remove expiration:
 
-```redis id="m6r9yc"
+```redis
 PERSIST session:1001
 ```
 
 Verify:
 
-```redis id="v5h8wx"
+```redis
 TTL session:1001
 ```
 
 Result:
 
-```text id="j3k7qs"
+```text
 (integer) -1
 ```
 
@@ -335,13 +335,13 @@ An ordinary `SET` command removes the existing TTL.
 
 Example:
 
-```redis id="g4v7nx"
+```redis
 SET cache:user:1001 "old-data" EX 600
 ```
 
 Update the value:
 
-```redis id="k2w5mz"
+```redis
 SET cache:user:1001 "new-data"
 ```
 
@@ -349,19 +349,19 @@ The key now has no expiration.
 
 Check:
 
-```redis id="r8p3yd"
+```redis
 TTL cache:user:1001
 ```
 
 Result:
 
-```text id="t5j9qb"
+```text
 (integer) -1
 ```
 
 To preserve the existing expiration:
 
-```redis id="n6c2fx"
+```redis
 SET cache:user:1001 "updated-data" KEEPTTL
 ```
 
@@ -375,13 +375,13 @@ A sliding session extends its expiration whenever the user performs an eligible 
 
 Create a session:
 
-```redis id="b7m3vp"
+```redis
 SET session:abc123 "user:1001" EX 1800
 ```
 
 After a valid user request:
 
-```redis id="y4q8nw"
+```redis
 EXPIRE session:abc123 1800
 ```
 
@@ -395,7 +395,7 @@ A fixed session has an expiration deadline that does not move when the user rema
 
 Create a session:
 
-```redis id="z5k2wm"
+```redis
 SET session:abc123 "user:1001" EX 3600
 ```
 
@@ -407,7 +407,7 @@ This is useful when applications require a maximum session lifetime.
 
 Reserve a resource temporarily:
 
-```redis id="w9n3kf"
+```redis
 SET reservation:order:1001 "pending" EX 600 NX
 ```
 
@@ -421,7 +421,7 @@ For production reservation systems, resource ownership, atomic state transitions
 
 Create a verification token:
 
-```redis id="q6m4vx"
+```redis
 SET auth:reset:1001 "token-value" EX 900
 ```
 
@@ -429,13 +429,13 @@ The token expires after fifteen minutes.
 
 Inspect its remaining lifetime:
 
-```redis id="p3r8yw"
+```redis
 TTL auth:reset:1001
 ```
 
 Remove it after successful verification:
 
-```redis id="v2k5nm"
+```redis
 DEL auth:reset:1001
 ```
 
@@ -604,7 +604,7 @@ Check the documentation for your deployed version before using newer options or 
 
 Create a key:
 
-```redis id="e4k8vn"
+```redis
 SET user:1001 "Alice"
 ```
 
@@ -622,7 +622,7 @@ Tasks:
 
 Create a temporary key:
 
-```redis id="p9w2mx"
+```redis
 SET cache:product:101 "Keyboard" EX 600
 ```
 

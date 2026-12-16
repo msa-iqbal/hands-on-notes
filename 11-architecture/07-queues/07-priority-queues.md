@@ -477,9 +477,9 @@ Priority aging gradually increases a task's priority according to its waiting ti
 
 One simplified model is:
 
-\[
+$$
 P_{effective} = P_{base} - \alpha T
-\]
+$$
 
 Where:
 
@@ -492,13 +492,13 @@ This formula assumes lower numeric values represent higher priority.
 
 For example, if a task has an original priority of 5, an aging rate of 0.5, and has waited for 4 time units:
 
-\[
+$$
 P_{effective} = 5 - (0.5 \times 4)
-\]
+$$
 
-\[
+$$
 P_{effective} = 3
-\]
+$$
 
 Its effective priority improves from 5 to 3.
 

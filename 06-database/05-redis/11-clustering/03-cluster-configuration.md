@@ -129,9 +129,9 @@ Each Redis instance requires a client port and a cluster bus port.
 
 By default, the cluster bus port is calculated as:
 
-\[
+$$
 \text{Cluster Bus Port} = \text{Redis Port} + 10000
-\]
+$$
 
 Example:
 
@@ -372,12 +372,10 @@ Primary A: 6379
     v
 Replica A: 6382
 
-
 Primary B: 6380
     |
     v
 Replica B: 6383
-
 
 Primary C: 6381
     |
@@ -635,8 +633,6 @@ Docker makes it easier to create repeatable Redis Cluster development environmen
 A local cluster can run six Redis containers.
 
 The following Compose example uses one container per Redis instance and a shared bridge network.
-
-<text></text>
 
 ```yaml
 services:

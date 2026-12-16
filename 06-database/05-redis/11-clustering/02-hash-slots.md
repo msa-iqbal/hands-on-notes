@@ -14,9 +14,9 @@ A hash slot is a logical partition of the Redis Cluster keyspace.
 
 Redis Cluster defines exactly 16,384 hash slots:
 
-\[
+$$
 0 \leq \text{slot} \leq 16383
-\]
+$$
 
 Every key belongs to exactly one hash slot.
 
@@ -61,9 +61,9 @@ Redis uses CRC16 to calculate the hash slot of a key.
 
 The calculation is:
 
-\[
+$$
 \text{slot} = \operatorname{CRC16}(\text{key}) \bmod 16384
-\]
+$$
 
 The process is:
 

@@ -78,7 +78,7 @@ function ContactForm() {
       </label>
 
       <input
-        id="name"
+
         name="name"
         type="text"
       />
@@ -463,7 +463,7 @@ function NameField({ value, onChange, error }) {
       </label>
 
       <input
-        id="name"
+
         name="name"
         value={value}
         onChange={onChange}
@@ -472,7 +472,7 @@ function NameField({ value, onChange, error }) {
       />
 
       {error && (
-        <p id="name-error" role="alert">
+        <p role="alert">
           {error}
         </p>
       )}
@@ -566,7 +566,7 @@ function RegistrationForm() {
         <label htmlFor="name">Name</label>
 
         <input
-          id="name"
+
           name="name"
           value={form.name}
           onChange={handleChange}
@@ -575,7 +575,7 @@ function RegistrationForm() {
         />
 
         {errors.name && (
-          <p id="name-error" role="alert">
+          <p role="alert">
             {errors.name}
           </p>
         )}
@@ -585,7 +585,7 @@ function RegistrationForm() {
         <label htmlFor="email">Email</label>
 
         <input
-          id="email"
+
           name="email"
           type="email"
           value={form.email}
@@ -595,7 +595,7 @@ function RegistrationForm() {
         />
 
         {errors.email && (
-          <p id="email-error" role="alert">
+          <p role="alert">
             {errors.email}
           </p>
         )}
@@ -605,7 +605,7 @@ function RegistrationForm() {
         <label htmlFor="password">Password</label>
 
         <input
-          id="password"
+
           name="password"
           type="password"
           value={form.password}
@@ -615,7 +615,7 @@ function RegistrationForm() {
         />
 
         {errors.password && (
-          <p id="password-error" role="alert">
+          <p role="alert">
             {errors.password}
           </p>
         )}
@@ -627,7 +627,7 @@ function RegistrationForm() {
         </label>
 
         <input
-          id="confirmPassword"
+
           name="confirmPassword"
           type="password"
           value={form.confirmPassword}
@@ -639,7 +639,7 @@ function RegistrationForm() {
         />
 
         {errors.confirmPassword && (
-          <p id="confirmPassword-error" role="alert">
+          <p role="alert">
             {errors.confirmPassword}
           </p>
         )}

@@ -39,9 +39,9 @@ Frequency and wavelength are inversely proportional.
 
 The wavelength of an electromagnetic wave can be calculated using:
 
-\[
+$$
 \lambda = \frac{c}{f}
-\]
+$$
 
 Where:
 

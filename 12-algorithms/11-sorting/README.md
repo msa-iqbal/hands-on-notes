@@ -89,9 +89,9 @@ Examples:
 
 For general comparison-based sorting, the worst-case lower bound is:
 
-\[
+$$
 \Omega(n\log n)
-\]
+$$
 
 This lower bound applies to algorithms that rely exclusively on comparisons and must correctly sort arbitrary distinct keys.
 

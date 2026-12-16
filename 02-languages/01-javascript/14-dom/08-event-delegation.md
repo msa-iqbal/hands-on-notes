@@ -22,7 +22,7 @@ Consider a list containing multiple items.
 Without event delegation, we might attach an event listener to every list item.
 
 ```html
-<ul id="list">
+<ul>
   <li>JavaScript</li>
   <li>TypeScript</li>
   <li>Python</li>
@@ -64,7 +64,7 @@ Event delegation follows this process:
 Example:
 
 ```html
-<ul id="list">
+<ul>
   <li>JavaScript</li>
   <li>TypeScript</li>
   <li>Python</li>
@@ -102,7 +102,7 @@ However, the target may be a nested element rather than the expected child.
 Example:
 
 ```html
-<ul id="list">
+<ul>
   <li>
     <span>JavaScript</span>
   </li>
@@ -128,7 +128,7 @@ element.closest(selector);
 Example:
 
 ```html
-<ul id="list">
+<ul>
   <li>
     <span>JavaScript</span>
   </li>
@@ -158,12 +158,12 @@ One of the biggest advantages of event delegation is that it works with elements
 Example:
 
 ```html
-<ul id="list">
+<ul>
   <li>JavaScript</li>
   <li>TypeScript</li>
 </ul>
 
-<button id="addItem">Add Item</button>
+<button>Add Item</button>
 
 <script>
   const list = document.querySelector("#list");
@@ -198,7 +198,7 @@ A parent can handle different actions based on attributes or selectors.
 Example:
 
 ```html
-<div id="actions">
+<div>
   <button data-action="save">Save</button>
   <button data-action="edit">Edit</button>
   <button data-action="delete">Delete</button>
@@ -244,7 +244,7 @@ Event delegation is useful for tables containing many rows.
 Example:
 
 ```html
-<table id="users">
+<table>
   <tbody>
     <tr>
       <td>John</td>
@@ -390,7 +390,7 @@ A parent form can handle input events from multiple form controls.
 Example:
 
 ```html
-<form id="profileForm">
+<form>
   <input name="username" placeholder="Username">
   <input name="email" placeholder="Email">
 
@@ -471,10 +471,10 @@ Build a todo list where items can be completed or deleted using event delegation
 
 ```html
 <div>
-  <input id="todoInput" type="text" placeholder="Enter a task">
-  <button id="addTodo">Add Todo</button>
+  <input type="text" placeholder="Enter a task">
+  <button>Add Todo</button>
 
-  <ul id="todoList"></ul>
+  <ul></ul>
 </div>
 
 <script>

@@ -6,9 +6,9 @@ Instead of examining every element sequentially, Binary Search uses the ordering
 
 For an array containing \(n\) elements, Binary Search requires at most approximately:
 
-\[
+$$
 \lceil \log_2(n+1) \rceil
-\]
+$$
 
 comparisons for the standard iterative search under the usual worst-case model.
 
@@ -53,9 +53,9 @@ Binary Search maintains two boundaries:
 
 The algorithm calculates the middle index:
 
-\[
+$$
 mid=left+\left\lfloor\frac{right-left}{2}\right\rfloor
-\]
+$$
 
 It then compares the middle element with the target.
 
@@ -69,17 +69,17 @@ If the middle element equals the target, return its index.
 
 If the middle element is smaller than the target, search the right half.
 
-\[
+$$
 left=mid+1
-\]
+$$
 
 **Target Is Smaller**
 
 If the middle element is greater than the target, search the left half.
 
-\[
+$$
 right=mid-1
-\]
+$$
 
 The process continues until the target is found or the search interval becomes empty.
 
@@ -239,17 +239,17 @@ The recursive implementation is expressive, but the iterative implementation avo
 
 Another common implementation uses a half-open interval:
 
-\[
+$$
 [left,right)
-\]
+$$
 
 The left boundary is included, while the right boundary is excluded.
 
 This means the search interval contains indexes satisfying:
 
-\[
+$$
 left\le i<right
-\]
+$$
 
 The initial interval is:
 
@@ -301,9 +301,9 @@ Lower Bound finds the first index where an element is greater than or equal to t
 
 Formally, it finds the smallest index \(i\) satisfying:
 
-\[
+$$
 A[i]\ge target
-\]
+$$
 
 If no such element exists, it returns the array length.
 
@@ -356,9 +356,9 @@ Upper Bound finds the first index where an element is strictly greater than the 
 
 Formally, it finds the smallest index \(i\) satisfying:
 
-\[
+$$
 A[i]>target
-\]
+$$
 
 If no such element exists, it returns the array length.
 
@@ -460,9 +460,9 @@ Both operations run in \(O(\log n)\) time.
 
 Once Lower Bound and Upper Bound are available, the number of occurrences can be calculated by subtracting their positions.
 
-\[
+$$
 count=upperBound(target)-lowerBound(target)
-\]
+$$
 
 Implementation:
 
@@ -759,9 +759,9 @@ A loop invariant is a property that remains true throughout each iteration.
 
 For the standard closed-interval implementation, the target, if present, remains within the active interval:
 
-\[
+$$
 left\le targetIndex\le right
-\]
+$$
 
 The algorithm maintains this condition by discarding only elements proven to be smaller or larger than the target.
 
@@ -779,9 +779,9 @@ Each comparison removes only a region that cannot contain the target because the
 
 The loop ends when the target is found or when:
 
-\[
+$$
 left>right
-\]
+$$
 
 At that point, no candidate positions remain.
 
@@ -840,15 +840,15 @@ Failing to exclude the checked middle element can cause an infinite loop.
 
 Closed intervals use:
 
-\[
+$$
 [left,right]
-\]
+$$
 
 Half-open intervals use:
 
-\[
+$$
 [left,right)
-\]
+$$
 
 Their initialization, loop conditions, and boundary updates are different. Mixing them leads to off-by-one errors.
 
@@ -872,39 +872,39 @@ Each iteration approximately halves the remaining search interval.
 
 The recurrence is:
 
-\[
+$$
 T(n)=T(n/2)+O(1)
-\]
+$$
 
 Solving the recurrence gives:
 
-\[
+$$
 T(n)=O(\log n)
-\]
+$$
 
 **Best Case**
 
 The target is the middle element of the initial interval.
 
-\[
+$$
 T(n)=O(1)
-\]
+$$
 
 **Average Case**
 
 The number of interval reductions grows logarithmically.
 
-\[
+$$
 T(n)=O(\log n)
-\]
+$$
 
 **Worst Case**
 
 The algorithm continues until the search interval becomes empty.
 
-\[
+$$
 T(n)=O(\log n)
-\]
+$$
 
 **Space Complexity**
 

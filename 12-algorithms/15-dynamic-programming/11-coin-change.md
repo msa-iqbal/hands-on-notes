@@ -108,18 +108,18 @@ The optimal solution is:
 
 Minimum number of coins:
 
-\[
+$$
 2 + 1 = 3
-\]
+$$
 
 # 🗁 DP State
 
 Define:
 
-\[
+$$
 DP[x] =
 \text{minimum number of coins required to make amount } x
-\]
+$$
 
 The state represents the optimal answer for each amount from zero through the target.
 
@@ -127,17 +127,17 @@ The state represents the optimal answer for each amount from zero through the ta
 
 An amount of zero requires no coins.
 
-\[
+$$
 DP[0] = 0
-\]
+$$
 
 Every positive amount initially has an unreachable state.
 
 We can represent this using infinity:
 
-\[
+$$
 DP[x] = \infty
-\]
+$$
 
 for all positive amounts before processing any transitions.
 
@@ -147,32 +147,32 @@ For each amount `x`, consider every coin denomination `c`.
 
 If:
 
-\[
+$$
 c \leq x
-\]
+$$
 
 then using coin `c` leaves a remaining amount:
 
-\[
+$$
 x-c
-\]
+$$
 
 The transition is:
 
-\[
+$$
 DP[x] = \min(DP[x], DP[x-c] + 1)
-\]
+$$
 
 The complete recurrence is:
 
-\[
+$$
 DP[x] =
 \begin{cases}
 0 & \text{if } x = 0 \\
 1 + \min\limits_{\substack{c \in Coins\\c \leq x}} DP[x-c]
 & \text{otherwise}
 \end{cases}
-\]
+$$
 
 Only reachable previous states should contribute to the minimum.
 
@@ -236,15 +236,15 @@ Let:
 
 Time complexity:
 
-\[
+$$
 O(A \times C)
-\]
+$$
 
 Auxiliary space complexity:
 
-\[
+$$
 O(A)
-\]
+$$
 
 The algorithm evaluates every amount and considers every denomination.
 
@@ -282,9 +282,9 @@ The resulting DP array is:
 
 Therefore:
 
-\[
+$$
 DP[11] = 3
-\]
+$$
 
 # 🗁 Reconstructing the Minimum Coin Solution
 
@@ -443,16 +443,16 @@ There are four combinations.
 
 Define:
 
-\[
+$$
 DP[x] =
 \text{number of combinations that produce amount } x
-\]
+$$
 
 The initial state is:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
 There is exactly one way to make zero: choose no coins.
 
@@ -462,15 +462,15 @@ All other states begin at zero.
 
 For each denomination `c`, update every amount that can include that denomination:
 
-\[
+$$
 DP[x] = DP[x] + DP[x-c]
-\]
+$$
 
 where:
 
-\[
+$$
 x \geq c
-\]
+$$
 
 The key is processing coin denominations in the outer loop and amounts in ascending order.
 
@@ -572,9 +572,9 @@ The DP array evolves as follows:
 
 Therefore:
 
-\[
+$$
 DP[4] = 3
-\]
+$$
 
 # 🗁 Counting Ordered Coin Sequences
 
@@ -601,26 +601,26 @@ The answer is three.
 
 Define:
 
-\[
+$$
 DP[x] =
 \text{number of ordered sequences that produce amount } x
-\]
+$$
 
 Base case:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
 For every amount, consider each coin that can be selected as the final coin.
 
 The recurrence is:
 
-\[
+$$
 DP[x] =
 \sum_{\substack{c \in Coins\\c \leq x}}
 DP[x-c]
-\]
+$$
 
 # 🗁 Ordered Sequence Implementation
 
@@ -720,27 +720,27 @@ Sometimes the objective is only to determine whether an amount can be formed.
 
 Define:
 
-\[
+$$
 DP[x] =
 \begin{cases}
 true & \text{if amount } x \text{ is achievable} \\
 false & \text{otherwise}
 \end{cases}
-\]
+$$
 
 Base case:
 
-\[
+$$
 DP[0] = true
-\]
+$$
 
 Transition:
 
-\[
+$$
 DP[x] =
 \bigvee_{\substack{c \in Coins\\c \leq x}}
 DP[x-c]
-\]
+$$
 
 Implementation:
 
@@ -814,9 +814,9 @@ Therefore, an odd target is immediately unreachable.
 
 The condition is:
 
-\[
+$$
 gcd(Coins) \mid Amount
-\]
+$$
 
 This is a necessary condition, not a sufficient one.
 
@@ -864,9 +864,9 @@ console.log(canPassGcdCheck([6, 10, 14], 15)); // false
 
 The GCD check takes:
 
-\[
+$$
 O(C \log M)
-\]
+$$
 
 where `M` is the largest denomination.
 
@@ -943,9 +943,9 @@ Minimum coin change must return `-1` when the target cannot be formed.
 
 JavaScript `number` cannot represent every integer exactly beyond:
 
-\[
+$$
 2^{53} - 1
-\]
+$$
 
 For exact large combination or permutation counts, use `bigint` and initialize the DP array with `0n`.
 

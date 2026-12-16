@@ -29,7 +29,7 @@ Example:
 HTML:
 
 ```html
-<header id="header">
+<header>
   <h1>My Website</h1>
 </header>
 ```
@@ -41,15 +41,15 @@ The `#header` selector targets the element whose `id` attribute is `header`.
 The `id` attribute can be assigned to HTML elements to identify individual elements.
 
 ```html
-<header id="site-header">
+<header>
   Website Header
 </header>
 
-<main id="main-content">
+<main>
   Main Content
 </main>
 
-<footer id="site-footer">
+<footer>
   Website Footer
 </footer>
 ```
@@ -81,15 +81,15 @@ An ID is intended to be unique within an HTML document.
 Recommended:
 
 ```html
-<header id="site-header">
+<header>
   Header
 </header>
 
-<main id="main-content">
+<main>
   Main Content
 </main>
 
-<footer id="site-footer">
+<footer>
   Footer
 </footer>
 ```
@@ -97,11 +97,11 @@ Recommended:
 Avoid:
 
 ```html
-<div id="card">First Card</div>
+<div>First Card</div>
 
-<div id="card">Second Card</div>
+<div>Second Card</div>
 
-<div id="card">Third Card</div>
+<div>Third Card</div>
 ```
 
 Using the same ID on multiple elements violates the uniqueness requirement of HTML.
@@ -117,7 +117,7 @@ HTML ID values are case-sensitive when matched by CSS selectors.
 Example:
 
 ```html
-<div id="mainContent">
+<div>
   Main Content
 </div>
 ```
@@ -181,7 +181,7 @@ This targets an element that has both the `profile-card` ID and the `featured` c
 HTML:
 
 ```html
-<div id="profile-card" class="featured">
+<div class="featured">
   User Profile
 </div>
 ```
@@ -201,7 +201,7 @@ An ID selector can be combined with descendant selectors to target nested elemen
 HTML:
 
 ```html
-<main id="main-content">
+<main>
   <h1 class="title">Page Title</h1>
   <p>Page description.</p>
 </main>
@@ -257,7 +257,7 @@ ID selectors can also be combined with pseudo-elements.
 HTML:
 
 ```html
-<h1 id="page-title">About Us</h1>
+<h1>About Us</h1>
 ```
 
 The pseudo-element adds a decorative line after the heading's content.
@@ -302,7 +302,7 @@ Example:
 HTML:
 
 ```html
-<h1 id="page-title" class="title">Welcome</h1>
+<h1 class="title">Welcome</h1>
 ```
 
 The heading becomes red because the ID selector has greater specificity.
@@ -349,7 +349,7 @@ Both selectors identify HTML elements, but they serve different purposes.
 Example:
 
 ```html
-<header id="site-header" class="header">
+<header class="header">
   <h1 class="header__title">My Website</h1>
 </header>
 ```
@@ -385,17 +385,17 @@ HTML:
   <a href="#contact">Contact</a>
 </nav>
 
-<section id="about">
+<section>
   <h2>About Us</h2>
   <p>About section content.</p>
 </section>
 
-<section id="services">
+<section>
   <h2>Our Services</h2>
   <p>Services section content.</p>
 </section>
 
-<section id="contact">
+<section>
   <h2>Contact Us</h2>
   <p>Contact section content.</p>
 </section>
@@ -476,7 +476,7 @@ HTML:
 
 <input
   type="email"
-  id="email"
+
   name="email"
 >
 ```
@@ -498,11 +498,11 @@ Example:
 
 <input
   type="password"
-  id="password"
+
   aria-describedby="password-help"
 >
 
-<p id="password-help">
+<p>
   Use at least 12 characters.
 </p>
 ```
@@ -518,7 +518,7 @@ CSS ID selectors can contain escaped characters, but simple naming conventions m
 Example:
 
 ```html
-<div id="user:profile">
+<div>
   User Profile
 </div>
 ```

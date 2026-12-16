@@ -94,12 +94,11 @@ A typical stash entry records:
 
 Conceptually:
 
-```text
-              W  Working tree changes
-             /
-        S---+
-       /    \
-      H      I
+```mermaid
+flowchart TD
+    H["Commit H"] --> S["Stash Commit S"]
+    I["Commit I"] --> S
+    S --> W["Working Tree Changes"]
 ```
 
 Where:

@@ -177,7 +177,7 @@ Classification terminology varies across organizations. Some use labels such as 
 
 # 🗁 Classification Hierarchy
 
-```mermaid id="1j8v4n"
+```mermaid
 flowchart TD
     Public[Public]
     Internal[Internal]
@@ -278,7 +278,7 @@ A structured classification process typically follows these stages:
 9. Review classification periodically.
 10. Reclassify or dispose of information when necessary.
 
-```mermaid id="t4q7mf"
+```mermaid
 flowchart TD
     Discover[Discover Data Assets]
     Owner[Identify Data Owner]
@@ -469,7 +469,7 @@ Classification should influence access decisions.
 
 For example:
 
-```mermaid id="6mvyq3"
+```mermaid
 flowchart TD
     Request[Access Request]
     Identity[Verify Identity]
@@ -800,7 +800,7 @@ Data lineage describes where data originates, how it changes, and where it is co
 
 Example:
 
-```mermaid id="7ty8j2"
+```mermaid
 flowchart LR
     Source[Customer Database]
     Extract[Data Extraction]

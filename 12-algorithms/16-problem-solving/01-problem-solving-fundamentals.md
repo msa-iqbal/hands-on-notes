@@ -445,15 +445,15 @@ Prefix sums store cumulative results to make range-sum queries more efficient.
 
 For an array `numbers`, define:
 
-\[
+$$
 prefix[i] = \sum_{j=0}^{i-1} numbers[j]
-\]
+$$
 
 Then a range sum from index `left` through `right` can be calculated using:
 
-\[
+$$
 sum(left,right) = prefix[right+1] - prefix[left]
-\]
+$$
 
 This allows O(1) range-sum queries after O(n) preprocessing.
 

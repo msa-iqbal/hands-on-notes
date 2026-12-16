@@ -362,7 +362,7 @@ For example:
 
 ```html
 <section aria-labelledby="features-heading">
-  <h2 id="features-heading">Features</h2>
+  <h2>Features</h2>
 
   <p>Explore the main features of the application.</p>
 </section>

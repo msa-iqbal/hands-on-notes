@@ -36,7 +36,7 @@ A traditional array queue can waste storage positions when elements are removed 
 
 Consider an array with five positions:
 
-```text id="cj0p5v"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: | 10 | 20 | 30 | 40 | 50 |
@@ -47,7 +47,7 @@ Value: | 10 | 20 | 30 | 40 | 50 |
 
 After removing three elements:
 
-```text id="f4dj4v"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: |    |    |    | 40 | 50 |
@@ -62,7 +62,7 @@ A circular queue solves this problem by wrapping the rear position back to index
 
 ### 🖆 Circular Structure
 
-```text id="1p0ctk"
+```text
              +------+
              |  10  |
              +------+
@@ -94,9 +94,9 @@ The modulo operator returns the remainder after division.
 
 For an array of capacity \(N\), the next circular index is:
 
-\[
+$$
 \text{nextIndex} = (\text{currentIndex} + 1) \bmod N
-\]
+$$
 
 For example, with capacity five:
 
@@ -112,7 +112,7 @@ When the index reaches the last position, it returns to zero.
 
 ### 🖆 Circular Index Visualization
 
-```mermaid id="s6k5od"
+```mermaid
 flowchart LR
     A["Index 0"] --> B["Index 1"]
     B --> C["Index 2"]
@@ -148,7 +148,7 @@ The count makes it easy to distinguish between full and empty states.
 
 ### 🖆 Queue State
 
-```text id="b12w3s"
+```text
 Capacity: 5
 Count: 3
 
@@ -166,17 +166,17 @@ The queue may occupy positions across the end and beginning of the array.
 
 A circular queue is empty when:
 
-\[
+$$
 \text{count} = 0
-\]
+$$
 
 ### 🖆 Full Condition
 
 A circular queue is full when:
 
-\[
+$$
 \text{count} = \text{capacity}
-\]
+$$
 
 Using an explicit count avoids ambiguity between empty and full states.
 
@@ -194,9 +194,9 @@ Enqueue inserts an element at the rear of the circular queue.
 
 The rear position is calculated using:
 
-\[
+$$
 \text{rear} = (\text{rear} + 1) \bmod N
-\]
+$$
 
 ### 🖆 Enqueue Example
 
@@ -204,7 +204,7 @@ Assume a circular queue has capacity five.
 
 Initial state:
 
-```text id="8j5n5f"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: |    |    |    |    |    |
@@ -217,7 +217,7 @@ Count = 0
 
 Insert `10`, `20`, and `30`:
 
-```text id="g9k6sk"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: | 10 | 20 | 30 |    |    |
@@ -230,7 +230,7 @@ Count = 3
 
 ### 🖆 Enqueue Pseudocode
 
-```text id="ftk3dp"
+```text
 ENQUEUE(value):
 
     IF count == capacity:
@@ -262,9 +262,9 @@ Dequeue removes the front element.
 
 The front position is calculated using:
 
-\[
+$$
 \text{front} = (\text{front} + 1) \bmod N
-\]
+$$
 
 If the removed element was the final element, the queue becomes empty.
 
@@ -272,7 +272,7 @@ If the removed element was the final element, the queue becomes empty.
 
 Before removal:
 
-```text id="1d0n1q"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: | 10 | 20 | 30 | 40 |    |
@@ -283,7 +283,7 @@ Value: | 10 | 20 | 30 | 40 |    |
 
 After removing `10`:
 
-```text id="mh6svf"
+```text
 Index:   0    1    2    3    4
        +----+----+----+----+----+
 Value: |    | 20 | 30 | 40 |    |
@@ -296,7 +296,7 @@ The front advances from index `0` to index `1`.
 
 ### 🖆 Dequeue Pseudocode
 
-```text id="xvbb56"
+```text
 DEQUEUE():
 
     IF count == 0:
@@ -557,9 +557,9 @@ Let \(N\) represent the queue capacity.
 
 Space complexity:
 
-\[
+$$
 O(N)
-\]
+$$
 
 The queue allocates storage for its full capacity during construction.
 
@@ -575,13 +575,13 @@ The implementation above uses an explicit element count.
 
 Conditions:
 
-\[
+$$
 \text{Empty} \iff count = 0
-\]
+$$
 
-\[
+$$
 \text{Full} \iff count = capacity
-\]
+$$
 
 Advantages:
 
@@ -599,21 +599,21 @@ Another approach reserves one array position permanently.
 
 The queue is empty when:
 
-\[
+$$
 front = rear
-\]
+$$
 
 It is full when:
 
-\[
+$$
 (rear + 1) \bmod N = front
-\]
+$$
 
 Because one position is always unused, the maximum number of stored elements is:
 
-\[
+$$
 N - 1
-\]
+$$
 
 Advantages:
 
@@ -679,9 +679,9 @@ Fixed-capacity circular buffers provide predictable memory usage and efficient o
 
 The rear index must wrap around using:
 
-\[
+$$
 (rear + 1) \bmod capacity
-\]
+$$
 
 Without modulo arithmetic, the index can exceed the array boundary.
 

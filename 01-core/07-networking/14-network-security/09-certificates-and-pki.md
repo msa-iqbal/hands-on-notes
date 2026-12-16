@@ -150,7 +150,7 @@ The browser checks whether:
 
 If validation succeeds, the browser can proceed with the TLS connection.
 
-```mermaid id="w8k2fa"
+```mermaid
 flowchart TD
     A["Client Requests HTTPS Website"] --> B["Server Presents Certificate"]
     B --> C["Client Validates Certificate"]

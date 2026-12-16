@@ -782,7 +782,7 @@ Good tests should verify observable behavior rather than depend unnecessarily on
 
 Use a disciplined process when improving existing code.
 
-```mermaid id="d4y6fx"
+```mermaid
 flowchart TD
     A["Understand existing behavior"] --> B["Identify code-quality problems"]
     B --> C["Choose one improvement"]

@@ -786,15 +786,15 @@ The efficiency of a BST depends heavily on its height.
 
 For a balanced BST:
 
-\[
+$$
 h = O(\log n)
-\]
+$$
 
 For a completely skewed BST:
 
-\[
+$$
 h = O(n)
-\]
+$$
 
 Consider inserting sorted values:
 

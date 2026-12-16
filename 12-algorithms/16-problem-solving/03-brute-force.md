@@ -403,23 +403,23 @@ Consider an algorithm that checks all pairs.
 
 For an input of size `n`, the number of pairs is:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 This produces quadratic time complexity.
 
 For subset generation, the number of candidates is:
 
-\[
+$$
 2^n
-\]
+$$
 
 For permutation generation, the number of candidates is:
 
-\[
+$$
 n!
-\]
+$$
 
 Exponential and factorial growth make exhaustive search impractical even for relatively small inputs.
 

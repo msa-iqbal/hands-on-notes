@@ -553,16 +553,16 @@ The `<dialog>` element represents a dialog box or interactive modal interface.
 It can be displayed as a modal dialog using JavaScript.
 
 ```html
-<button id="open-dialog" type="button">
+<button type="button">
   Open Dialog
 </button>
 
-<dialog id="confirm-dialog">
+<dialog>
   <h2>Confirm Action</h2>
 
   <p>Do you want to continue?</p>
 
-  <button id="close-dialog" type="button">
+  <button type="button">
     Cancel
   </button>
 </dialog>

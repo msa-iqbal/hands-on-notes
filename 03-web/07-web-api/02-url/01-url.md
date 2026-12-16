@@ -493,9 +493,9 @@ The returned URL can be assigned to supported resource properties.
 For example, displaying an image selected by the user:
 
 ```html
-<input type="file" id="imageInput" accept="image/*">
+<input type="file" accept="image/*">
 
-<img id="preview" alt="Image preview">
+<img alt="Image preview">
 ```
 
 ```javascript

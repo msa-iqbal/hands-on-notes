@@ -234,7 +234,7 @@ They do not all mean the same thing. Each code communicates a specific result.
 
 ### 🖆 200 OK
 
-<badge color="success">Common</badge>
+**Common**
 
 Indicates that the request succeeded.
 
@@ -624,7 +624,7 @@ Common causes:
 
 ### 🖆 404 Not Found
 
-<badge color="success">Common</badge>
+**Common**
 
 Indicates that the server cannot find a current representation of the target resource or is unwilling to disclose that one exists.
 
@@ -891,7 +891,7 @@ Content-Type: application/json
 
 ### 🖆 429 Too Many Requests
 
-<badge color="success">Common</badge>
+**Common**
 
 Indicates that the client has sent too many requests within a given period.
 
@@ -967,7 +967,7 @@ The problem may originate from the application, infrastructure, database, upstre
 
 ### 🖆 500 Internal Server Error
 
-<badge color="success">Common</badge>
+**Common**
 
 Indicates that the server encountered an unexpected condition that prevented it from fulfilling the request.
 
@@ -1015,7 +1015,7 @@ Common causes:
 
 ### 🖆 503 Service Unavailable
 
-<badge color="success">Common</badge>
+**Common**
 
 Indicates that the server is temporarily unable to handle the request.
 

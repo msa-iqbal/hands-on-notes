@@ -428,7 +428,7 @@ my-website/
 
     <main>
 
-        <section id="about">
+        <section>
             <h2>About Me</h2>
 
             <img
@@ -443,13 +443,13 @@ my-website/
             </p>
         </section>
 
-        <section id="projects">
+        <section>
             <h2>My Projects</h2>
 
             <p>Explore my recent development projects.</p>
         </section>
 
-        <section id="contact">
+        <section>
             <h2>Contact Me</h2>
 
             <p>Email: developer@example.com</p>

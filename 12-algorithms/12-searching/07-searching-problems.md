@@ -43,7 +43,7 @@ Given an array and a target value, determine whether the target exists.
 
 For an unsorted array, use Linear Search.
 
-```typescript id="x6g3jr"
+```typescript
 function contains(
   numbers: readonly number[],
   target: number
@@ -83,20 +83,20 @@ Given a sorted array containing duplicate values, find the first index of a targ
 
 Example:
 
-```typescript id="bqf6sl"
+```typescript
 const numbers = [1, 2, 2, 2, 3, 4, 5];
 const target = 2;
 ```
 
 Expected result:
 
-```text id="1q27sm"
+```text
 1
 ```
 
 Implementation:
 
-```typescript id="jq9f7d"
+```typescript
 function firstOccurrence(
   numbers: readonly number[],
   target: number
@@ -144,7 +144,7 @@ Find the last index of a target in a sorted array containing duplicates.
 
 Implementation:
 
-```typescript id="l2gxbr"
+```typescript
 function lastOccurrence(
   numbers: readonly number[],
   target: number
@@ -192,13 +192,13 @@ Count how many times a target appears in a sorted array.
 
 The first occurrence and last occurrence determine the number of matching elements.
 
-\[
+$$
 count=last-first+1
-\]
+$$
 
 Implementation:
 
-```typescript id="3l5k3j"
+```typescript
 function countOccurrences(
   numbers: readonly number[],
   target: number
@@ -245,7 +245,7 @@ Given a sorted array of distinct integers and a target, return the index where t
 
 Example:
 
-```typescript id="uf9f8g"
+```typescript
 const numbers = [1, 3, 5, 6];
 
 console.log(searchInsert(numbers, 5));
@@ -260,7 +260,7 @@ console.log(searchInsert(numbers, 7));
 
 Implementation:
 
-```typescript id="t5xw3e"
+```typescript
 function searchInsert(
   numbers: readonly number[],
   target: number
@@ -302,13 +302,13 @@ Given an array where adjacent elements are different, find any peak index.
 
 Example:
 
-```typescript id="8z9lcs"
+```typescript
 const numbers = [1, 3, 5, 4, 2];
 ```
 
 Expected result:
 
-```text id="h0rj71"
+```text
 2
 ```
 
@@ -316,7 +316,7 @@ The value `5` is a peak.
 
 Implementation:
 
-```typescript id="eqx8g2"
+```typescript
 function findPeakElement(
   numbers: readonly number[]
 ): number {
@@ -368,7 +368,7 @@ Find the index of a target value.
 
 Example:
 
-```typescript id="r9b3g8"
+```typescript
 const numbers = [4, 5, 6, 7, 0, 1, 2];
 
 console.log(
@@ -380,7 +380,7 @@ console.log(
 
 Implementation for distinct values:
 
-```typescript id="d6v8tk"
+```typescript
 function searchRotated(
   numbers: readonly number[],
   target: number
@@ -442,19 +442,19 @@ Find the smallest element in a rotated sorted array containing distinct values.
 
 Example:
 
-```typescript id="kz6n28"
+```typescript
 const numbers = [4, 5, 6, 7, 0, 1, 2];
 ```
 
 Expected result:
 
-```text id="x5y6mk"
+```text
 0
 ```
 
 Implementation:
 
-```typescript id="s9zq4n"
+```typescript
 function findMinimumRotated(
   numbers: readonly number[]
 ): number {
@@ -510,7 +510,7 @@ Search for a target value.
 
 Example:
 
-```typescript id="u2gq7p"
+```typescript
 const matrix = [
   [1, 3, 5, 7],
   [10, 11, 16, 20],
@@ -522,17 +522,17 @@ The matrix can be treated as one sorted virtual array.
 
 For a matrix with `rows` rows and `columns` columns, convert a virtual index into matrix coordinates:
 
-\[
+$$
 row=\left\lfloor\frac{index}{columns}\right\rfloor
-\]
+$$
 
-\[
+$$
 column=index\bmod columns
-\]
+$$
 
 Implementation:
 
-```typescript id="a5h8wv"
+```typescript
 function searchMatrix(
   matrix: readonly (readonly number[])[],
   target: number
@@ -622,7 +622,7 @@ Start at the top-right corner:
 
 Implementation:
 
-```typescript id="zq2a7c"
+```typescript
 function searchSortedMatrix(
   matrix: readonly (readonly number[])[],
   target: number
@@ -701,7 +701,7 @@ Given an unsorted array and an integer `k`, find the kth smallest element.
 
 A sorting-based solution is straightforward:
 
-```typescript id="x2v8ja"
+```typescript
 function kthSmallestBySorting(
   numbers: readonly number[],
   k: number
@@ -728,7 +728,7 @@ For large arrays, Quickselect can find the kth smallest element without fully so
 
 Quickselect uses partitioning and repeatedly narrows the search to the relevant side.
 
-```typescript id="4j0g8r"
+```typescript
 function kthSmallest(
   input: readonly number[],
   k: number
@@ -832,25 +832,25 @@ Find the missing number.
 
 Example:
 
-```typescript id="x3j9kq"
+```typescript
 const numbers = [3, 0, 1];
 ```
 
 Expected result:
 
-```text id="g2l1cf"
+```text
 2
 ```
 
 A mathematical approach uses the expected sum:
 
-\[
+$$
 sum=\frac{n(n+1)}{2}
-\]
+$$
 
 The difference between the expected sum and actual sum is the missing value.
 
-```typescript id="w3k8yp"
+```typescript
 function missingNumber(
   numbers: readonly number[]
 ): number {
@@ -898,7 +898,7 @@ The resulting sequence must contain a cycle because there are more elements than
 
 Floyd's fast and slow pointer algorithm can identify the duplicate.
 
-```typescript id="d9v6xz"
+```typescript
 function findDuplicate(
   numbers: readonly number[]
 ): number {
@@ -963,21 +963,21 @@ Given a positive integer array and a threshold, find the smallest positive divis
 
 For a candidate divisor \(d\):
 
-\[
+$$
 sum(d)=
 \sum_{i=1}^{n}
 \left\lceil\frac{numbers[i]}{d}\right\rceil
-\]
+$$
 
 The candidate is feasible when:
 
-\[
+$$
 sum(d)\le threshold
-\]
+$$
 
 Implementation:
 
-```typescript id="j1v8qd"
+```typescript
 function smallestDivisor(
   numbers: readonly number[],
   threshold: number
@@ -1060,19 +1060,19 @@ Find its maximum element, which is the peak.
 
 Example:
 
-```typescript id="k9c7pw"
+```typescript
 const numbers = [1, 3, 8, 12, 9, 5, 2];
 ```
 
 Expected result:
 
-```text id="a2d9ve"
+```text
 12
 ```
 
 Implementation:
 
-```typescript id="u3j8pw"
+```typescript
 function findBitonicPeak(
   numbers: readonly number[]
 ): number {
@@ -1133,7 +1133,7 @@ Then perform Binary Search on the ascending region and a descending-order Binary
 
 Implementation:
 
-```typescript id="b2j6yk"
+```typescript
 function ascendingBinarySearch(
   numbers: readonly number[],
   target: number,

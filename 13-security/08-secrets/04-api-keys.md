@@ -59,7 +59,7 @@ A typical API key authentication process involves:
 8. The server applies rate limits and access policies.
 9. The server processes or rejects the request.
 
-```mermaid id="7a0r3j"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant A as API Server
@@ -139,7 +139,7 @@ These credentials are associated with a developer or user account and may provid
 
 A production API key system should separate credential generation, storage, verification, authorization, and auditing.
 
-```mermaid id="k7h0sy"
+```mermaid
 flowchart TD
     A[Client Application] --> B[API Gateway]
     B --> C[API Key Authentication]
@@ -709,7 +709,7 @@ API keys should be rotated according to their sensitivity, usage, and organizati
 
 A safe rotation process:
 
-```mermaid id="s5d4kn"
+```mermaid
 flowchart TD
     A[Generate New API Key] --> B[Store New Key Securely]
     B --> C[Deliver to Authorized Client]
@@ -777,7 +777,7 @@ Avoid sharing one universal API key across every service.
 
 Instead, use individual service identities and credentials.
 
-```mermaid id="f3x1pa"
+```mermaid
 flowchart TD
     A[API Gateway] --> B[Inventory Service]
     A --> C[Billing Service]

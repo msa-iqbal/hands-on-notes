@@ -44,9 +44,9 @@ left                         right
 
 Calculate:
 
-\[
+$$
 sum=numbers[left]+numbers[right]
-\]
+$$
 
 If the sum is smaller than the target, move `left` forward to increase the sum.
 
@@ -126,9 +126,9 @@ The pair-sum problem asks whether two distinct elements add up to a target value
 
 For a sorted array:
 
-\[
+$$
 a[left]+a[right]=target
-\]
+$$
 
 The pointer movement follows three cases:
 
@@ -529,9 +529,9 @@ Two pointers reduce time complexity when the sorted-input condition is available
 
 If sorting is required first, the overall complexity becomes:
 
-\[
+$$
 O(n\log n)+O(n)=O(n\log n)
-\]
+$$
 
 A Hash Set can be preferable when the original order must be preserved or sorting is not acceptable.
 
@@ -543,9 +543,9 @@ For pair-sum search on an ascending array:
 
 If:
 
-\[
+$$
 numbers[left]+numbers[right]<target
-\]
+$$
 
 then every element at or before `right` is less than or equal to `numbers[right]`.
 
@@ -555,9 +555,9 @@ The current `left` value cannot form a valid pair with any remaining right-side 
 
 Similarly, if:
 
-\[
+$$
 numbers[left]+numbers[right]>target
-\]
+$$
 
 then every element at or after `left` is greater than or equal to `numbers[left]`.
 

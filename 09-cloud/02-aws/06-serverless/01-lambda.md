@@ -1059,18 +1059,18 @@ flowchart TD
 
 A function's concurrent execution count can be estimated as:
 
-\[
+$$
 Concurrency = RequestsPerSecond \times AverageDurationSeconds
-\]
+$$
 
 For example:
 
 * Requests per second: 100.
 * Average execution duration: 0.5 seconds.
 
-\[
+$$
 Concurrency = 100 \times 0.5 = 50
-\]
+$$
 
 The workload requires approximately 50 concurrent executions under those assumptions.
 
@@ -1812,9 +1812,9 @@ Suppose a function receives:
 * 200 requests per second.
 * Average duration of 250 milliseconds.
 
-\[
+$$
 Concurrency = 200 \times 0.25 = 50
-\]
+$$
 
 The function requires approximately 50 concurrent executions at that average request rate and duration.
 

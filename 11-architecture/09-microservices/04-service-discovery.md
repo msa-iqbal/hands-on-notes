@@ -25,7 +25,7 @@ Inventory Service
 
 Order Service needs a reliable way to locate an available Inventory Service instance without maintaining a hardcoded list of addresses.
 
-```mermaid id="y8c1tf"
+```mermaid
 flowchart TD
     O[Order Service] --> D[Service Discovery]
     D --> I1[Inventory Instance 1]
@@ -90,7 +90,7 @@ A typical service discovery system contains several components.
 | Load balancer | Selects an instance for requests |
 | Discovery mechanism | Resolves logical service names |
 
-```mermaid id="r0wq8v"
+```mermaid
 flowchart TD
     P[Service Provider] --> R[Service Registry]
     H[Health Checker] --> R
@@ -122,7 +122,7 @@ A registration record may contain:
 
 Example registration:
 
-```json id="q9g5yb"
+```json
 {
   "serviceName": "inventory-service",
   "instanceId": "inventory-01",
@@ -151,7 +151,7 @@ Common reasons include:
 
 A graceful shutdown should ideally follow this sequence:
 
-```mermaid id="jbdq5x"
+```mermaid
 flowchart TD
     A[Shutdown Requested] --> B[Stop Accepting New Traffic]
     B --> C[Complete or Drain Active Requests]
@@ -193,7 +193,7 @@ In client-side discovery, the service consumer is responsible for locating an av
 
 The consumer queries the service registry, selects an instance, and sends the request directly to it.
 
-```mermaid id="x4n9pl"
+```mermaid
 sequenceDiagram
     participant O as Order Service
     participant R as Service Registry
@@ -232,7 +232,7 @@ In server-side discovery, the client sends requests to a stable endpoint, such a
 
 That component discovers or already knows the available service instances and forwards the request.
 
-```mermaid id="q5m0xk"
+```mermaid
 sequenceDiagram
     participant O as Order Service
     participant L as Load Balancer
@@ -304,7 +304,7 @@ Determines whether the application is ready to receive requests.
 
 Determines whether the application has completed its initialization process.
 
-```mermaid id="xv4jmr"
+```mermaid
 flowchart TD
     A[Service Instance] --> B[Health Check]
     B --> C{Healthy and Ready?}
@@ -625,7 +625,7 @@ Service discovery identifies available instances, while load balancing distribut
 
 These capabilities often work together.
 
-```mermaid id="h62ax9"
+```mermaid
 flowchart TD
     C[Service Consumer] --> D[Service Discovery]
     D --> L[Load Balancer]
@@ -676,7 +676,7 @@ A service mesh can provide:
 * Telemetry.
 * Traffic splitting.
 
-```mermaid id="tr8w0x"
+```mermaid
 flowchart TD
     A[Order Service] --> AP[Order Proxy]
     AP --> BP[Inventory Proxy]

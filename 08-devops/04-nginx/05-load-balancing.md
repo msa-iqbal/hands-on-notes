@@ -183,17 +183,17 @@ The configured weights represent a distribution ratio of:
 
 The total weight is:
 
-\[
+$$
 5 + 3 + 2 = 10
-\]
+$$
 
 The expected share for a server is:
 
-\[
+$$
 \text{Traffic Share} =
 \frac{\text{Server Weight}}{\text{Total Weight}}
 \times 100
-\]
+$$
 
 Weighted distribution is useful when backend servers have different CPU, memory, or processing capacities.
 

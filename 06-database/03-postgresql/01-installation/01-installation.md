@@ -52,8 +52,6 @@ Follow these steps:
 * Download the installer for your desired PostgreSQL version.
 * Run the downloaded installer.
 
-<text> <escape> </escape> </text>
-
 **Choose installation components:**
 
 The installer typically provides several selectable components:

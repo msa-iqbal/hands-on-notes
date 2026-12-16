@@ -43,7 +43,7 @@ Examples:
 * Maintaining backups.
 * Implementing disaster recovery.
 
-```mermaid id="j8k2sd"
+```mermaid
 flowchart TD
     S[Information Security]
     S --> C[Confidentiality]
@@ -103,7 +103,7 @@ A typical DevOps environment includes:
 * Production servers.
 * Monitoring platforms.
 
-```mermaid id="q7v3mn"
+```mermaid
 flowchart TD
     D[Developer Workstation] --> G[Source Repository]
     G --> CI[CI/CD Platform]
@@ -213,7 +213,7 @@ Common access-control models include:
 
 Permissions are assigned to roles, and users or services receive those roles.
 
-```mermaid id="s8n2kp"
+```mermaid
 flowchart TD
     U1[Developer] --> R1[Developer Role]
     U2[Operator] --> R2[Operator Role]
@@ -295,7 +295,7 @@ Examples:
 * Elliptic Curve Cryptography.
 * Ed25519 for digital signatures.
 
-```mermaid id="k7x3pz"
+```mermaid
 flowchart TD
     A[Plaintext] --> E[Encryption]
     K[Secret Key] --> E
@@ -355,7 +355,7 @@ TLS provides:
 
 A simplified TLS connection:
 
-```mermaid id="d8v5mx"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
@@ -380,7 +380,7 @@ Certificate management should include:
 
 The Secure Software Development Lifecycle (SSDLC) integrates security into every stage of software development.
 
-```mermaid id="m5z7xq"
+```mermaid
 flowchart TD
     P[Requirements] --> D[Secure Design]
     D --> C[Secure Coding]
@@ -500,9 +500,9 @@ Risk assessment evaluates potential threats and their possible impact.
 
 A simple risk model is:
 
-\[
+$$
 \text{Risk} = \text{Likelihood} \times \text{Impact}
-\]
+$$
 
 Example:
 
@@ -530,7 +530,7 @@ Common automation examples include:
 * Security alert generation.
 * Access-policy validation.
 
-```mermaid id="x2p9vz"
+```mermaid
 flowchart TD
     C[Code Commit] --> S[Security Scanning]
     S --> D{Policy Passed?}

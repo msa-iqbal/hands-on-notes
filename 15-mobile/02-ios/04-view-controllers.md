@@ -25,7 +25,7 @@ In UIKit, most screen-based interfaces are managed by subclasses of `UIViewContr
 
 ### 🖆 View Controller Architecture
 
-```mermaid id="s8f3kp"
+```mermaid
 flowchart TD
     A["View Controller"] --> B["View"]
     A --> C["Model"]
@@ -92,7 +92,7 @@ Understanding these methods helps developers perform setup, update interfaces, a
 
 ### 🖆 Lifecycle Flow
 
-```mermaid id="l9nq7u"
+```mermaid
 flowchart TD
     A["Create View Controller"] --> B["loadView()"]
     B --> C["viewDidLoad()"]
@@ -288,7 +288,7 @@ The root view is accessible through the `view` property. Additional interface el
 
 ### 🖆 View Hierarchy Example
 
-```mermaid id="x7m2pr"
+```mermaid
 flowchart TD
     A["UIViewController"] --> B["Root UIView"]
     B --> C["UILabel"]
@@ -488,7 +488,7 @@ It is commonly used when users navigate from one screen to another.
 
 ### 🖆 Navigation Stack
 
-```mermaid id="6gzj4x"
+```mermaid
 flowchart TD
     A["Navigation Controller"] --> B["Home View Controller"]
     B --> C["Profile View Controller"]
@@ -593,7 +593,7 @@ It is commonly used for applications with several primary sections.
 
 ### 🖆 Tab Bar Structure
 
-```mermaid id="0d9zsv"
+```mermaid
 flowchart TD
     A["UITabBarController"] --> B["Home"]
     A --> C["Search"]

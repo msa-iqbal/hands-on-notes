@@ -110,7 +110,7 @@ It consists of:
 * Storage integrations.
 * Container runtime components.
 
-```mermaid id="3v4z1n"
+```mermaid
 flowchart TD
     U["Administrator"] --> K["kubectl"]
     K --> API["Kubernetes API Server"]
@@ -602,7 +602,7 @@ Actual state represents what currently exists in the cluster.
 
 Kubernetes controllers continuously compare these states.
 
-```mermaid id="8qj1sm"
+```mermaid
 flowchart TD
     A["Desired State"] --> C["Controller"]
     B["Actual State"] --> C

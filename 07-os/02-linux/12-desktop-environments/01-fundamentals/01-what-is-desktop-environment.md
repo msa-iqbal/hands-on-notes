@@ -327,7 +327,7 @@ Common features:
 * GNOME Shell extensions.
 * Modern Wayland support.
 
-<text color="secondary" size="sm">Official website: https://www.gnome.org/</text>
+Official website: [GNOME](https://www.gnome.org/)
 
 **KDE Plasma**
 
@@ -342,7 +342,7 @@ Common features:
 * KDE applications.
 * Flexible desktop layouts.
 
-<text color="secondary" size="sm">Official website: https://kde.org/plasma-desktop/</text>
+Official website: [KDE Plasma](https://kde.org/plasma-desktop/)
 
 **XFCE**
 
@@ -357,7 +357,7 @@ Common features:
 * Lightweight desktop utilities.
 * Extensive configuration options.
 
-<text color="secondary" size="sm">Official website: https://www.xfce.org/</text>
+Official website: [Xfce](https://www.xfce.org/)
 
 **Cinnamon**
 
@@ -372,7 +372,7 @@ Common features:
 * Desktop applets.
 * Themes and customization.
 
-<text color="secondary" size="sm">Official website: https://projects.linuxmint.com/cinnamon/</text>
+Official website: [Cinnamon](https://projects.linuxmint.com/cinnamon/)
 
 **MATE**
 
@@ -386,7 +386,7 @@ Common features:
 * Desktop applets.
 * Classic window management.
 
-<text color="secondary" size="sm">Official website: https://mate-desktop.org/</text>
+Official website: [MATE Desktop](https://mate-desktop.org/)
 
 **LXQt**
 
@@ -400,7 +400,7 @@ Common features:
 * Configurable appearance.
 * Efficient resource usage.
 
-<text color="secondary" size="sm">Official website: https://lxqt-project.org/</text>
+Official website: [LXQt](https://lxqt-project.org/)
 
 # 🗁 Ubuntu and Its Desktop Environment
 

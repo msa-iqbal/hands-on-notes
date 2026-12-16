@@ -365,7 +365,7 @@ The `class` attribute identifies elements that share a CSS class or JavaScript s
 The `id` attribute identifies a unique element within a document.
 
 ```html
-<div id="main-content">
+<div>
   <h1>Welcome</h1>
 </div>
 ```
@@ -418,7 +418,7 @@ The `<div>` and `<span>` elements are frequently used as DOM targets.
 ### 🖆 Selecting Elements
 
 ```html
-<div id="message">Hello, World!</div>
+<div>Hello, World!</div>
 
 <span class="status">Active</span>
 ```
@@ -452,7 +452,7 @@ message.classList.toggle("highlight");
 ### 🖆 Accessing Data Attributes
 
 ```html
-<div id="user" data-user-id="25" data-role="admin">
+<div data-user-id="25" data-role="admin">
   User Information
 </div>
 ```

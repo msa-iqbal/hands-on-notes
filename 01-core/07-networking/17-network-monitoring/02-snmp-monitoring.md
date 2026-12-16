@@ -343,11 +343,11 @@ To calculate bandwidth, the monitoring system compares counter values across two
 
 Formula:
 
-\[
+$$
 \text{Bandwidth (bps)} =
 \frac{(\text{Counter}_{new}-\text{Counter}_{old})\times8}
 {\text{Elapsed Seconds}}
-\]
+$$
 
 Example:
 
@@ -359,26 +359,26 @@ Suppose an interface receives:
 
 Calculation:
 
-\[
+$$
 \frac{(15,000,000-10,000,000)\times8}{10}
 =4,000,000\text{ bps}
-\]
+$$
 
 The average receive bandwidth is 4 Mbps.
 
 To calculate interface utilization:
 
-\[
+$$
 \text{Utilization (\%)} =
 \frac{\text{Measured Bandwidth}}{\text{Interface Speed}}
 \times100
-\]
+$$
 
 If the interface speed is 100 Mbps:
 
-\[
+$$
 \frac{4}{100}\times100=4\%
-\]
+$$
 
 Monitoring systems should account for counter resets, device reboots, counter wraparound, interface speed changes, and polling delays.
 

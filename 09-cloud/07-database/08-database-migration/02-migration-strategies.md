@@ -57,7 +57,7 @@ Rehosting moves the database to new infrastructure while keeping its database en
 
 Example:
 
-```mermaid id="n4y6t2"
+```mermaid
 flowchart LR
     A["On-Premises PostgreSQL"] --> B["Database Backup or Replication"]
     B --> C["Cloud Virtual Machine"]
@@ -99,7 +99,7 @@ Replatforming moves the database to a managed or optimized database service whil
 
 Example:
 
-```mermaid id="4l2j3a"
+```mermaid
 flowchart LR
     A["Self-Managed PostgreSQL"] --> B["Schema and Data Migration"]
     B --> C["Managed PostgreSQL"]
@@ -140,7 +140,7 @@ Refactoring changes the database architecture or application data access model t
 
 Example:
 
-```mermaid id="a6s8v3"
+```mermaid
 flowchart TD
     A["Legacy Monolithic Database"] --> B["Architecture Assessment"]
     B --> C["Domain and Data Separation"]
@@ -242,7 +242,7 @@ It is appropriate when the workload can tolerate a planned maintenance window.
 
 **Workflow**
 
-```mermaid id="d8c4x9"
+```mermaid
 flowchart TD
     A["Prepare Target"] --> B["Test Migration"]
     B --> C["Schedule Maintenance"]
@@ -275,7 +275,7 @@ It generally uses an initial load followed by continuous change synchronization.
 
 **Workflow**
 
-```mermaid id="x5q2m7"
+```mermaid
 flowchart TD
     A["Prepare Target Database"] --> B["Initial Data Load"]
     B --> C["Enable Change Capture"]
@@ -309,7 +309,7 @@ A one-time migration transfers the database in a single planned operation.
 
 It is often used for small databases or systems that can tolerate downtime.
 
-```mermaid id="q8f4k2"
+```mermaid
 flowchart LR
     A["Source Database"] --> B["Export"]
     B --> C["Transfer"]
@@ -338,7 +338,7 @@ It is useful when an organization has multiple databases, applications, or busin
 
 Example:
 
-```mermaid id="t5x8n3"
+```mermaid
 flowchart TD
     A["Migration Program"] --> B["Phase 1: Development"]
     B --> C["Phase 2: Testing"]
@@ -399,7 +399,7 @@ Replication can keep a target database synchronized while the source remains act
 
 A common pattern uses an initial snapshot followed by ongoing change replication.
 
-```mermaid id="b3y7m5"
+```mermaid
 flowchart LR
     A["Source Database"] --> B["Initial Snapshot"]
     B --> C["Target Database"]
@@ -517,7 +517,7 @@ Blue-green migration maintains separate source and target environments.
 
 The existing environment is called blue, and the new environment is called green.
 
-```mermaid id="p3x8d1"
+```mermaid
 flowchart TD
     A["Application Traffic"] --> B["Blue Environment"]
     C["Green Environment"] --> D["Target Database"]
@@ -649,7 +649,7 @@ Because the database is 500 GB and planned downtime is limited, an online migrat
 
 **Step 4: Define the architecture**
 
-```mermaid id="g7c4m2"
+```mermaid
 flowchart TD
     A["Existing Application"] --> B["Source PostgreSQL"]
     B --> C["Initial Data Load"]

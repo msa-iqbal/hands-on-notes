@@ -32,7 +32,7 @@ When the user scrolls down, some sections enter the viewport while others leave 
 
 Intersection Observer can detect these changes without requiring the application to calculate element positions on every scroll event.
 
-<escape>```text
+```text
           Browser Viewport
     ┌─────────────────────────┐
     │                         │
@@ -48,7 +48,7 @@ Intersection Observer can detect these changes without requiring the application
        Element intersects
        the viewport
 
-```</escape>
+```
 
 The browser calculates the intersection and notifies the application when relevant intersection thresholds are crossed.
 
@@ -452,11 +452,11 @@ A common implementation observes a sentinel element placed after the current con
 HTML:
 
 ```html
-<div id="content">
+<div>
   <!-- Existing content -->
 </div>
 
-<div id="sentinel"></div>
+<div></div>
 ```
 
 JavaScript:

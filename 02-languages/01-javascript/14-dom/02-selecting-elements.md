@@ -17,7 +17,7 @@ For example, you can:
 Consider the following HTML:
 
 ```html
-<div id="container">
+<div>
   <h1 class="title">Hello World</h1>
   <p class="description">Welcome to JavaScript.</p>
   <button class="action">Click Me</button>
@@ -53,7 +53,7 @@ document.getElementById(id);
 Example:
 
 ```html
-<h1 id="heading">Hello World</h1>
+<h1>Hello World</h1>
 ```
 
 ```javascript
@@ -177,7 +177,7 @@ document.querySelector(selector);
 Example using an ID selector:
 
 ```html
-<h1 id="heading">Hello World</h1>
+<h1>Hello World</h1>
 ```
 
 ```javascript
@@ -296,7 +296,7 @@ You can call selection methods on an existing element to search only inside that
 Example:
 
 ```html
-<div id="container">
+<div>
   <h2>Title</h2>
   <p class="message">First message</p>
   <p class="message">Second message</p>
@@ -479,7 +479,7 @@ However, the specialized methods remain useful, especially when selecting elemen
 HTML:
 
 ```html
-<div id="app">
+<div>
   <h1 class="title">User List</h1>
 
   <ul class="users">
@@ -488,7 +488,7 @@ HTML:
     <li class="user">Charlie</li>
   </ul>
 
-  <button id="show-users">Show Users</button>
+  <button>Show Users</button>
 </div>
 ```
 

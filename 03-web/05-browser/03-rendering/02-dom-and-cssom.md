@@ -306,7 +306,7 @@ An element's `style` property provides access to its inline CSS declarations thr
 Example:
 
 ```html
-<div id="box" style="color: red; padding: 10px;">
+<div style="color: red; padding: 10px;">
   Hello
 </div>
 ```

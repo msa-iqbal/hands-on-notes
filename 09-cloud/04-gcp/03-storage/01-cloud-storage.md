@@ -503,7 +503,38 @@ Public access should be enabled only when intentionally required.
 
 # 🗁 Cloud Storage Access Using Google Cloud Console
 
-<AsyncImage query="Google Cloud Console Cloud Storage browser buckets objects interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Google Cloud Console"] --> B["Cloud Storage"]
+
+    B --> C["Bucket Browser"]
+    C --> D["Create Bucket"]
+    C --> E["Select Existing Bucket"]
+
+    D --> F["Configure Bucket"]
+    F --> G["Bucket Name"]
+    F --> H["Location and Storage Class"]
+    F --> I["Access Control"]
+    F --> J["Data Protection"]
+
+    G --> K["Create Bucket"]
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Bucket Objects"]
+    E --> L
+
+    L --> M["Upload Objects"]
+    L --> N["Download Objects"]
+    L --> O["Delete Objects"]
+    L --> P["Manage Permissions"]
+
+    M --> Q["Cloud Object Storage"]
+    N --> Q
+    O --> Q
+    P --> Q
+```
 
 To manage objects through the Console:
 

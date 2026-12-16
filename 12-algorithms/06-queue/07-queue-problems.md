@@ -45,7 +45,7 @@ Before solving queue problems, identify the processing order and the operations 
 
 ### 🖆 General Problem-Solving Workflow
 
-```mermaid id="p3v0ht"
+```mermaid
 flowchart TD
     A["Understand the Problem"] --> B["Identify Processing Order"]
     B --> C{"Which Queue Structure?"}
@@ -68,7 +68,7 @@ Reversing a queue means changing the order of its elements so that the first ele
 
 For example:
 
-```text id="9e2d8f"
+```text
 Original Queue:
 
 Front → [10] [20] [30] [40] ← Rear
@@ -129,7 +129,7 @@ Given a queue and an integer \(k\), reverse only its first \(k\) elements while 
 
 Example:
 
-```text id="h5y9tw"
+```text
 Input Queue:
 
 Front → [10] [20] [30] [40] [50] ← Rear
@@ -201,7 +201,7 @@ Given a positive integer \(n\), generate the binary representation of every numb
 
 Example:
 
-```text id="0m0f8c"
+```text
 Input: 5
 
 Output:
@@ -272,7 +272,7 @@ Given a stream of characters, find the first non-repeating character after each 
 
 Example:
 
-```text id="c19x6b"
+```text
 Input:
 a a b c
 
@@ -442,9 +442,9 @@ The array-based example demonstrates the ordering strategy. For production use, 
 
 Auxiliary space complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 # 🗁 Implement a Queue Using Stacks
 
@@ -548,7 +548,7 @@ Given an integer array and a window size \(k\), find the maximum element in ever
 
 Example:
 
-```text id="p9z5jq"
+```text
 Input:
 nums = [1, 3, -1, -3, 5, 3, 6, 7]
 k = 3
@@ -632,7 +632,7 @@ Given an array and a window size \(k\), find the minimum element in each contigu
 
 Example:
 
-```text id="x4b2rz"
+```text
 Input:
 nums = [1, 3, -1, -3, 5, 3, 6, 7]
 k = 3
@@ -718,7 +718,7 @@ Each request arrives with a timestamp.
 
 Example:
 
-```text id="b4bdpz"
+```text
 ping(1)    → 1
 ping(100)  → 2
 ping(3001) → 3
@@ -727,9 +727,9 @@ ping(3002) → 3
 
 A request is counted when its timestamp is within the inclusive interval:
 
-\[
+$$
 [t - 3000,\ t]
-\]
+$$
 
 where \(t\) is the current timestamp.
 
@@ -805,7 +805,7 @@ Return `-1` if some fresh oranges can never become rotten.
 
 Example:
 
-```text id="kq76tt"
+```text
 Input:
 
 [
@@ -929,7 +929,7 @@ Given the root of a binary tree, return its node values grouped by level from le
 
 Example:
 
-```text id="4zj1na"
+```text
              3
            /   \
           9     20
@@ -939,7 +939,7 @@ Example:
 
 Output:
 
-```text id="kr6v5e"
+```text
 [
   [3],
   [9, 20],
@@ -1104,7 +1104,7 @@ BFS can find the shortest path in terms of the number of edges.
 
 Example:
 
-```mermaid id="r4pjca"
+```mermaid
 flowchart LR
     A((A)) --- B((B))
     A --- C((C))
@@ -1116,7 +1116,7 @@ flowchart LR
 
 A shortest path from `A` to `F` is:
 
-```text id="i5wnxk"
+```text
 A → B → D → F
 ```
 
@@ -1128,9 +1128,9 @@ Maintain a distance map.
 
 When a vertex is discovered for the first time, its shortest distance is:
 
-\[
+$$
 distance[neighbor] = distance[current] + 1
-\]
+$$
 
 ### 🖆 TypeScript Implementation
 
@@ -1238,9 +1238,9 @@ Consider:
 
 For a window of size \(k\) ending at index \(i\), the valid range is:
 
-\[
+$$
 [i-k+1,\ i]
-\]
+$$
 
 Indices smaller than \(i-k+1\) must be removed.
 

@@ -329,7 +329,7 @@ For complex images, provide a concise alternative and a detailed textual explana
     aria-describedby="network-description"
   >
 
-  <figcaption id="network-description">
+  <figcaption>
     The router connects to the core switch.
     The core switch connects to three access switches.
     Each access switch provides connectivity to client devices.
@@ -349,7 +349,7 @@ The `alt` attribute provides a concise summary, while the accompanying descripti
     aria-describedby="sales-description"
   >
 
-  <figcaption id="sales-description">
+  <figcaption>
     Sales increased each month:
     January: $10,000.
     February: $12,000.

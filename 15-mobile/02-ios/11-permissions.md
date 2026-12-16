@@ -874,7 +874,7 @@ func checkNotificationSettings() async {
 
 ### 🖆 Notification Permission Flow
 
-```mermaid id="7bc3u9"
+```mermaid
 flowchart TD
     A["Application Needs Notifications"] --> B["Request Authorization"]
     B --> C{"User Decision"}

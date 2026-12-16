@@ -117,7 +117,7 @@ For Linux virtual machines, interfaces can be connected using internal networks,
 
 # 🗁 Lab: Basic Firewall Configuration
 
-<text>Objective</text>
+**Objective**
 
 Configure a basic Linux firewall using nftables.
 
@@ -216,7 +216,7 @@ If administering the machine remotely, verify the SSH rule and management path b
 
 # 🗁 Lab: Stateful Firewall
 
-<text>Objective</text>
+**Objective**
 
 Understand how a stateful firewall tracks connections and allows return traffic.
 
@@ -288,7 +288,7 @@ The firewall allows new SSH connections from the management subnet. Once a conne
 
 # 🗁 Lab: Packet Filtering
 
-<text>Objective</text>
+**Objective**
 
 Allow and deny network traffic based on IP addresses, protocols, and ports.
 
@@ -366,7 +366,7 @@ These rules assume the relevant packets traverse this firewall. A production rul
 
 # 🗁 Lab: Source NAT
 
-<text>Objective</text>
+**Objective**
 
 Configure Source NAT (SNAT) to translate private source addresses into a public address.
 
@@ -441,7 +441,7 @@ The firewall's connection tracking maintains the translation information so that
 
 # 🗁 Lab: Masquerade
 
-<text>Objective</text>
+**Objective**
 
 Configure dynamic source NAT using masquerading.
 
@@ -499,7 +499,7 @@ Internal clients use the current IP address of the WAN interface for outbound co
 
 # 🗁 Lab: Destination NAT and Port Forwarding
 
-<text>Objective</text>
+**Objective**
 
 Publish an internal web server through a public-facing firewall address.
 
@@ -614,7 +614,7 @@ Destination NAT changes the destination address, but it does not automatically a
 
 # 🗁 Lab: Firewall Chains
 
-<text>Objective</text>
+**Objective**
 
 Understand how input, output, and forward chains process packets.
 
@@ -692,7 +692,7 @@ Identify which chain processes each packet:
 
 # 🗁 Lab: Access Control Lists
 
-<text>Objective</text>
+**Objective**
 
 Implement ACL-based traffic filtering on a Cisco router or Layer 3 switch.
 
@@ -752,7 +752,7 @@ Guest traffic to employee and server networks is blocked. Employees can access t
 
 # 🗁 Lab: Network Segmentation
 
-<text>Objective</text>
+**Objective**
 
 Build separate network segments and control communication between them.
 
@@ -793,7 +793,7 @@ Each segment operates as a separate network, and only explicitly permitted traff
 
 # 🗁 Lab: Guest Network Isolation
 
-<text>Objective</text>
+**Objective**
 
 Configure a guest network with internet access but no access to internal networks.
 
@@ -864,7 +864,7 @@ This lab uses IPv4 private address space. Apply corresponding IPv6 restrictions 
 
 # 🗁 Lab: DMZ Firewall
 
-<text>Objective</text>
+**Objective**
 
 Protect internal systems while publishing a public-facing service.
 
@@ -912,7 +912,7 @@ The web server is publicly reachable through the approved service, while other i
 
 # 🗁 Lab: Connection Tracking
 
-<text>Objective</text>
+**Objective**
 
 Observe connection tracking and understand how NAT and stateful filtering work together.
 
@@ -962,7 +962,7 @@ You should be able to identify connection-tracking entries and understand how a 
 
 # 🗁 Lab: Firewall Logging and Monitoring
 
-<text>Objective</text>
+**Objective**
 
 Enable firewall logging and monitor blocked traffic.
 
@@ -1037,7 +1037,7 @@ The firewall records selected traffic events while avoiding unlimited packet log
 
 # 🗁 Lab: Anti-Spoofing Protection
 
-<text>Objective</text>
+**Objective**
 
 Understand source-address validation and prevent inappropriate private source addresses from entering through the WAN interface.
 
@@ -1088,7 +1088,7 @@ These rules demonstrate source filtering for traffic addressed to the firewall i
 
 # 🗁 Lab: MikroTik RouterOS Firewall
 
-<text>Objective</text>
+**Objective**
 
 Build a basic RouterOS v7 firewall with secure input and forwarding policies.
 
@@ -1212,7 +1212,7 @@ LAN devices can access the internet through NAT, while unauthorized external con
 
 # 🗁 Lab: Cisco ACL Configuration
 
-<text>Objective</text>
+**Objective**
 
 Implement standard and extended ACLs on a Cisco router or Layer 3 switch.
 
@@ -1269,7 +1269,7 @@ show ip interface vlan 20
 
 # 🗁 Lab: Firewall Troubleshooting
 
-<text>Objective</text>
+**Objective**
 
 Identify and resolve common firewall and NAT problems.
 
@@ -1372,9 +1372,9 @@ You should be able to identify the failing network layer and distinguish between
 
 # 🗁 Capstone Project: Complete Firewall Deployment
 
-<badge color="success">Final practical project</badge>
+**Final practical project**
 
-<text>Objective</text>
+**Objective**
 
 Design, configure, test, and document a complete firewall architecture for a small organization.
 

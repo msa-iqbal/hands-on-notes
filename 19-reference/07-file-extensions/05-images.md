@@ -345,7 +345,7 @@ Example: `logo.svg`
     <circle cx="50" cy="50" r="30" fill="#ffffff"/>
     <text x="95" y="55" font-size="18" fill="#ffffff">
         Logo
-    </text>
+    
 </svg>
 ```
 

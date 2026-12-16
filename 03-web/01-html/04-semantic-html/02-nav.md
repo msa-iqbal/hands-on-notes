@@ -152,7 +152,7 @@ If a page has only one navigation landmark, an accessible name is usually unnece
 You can also use `aria-labelledby` to reference an existing heading or label.
 
 ```html
-<h2 id="contents-heading">Table of Contents</h2>
+<h2>Table of Contents</h2>
 
 <nav aria-labelledby="contents-heading">
   <ul>
@@ -244,17 +244,17 @@ The `<nav>` element can also provide navigation to specific sections of the curr
 </nav>
 
 <main>
-  <section id="introduction">
+  <section>
     <h2>Introduction</h2>
     <p>Introduction content goes here.</p>
   </section>
 
-  <section id="examples">
+  <section>
     <h2>Examples</h2>
     <p>Example content goes here.</p>
   </section>
 
-  <section id="best-practices">
+  <section>
     <h2>Best Practices</h2>
     <p>Best practices content goes here.</p>
   </section>

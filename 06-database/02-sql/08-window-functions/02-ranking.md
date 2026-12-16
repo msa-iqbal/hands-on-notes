@@ -421,10 +421,10 @@ PERCENT_RANK() OVER (
 
 The calculation is:
 
-\[
+$$
 \text{PERCENT\_RANK} =
 \frac{\text{RANK} - 1}{\text{Number of Rows} - 1}
-\]
+$$
 
 Example:
 
@@ -466,11 +466,11 @@ CUME_DIST() OVER (
 
 Conceptually:
 
-\[
+$$
 \text{CUME\_DIST} =
 \frac{\text{Number of Rows Preceding or Peer to Current Row}}
 {\text{Total Number of Rows}}
-\]
+$$
 
 Example:
 

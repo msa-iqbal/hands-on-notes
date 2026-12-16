@@ -649,12 +649,12 @@ Security configurations should be tested rather than assumed to be correct.
 
 **Useful security tools**
 
-* <Entity value="OWASP ZAP" category="software" disambig="Web application security testing tool"/>.
-* <Entity value="Burp Suite" category="software" disambig="Web application security testing platform"/>.
-* <Entity value="Gitleaks" category="software" disambig="Secret scanning tool"/>.
-* <Entity value="Trivy" category="software" disambig="Vulnerability and configuration scanning tool"/>.
-* <Entity value="Nmap" category="software" disambig="Network discovery and security auditing tool"/>.
-* <Entity value="Nessus" category="software" disambig="Vulnerability assessment platform"/>.
+* [OWASP ZAP](https://www.zaproxy.org/)
+* [Burp Suite](https://portswigger.net/burp)
+* [Gitleaks](https://github.com/gitleaks/gitleaks)
+* [Trivy](https://trivy.dev/)
+* [Nmap](https://nmap.org/)
+* [Nessus](https://www.tenable.com/products/nessus)
 
 Use security testing tools only within authorized environments and according to the organization's testing policy.
 

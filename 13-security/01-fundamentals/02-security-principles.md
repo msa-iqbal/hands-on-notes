@@ -96,7 +96,7 @@ A web application can implement the following security layers:
 7. Database access restrictions.
 8. Security monitoring.
 
-```mermaid id="d9wq2a"
+```mermaid
 flowchart TD
     A["External Threat"] --> B["Network Firewall"]
     B --> C["Web Application Firewall"]
@@ -174,7 +174,7 @@ A previous successful authorization decision should not automatically authorize 
 
 A user requests access to a document:
 
-```mermaid id="k9s2mx"
+```mermaid
 flowchart TD
     A["User Requests Document"] --> B["Authenticate User"]
     B --> C["Identify Requested Resource"]
@@ -387,7 +387,7 @@ For example, an application should not collect a user's phone number if that inf
 
 Consider a typical application architecture:
 
-```mermaid id="v8c2jm"
+```mermaid
 flowchart TD
     A["Client Application"] --> B["API Gateway"]
     B --> C["Authentication Service"]

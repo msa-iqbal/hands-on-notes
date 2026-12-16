@@ -307,15 +307,15 @@ It prevents duplicate combinations and ensures that each combination is generate
 
 For choosing `k` elements from `n` elements:
 
-\[
+$$
 \binom{n}{k}=\frac{n!}{k!(n-k)!}
-\]
+$$
 
 The algorithm produces:
 
-\[
+$$
 O\left(k\binom{n}{k}\right)
-\]
+$$
 
 time when copying each completed combination.
 

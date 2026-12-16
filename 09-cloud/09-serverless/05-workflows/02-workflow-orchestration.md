@@ -25,7 +25,7 @@ The orchestrator controls these operations and determines what happens when indi
 
 ### 🖆 Basic Orchestration Architecture
 
-```mermaid id="w4h1qj"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Workflow Orchestrator"]
     B --> C["Validate Order"]
@@ -118,7 +118,7 @@ They can depend on:
 
 Sequential orchestration executes tasks in a defined order.
 
-```mermaid id="9k7l5q"
+```mermaid
 flowchart LR
     A["Start"] --> B["Task A"]
     B --> C["Task B"]
@@ -140,7 +140,7 @@ Each task can depend on the output of the previous task.
 
 Parallel orchestration executes independent tasks concurrently.
 
-```mermaid id="9w2o1z"
+```mermaid
 flowchart TD
     A["Start"] --> B["Parallel Execution"]
     B --> C["Check Inventory"]
@@ -170,7 +170,7 @@ Considerations:
 
 Conditional orchestration selects an execution path based on a decision.
 
-```mermaid id="b2e4rq"
+```mermaid
 flowchart TD
     A["Receive Order"] --> B["Evaluate Order"]
     B --> C{"Order Value"}
@@ -192,7 +192,7 @@ Use cases:
 
 Iterative orchestration repeats a task for multiple items or until a condition is satisfied.
 
-```mermaid id="9m4kzv"
+```mermaid
 flowchart TD
     A["Receive Item Collection"] --> B["Select Next Item"]
     B --> C["Process Item"]
@@ -214,7 +214,7 @@ Use cases:
 
 Function chaining connects multiple functions in a defined sequence.
 
-```mermaid id="w1t3qa"
+```mermaid
 flowchart LR
     A["Function A"] --> B["Function B"]
     B --> C["Function C"]
@@ -234,7 +234,7 @@ A workflow orchestrator is generally preferable when the sequence requires durab
 
 Fan-out distributes work across multiple tasks, while fan-in collects their results.
 
-```mermaid id="j8c4qm"
+```mermaid
 flowchart TD
     A["Start"] --> B["Fan-Out"]
     B --> C["Worker A"]
@@ -269,7 +269,7 @@ Example:
 | Create shipment | Cancel shipment, if possible |
 | Create booking | Cancel booking, if supported |
 
-```mermaid id="9z2k6a"
+```mermaid
 flowchart TD
     A["Start Order"] --> B["Reserve Inventory"]
     B --> C["Charge Payment"]
@@ -295,7 +295,7 @@ Examples:
 * Manual exception handling.
 * Compliance checks.
 
-```mermaid id="q3b1ve"
+```mermaid
 flowchart TD
     A["Start Workflow"] --> B["Automated Validation"]
     B --> C["Request Human Approval"]
@@ -334,7 +334,7 @@ The orchestrator should manage execution state independently of temporary functi
 
 A transition changes the workflow from one state to another.
 
-```mermaid id="t9j4ke"
+```mermaid
 stateDiagram-v2
     [*] --> Pending
     Pending --> Running
@@ -355,7 +355,7 @@ Task outputs may become inputs for subsequent tasks.
 
 Example:
 
-```json id="p8w3nz"
+```json
 {
   "orderId": "ORD-10025",
   "customerId": "CUS-501",
@@ -401,7 +401,7 @@ Common strategies:
 
 Example:
 
-```mermaid id="u2w4fk"
+```mermaid
 flowchart TD
     A["Execute Task"] --> B{"Success?"}
     B -->|Yes| C["Continue"]
@@ -419,7 +419,7 @@ A workflow can catch an error and execute an alternative path.
 
 Example:
 
-```mermaid id="x6g9mp"
+```mermaid
 flowchart TD
     A["Process Payment"] --> B{"Payment Successful?"}
     B -->|Yes| C["Create Shipment"]
@@ -549,7 +549,7 @@ Distributed tracing connects operations across functions and services.
 
 Use correlation IDs and trace context to follow a business transaction through the complete workflow.
 
-```mermaid id="v4k2ca"
+```mermaid
 flowchart LR
     A["API Gateway"] --> B["Workflow Orchestrator"]
     B --> C["Inventory Function"]
@@ -642,7 +642,7 @@ Consider an e-commerce application that must coordinate inventory, payment, ship
 
 ### 🖆 Architecture
 
-```mermaid id="m8w3aq"
+```mermaid
 flowchart TD
     A["Customer Places Order"] --> B["Order API"]
     B --> C["Start Workflow"]
@@ -661,7 +661,7 @@ flowchart TD
 
 ### 🖆 Example Workflow Input
 
-```json id="x7u9pc"
+```json
 {
   "orderId": "ORD-10025",
   "customerId": "CUS-501",

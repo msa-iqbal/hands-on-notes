@@ -60,7 +60,7 @@ The typical pessimistic-locking workflow is:
 * Commit or roll back the transaction.
 * Release the locks automatically.
 
-<text weight="semibold" size="sm">Pessimistic locking lifecycle</text>
+Pessimistic locking lifecycle
 
 ```text
 Begin transaction

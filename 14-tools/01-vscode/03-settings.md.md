@@ -74,7 +74,7 @@ User settings apply globally to the current VS Code user profile.
 Typical location:
 
 | Operating System | Location |
-|---|---|
+| --- | --- |
 | Windows | `%APPDATA%\Code\User\settings.json` |
 | Linux | `~/.config/Code/User/settings.json` |
 | macOS | `~/Library/Application Support/Code/User/settings.json` |
@@ -187,7 +187,7 @@ Example:
 ### 🖆 Common Value Types
 
 | Type | Example |
-|---|---|
+| --- | --- |
 | String | `"editor.fontSize": "14"` is a string, not a number |
 | Number | `"editor.fontSize": 14` |
 | Boolean | `"editor.formatOnSave": true` |
@@ -250,7 +250,7 @@ Editor settings control the appearance and behavior of the code editor.
 Important settings:
 
 | Setting | Description |
-|---|---|
+| --- | --- |
 | `editor.fontFamily` | Configures the editor font |
 | `editor.fontSize` | Controls font size |
 | `editor.fontWeight` | Controls font weight |
@@ -291,7 +291,7 @@ The information available depends on the language extension and language server.
 ```
 
 | Setting | Description |
-|---|---|
+| --- | --- |
 | `editor.formatOnSave` | Formats a document when saved |
 | `editor.formatOnPaste` | Formats pasted content |
 | `editor.formatOnType` | Formats content while typing when supported |
@@ -497,7 +497,7 @@ File settings control saving, file associations, encoding, and file handling.
 Common auto-save values:
 
 | Value | Behavior |
-|---|---|
+| --- | --- |
 | `off` | Disables automatic saving |
 | `afterDelay` | Saves after a configured delay |
 | `onFocusChange` | Saves when the editor loses focus |
@@ -548,7 +548,7 @@ Terminal settings control the integrated terminal inside VS Code.
 ### 🖆 Common Terminal Settings
 
 | Setting | Description |
-|---|---|
+| --- | --- |
 | `terminal.integrated.cursorStyle` | Controls the active terminal cursor |
 | `terminal.integrated.cursorStyleInactive` | Controls the inactive terminal cursor |
 | `terminal.integrated.cursorBlinking` | Enables cursor blinking |
@@ -599,7 +599,7 @@ This configuration includes:
 * CodeGeeX.
 * Better Comments.
 
-```jsonc
+```json
 {
     // --- Font Settings ---
     "editor.fontFamily": "'Operator Mono Lig Light', 'JetBrains Mono Light', monospace",
@@ -790,11 +790,11 @@ This configuration includes:
 }
 ```
 
-### 🖆 Setting 2: Minimal Configuration
+### 🖆 Setting 2.1: Minimal Configuration
 
 This configuration uses a more minimal interface, disables the minimap, hides selected interface elements, and includes the same general formatting and extension integrations.
 
-```jsonc
+```json
 {
     // --- Font Settings ---
     "editor.fontFamily": "'Operator Mono Lig Light', 'JetBrains Mono Light', monospace",
@@ -1012,10 +1012,294 @@ This configuration uses a more minimal interface, disables the minimap, hides se
 }
 ```
 
+### 🖆 Setting 2.2: Minimal Configuration
+
+```json
+{
+    // --- Font Settings ---
+    "editor.fontFamily": "'Operator Mono Lig', 'JetBrains Mono Light', monospace",
+    "editor.fontLigatures": true,
+    "editor.fontSize": 14,
+    "editor.lineHeight": 20,
+    "editor.inlayHints.enabled": "on",
+    "editor.inlayHints.fontFamily": "'Operator Mono Lig Light', 'JetBrains Mono Light', monospace",
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "emmet.triggerExpansionOnTab": true,
+    "editor.tabCompletion": "onlySnippets",
+
+    // --- Cursor & Scrolling ---
+    "editor.cursorBlinking": "expand",
+    "editor.smoothScrolling": true,
+    "editor.mouseWheelZoom": true,
+
+    // --- Editor Behavior ---
+    "editor.bracketPairColorization.enabled": true,
+    "editor.linkedEditing": true,
+    "editor.accessibilitySupport": "off",
+    "editor.detectIndentation": false,
+    "editor.tabSize": 4,
+    "editor.indentSize": 4,
+    "editor.insertSpaces": true,
+    "editor.links": false,
+    "editor.minimap.enabled": false,
+    "editor.stickyScroll.enabled": false,
+
+    // --- Token Style Overrides ---
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": [
+                    "keyword",
+                    "keyword.control",
+                    "keyword.operator",
+                    "storage.type",
+                    "entity.name.function",
+                    "variable.language",
+                    "support.function",
+                    "meta.function-call",
+                    "meta.class",
+                    "meta.import",
+                    "string.quoted",
+                    "string.template",
+                    "constant.language",
+                    "markup.bold"
+                ],
+                "settings": {
+                    "fontStyle": "italic"
+                }
+            }
+        ]
+    },
+
+    // --- Workbench UI ---
+    // "workbench.activityBar.location": "hidden",
+    "workbench.statusBar.visible": false,
+    "workbench.sideBar.location": "right",
+    "workbench.tips.enabled": false,
+    "workbench.colorTheme": "Monokai Pro (Filter Spectrum)",
+    "workbench.iconTheme": "Night Owl Icons",
+    "workbench.layoutControl.enabled": false,
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.tree.renderIndentGuides": "none",
+    "workbench.tree.indent": 8,
+    "workbench.editor.showTabs": "multiple",
+    "breadcrumbs.enabled": false,
+
+    // --- Explorer ---
+    "explorer.confirmDelete": false,
+    "explorer.expandSingleFolderWorkspaces": false,
+    "explorer.compactFolders": false,
+
+    // --- File Behavior ---
+    "files.autoSave": "afterDelay",
+    "files.associations": {},
+
+    // --- External Terminal: Ghostty ---
+    "terminal.external.linuxExec": "ghostty",
+
+    // --- Integrated Terminal: Default Shell ---
+    "terminal.integrated.defaultProfile.linux": "zsh",
+
+    // --- Integrated Terminal: Host Shells (Flatpak) ---
+    "terminal.integrated.profiles.linux": {
+        "bash": {
+            "path": "/usr/bin/flatpak-spawn",
+            "args": ["--host", "bash", "-l"],
+            "icon": "terminal-bash"
+        },
+        "zsh": {
+            "path": "/usr/bin/flatpak-spawn",
+            "args": ["--host", "zsh", "-l"],
+            "icon": "terminal"
+        },
+        "fish": {
+            "path": "/usr/bin/flatpak-spawn",
+            "args": ["--host", "fish", "-l"],
+            "icon": "terminal"
+        },
+        "tmux": {
+            "path": "/usr/bin/flatpak-spawn",
+            "args": ["--host", "tmux"],
+            "icon": "terminal"
+        },
+        "pwsh": {
+            "path": "/usr/bin/flatpak-spawn",
+            "args": ["--host", "pwsh", "-NoLogo"],
+            "icon": "terminal-powershell"
+        }
+    },
+
+    // --- Integrated Terminal: Appearance ---
+    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontWeight": "normal",
+    "terminal.integrated.cursorStyle": "line",
+    "terminal.integrated.cursorStyleInactive": "line",
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.smoothScrolling": true,
+    "terminal.integrated.accessibleViewPreserveCursorPosition": true,
+
+    // --- Prettier ---
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true
+    },
+
+    // --- ESLint ---
+    "eslint.format.enable": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.fixAll.markdownlint": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact"
+    ],
+
+    // --- Tailwind IntelliSense ---
+    "editor.quickSuggestions": {
+        "strings": "on"
+    },
+
+    // --- CodeGeeX ---
+    "Codegeex.Privacy": false,
+    "Codegeex.License": "",
+    "Codegeex.Chat.LanguagePreference": "English",
+    "Codegeex.Comment.LanguagePreference": "English",
+    "Codegeex.SidebarUI.LanguagePreference": "English",
+    "Codegeex.CommitMessage.LanguagePreference": "English",
+
+    // --- Better Comments ---
+    "better-comments.multilineComments": true,
+    "better-comments.highlightPlainText": false,
+    "better-comments.tags": [
+        {
+            "tag": "!",
+            "color": "#1dd1a1"
+        },
+        {
+            "tag": "?",
+            "color": "#ff6b6b"
+        },
+        {
+            "tag": "//",
+            "color": "#474747",
+            "strikethrough": true
+        },
+        {
+            "tag": "---",
+            "color": "#81ecec",
+            "bold": true
+        },
+        {
+            "tag": "todo",
+            "color": "#222f3e",
+            "backgroundColor": "#1dd1a1"
+        },
+        {
+            "tag": "@",
+            "color": "#222f3e",
+            "backgroundColor": "#bced54"
+        },
+        {
+            "tag": "fix",
+            "color": "#222f3e",
+            "backgroundColor": "#ff6b6b"
+        },
+        {
+            "tag": "*",
+            "color": "#98C379"
+        },
+        {
+            "tag": "=====",
+            "color": "#F0F0F0",
+            "backgroundColor": "#91009E"
+        },
+        {
+            "tag": "====",
+            "color": "#F0F0F0",
+            "backgroundColor": "#91009E"
+        },
+        {
+            "tag": "===",
+            "color": "#F0F0F0",
+            "backgroundColor": "#91009E"
+        },
+        {
+            "tag": "==",
+            "color": "#F0F0F0",
+            "backgroundColor": "#91009E"
+        }
+    ],
+
+    // --- Misc ---
+    "extensions.ignoreRecommendations": true,
+    "cSpell.userWords": [
+        "Monokai",
+        "Noreturn",
+        "strcmp",
+        "Woorank"
+    ],
+
+    "window.titleBarStyle": "custom",
+    "chat.commandCenter.enabled": false,
+    "window.commandCenter": false,
+    "glassit.alpha": 255,
+    "git.openRepositoryInParentFolders": "never",
+
+    // --- Markdown Preview ---
+    "markdown.preview.scrollPreviewWithEditor": true,
+    "markdown.preview.scrollEditorWithPreview": true,
+
+    // --- ChatGPT ---
+    "chatgpt.cliExecutable": "",
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+
+    // --- Snippets ---
+    "[snippets]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+
+    // --- Workbench Browser ---
+    "workbench.browser.showInTitleBar": true,
+
+    // --- Extension Support ---
+    "extensions.supportAgentsWindow": {
+        "monokai.theme-monokai-pro-vscode": true
+    },
+
+    "workbench.startupEditor": "none",
+    "chat.titleBar.signIn.enabled": false,
+    "window.menuBarVisibility": "compact"
+}
+```
+
 ### 🖆 Choosing Between the Profiles
 
 | Feature | Setting 1 | Setting 2 |
-|---|---|---|
+| --- | --- | --- |
 | Sidebar | Right | Left |
 | Activity bar | Default | Hidden |
 | Status bar | Visible | Hidden |
@@ -1220,7 +1504,7 @@ Create a `.prettierrc.json` file in the project root.
 Important options:
 
 | Option | Description |
-|---|---|
+| --- | --- |
 | `printWidth` | Preferred line width |
 | `tabWidth` | Number of spaces per indentation level |
 | `useTabs` | Uses tabs instead of spaces |
@@ -1492,7 +1776,7 @@ If ESLint does not work:
 Prettier and ESLint solve different problems.
 
 | Tool | Primary Responsibility |
-|---|---|
+| --- | --- |
 | Prettier | Code formatting |
 | ESLint | Code-quality and linting rules |
 | ESLint auto-fix | Automatically fixes supported linting problems |
@@ -1748,7 +2032,7 @@ For extension-related problems:
 ### 🖆 Common Problems
 
 | Problem | Possible Cause | Solution |
-|---|---|---|
+| --- | --- | --- |
 | Font not applied | Font not installed | Install and verify the font |
 | Formatting does not run | Wrong default formatter | Select the correct formatter |
 | Save does not format | Formatting disabled or overridden | Inspect effective settings |

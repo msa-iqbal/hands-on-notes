@@ -519,7 +519,7 @@ Steps:
 * Add a comment if necessary.
 * Click **Apply** and **OK**.
 
-<escape>Example:</escape>
+Example:
 
 ```text
 Address:   192.168.10.1/24

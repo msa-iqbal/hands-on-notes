@@ -112,7 +112,7 @@ parent.appendChild(child);
 Example:
 
 ```html
-<div id="container"></div>
+<div></div>
 ```
 
 ```javascript
@@ -128,7 +128,7 @@ container.appendChild(paragraph);
 Result:
 
 ```html
-<div id="container">
+<div>
   <p>This paragraph was created with JavaScript.</p>
 </div>
 ```
@@ -210,8 +210,8 @@ The `before()` method inserts nodes or strings immediately before an element.
 Example:
 
 ```html
-<div id="container">
-  <p id="target">Target Paragraph</p>
+<div>
+  <p>Target Paragraph</p>
 </div>
 ```
 
@@ -228,9 +228,9 @@ target.before(heading);
 Result:
 
 ```html
-<div id="container">
+<div>
   <h2>Inserted Before</h2>
-  <p id="target">Target Paragraph</p>
+  <p>Target Paragraph</p>
 </div>
 ```
 
@@ -265,9 +265,9 @@ parent.insertBefore(newNode, referenceNode);
 Example:
 
 ```html
-<ul id="users">
+<ul>
   <li>Alice</li>
-  <li id="bob">Bob</li>
+  <li>Bob</li>
   <li>Charlie</li>
 </ul>
 ```
@@ -287,7 +287,7 @@ users.insertBefore(newUser, referenceNode);
 Result:
 
 ```html
-<ul id="users">
+<ul>
   <li>Alice</li>
   <li>David</li>
   <li>Bob</li>
@@ -319,7 +319,7 @@ The `deep` parameter determines whether child nodes are copied.
 Example:
 
 ```html
-<div id="container">
+<div>
   <p class="message">Hello World</p>
 </div>
 ```
@@ -388,13 +388,13 @@ When a fragment is inserted, its children are moved into the target element. The
 Example HTML:
 
 ```html
-<ul id="users"></ul>
+<ul></ul>
 ```
 
 Result:
 
 ```html
-<ul id="users">
+<ul>
   <li>Alice</li>
   <li>Bob</li>
   <li>Charlie</li>
@@ -425,7 +425,7 @@ Supported positions:
 Example:
 
 ```html
-<div id="container">
+<div>
   <p>Existing Content</p>
 </div>
 ```
@@ -528,7 +528,7 @@ Consider a common requirement: rendering a list of users from an array.
 HTML:
 
 ```html
-<ul id="users"></ul>
+<ul></ul>
 ```
 
 JavaScript:
@@ -560,7 +560,7 @@ userList.appendChild(fragment);
 Result:
 
 ```html
-<ul id="users">
+<ul>
   <li data-user-id="1">Alice</li>
   <li data-user-id="2">Bob</li>
   <li data-user-id="3">Charlie</li>
@@ -574,10 +574,10 @@ This approach separates data from presentation and is useful for rendering dynam
 HTML:
 
 ```html
-<div id="app">
-  <button id="show-notification">Show Notification</button>
+<div>
+  <button>Show Notification</button>
 
-  <div id="notifications"></div>
+  <div></div>
 </div>
 ```
 

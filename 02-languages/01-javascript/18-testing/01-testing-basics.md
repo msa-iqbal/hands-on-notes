@@ -341,7 +341,19 @@ Exploratory testing is useful for discovering edge cases that predefined test sc
 
 The testing pyramid is a model for organizing automated tests by scope.
 
-<AsyncImage query="software testing pyramid unit integration end to end testing diagram clean technical illustration" aspectRatio="16:9" width="100%" fit="contain"/>
+```mermaid
+flowchart TB
+    A["End-to-End Tests (E2E)"] --> B["Integration Tests"]
+    B --> C["Unit Tests"]
+
+    A --- D["Few Tests"]
+    B --- E["Moderate Number of Tests"]
+    C --- F["Many Tests"]
+
+    A -.-> G["Slowest and Highest Maintenance"]
+    B -.-> H["Moderate Speed and Maintenance"]
+    C -.-> I["Fastest and Lowest Maintenance"]
+```
 
 The traditional testing pyramid contains three main layers:
 

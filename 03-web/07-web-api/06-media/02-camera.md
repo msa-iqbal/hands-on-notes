@@ -82,7 +82,7 @@ It contains the video tracks provided by the selected camera.
 An HTML `<video>` element can display the camera stream.
 
 ```html
-<video id="cameraPreview" autoplay playsinline></video>
+<video autoplay playsinline></video>
 ```
 
 Assign the MediaStream to the element's `srcObject` property.
@@ -117,7 +117,7 @@ A camera preview normally does not need audio, so `muted` is useful when the str
 
 ```html
 <video
-  id="cameraPreview"
+
   autoplay
   playsinline
   muted
@@ -317,11 +317,11 @@ The Canvas API can capture a still image from a live camera stream.
 HTML:
 
 ```html
-<video id="camera" autoplay playsinline muted></video>
+<video autoplay playsinline muted></video>
 
-<canvas id="canvas"></canvas>
+<canvas></canvas>
 
-<button id="captureButton">Capture</button>
+<button>Capture</button>
 ```
 
 JavaScript:
@@ -601,20 +601,20 @@ HTML:
 ```html
 <div>
   <video
-    id="preview"
+
     autoplay
     playsinline
     muted
   ></video>
 
-  <canvas id="canvas" hidden></canvas>
+  <canvas hidden></canvas>
 
-  <button id="start">Start Camera</button>
-  <button id="switch">Switch Camera</button>
-  <button id="capture">Capture Photo</button>
-  <button id="stop">Stop Camera</button>
+  <button>Start Camera</button>
+  <button>Switch Camera</button>
+  <button>Capture Photo</button>
+  <button>Stop Camera</button>
 
-  <img id="photo" alt="Captured photo" />
+  <img alt="Captured photo" />
 </div>
 ```
 

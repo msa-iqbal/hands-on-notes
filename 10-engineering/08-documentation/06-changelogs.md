@@ -562,7 +562,7 @@ createClient({
 
 New configuration:
 
-```typescript id="1zsk1k"
+```typescript
 createClient({
   accessToken: "example"
 });

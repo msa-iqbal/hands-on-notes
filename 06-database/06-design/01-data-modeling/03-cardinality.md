@@ -331,8 +331,6 @@ This is straightforward and commonly used in introductory database diagrams.
 
 Crow's Foot notation uses symbols to represent optionality and multiplicity.
 
-<text id="crowfoot-placeholder"> </text>
-
 ```text
 ||  Exactly one
 o|  Zero or one

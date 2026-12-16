@@ -27,7 +27,7 @@ If the data does not exist, the cache invokes a configured loader to retrieve th
 
 The retrieved data is then stored in the cache and returned to the application.
 
-```mermaid id="a7m3kd"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Read-Through Cache"]
     B --> C{"Cache Hit?"}
@@ -56,7 +56,7 @@ Checks whether the requested value exists and determines whether loading is nece
 
 Retrieves missing data from the original data source.
 
-```mermaid id="w8q2fz"
+```mermaid
 flowchart LR
     A["Application"] --> B["Cache Layer"]
     B --> C{"Entry Exists?"}
@@ -94,7 +94,7 @@ In this situation:
 * The original database is not queried.
 * The cached value is returned directly.
 
-```mermaid id="n5q3wa"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -111,7 +111,7 @@ A cache miss occurs when the requested value is unavailable.
 
 The cache automatically invokes the configured loader.
 
-```mermaid id="f6j2xe"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant C as Cache
@@ -324,7 +324,7 @@ For example:
 
 This behavior can create a cache stampede.
 
-```mermaid id="z4q8bm"
+```mermaid
 flowchart TD
     A["Cache Entry Missing"] --> B["Request A"]
     A --> C["Request B"]

@@ -89,7 +89,7 @@ The Web Content Accessibility Guidelines (WCAG) provide internationally recogniz
 
 WCAG organizes its requirements around four principles.
 
-<text weight="semibold">POUR principles</text>
+**POUR principles**
 
 | Principle | Meaning |
 | --- | --- |
@@ -376,7 +376,7 @@ function EmailField() {
       </label>
 
       <input
-        id="email"
+
         name="email"
         type="email"
         autoComplete="email"
@@ -418,7 +418,7 @@ function EmailField() {
       </label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -428,7 +428,7 @@ function EmailField() {
       />
 
       {error && (
-        <p id="email-error">
+        <p>
           {error}
         </p>
       )}
@@ -491,7 +491,7 @@ function DialogExample() {
         ref={dialogRef}
         aria-labelledby="dialog-title"
       >
-        <h2 id="dialog-title">
+        <h2>
           Confirm Action
         </h2>
 
@@ -550,7 +550,7 @@ function CountrySelect() {
         Select Country
       </label>
 
-      <select id="country" name="country">
+      <select name="country">
         <option value="">Choose a country</option>
         <option value="bd">Bangladesh</option>
         <option value="us">United States</option>
@@ -596,7 +596,7 @@ function Tabs() {
         <button
           type="button"
           role="tab"
-          id="profile-tab"
+
           aria-selected={activeTab === "profile"}
           aria-controls="profile-panel"
           tabIndex={activeTab === "profile" ? 0 : -1}
@@ -608,7 +608,7 @@ function Tabs() {
         <button
           type="button"
           role="tab"
-          id="security-tab"
+
           aria-selected={activeTab === "security"}
           aria-controls="security-panel"
           tabIndex={activeTab === "security" ? 0 : -1}
@@ -620,7 +620,7 @@ function Tabs() {
 
       <section
         role="tabpanel"
-        id="profile-panel"
+
         aria-labelledby="profile-tab"
         hidden={activeTab !== "profile"}
         tabIndex={0}
@@ -630,7 +630,7 @@ function Tabs() {
 
       <section
         role="tabpanel"
-        id="security-panel"
+
         aria-labelledby="security-tab"
         hidden={activeTab !== "security"}
         tabIndex={0}
@@ -881,12 +881,12 @@ Provide an accompanying message or icon:
   </label>
 
   <input
-    id="email"
+
     aria-invalid="true"
     aria-describedby="email-error"
   />
 
-  <p id="email-error">
+  <p>
     Email address is required.
   </p>
 </div>
@@ -1005,7 +1005,7 @@ Usage:
 
 ```tsx
 <Input
-  id="email"
+
   label="Email Address"
   value={email}
   onChange={setEmail}
@@ -1097,10 +1097,10 @@ Use screen readers to verify:
 
 Useful tools include:
 
-* <Entity value="axe-core" category="software" disambig="Automated accessibility testing engine"/> — <Link url="https://github.com/dequelabs/axe-core" title="axe-core"/>.
-* <Entity value="Lighthouse" category="software" disambig="Web performance and quality auditing tool"/> — <Link url="https://developer.chrome.com/docs/lighthouse" title="Lighthouse"/>.
-* <Entity value="Accessibility Insights" category="software" disambig="Accessibility testing tools by Microsoft"/> — <Link url="https://accessibilityinsights.io/" title="Accessibility Insights"/>.
-* <Entity value="WAVE" category="software" disambig="Web accessibility evaluation tool"/> — <Link url="https://wave.webaim.org/" title="WAVE"/>.
+* [axe-core](https://github.com/dequelabs/axe-core)
+* [Lighthouse](https://developer.chrome.com/docs/lighthouse)
+* [Accessibility Insights](https://accessibilityinsights.io/)
+* [WAVE](https://wave.webaim.org/)
 
 Automated tools can detect many common issues, but they cannot establish complete accessibility on their own.
 

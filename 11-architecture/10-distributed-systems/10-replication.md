@@ -415,9 +415,9 @@ Three important values are:
 
 A commonly used quorum relationship is:
 
-\[
+$$
 R + W > N
-\]
+$$
 
 This condition can make read and write replica sets overlap, assuming the system's replica selection and version-resolution rules support the intended behavior.
 

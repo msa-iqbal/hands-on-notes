@@ -126,13 +126,13 @@ Example:
 
 An instance costs $0.08 per hour and runs continuously for 730 hours.
 
-\[
+$$
 \text{Monthly Compute Cost} = 0.08 \times 730
-\]
+$$
 
-\[
+$$
 = \$58.40
-\]
+$$
 
 ### 🖆 Storage Costs
 
@@ -162,9 +162,9 @@ Example:
 
 If object storage costs $0.02 per GB-month and an application stores 500 GB:
 
-\[
+$$
 500 \times 0.02 = \$10
-\]
+$$
 
 Estimated monthly storage cost: $10.
 
@@ -356,7 +356,7 @@ For each resource, identify:
 
 A simplified cloud cost model is:
 
-\[
+$$
 C_{\text{total}} =
 C_{\text{compute}} +
 C_{\text{storage}} +
@@ -365,7 +365,7 @@ C_{\text{network}} +
 C_{\text{monitoring}} +
 C_{\text{security}} +
 C_{\text{other}}
-\]
+$$
 
 This model should include all relevant cost categories for the workload.
 
@@ -398,19 +398,19 @@ An estimate without documented assumptions is difficult to review or reproduce.
 
 A common estimation formula is:
 
-\[
+$$
 \text{Estimated Cost} =
 \text{Usage Quantity} \times \text{Unit Price}
-\]
+$$
 
 Example:
 
 * Usage: 100 GB-month.
 * Price: $0.02 per GB-month.
 
-\[
+$$
 100 \times 0.02 = \$2
-\]
+$$
 
 Estimated storage cost: $2.
 
@@ -418,10 +418,10 @@ Estimated storage cost: $2.
 
 For continuously running resources:
 
-\[
+$$
 C_{\text{compute}} =
 P_{\text{hour}} \times H_{\text{monthly}}
-\]
+$$
 
 Where:
 
@@ -430,19 +430,19 @@ Where:
 
 Using 730 hours as an approximate average month:
 
-\[
+$$
 C = 0.10 \times 730 = \$73
-\]
+$$
 
 ### 🖆 Storage Growth Calculation
 
 Storage requirements may increase over time.
 
-\[
+$$
 S_{\text{future}} =
 S_{\text{initial}} +
 (G_{\text{monthly}} \times M)
-\]
+$$
 
 Where:
 
@@ -456,9 +456,9 @@ Example:
 * Monthly growth: 50 GB.
 * Estimation period: 12 months.
 
-\[
+$$
 500 + (50 \times 12) = 1100\text{ GB}
-\]
+$$
 
 Estimated storage after 12 months: 1,100 GB.
 
@@ -466,19 +466,19 @@ Estimated storage after 12 months: 1,100 GB.
 
 If outbound data transfer is priced per GB:
 
-\[
+$$
 C_{\text{transfer}} =
 D_{\text{outbound}} \times P_{\text{per GB}}
-\]
+$$
 
 Example:
 
 * Monthly outbound transfer: 2,000 GB.
 * Price assumption: $0.05 per GB.
 
-\[
+$$
 2000 \times 0.05 = \$100
-\]
+$$
 
 Estimated transfer cost: $100.
 
@@ -488,17 +488,17 @@ Actual pricing may include free allowances, tiered rates, regional differences, 
 
 For a resource that runs continuously:
 
-\[
+$$
 C_{\text{monthly}} =
 C_{\text{hourly}} \times 730
-\]
+$$
 
 For a usage-based service:
 
-\[
+$$
 C_{\text{monthly}} =
 Q_{\text{monthly}} \times P_{\text{unit}}
-\]
+$$
 
 The correct formula depends on the service's billing model.
 
@@ -506,10 +506,10 @@ The correct formula depends on the service's billing model.
 
 A simple annual estimate is:
 
-\[
+$$
 C_{\text{annual}} =
 C_{\text{monthly}} \times 12
-\]
+$$
 
 This assumes stable monthly consumption and pricing.
 
@@ -571,13 +571,13 @@ Serverless costs may depend on:
 
 A simplified model is:
 
-\[
+$$
 C_{\text{serverless}} =
 C_{\text{requests}} +
 C_{\text{execution}} +
 C_{\text{network}} +
 C_{\text{supporting services}}
-\]
+$$
 
 For example, a function that executes frequently but runs for a very short duration may have a different cost profile from a function with fewer but longer executions.
 
@@ -960,19 +960,19 @@ After deployment, compare actual expenditure with the original estimate.
 
 Variance:
 
-\[
+$$
 \text{Variance} = \text{Actual Cost} - \text{Estimated Cost}
-\]
+$$
 
-\[
+$$
 332 - 290 = \$42
-\]
+$$
 
 Percentage variance:
 
-\[
+$$
 \frac{42}{290}\times100 \approx 14.48\%
-\]
+$$
 
 The actual expenditure is approximately 14.48% higher than the estimate.
 

@@ -77,12 +77,14 @@ Rebase can replay selected commits onto a different branch or commit.
 
 Consider this repository history:
 
-```text
-        C---D  main
-       /
-A---B
-     \
-      E---F  feature/login
+```mermaid
+flowchart TD
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"]
+    B --> E["Commit E"] --> F["Commit F"]
+
+    MAIN["main"] --> D
+    FEATURE["feature/login"] --> F
 ```
 
 Here:
@@ -95,12 +97,14 @@ The feature branch has not yet incorporated the latest changes from `main`.
 
 ### 🖆 Before Rebase
 
-```text
-        C---D  main
-       /
-A---B
-     \
-      E---F  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"]
+    B --> E["Commit E"] --> F["Commit F"]
+
+    MAIN["main"] --> D
+    FEATURE["feature/login"] --> F
 ```
 
 ### 🖆 Execute Rebase
@@ -114,10 +118,13 @@ Git replays the changes introduced by `E` and `F` on top of `D`.
 
 ### 🖆 After Rebase
 
-```text
-A---B---C---D---E'---F'  feature/login
-             ^
-             main
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"]
+    D --> E["Commit E'"] --> F["Commit F'"]
+
+    MAIN["main"] --> D
+    FEATURE["feature/login"] --> F
 ```
 
 The commits `E'` and `F'` are new commits.
@@ -146,15 +153,19 @@ git rebase main
 
 Conceptually:
 
-```text
-Original commits:
-E---F
+```mermaid
+flowchart TD
+    subgraph ORIGINAL["</br> Original commits"]
+        E["Commit E"] --> F["Commit F"]
+    end
 
-New base:
-A---B---C---D
+    subgraph BASE["</br> New base"]
+        A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"]
+    end
 
-Rebased history:
-A---B---C---D---E'---F'
+    subgraph REBASED["</br> Rebased history"]
+        A2["Commit A"] --> B2["Commit B"] --> C2["Commit C"] --> D2["Commit D"] --> E2["Commit E'"] --> F2["Commit F'"]
+    end
 ```
 
 Rebase does not simply move existing commits. It recreates commits with new parent relationships.
@@ -400,8 +411,11 @@ Squashing combines multiple commits into one commit.
 
 Suppose your history looks like this:
 
-```text
-A---B---C---D---E  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"] --> E["Commit E"]
+
+    FEATURE["feature/login"] --> E
 ```
 
 You want to combine `C`, `D`, and `E` into one commit.
@@ -426,8 +440,11 @@ Git combines the commits and allows you to edit the final commit message.
 
 Result:
 
-```text
-A---B---F  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> F["Commit F"]
+
+    FEATURE["feature/login"] --> F
 ```
 
 Here, `F` represents the combined commit.
@@ -458,8 +475,9 @@ Interactive rebase allows you to change commit order.
 
 Original history:
 
-```text
-A---B---C---D---E
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"] --> E["Commit E"]
 ```
 
 Interactive rebase:
@@ -770,12 +788,15 @@ git rebase --onto <new-base> <old-base> <branch>
 
 Consider this history:
 
-```text
-          D---E  feature-A
-         /
-A---B---C  main
-     \
-      F---G  feature-B
+```mermaid
+flowchart TD
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"]
+    C --> D["Commit D"] --> E["Commit E"]
+    B --> F["Commit F"] --> G["Commit G"]
+
+    MAIN["main"] --> C
+    FEATURE_A["feature-A"] --> E
+    FEATURE_B["feature-B"] --> G
 ```
 
 Suppose `feature-B` was accidentally created from `feature-A`, but it should have been based on `main`.
@@ -792,10 +813,13 @@ Conceptually, Git takes the commits in `feature-B` that are not reachable from `
 
 Result:
 
-```text
-      D---E  feature-A
-     /
-A---B---C---F'---G'  feature-B
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> F["Commit F'"] --> G["Commit G'"]
+    B --> D["Commit D"] --> E["Commit E"]
+
+    FEATURE_A["feature-A"] --> E
+    FEATURE_B["feature-B"] --> G
 ```
 
 This is useful for correcting branch dependencies.
@@ -813,12 +837,13 @@ git merge main
 
 Possible result:
 
-```text
-        C---D
-       /     \
-A---B         M  feature/login
-     \       /
-      E---F
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"] --> M["Merge Commit M"]
+    B --> E["Commit E"] --> F["Commit F"] --> M
+
+    FEATURE["feature/login"] --> M
 ```
 
 Merge preserves the original branch structure.
@@ -832,8 +857,11 @@ git rebase main
 
 Result:
 
-```text
-A---B---C---D---E'---F'  feature/login
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"] --> E["Commit E'"] --> F["Commit F'"]
+
+    FEATURE["feature/login"] --> F
 ```
 
 Rebase creates a linear history by replaying the feature commits.
@@ -857,14 +885,20 @@ Rebasing changes commit identities.
 
 Suppose a shared branch contains:
 
-```text
-A---B---C---D  shared-feature
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"]
+
+    FEATURE["shared-feature"] --> D
 ```
 
 After rebasing, the commits may become:
 
-```text
-A---B---C'---D'  shared-feature
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C'"] --> D["Commit D'"]
+
+    FEATURE["shared-feature"] --> D
 ```
 
 The original commits `C` and `D` have been replaced by new commits.

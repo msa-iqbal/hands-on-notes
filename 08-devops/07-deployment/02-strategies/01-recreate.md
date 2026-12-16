@@ -267,7 +267,7 @@ An incompatible database migration can prevent the previous application version 
 
 Consider a deployment with three application instances.
 
-<text weight="medium" color="secondary" size="xs">Illustrative timeline</text>
+Illustrative timeline
 
 ```text
 Time       T1       T2       T3       T4       T5

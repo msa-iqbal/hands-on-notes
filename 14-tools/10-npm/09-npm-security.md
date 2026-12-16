@@ -631,7 +631,7 @@ Trusted publishing allows supported CI/CD systems to authenticate with npm using
 
 The general flow:
 
-```mermaid id="q7vh4s"
+```mermaid
 flowchart TD
     A["CI workflow starts"] --> B["Workflow requests OIDC identity"]
     B --> C["npm verifies trusted publisher"]
@@ -919,7 +919,7 @@ Additional ecosystem tools may provide broader dependency analysis and security 
 
 A practical dependency security workflow:
 
-```mermaid id="t6s0wh"
+```mermaid
 flowchart TD
     A["Start security review"] --> B["Inspect package.json"]
     B --> C["Review package-lock.json"]

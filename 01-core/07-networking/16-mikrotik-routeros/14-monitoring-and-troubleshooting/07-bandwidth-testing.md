@@ -394,9 +394,9 @@ Throughput can be calculated from the amount of data transferred and the time re
 
 Formula:
 
-\[
+$$
 \text{Throughput} = \frac{\text{Transferred Data in Bits}}{\text{Time in Seconds}}
-\]
+$$
 
 Example:
 
@@ -404,15 +404,15 @@ A network transfers 500 MB of data in 50 seconds.
 
 Convert megabytes to megabits:
 
-\[
+$$
 500 \times 8 = 4000 \text{ Mb}
-\]
+$$
 
 Calculate throughput:
 
-\[
+$$
 \frac{4000}{50} = 80 \text{ Mbps}
-\]
+$$
 
 The average throughput is 80 Mbps.
 

@@ -146,7 +146,7 @@ A simplified example:
     <title>My React Application</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
@@ -558,7 +558,7 @@ function NameForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         value={name}
         onChange={(event) => setName(event.target.value)}
         required

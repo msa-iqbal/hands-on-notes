@@ -19,12 +19,12 @@ Forms are essential for authentication, registration, search, checkout, contact 
 An HTML form is created using the `<form>` element.
 
 ```html
-<form id="loginForm">
+<form>
   <label for="email">Email</label>
-  <input type="email" id="email" name="email">
+  <input type="email" name="email">
 
   <label for="password">Password</label>
-  <input type="password" id="password" name="password">
+  <input type="password" name="password">
 
   <button type="submit">Login</button>
 </form>
@@ -91,7 +91,7 @@ Using meaningful control names is generally clearer than relying on indexes.
 The `value` property retrieves the current value of an input control.
 
 ```html
-<input type="text" id="username" name="username">
+<input type="text" name="username">
 
 <script>
   const username = document.querySelector("#username");
@@ -131,7 +131,7 @@ This allows JavaScript to process the data instead.
 A form can contain different button types.
 
 ```html
-<form id="profileForm">
+<form>
   <input type="text" name="username">
 
   <button type="submit">Save</button>
@@ -231,7 +231,7 @@ Important: `Object.fromEntries()` keeps only one value for each key. If a form c
 For example:
 
 ```html
-<form id="skillsForm">
+<form>
   <input type="checkbox" name="skills" value="JavaScript">
   <input type="checkbox" name="skills" value="TypeScript">
   <input type="checkbox" name="skills" value="Python">
@@ -255,7 +255,7 @@ console.log(skills);
 The `input` event fires when a user changes the value of an input or textarea.
 
 ```html
-<input type="text" id="username">
+<input type="text">
 
 <script>
   const input = document.querySelector("#username");
@@ -281,7 +281,7 @@ The `change` event fires when a control's value is committed.
 Its timing depends on the control type.
 
 ```html
-<select id="country">
+<select>
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
   <option value="uk">United Kingdom</option>
@@ -304,7 +304,7 @@ Checkboxes expose their checked state through the `checked` property.
 
 ```html
 <label>
-  <input type="checkbox" id="terms">
+  <input type="checkbox">
   Accept terms and conditions
 </label>
 
@@ -330,7 +330,7 @@ if (checkbox.checked) {
 Radio buttons allow users to select one option from a group sharing the same `name`.
 
 ```html
-<form id="genderForm">
+<form>
   <label>
     <input type="radio" name="gender" value="male">
     Male
@@ -397,7 +397,7 @@ Common validation attributes:
 Example:
 
 ```html
-<form id="registrationForm">
+<form>
   <input
     type="text"
     name="username"
@@ -460,8 +460,8 @@ The `setCustomValidity()` method allows JavaScript to define custom validation r
 An empty string clears the custom error.
 
 ```html
-<input type="password" id="password" required>
-<button id="validate">Validate</button>
+<input type="password" required>
+<button>Validate</button>
 
 <script>
   const password = document.querySelector("#password");
@@ -505,7 +505,7 @@ The `invalid` event does not bubble, so the capturing phase is used to observe i
 The `novalidate` attribute disables automatic constraint validation when the form is submitted.
 
 ```html
-<form id="registrationForm" novalidate>
+<form novalidate>
   <input type="email" name="email" required>
   <button type="submit">Register</button>
 </form>
@@ -586,7 +586,7 @@ const response = await fetch("/api/register", {
 File inputs allow users to select files from their device.
 
 ```html
-<input type="file" id="fileInput" multiple>
+<input type="file" multiple>
 
 <script>
   const fileInput = document.querySelector("#fileInput");
@@ -620,7 +620,7 @@ A selected file can also be included in `FormData` and uploaded through Fetch.
 Example:
 
 ```html
-<form id="uploadForm">
+<form>
   <input type="file" name="document" required>
   <button type="submit">Upload</button>
 </form>
@@ -707,12 +707,12 @@ Use `requestSubmit()` when programmatic submission should follow the normal form
 This example combines input handling, validation, FormData, and submission.
 
 ```html
-<form id="registrationForm">
+<form>
   <div>
     <label for="username">Username</label>
     <input
       type="text"
-      id="username"
+
       name="username"
       required
       minlength="3"
@@ -723,7 +723,7 @@ This example combines input handling, validation, FormData, and submission.
     <label for="email">Email</label>
     <input
       type="email"
-      id="email"
+
       name="email"
       required
     >
@@ -733,7 +733,7 @@ This example combines input handling, validation, FormData, and submission.
     <label for="password">Password</label>
     <input
       type="password"
-      id="password"
+
       name="password"
       required
       minlength="8"
@@ -742,7 +742,7 @@ This example combines input handling, validation, FormData, and submission.
 
   <button type="submit">Register</button>
 
-  <p id="message" role="status"></p>
+  <p role="status"></p>
 </form>
 
 <script>

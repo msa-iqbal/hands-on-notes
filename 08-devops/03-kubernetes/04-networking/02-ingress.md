@@ -32,7 +32,7 @@ An Ingress resource can route traffic based on URL paths:
 | `/api` | `api-service` |
 | `/admin` | `admin-service` |
 
-```mermaid id="1jw2kq"
+```mermaid
 flowchart TD
     A["External Client"] --> B["Ingress Controller"]
     B -->|"Path: /"| C["Frontend Service"]
@@ -95,7 +95,7 @@ The community-maintained `ingress-nginx` project was retired in March 2026. Exis
 
 A typical Ingress architecture contains several networking components.
 
-```mermaid id="2m2j9k"
+```mermaid
 flowchart TD
     A["External Client"] --> B["DNS"]
     B --> C["External Load Balancer"]
@@ -398,7 +398,7 @@ spec:
 
 The routing structure is:
 
-```mermaid id="7h9j5a"
+```mermaid
 flowchart TD
     A["External Client"] --> B["Ingress Controller"]
     B --> C{"Hostname"}
@@ -484,7 +484,7 @@ The controller must support the configured TLS behavior and have access to the c
 
 A common TLS termination architecture looks like this:
 
-```mermaid id="5w2w8b"
+```mermaid
 flowchart TD
     A["HTTPS Client"] -->|"Encrypted HTTPS"| B["Ingress Controller"]
     B --> C["TLS Certificate"]
@@ -514,7 +514,7 @@ It can automate:
 
 A typical architecture is:
 
-```mermaid id="f1y6t2"
+```mermaid
 flowchart TD
     A["Ingress Resource"] --> B["Cert-Manager"]
     B --> C["Certificate Resource"]
@@ -622,7 +622,7 @@ A LoadBalancer Service can expose the Ingress controller externally, while the I
 
 Example:
 
-```mermaid id="8o2q2g"
+```mermaid
 flowchart TD
     A["Internet"] --> B["External Load Balancer"]
     B --> C["Ingress Controller Service"]

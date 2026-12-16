@@ -89,7 +89,7 @@ Link to a section on the current page:
 ```html
 <a href="#contact">Contact Section</a>
 
-<section id="contact">
+<section>
   <h2>Contact</h2>
   <p>Contact information goes here.</p>
 </section>
@@ -276,7 +276,7 @@ Forms collect information from users.
   <label for="name">Full Name</label>
   <input
     type="text"
-    id="name"
+
     name="name"
     required
   >
@@ -284,7 +284,7 @@ Forms collect information from users.
   <label for="email">Email Address</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -302,31 +302,31 @@ HTML provides specialized input types for common data.
 ```html
 <form>
   <label for="username">Username</label>
-  <input type="text" id="username" name="username">
+  <input type="text" name="username">
 
   <label for="password">Password</label>
-  <input type="password" id="password" name="password">
+  <input type="password" name="password">
 
   <label for="email">Email</label>
-  <input type="email" id="email" name="email">
+  <input type="email" name="email">
 
   <label for="age">Age</label>
-  <input type="number" id="age" name="age" min="18">
+  <input type="number" name="age" min="18">
 
   <label for="birthday">Date of Birth</label>
-  <input type="date" id="birthday" name="birthday">
+  <input type="date" name="birthday">
 
   <label for="website">Website</label>
-  <input type="url" id="website" name="website">
+  <input type="url" name="website">
 
   <label for="search">Search</label>
-  <input type="search" id="search" name="search">
+  <input type="search" name="search">
 
   <label for="color">Favorite Color</label>
-  <input type="color" id="color" name="color">
+  <input type="color" name="color">
 
   <label for="resume">Upload Resume</label>
-  <input type="file" id="resume" name="resume">
+  <input type="file" name="resume">
 
   <button type="submit">Submit</button>
 </form>
@@ -391,7 +391,7 @@ Use `<select>` and `<option>` to create a dropdown.
 ```html
 <label for="country">Select Country</label>
 
-<select id="country" name="country">
+<select name="country">
   <option value="">Choose a country</option>
   <option value="bangladesh">Bangladesh</option>
   <option value="india">India</option>
@@ -405,7 +405,7 @@ Create grouped options:
 ```html
 <label for="technology">Choose Technology</label>
 
-<select id="technology" name="technology">
+<select name="technology">
   <optgroup label="Frontend">
     <option value="html">HTML</option>
     <option value="css">CSS</option>
@@ -428,7 +428,7 @@ Use `<textarea>` for multi-line user input.
 <label for="message">Message</label>
 
 <textarea
-  id="message"
+
   name="message"
   rows="5"
   cols="40"
@@ -446,7 +446,7 @@ HTML provides built-in validation attributes.
 
   <input
     type="text"
-    id="username"
+
     name="username"
     minlength="3"
     maxlength="20"
@@ -457,7 +457,7 @@ HTML provides built-in validation attributes.
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   >
@@ -466,7 +466,7 @@ HTML provides built-in validation attributes.
 
   <input
     type="password"
-    id="password"
+
     name="password"
     minlength="8"
     required
@@ -503,7 +503,7 @@ Use `<fieldset>` and `<legend>` to organize related form controls.
     <label for="full-name">Full Name</label>
     <input
       type="text"
-      id="full-name"
+
       name="fullName"
       required
     >
@@ -511,7 +511,7 @@ Use `<fieldset>` and `<legend>` to organize related form controls.
     <label for="personal-email">Email</label>
     <input
       type="email"
-      id="personal-email"
+
       name="email"
       required
     >
@@ -931,7 +931,7 @@ Set the `open` attribute to show the content initially:
 Use the `<dialog>` element to represent a dialog box.
 
 ```html
-<dialog id="information-dialog">
+<dialog>
   <h2>Information</h2>
 
   <p>This is a dialog window.</p>
@@ -945,15 +945,15 @@ Use the `<dialog>` element to represent a dialog box.
 Open it using JavaScript:
 
 ```html
-<button id="open-dialog" type="button">
+<button type="button">
   Open Dialog
 </button>
 
-<dialog id="information-dialog">
+<dialog>
   <h2>Information</h2>
   <p>This is a dialog window.</p>
 
-  <button id="close-dialog" type="button">
+  <button type="button">
     Close
   </button>
 </dialog>
@@ -1113,7 +1113,7 @@ The `data-*` attributes are useful for storing element-associated data, but they
 Use `id` to identify a unique element and `class` to group elements for styling or scripting.
 
 ```html
-<header id="site-header" class="header">
+<header class="header">
   <h1 class="site-title">Developer Notes</h1>
 </header>
 
@@ -1182,7 +1182,7 @@ Use `enctype="multipart/form-data"` when submitting files through a form.
 
   <input
     type="file"
-    id="profile-image"
+
     name="profileImage"
     accept="image/png, image/jpeg, image/webp"
     required
@@ -1204,7 +1204,7 @@ Use a form with a search input.
 
   <input
     type="search"
-    id="site-search"
+
     name="q"
     placeholder="Enter search terms"
     required
@@ -1225,7 +1225,7 @@ A contact form combines text inputs, email inputs, and a message area.
   <label for="contact-name">Name</label>
   <input
     type="text"
-    id="contact-name"
+
     name="name"
     autocomplete="name"
     required
@@ -1234,7 +1234,7 @@ A contact form combines text inputs, email inputs, and a message area.
   <label for="contact-email">Email</label>
   <input
     type="email"
-    id="contact-email"
+
     name="email"
     autocomplete="email"
     required
@@ -1243,14 +1243,14 @@ A contact form combines text inputs, email inputs, and a message area.
   <label for="contact-subject">Subject</label>
   <input
     type="text"
-    id="contact-subject"
+
     name="subject"
     required
   >
 
   <label for="contact-message">Message</label>
   <textarea
-    id="contact-message"
+
     name="message"
     rows="6"
     required
@@ -1302,7 +1302,7 @@ This template combines common HTML elements into a reusable starting point for s
 
   <main>
     <section aria-labelledby="welcome-heading">
-      <h1 id="welcome-heading">Welcome to My Website</h1>
+      <h1>Welcome to My Website</h1>
 
       <p>
         This is a reusable HTML starter template.
@@ -1312,7 +1312,7 @@ This template combines common HTML elements into a reusable starting point for s
     </section>
 
     <section aria-labelledby="features-heading">
-      <h2 id="features-heading">Features</h2>
+      <h2>Features</h2>
 
       <ul>
         <li>Semantic HTML structure</li>
@@ -1323,14 +1323,14 @@ This template combines common HTML elements into a reusable starting point for s
     </section>
 
     <section aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact Us</h2>
+      <h2>Contact Us</h2>
 
       <form action="/contact" method="post">
         <label for="email">Email Address</label>
 
         <input
           type="email"
-          id="email"
+
           name="email"
           required
         >

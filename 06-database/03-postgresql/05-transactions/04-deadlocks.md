@@ -27,7 +27,122 @@ Neither transaction can proceed.
 
 This creates a deadlock.
 
-<AsyncImage query="database transaction deadlock circular wait two transactions two resources diagram" aspectRatio="16:9" width="100%"/>
+### 🖆 Deadlock Architecture
+
+```mermaid
+flowchart TD
+    T1["Transaction T1"]
+    T2["Transaction T2"]
+
+    R1[("Resource A")]
+    R2[("Resource B")]
+
+    T1 -->|"Holds"| R1
+    T1 -.->|"Waits for"| R2
+
+    T2 -->|"Holds"| R2
+    T2 -.->|"Waits for"| R1
+
+    R1 -->|"Locked by"| T1
+    R2 -->|"Locked by"| T2
+
+    style T1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style T2 fill:#fce7f3,stroke:#db2777,color:#831843
+    style R1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style R2 fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+### 🖆 How a Deadlock Happens
+
+Consider two transactions updating two database records:
+
+```mermaid
+sequenceDiagram
+    participant T1 as Transaction 1
+    participant DB as Database
+    participant T2 as Transaction 2
+
+    T1->>DB: Lock Resource A
+    T2->>DB: Lock Resource B
+
+    T1->>DB: Request Resource B
+    DB-->>T1: Waiting (locked by T2)
+
+    T2->>DB: Request Resource A
+    DB-->>T2: Waiting (locked by T1)
+
+    Note over T1,T2: Circular wait — Deadlock detected
+
+    DB->>T2: Abort transaction (victim)
+    Note over DB: Release T2 locks
+    DB-->>T1: Grant access to Resource B
+    T1->>DB: Continue and commit
+```
+
+### 🖆 Four Necessary Conditions
+
+A deadlock can occur when all four conditions exist simultaneously:
+
+| Condition        | Description                                                         |
+| ---------------- | ------------------------------------------------------------------- |
+| Mutual Exclusion | A resource can be held by only one transaction at a time.           |
+| Hold and Wait    | A transaction holds one resource while waiting for another.         |
+| No Preemption    | Resources cannot be forcibly taken away under normal locking rules. |
+| Circular Wait    | Transactions form a circular chain of resource dependencies.        |
+
+### 🖆 Example SQL Transactions
+
+**Transaction 1**
+
+```
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 100
+WHERE id = 1;
+
+UPDATE accounts
+SET balance = balance + 100
+WHERE id = 2;
+
+COMMIT;
+```
+
+**Transaction 2**
+
+```
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 200
+WHERE id = 2;
+
+UPDATE accounts
+SET balance = balance + 200
+WHERE id = 1;
+
+COMMIT;
+```
+
+If both transactions execute concurrently:
+
+* Transaction 1 locks account `1` and waits for account `2`.
+* Transaction 2 locks account `2` and waits for account `1`.
+* A circular wait occurs.
+
+### 🖆 Deadlock Prevention
+
+* **Consistent Lock Ordering:** Always acquire resources in the same order.
+* **Short Transactions:** Minimize the time locks are held.
+* **Deadlock Detection:** Allow the database to detect cycles in the wait-for graph.
+* **Transaction Retry:** Retry transactions aborted because of deadlocks.
+* **Appropriate Isolation:** Choose an isolation level that meets application requirements without unnecessary locking.
+
+### 🖆 Key Concept
+
+A deadlock is not simply a slow query or a long-running transaction. It is a circular dependency in which transactions cannot proceed without another transaction releasing a resource.
+
+Database systems such as PostgreSQL detect deadlocks and abort one transaction to break the cycle.
 
 # 🗁 How Deadlocks Happen
 

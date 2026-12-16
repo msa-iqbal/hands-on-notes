@@ -57,7 +57,7 @@ For example:
 
 The NPM registry is an online repository where developers publish and discover JavaScript packages.
 
-<text>Official website:</text> <https://www.npmjs.com/>
+Official website: <https://www.npmjs.com/>
 
 The default registry is:
 

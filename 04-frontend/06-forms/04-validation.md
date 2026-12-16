@@ -74,7 +74,7 @@ Example:
   <label for="email">Email</label>
 
   <input
-    id="email"
+
     name="email"
     type="email"
     required
@@ -665,7 +665,7 @@ function RegistrationForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => {
@@ -677,7 +677,7 @@ function RegistrationForm() {
       />
 
       {error && (
-        <p id="email-error" role="alert">
+        <p role="alert">
           {error}
         </p>
       )}
@@ -760,7 +760,7 @@ function RegistrationForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         value={values.name}
         onChange={(event) =>
           setValues((previous) => ({
@@ -773,13 +773,13 @@ function RegistrationForm() {
       />
 
       {errors.name && (
-        <p id="name-error">{errors.name}</p>
+        <p>{errors.name}</p>
       )}
 
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={values.email}
         onChange={(event) =>
@@ -793,13 +793,13 @@ function RegistrationForm() {
       />
 
       {errors.email && (
-        <p id="email-error">{errors.email}</p>
+        <p>{errors.email}</p>
       )}
 
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         value={values.password}
         onChange={(event) =>
@@ -813,7 +813,7 @@ function RegistrationForm() {
       />
 
       {errors.password && (
-        <p id="password-error">{errors.password}</p>
+        <p>{errors.password}</p>
       )}
 
       <button type="submit">Register</button>
@@ -950,7 +950,7 @@ function EmailField() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -960,7 +960,7 @@ function EmailField() {
       />
 
       {showError && (
-        <p id="email-error">{error}</p>
+        <p>{error}</p>
       )}
     </div>
   );
@@ -1073,7 +1073,7 @@ function UsernameField() {
       <label htmlFor="username">Username</label>
 
       <input
-        id="username"
+
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
@@ -1103,11 +1103,11 @@ A previous response must not overwrite a newer result for a different input valu
 The Constraint Validation API can support application-specific rules.
 
 ```html
-<form id="password-form">
+<form>
   <label for="password">Password</label>
 
   <input
-    id="password"
+
     name="password"
     type="password"
     minlength="8"
@@ -1156,13 +1156,13 @@ Example:
 <label htmlFor="email">Email Address</label>
 
 <input
-  id="email"
+
   type="email"
   aria-invalid="true"
   aria-describedby="email-error"
 />
 
-<p id="email-error">
+<p>
   Enter an email address in the format name@example.com.
 </p>
 ```
@@ -1287,7 +1287,7 @@ function LoginForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         {...register("email", {
           required: "Email is required.",
@@ -1305,7 +1305,7 @@ function LoginForm() {
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         {...register("password", {
           required: "Password is required.",

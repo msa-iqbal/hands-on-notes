@@ -36,7 +36,7 @@ Typical characteristics include:
 
 Example:
 
-```text id="u3pr9k"
+```text
 VPC: 10.0.0.0/16
 
 Public Subnet:
@@ -55,7 +55,7 @@ A private subnet is not necessarily isolated from all external networks. It may 
 
 A common architecture places public-facing components in public subnets and internal workloads in private subnets.
 
-```mermaid id="q7m1tx"
+```mermaid
 flowchart TD
     Internet["Internet"] --> IGW["Internet Gateway"]
     IGW --> Public["Public Subnet"]
@@ -89,7 +89,7 @@ Common IPv4 private address ranges are defined by RFC 1918:
 
 Example:
 
-```text id="k7k5t2"
+```text
 Application subnet: 10.20.11.0/24
 Database subnet:    10.20.21.0/24
 Management subnet:  10.20.31.0/24
@@ -126,7 +126,7 @@ A private subnet may use routes such as:
 
 A private subnet should not have a direct default route to an internet gateway when the architecture requires no direct internet connectivity.
 
-```mermaid id="m2x4ba"
+```mermaid
 flowchart TD
     App["Private Application Instance"] --> RT["Private Route Table"]
     RT --> Local["Local VPC Route"]
@@ -156,7 +156,7 @@ A common architecture uses a NAT service.
 
 A NAT service translates private source addresses into an address that can communicate with external destinations.
 
-```mermaid id="m9p4xw"
+```mermaid
 flowchart LR
     PrivateVM["Private VM"] --> NAT["NAT Gateway"]
     NAT --> Internet["Internet"]
@@ -171,7 +171,7 @@ NAT is not a replacement for security groups, firewall rules, or application aut
 
 In AWS, a private subnet commonly has a route table containing:
 
-```text id="n4fj0x"
+```text
 Destination       Target
 10.0.0.0/16       local
 0.0.0.0/0         nat-xxxxxxxx
@@ -189,14 +189,14 @@ A typical design includes:
 
 Inspect a subnet's route table:
 
-```bash id="h3w7bn"
+```bash
 aws ec2 describe-route-tables \
   --filters "Name=association.subnet-id,Values=subnet-0123456789abcdef0"
 ```
 
 Inspect subnet configuration:
 
-```bash id="t1b8ys"
+```bash
 aws ec2 describe-subnets \
   --subnet-ids subnet-0123456789abcdef0
 ```
@@ -221,7 +221,7 @@ Private subnet design may use:
 
 Example subnet:
 
-```bash id="k7q8jd"
+```bash
 az network vnet subnet create \
   --resource-group rg-network-lab \
   --vnet-name production-vnet \
@@ -231,7 +231,7 @@ az network vnet subnet create \
 
 Associate an NSG:
 
-```bash id="j8n5cw"
+```bash
 az network vnet subnet update \
   --resource-group rg-network-lab \
   --vnet-name production-vnet \
@@ -251,7 +251,7 @@ Cloud NAT provides outbound connectivity for eligible resources without requirin
 
 Example subnet:
 
-```bash id="u1c9ga"
+```bash
 gcloud compute networks subnets create private-app-subnet \
   --network=production-vpc \
   --region=us-central1 \
@@ -260,7 +260,7 @@ gcloud compute networks subnets create private-app-subnet \
 
 List subnet configuration:
 
-```bash id="y8g4vw"
+```bash
 gcloud compute networks subnets list \
   --filter="name=private-app-subnet"
 ```
@@ -344,7 +344,7 @@ Common connectivity options include:
 
 Example:
 
-```mermaid id="r8x1sz"
+```mermaid
 flowchart LR
     Office["On-Premises Network"] --> VPN["VPN or Dedicated Connection"]
     VPN --> Cloud["Cloud Network"]
@@ -361,7 +361,7 @@ Production workloads should be designed to tolerate infrastructure failures.
 
 A common approach distributes application and database resources across multiple availability zones.
 
-```mermaid id="p8x3nf"
+```mermaid
 flowchart TD
     VPC["Production VPC"]
     VPC --> AZ1["Availability Zone A"]
@@ -442,19 +442,19 @@ Useful diagnostic commands:
 
 **AWS**
 
-```bash id="x7n4jm"
+```bash
 aws ec2 describe-route-tables \
   --filters "Name=vpc-id,Values=vpc-0123456789abcdef0"
 ```
 
-```bash id="h5w2kr"
+```bash
 aws ec2 describe-network-interfaces \
   --filters "Name=subnet-id,Values=subnet-0123456789abcdef0"
 ```
 
 **Azure**
 
-```bash id="p2x9vk"
+```bash
 az network vnet subnet show \
   --resource-group rg-network-lab \
   --vnet-name production-vnet \
@@ -463,7 +463,7 @@ az network vnet subnet show \
 
 **Google Cloud**
 
-```bash id="j9c3wq"
+```bash
 gcloud compute networks subnets describe private-app-subnet \
   --region=us-central1
 ```
@@ -485,7 +485,7 @@ Requirements:
 
 **Step 1: Define the IP plan**
 
-```text id="d6t8my"
+```text
 VPC: 10.60.0.0/16
 
 Public:
@@ -505,7 +505,7 @@ Management:
 
 **Step 2: Define communication rules**
 
-```text id="b3v5nx"
+```text
 Internet → Public Load Balancer: HTTPS
 Public Load Balancer → Application: Application Port
 Application → Database: Database Port
@@ -527,7 +527,7 @@ Create rules that permit only the required traffic between tiers.
 
 **Step 5: Draw the architecture**
 
-```mermaid id="q6h2tw"
+```mermaid
 flowchart TD
     Internet["Internet"] --> LB["Public Load Balancer"]
     LB --> APP1["Private Application A"]

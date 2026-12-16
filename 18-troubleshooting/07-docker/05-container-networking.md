@@ -48,7 +48,7 @@ A container connected to a Docker network receives network configuration such as
 
 On Linux, Docker commonly uses network namespaces, virtual Ethernet pairs, bridges, routing, and firewall rules to provide container connectivity.
 
-```mermaid id="9f5m2w"
+```mermaid
 flowchart TD
     A["External Network"] --> B["Host Network Interface"]
     B --> C["Host Firewall and Routing"]
@@ -1282,7 +1282,7 @@ Capture only the traffic required for diagnosis. Packet captures may contain sen
 
 # 🗁 Diagnose Docker Container Networking
 
-```mermaid id="5j6z9x"
+```mermaid
 flowchart TD
     A["Container Network Problem"] --> B["Check Docker Engine"]
     B --> C["Inspect Docker Networks"]

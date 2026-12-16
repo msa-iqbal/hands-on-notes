@@ -179,10 +179,10 @@ IOPS and throughput measure different aspects of storage performance.
 
 The relationship between IOPS, I/O size, and throughput can be approximated by:
 
-\[
+$$
 \text{Throughput} =
 \text{IOPS} \times \text{I/O Size}
-\]
+$$
 
 For example:
 
@@ -805,7 +805,7 @@ Important components include:
 
 A simplified planning formula:
 
-\[
+$$
 \text{Required Storage} =
 \text{Data}
 +
@@ -816,7 +816,7 @@ A simplified planning formula:
 \text{Temporary Space}
 +
 \text{Growth Reserve}
-\]
+$$
 
 Actual requirements depend on retention, backup strategy, replication architecture, and workload characteristics.
 

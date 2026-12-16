@@ -14,7 +14,7 @@ Instead of configuring every application to communicate directly with multiple l
 
 Fluentd then handles processing, filtering, buffering, and forwarding.
 
-```text id="j9w8qh"
+```text
 Application Servers ──┐
 Docker Containers ────┤
 Kubernetes Nodes ─────┤
@@ -47,7 +47,7 @@ Its main components include:
 
 A typical pipeline:
 
-```mermaid id="4mjgzs"
+```mermaid
 flowchart TD
     A["Log Sources"] --> B["Input Plugins"]
     B --> C["Parser"]
@@ -77,7 +77,7 @@ Fluentd and Fluent Bit are related projects, but they have different resource an
 
 A common architecture uses Fluent Bit on individual servers or Kubernetes nodes and Fluentd as a centralized processing layer.
 
-```text id="h84zmp"
+```text
 Application Servers
         |
         v
@@ -102,14 +102,14 @@ For Debian-based systems, the package installation process commonly uses the Flu
 
 After configuring the official repository for the distribution:
 
-```bash id="1us13x"
+```bash
 sudo apt-get update
 sudo apt-get install fluentd
 ```
 
 Check the installation:
 
-```bash id="jwrp6n"
+```bash
 fluentd --version
 ```
 
@@ -119,31 +119,31 @@ The package name and service configuration may differ depending on the distribut
 
 If Fluentd was installed with a system service:
 
-```bash id="x1bc7w"
+```bash
 sudo systemctl start fluentd
 ```
 
 Check service status:
 
-```bash id="bslzjq"
+```bash
 sudo systemctl status fluentd
 ```
 
 Enable startup at boot:
 
-```bash id="9l8qso"
+```bash
 sudo systemctl enable fluentd
 ```
 
 Restart Fluentd:
 
-```bash id="m8g5ji"
+```bash
 sudo systemctl restart fluentd
 ```
 
 Inspect service logs:
 
-```bash id="yvn9kf"
+```bash
 sudo journalctl -u fluentd -f
 ```
 
@@ -153,7 +153,7 @@ The service name depends on the package and installation method.
 
 Fluentd commonly uses a configuration file named:
 
-```text id="w2y4sq"
+```text
 /etc/fluent/fluent.conf
 ```
 
@@ -169,7 +169,7 @@ Important directives include:
 
 Example:
 
-```xml id="y7v3qp"
+```xml
 <system>
   log_level info
 </system>
@@ -216,7 +216,7 @@ The `in_tail` plugin monitors files and reads new records.
 
 Example:
 
-```xml id="o4kjwa"
+```xml
 <source>
   @type tail
   path /var/log/myapp/application.log
@@ -248,7 +248,7 @@ Parsing converts raw log messages into structured records.
 
 For example, an application may produce:
 
-```text id="c1js48"
+```text
 2026-11-29 11:20:30 ERROR Database connection failed
 ```
 
@@ -256,7 +256,7 @@ A parser can extract its fields.
 
 Example configuration:
 
-```xml id="ny8lsk"
+```xml
 <source>
   @type tail
   path /var/log/myapp/application.log
@@ -274,7 +274,7 @@ Example configuration:
 
 The resulting event contains:
 
-```json id="5ew2ns"
+```json
 {
   "level": "ERROR",
   "message": "Database connection failed"
@@ -289,7 +289,7 @@ Applications often produce JSON logs.
 
 Example:
 
-```json id="vtgxxq"
+```json
 {
   "timestamp": "2026-11-29T11:20:30Z",
   "level": "ERROR",
@@ -300,7 +300,7 @@ Example:
 
 Fluentd can parse JSON directly.
 
-```xml id="d3xw5f"
+```xml
 <source>
   @type tail
   path /var/log/myapp/application.json
@@ -333,7 +333,7 @@ Common filters include:
 
 **Adding Metadata**
 
-```xml id="tq7j1x"
+```xml
 <filter application.**>
   @type record_transformer
 
@@ -348,7 +348,7 @@ This adds environment and team information to matching records.
 
 **Filtering Error Logs**
 
-```xml id="q6w1jt"
+```xml
 <filter application.**>
   @type grep
 
@@ -363,7 +363,7 @@ This keeps records whose `level` field matches `ERROR`.
 
 **Removing Unnecessary Fields**
 
-```xml id="k3j2rr"
+```xml
 <filter application.**>
   @type record_transformer
   remove_keys debug_data,temporary_field
@@ -378,7 +378,7 @@ Tags identify events and control how Fluentd routes them.
 
 Example sources:
 
-```xml id="4kh9gw"
+```xml
 <source>
   @type tail
   path /var/log/nginx/access.log
@@ -404,7 +404,7 @@ Example sources:
 
 Separate outputs can be configured:
 
-```xml id="o0gsv8"
+```xml
 <match nginx.access>
   @type stdout
 </match>
@@ -416,7 +416,7 @@ Separate outputs can be configured:
 
 Wildcard matching is also supported:
 
-```xml id="v4qg9k"
+```xml
 <match nginx.**>
   @type stdout
 </match>
@@ -445,7 +445,7 @@ Some outputs require separately installed plugins.
 
 **Standard Output**
 
-```xml id="1vvw4e"
+```xml
 <match **>
   @type stdout
 </match>
@@ -453,7 +453,7 @@ Some outputs require separately installed plugins.
 
 **File Output**
 
-```xml id="5rtvnn"
+```xml
 <match application.**>
   @type file
   path /var/log/fluentd/aggregated
@@ -462,7 +462,7 @@ Some outputs require separately installed plugins.
 
 **Elasticsearch Output**
 
-```xml id="0f8q2s"
+```xml
 <match application.**>
   @type elasticsearch
   host elasticsearch
@@ -507,7 +507,7 @@ Records are written to disk before delivery.
 
 Example:
 
-```xml id="8sz5pj"
+```xml
 <match application.**>
   @type forward
 
@@ -546,7 +546,7 @@ Important retry settings include:
 
 Example:
 
-```xml id="v7cn1w"
+```xml
 <buffer>
   @type file
   path /var/log/fluentd/buffer/application
@@ -576,7 +576,7 @@ It supports event forwarding with:
 
 Example receiver:
 
-```xml id="k6x7tb"
+```xml
 <source>
   @type forward
   bind 0.0.0.0
@@ -586,7 +586,7 @@ Example receiver:
 
 Example sender:
 
-```xml id="h51v4s"
+```xml
 <match application.**>
   @type forward
 
@@ -607,7 +607,7 @@ Fluentd can run as a centralized logging service for Docker environments.
 
 Example:
 
-```bash id="9v7l8n"
+```bash
 docker run -d \
   --name fluentd \
   -p 24224:24224 \
@@ -621,7 +621,7 @@ The selected image tag should be pinned to a version appropriate for the deploym
 
 A Docker container can send logs using the Fluentd logging driver:
 
-```bash id="5d4c1x"
+```bash
 docker run -d \
   --name web-app \
   --log-driver=fluentd \
@@ -637,7 +637,7 @@ Fluentd can be deployed as a DaemonSet to collect logs from Kubernetes nodes.
 
 Typical architecture:
 
-```mermaid id="xj7f6g"
+```mermaid
 flowchart TD
     A["Application Pods"] --> D["Container Runtime Logs"]
     B["Application Pods"] --> D
@@ -651,7 +651,7 @@ A DaemonSet schedules a Fluentd agent on each eligible node.
 
 Example:
 
-```yaml id="t1e4pm"
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -709,7 +709,7 @@ The `monitor_agent` input exposes internal metrics over HTTP.
 
 Example:
 
-```xml id="w7rj3c"
+```xml
 <source>
   @type monitor_agent
   bind 127.0.0.1
@@ -719,7 +719,7 @@ Example:
 
 Inspect the monitoring endpoint:
 
-```bash id="l9d0up"
+```bash
 curl http://127.0.0.1:24220/api/plugins.json
 ```
 
@@ -759,19 +759,19 @@ A Forward input exposed on all network interfaces should never be treated as aut
 
 **Check Service Status**
 
-```bash id="q50s8e"
+```bash
 sudo systemctl status fluentd
 ```
 
 **Inspect Service Logs**
 
-```bash id="9f2f3m"
+```bash
 sudo journalctl -u fluentd -n 100
 ```
 
 **Follow Logs in Real Time**
 
-```bash id="e8x9t2"
+```bash
 sudo journalctl -u fluentd -f
 ```
 
@@ -779,25 +779,25 @@ sudo journalctl -u fluentd -f
 
 Run Fluentd using the configuration test option:
 
-```bash id="m8b7zw"
+```bash
 fluentd --dry-run -c /etc/fluent/fluent.conf
 ```
 
 **Check Listening Ports**
 
-```bash id="t7g1pz"
+```bash
 sudo ss -lntp | grep 24224
 ```
 
 **Check Destination Connectivity**
 
-```bash id="c2w5kx"
+```bash
 nc -vz 192.168.1.100 24224
 ```
 
 **Inspect Buffer Storage**
 
-```bash id="n3y5fr"
+```bash
 du -sh /var/log/fluentd/buffer/
 ```
 

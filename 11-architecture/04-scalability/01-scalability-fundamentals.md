@@ -440,7 +440,7 @@ Adding application instances may improve both scalability and availability, but 
 
 For example:
 
-```mermaid id="68pv0f"
+```mermaid
 flowchart TD
     A[Clients] --> B[Load Balancer]
 
@@ -516,7 +516,7 @@ Long-running tasks can be moved to background workers.
 
 Example:
 
-```mermaid id="3qmdla"
+```mermaid
 flowchart TD
     A[Client Request] --> B[API Server]
     B --> C[Message Queue]

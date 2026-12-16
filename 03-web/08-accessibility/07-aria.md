@@ -176,7 +176,7 @@ Use `aria-label` when an element does not have suitable visible text.
 References another element whose text provides the accessible name.
 
 ```html
-<h2 id="dialog-title">
+<h2>
   Delete Account
 </h2>
 
@@ -193,8 +193,8 @@ This is useful when visible text already exists and should identify an element.
 Multiple IDs can be referenced:
 
 ```html
-<h2 id="product-name">Laptop</h2>
-<p id="product-category">Electronics</p>
+<h2>Laptop</h2>
+<p>Electronics</p>
 
 <button aria-labelledby="product-name product-category">
   Add to Cart
@@ -211,12 +211,12 @@ References additional descriptive information.
 </label>
 
 <input
-  id="password"
+
   type="password"
   aria-describedby="password-help"
 >
 
-<p id="password-help">
+<p>
   Use at least twelve characters.
 </p>
 ```
@@ -276,7 +276,7 @@ Example:
   Show Details
 </button>
 
-<div id="details" hidden>
+<div hidden>
   Additional information.
 </div>
 ```
@@ -368,7 +368,7 @@ For example, tabs use it to communicate the selected tab.
     role="tab"
     aria-selected="true"
     aria-controls="general-panel"
-    id="general-tab"
+
   >
     General
   </button>
@@ -377,7 +377,7 @@ For example, tabs use it to communicate the selected tab.
     role="tab"
     aria-selected="false"
     aria-controls="security-panel"
-    id="security-tab"
+
     tabindex="-1"
   >
     Security
@@ -421,13 +421,13 @@ Use `aria-disabled` when an element must remain focusable or when a custom inter
 </label>
 
 <input
-  id="email"
+
   type="email"
   aria-invalid="true"
   aria-describedby="email-error"
 >
 
-<p id="email-error">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -453,7 +453,7 @@ Only mark a field invalid when an actual validation error exists.
 </label>
 
 <input
-  id="username"
+
   type="text"
   aria-required="true"
 >
@@ -462,7 +462,7 @@ Only mark a field invalid when an actual validation error exists.
 For native form controls, prefer the HTML `required` attribute:
 
 ```html
-<input id="username" name="username" required>
+<input name="username" required>
 ```
 
 Native required controls provide browser validation behavior and expose their required state to assistive technologies.
@@ -558,7 +558,7 @@ Do not add `aria-haspopup` to every button that reveals content. Use it when the
   Notifications
 </button>
 
-<div id="notification-panel" hidden>
+<div hidden>
   No new notifications.
 </div>
 ```
@@ -576,7 +576,7 @@ They are particularly useful when information changes without a page reload or f
 **aria-live="polite"**
 
 ```html
-<div id="status" aria-live="polite"></div>
+<div aria-live="polite"></div>
 ```
 
 Polite updates are generally announced when the screen reader can do so without interrupting the current announcement.
@@ -584,7 +584,7 @@ Polite updates are generally announced when the screen reader can do so without 
 **aria-live="assertive"**
 
 ```html
-<div id="alert" aria-live="assertive"></div>
+<div aria-live="assertive"></div>
 ```
 
 Assertive updates can interrupt current announcements and should be reserved for urgent information.
@@ -605,7 +605,7 @@ Controls whether the entire live-region content should be presented when an upda
 
 ```html
 <div aria-live="polite" aria-atomic="true">
-  <span id="cart-count">3</span>
+  <span>3</span>
   items in your cart
 </div>
 ```
@@ -644,7 +644,7 @@ Two useful live-region roles are `status` and `alert`.
 Use `role="status"` for advisory information that does not require immediate attention.
 
 ```html
-<div role="status" id="save-status">
+<div role="status">
   Changes saved successfully.
 </div>
 ```
@@ -698,7 +698,7 @@ However, every custom widget needs a complete interaction model, not just ARIA a
   role="checkbox"
   aria-checked="false"
   tabindex="0"
-  id="custom-checkbox"
+
 >
   Remember me
 </div>
@@ -754,11 +754,11 @@ ARIA can provide accessible dialog semantics when creating custom dialog interfa
   aria-labelledby="dialog-title"
   aria-describedby="dialog-description"
 >
-  <h2 id="dialog-title">
+  <h2>
     Delete Project
   </h2>
 
-  <p id="dialog-description">
+  <p>
     This action cannot be undone.
   </p>
 
@@ -810,7 +810,7 @@ Example:
 ```html
 <div role="tablist" aria-label="Account settings">
   <button
-    id="profile-tab"
+
     role="tab"
     aria-selected="true"
     aria-controls="profile-panel"
@@ -820,7 +820,7 @@ Example:
   </button>
 
   <button
-    id="security-tab"
+
     role="tab"
     aria-selected="false"
     aria-controls="security-panel"
@@ -831,7 +831,7 @@ Example:
 </div>
 
 <section
-  id="profile-panel"
+
   role="tabpanel"
   aria-labelledby="profile-tab"
   tabindex="0"
@@ -840,7 +840,7 @@ Example:
 </section>
 
 <section
-  id="security-panel"
+
   role="tabpanel"
   aria-labelledby="security-tab"
   tabindex="0"

@@ -63,7 +63,7 @@ Creating connections repeatedly introduces authentication, network, and resource
 
 With connection pooling:
 
-```mermaid id="b8w3qk"
+```mermaid
 flowchart TD
     A["Application Request"] --> B["Connection Pool"]
     B --> C{"Available Connection?"}
@@ -110,7 +110,7 @@ If an existing operation finishes and returns its connection, the waiting reques
 
 If no connection becomes available before the acquisition timeout, the request fails.
 
-```mermaid id="i7c0vx"
+```mermaid
 sequenceDiagram
     participant A as Application
     participant P as Connection Pool
@@ -1093,7 +1093,7 @@ Alert on sustained pool saturation, growing pending queues, and acquisition time
 
 # 🗁 Troubleshooting Decision Tree
 
-```mermaid id="5e5qaz"
+```mermaid
 flowchart TD
     A["Application Reports Pool Exhaustion"] --> B["Inspect Application Pool Metrics"]
     B --> C{"Are All Connections Occupied?"}

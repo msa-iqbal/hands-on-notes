@@ -105,7 +105,7 @@ MongoDB Compass is the official graphical user interface for MongoDB.
 
 It provides a visual environment for exploring and managing databases without writing every operation manually.
 
-<text>Key capabilities:</text>
+Key capabilities:
 
 * Browse databases and collections.
 * View, insert, edit, and delete documents.

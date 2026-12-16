@@ -71,13 +71,13 @@ Given an array of integers, find two distinct elements whose sum equals a target
 
 Find two distinct indices `i` and `j` such that:
 
-\[
+$$
 i \neq j
-\]
+$$
 
-\[
+$$
 numbers[i] + numbers[j] = target
-\]
+$$
 
 This mathematical representation makes the requirements explicit.
 
@@ -390,9 +390,9 @@ Postconditions describe what must be true after an algorithm finishes.
 
 For example, after sorting an array in ascending order:
 
-\[
+$$
 numbers[i] \leq numbers[i+1]
-\]
+$$
 
 for every valid adjacent pair of indices.
 
@@ -580,9 +580,9 @@ Examples:
 
 For array indexing, valid indices satisfy:
 
-\[
+$$
 0 \leq i < n
-\]
+$$
 
 An off-by-one error can violate this condition and cause incorrect behavior.
 
@@ -626,9 +626,9 @@ Both loops execute `n` times.
 
 Time complexity:
 
-\[
+$$
 O(n \times n) = O(n^2)
-\]
+$$
 
 ### 🖆 Analyze Auxiliary Space
 

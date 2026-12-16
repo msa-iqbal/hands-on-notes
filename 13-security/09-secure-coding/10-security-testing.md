@@ -523,28 +523,28 @@ Different tools support different security testing activities.
 
 ### 🖆 Static Analysis Tools
 
-* <Entity value="Semgrep" category="software" disambig="Static analysis and code security scanning tool"/>
-* <Entity value="CodeQL" category="software" disambig="Semantic code analysis engine"/>
-* <Entity value="SonarQube" category="software" disambig="Code quality and security analysis platform"/>
-* <Entity value="Clang Static Analyzer" category="software" disambig="Static analysis tool for C and C++"/>
+* [Semgrep](https://semgrep.dev/)
+* [CodeQL](https://codeql.github.com/)
+* [SonarQube](https://www.sonarsource.com/products/sonarqube/)
+* [Clang Static Analyzer](https://clang-analyzer.llvm.org/)
 
 ### 🖆 Dynamic Testing Tools
 
-* <Entity value="OWASP ZAP" category="software" disambig="Web application security testing proxy and scanner"/>
-* <Entity value="Burp Suite" category="software" disambig="Web application security testing platform"/>
-* <Entity value="Nuclei" category="software" disambig="Template-based vulnerability scanner"/>
+* [OWASP ZAP](https://www.zaproxy.org/)
+* [Burp Suite](https://portswigger.net/burp)
+* [Nuclei](https://docs.projectdiscovery.io/tools/nuclei/overview)
 
 ### 🖆 Dependency Scanning Tools
 
-* <Entity value="npm audit" category="software" disambig="npm dependency vulnerability auditing command"/>
-* <Entity value="Snyk" category="software" disambig="Application and dependency security platform"/>
-* <Entity value="OSV-Scanner" category="software" disambig="Open Source Vulnerability scanner"/>
+* [npm audit](https://docs.npmjs.com/cli/commands/npm-audit)
+* [Snyk](https://snyk.io/)
+* [OSV-Scanner](https://github.com/google/osv-scanner)
 
 ### 🖆 Infrastructure and Container Testing
 
-* <Entity value="Trivy" category="software" disambig="Container, filesystem, and infrastructure vulnerability scanner"/>
-* <Entity value="Checkov" category="software" disambig="Infrastructure-as-code security scanner"/>
-* <Entity value="OpenSCAP" category="software" disambig="Security compliance and configuration assessment framework"/>
+* [Trivy](https://trivy.dev/)
+* [Checkov](https://www.checkov.io/)
+* [OpenSCAP](https://www.open-scap.org/)
 
 Choose tools according to the technology stack, testing requirements, and risk profile.
 

@@ -39,9 +39,9 @@ Each prefix sum contains the sum of all preceding elements, including the curren
 
 Mathematically:
 
-\[
+$$
 P[i] = \sum_{j=0}^{i} A[j]
-\]
+$$
 
 Where:
 
@@ -135,13 +135,13 @@ Prefix:   [0, 2, 6, 7, 12, 15]
 
 The definition is:
 
-\[
+$$
 P[0] = 0
-\]
+$$
 
-\[
+$$
 P[i+1] = P[i] + A[i]
-\]
+$$
 
 Implementation:
 
@@ -181,9 +181,9 @@ A range sum query calculates the sum of elements between two indexes.
 
 With a leading-zero prefix array, the sum from index `left` through index `right`, inclusive, is:
 
-\[
+$$
 \text{RangeSum}(left,right) = P[right+1] - P[left]
-\]
+$$
 
 The formula subtracts the sum before the requested range from the cumulative sum through its ending position.
 
@@ -201,9 +201,9 @@ Prefix index: 0  1  2  3  4  5
 
 Calculate the sum from index `1` to index `3`.
 
-\[
+$$
 P[4] - P[1] = 12 - 2 = 10
-\]
+$$
 
 The requested range is:
 
@@ -302,15 +302,15 @@ const k = 2;
 
 The mathematical relationship is:
 
-\[
+$$
 P[j] - P[i] = k
-\]
+$$
 
 Rearranging:
 
-\[
+$$
 P[i] = P[j] - k
-\]
+$$
 
 Therefore, for every current prefix sum, count how many earlier prefix sums equal `currentSum - k`.
 
@@ -385,9 +385,9 @@ const k = 15;
 
 For every prefix sum, we need the earliest index where:
 
-\[
+$$
 P[i] = currentSum - k
-\]
+$$
 
 Using the earliest occurrence produces the longest possible range ending at the current index.
 
@@ -452,9 +452,9 @@ A sum is divisible by `k` when its remainder is zero.
 
 For two prefix sums:
 
-\[
+$$
 (P[j] - P[i]) \bmod k = 0
-\]
+$$
 
 This means both prefix sums have the same remainder modulo `k`.
 
@@ -525,13 +525,13 @@ The two-dimensional prefix sum at position `(r, c)` represents the sum of all el
 
 The recurrence is:
 
-\[
+$$
 P[r+1][c+1] =
 A[r][c] +
 P[r][c+1] +
 P[r+1][c] -
 P[r][c]
-\]
+$$
 
 The subtraction removes the overlapping region counted twice.
 
@@ -578,7 +578,7 @@ Complexity:
 
 To calculate the sum of a rectangle with inclusive boundaries `(r1, c1)` and `(r2, c2)`:
 
-\[
+$$
 \begin{aligned}
 \text{Sum} ={}&
 P[r2+1][c2+1] \\
@@ -586,7 +586,7 @@ P[r2+1][c2+1] \\
 &- P[r2+1][c1] \\
 &+ P[r1][c1]
 \end{aligned}
-\]
+$$
 
 The final addition restores the top-left overlapping region that was subtracted twice.
 
@@ -684,15 +684,15 @@ Prefix XOR stores cumulative bitwise XOR values.
 
 The XOR of a range can be calculated using:
 
-\[
+$$
 XOR(left,right) = P[right+1] \oplus P[left]
-\]
+$$
 
 This works because:
 
-\[
+$$
 x \oplus x = 0
-\]
+$$
 
 Example:
 

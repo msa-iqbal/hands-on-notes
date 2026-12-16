@@ -134,29 +134,29 @@ First, determine exactly what must be optimized.
 
 For example, in activity selection:
 
-\[
+$$
 \text{Maximize } |S|
-\]
+$$
 
 where `S` is a set of mutually compatible activities.
 
 In fractional knapsack:
 
-\[
+$$
 \text{Maximize } \sum_{i=1}^{n} v_i x_i
-\]
+$$
 
 subject to:
 
-\[
+$$
 \sum_{i=1}^{n} w_i x_i \leq W
-\]
+$$
 
 and:
 
-\[
+$$
 0 \leq x_i \leq 1
-\]
+$$
 
 Here:
 
@@ -447,15 +447,15 @@ Greedy algorithms have different complexity characteristics depending on how can
 
 When candidates are sorted before selection:
 
-\[
+$$
 T(n)=O(n\log n)+O(n)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 Example: Activity selection.
 
@@ -470,9 +470,9 @@ When a binary heap is used:
 
 If all `n` candidates are extracted:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 Example: Huffman coding.
 

@@ -20,7 +20,43 @@ Kafka is commonly used for:
 * Data synchronization.
 * Distributed application integration.
 
-<AsyncImage query="Apache Kafka architecture producers brokers topics partitions consumer groups distributed event streaming diagram" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    P1["Producer 1"]
+    P2["Producer 2"]
+
+    subgraph K["Kafka Cluster"]
+        subgraph B1["Broker 1"]
+            T1["Topic: orders<br/>Partition 0"]
+        end
+
+        subgraph B2["Broker 2"]
+            T2["Topic: orders<br/>Partition 1"]
+        end
+
+        subgraph B3["Broker 3"]
+            T3["Topic: orders<br/>Partition 2"]
+        end
+    end
+
+    P1 -->|Publish Events| T1
+    P1 --> T2
+    P2 --> T3
+
+    T1 --> CG["Consumer Group"]
+    T2 --> CG
+    T3 --> CG
+
+    CG --> C1["Consumer 1"]
+    CG --> C2["Consumer 2"]
+    CG --> C3["Consumer 3"]
+
+    style K fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+    style B1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B3 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style CG fill:#d1fae5,stroke:#059669,color:#064e3b
+```
 
 # 🗁 Why Apache Kafka?
 
@@ -38,7 +74,7 @@ Direct communication between every service creates unnecessary dependencies.
 
 Kafka provides a centralized event streaming platform.
 
-```text id="kz8j1h"
+```text
               Application Services
                        |
                        v
@@ -105,7 +141,7 @@ A mechanism that maintains copies of partitions across brokers.
 
 A basic Kafka workflow follows this sequence:
 
-```text id="nkw3rv"
+```text
 Producer
    |
    | Publish Record
@@ -148,7 +184,7 @@ A topic is a logical category used to organize Kafka records.
 
 Examples:
 
-```text id="6ct4bh"
+```text
 orders
 payments
 users
@@ -163,7 +199,7 @@ A consumer subscribes to a topic to receive its records.
 
 Example:
 
-```text id="q7z3ak"
+```text
              Order Service
                    |
                    v
@@ -185,7 +221,7 @@ Kafka divides topics into partitions to distribute storage and processing.
 
 Example:
 
-```text id="5rhvsa"
+```text
                 orders topic
                      |
           +----------+----------+
@@ -217,7 +253,7 @@ An offset is a record's position within a partition.
 
 Example:
 
-```text id="b3ccy6"
+```text
 Partition 0
 
 Offset 0 -> order.created
@@ -231,7 +267,7 @@ Consumers use offsets to track their reading progress.
 
 For example:
 
-```text id="m8rt0d"
+```text
 Committed Offset: 3
 
 Previously Processed:
@@ -255,7 +291,7 @@ A Kafka cluster contains one or more brokers.
 
 Example:
 
-```text id="y1s7mr"
+```text
                  Kafka Cluster
                        |
           +------------+------------+
@@ -289,7 +325,7 @@ Followers replicate records from the leader.
 
 Example:
 
-```text id="e0zqhy"
+```text
              Partition 0
                   |
           +-------+-------+
@@ -317,7 +353,7 @@ Every replicated partition has a leader and one or more followers.
 
 For example:
 
-```text id="1p7xqs"
+```text
 Topic: orders
 Partition: 0
 
@@ -353,7 +389,7 @@ A record generally contains:
 
 Example record:
 
-```json id="r24q1n"
+```json
 {
   "key": "order-1001",
   "value": {
@@ -378,7 +414,7 @@ Unlike a traditional competing-consumer queue, Kafka consumers maintain their ow
 
 Example:
 
-```text id="j5j2wp"
+```text
 Kafka Topic
      |
      v
@@ -401,7 +437,7 @@ Kafka assigns partitions among consumers within the same group.
 
 Example:
 
-```text id="1b6j7g"
+```text
                  orders topic
                       |
            +----------+----------+
@@ -457,7 +493,7 @@ Common causes include:
 
 Example:
 
-```text id="4k9sfr"
+```text
 Before Rebalance:
 
 Consumer A -> Partition 0
@@ -482,7 +518,7 @@ A Kafka message key helps determine which partition receives a record.
 
 Example:
 
-```typescript id="7n3g3d"
+```typescript
 {
   key: "order-1001",
   value: {
@@ -497,7 +533,7 @@ This is useful when events related to the same entity need ordering.
 
 For example:
 
-```text id="8fnj13"
+```text
 order-1001:
     order.created
     order.paid
@@ -535,7 +571,7 @@ Retain the latest value for each key over time, subject to compaction behavior.
 
 Example topic configuration:
 
-```properties id="5as5qy"
+```properties
 cleanup.policy=delete
 retention.ms=604800000
 ```
@@ -544,7 +580,7 @@ This configures time-based retention of approximately seven days.
 
 For log compaction:
 
-```properties id="lfrz8f"
+```properties
 cleanup.policy=compact
 ```
 
@@ -590,7 +626,7 @@ For important data, `acks=all` is commonly combined with suitable replication an
 
 Example:
 
-```properties id="m0h4un"
+```properties
 replication.factor=3
 min.insync.replicas=2
 ```
@@ -637,7 +673,7 @@ Kafka can be run locally using Docker.
 
 A simple single-node development setup can use the official Apache Kafka image.
 
-```bash id="6c6e5g"
+```bash
 docker run -d \
   --name kafka \
   -p 9092:9092 \
@@ -654,7 +690,7 @@ Kafka provides command-line utilities for managing topics and inspecting records
 
 **Create a Topic**
 
-```bash id="08t6gd"
+```bash
 kafka-topics.sh \
   --bootstrap-server localhost:9092 \
   --create \
@@ -665,7 +701,7 @@ kafka-topics.sh \
 
 **List Topics**
 
-```bash id="e2zqft"
+```bash
 kafka-topics.sh \
   --bootstrap-server localhost:9092 \
   --list
@@ -673,7 +709,7 @@ kafka-topics.sh \
 
 **Describe a Topic**
 
-```bash id="bx0k0p"
+```bash
 kafka-topics.sh \
   --bootstrap-server localhost:9092 \
   --describe \
@@ -682,7 +718,7 @@ kafka-topics.sh \
 
 **Publish Messages**
 
-```bash id="n6b2zj"
+```bash
 kafka-console-producer.sh \
   --bootstrap-server localhost:9092 \
   --topic orders
@@ -692,7 +728,7 @@ Enter messages in the terminal.
 
 **Consume Messages**
 
-```bash id="j0h4fg"
+```bash
 kafka-console-consumer.sh \
   --bootstrap-server localhost:9092 \
   --topic orders \
@@ -707,13 +743,13 @@ KafkaJS is a popular Node.js client for Apache Kafka.
 
 Install it:
 
-```bash id="8z3bbf"
+```bash
 npm install kafkajs
 ```
 
 # 🗁 Creating a Kafka Client
 
-```typescript id="q6l8nz"
+```typescript
 import { Kafka } from "kafkajs";
 
 const kafka = new Kafka({
@@ -726,7 +762,7 @@ The client configuration identifies the application and the Kafka brokers.
 
 # 🗁 Creating a Topic
 
-```typescript id="kzq1ef"
+```typescript
 const admin = kafka.admin();
 
 await admin.connect();
@@ -752,7 +788,7 @@ Production clusters should use appropriate replication settings.
 
 Create a producer:
 
-```typescript id="9af5kv"
+```typescript
 const producer = kafka.producer();
 
 await producer.connect();
@@ -760,7 +796,7 @@ await producer.connect();
 
 Publish an event:
 
-```typescript id="q2n2ma"
+```typescript
 await producer.send({
   topic: "orders",
   messages: [
@@ -783,7 +819,7 @@ The key helps Kafka select a partition.
 
 Create a consumer:
 
-```typescript id="5f3m3h"
+```typescript
 const consumer = kafka.consumer({
   groupId: "inventory-service",
 });
@@ -798,7 +834,7 @@ await consumer.subscribe({
 
 Process records:
 
-```typescript id="3qg9gd"
+```typescript
 await consumer.run({
   eachMessage: async ({
     topic,
@@ -833,7 +869,7 @@ Kafka offsets represent consumer progress.
 
 A consumer can disable automatic commits and commit offsets explicitly.
 
-```typescript id="q7s9mf"
+```typescript
 const consumer = kafka.consumer({
   groupId: "inventory-service",
   allowAutoTopicCreation: false,
@@ -881,7 +917,7 @@ In production, consider batching commits and handling partition revocation caref
 
 Applications should disconnect Kafka clients cleanly.
 
-```typescript id="d4ym2p"
+```typescript
 async function shutdown() {
   await consumer.disconnect();
   await producer.disconnect();
@@ -950,7 +986,7 @@ Monitoring tools commonly include:
 
 **Event-Driven Microservices**
 
-```text id="n9s4k0"
+```text
 Order Service
       |
       v
@@ -965,7 +1001,7 @@ Service   Service
 
 **Log Aggregation**
 
-```text id="n7s3hc"
+```text
 Application A
 Application B ---> Kafka ---> Log Processing
 Application C                  |
@@ -975,7 +1011,7 @@ Application C                  |
 
 **Real-Time Analytics**
 
-```text id="y4l5sd"
+```text
 User Activity
       |
       v
@@ -990,7 +1026,7 @@ Analytics Dashboard
 
 **Data Synchronization**
 
-```text id="45ntwq"
+```text
 Database Changes
        |
        v

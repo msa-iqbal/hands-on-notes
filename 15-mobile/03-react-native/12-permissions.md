@@ -752,7 +752,7 @@ Better approach:
 
 Example workflow:
 
-```mermaid id="1l74kb"
+```mermaid
 flowchart TD
     A["User Opens Camera Feature"] --> B["Explain Camera Requirement"]
     B --> C["User Selects Continue"]

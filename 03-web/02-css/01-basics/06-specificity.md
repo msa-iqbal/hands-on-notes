@@ -11,7 +11,7 @@ Understanding specificity helps developers resolve styling conflicts, avoid unne
 Consider the following HTML:
 
 ```html
-<h1 id="title" class="heading">Hello CSS</h1>
+<h1 class="heading">Hello CSS</h1>
 ```
 
 CSS:
@@ -484,7 +484,7 @@ For normal author declarations, inline styles have higher priority than normal d
 Example:
 
 ```html
-<p id="message" style="color: red;">
+<p style="color: red;">
   Hello CSS
 </p>
 ```
@@ -596,7 +596,7 @@ The following table demonstrates common selector specificity values.
 Consider the following HTML:
 
 ```html
-<div id="app">
+<div>
   <section class="content">
     <p class="message">Understanding specificity</p>
   </section>

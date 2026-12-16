@@ -49,15 +49,15 @@ The exact billing unit depends on the service.
 
 A simplified usage-based cost calculation is:
 
-\[
+$$
 \text{Cost} = \text{Measured Usage} \times \text{Unit Price}
-\]
+$$
 
 For a service with multiple billing dimensions:
 
-\[
+$$
 \text{Total Cost} = \sum_{i=1}^{n}(U_i \times P_i)
-\]
+$$
 
 Where:
 
@@ -160,9 +160,9 @@ Example:
 
 A hypothetical virtual machine costs $0.08 per hour and runs for 300 billable hours.
 
-\[
+$$
 300 \times 0.08 = \$24
-\]
+$$
 
 Actual billing granularity, minimum charges, and rounding rules depend on the service.
 
@@ -185,9 +185,9 @@ A storage service costs $0.02 per GB-month.
 
 For 750 GB-month:
 
-\[
+$$
 750 \times 0.02 = \$15
-\]
+$$
 
 ### 🖆 Request-Based Billing
 
@@ -208,9 +208,9 @@ A hypothetical API service costs $0.50 per million requests.
 
 For 8 million requests:
 
-\[
+$$
 8 \times 0.50 = \$4
-\]
+$$
 
 Other execution, storage, and network charges may apply.
 
@@ -269,21 +269,21 @@ Assume a virtual machine has a hypothetical hourly rate of $0.12.
 
 It runs for 250 hours.
 
-\[
+$$
 250 \times 0.12 = \$30
-\]
+$$
 
 If it runs continuously for a 30-day month:
 
-\[
+$$
 30 \times 24 = 720 \text{ hours}
-\]
+$$
 
-\[
+$$
 720 \times 0.12 = \$86.40
-\]
+$$
 
-<text color="secondary" size="xs">Illustrative rates only. Actual provider prices and billing rules vary.</text>
+Illustrative rates only. Actual provider prices and billing rules vary.
 
 ### 🖆 Container Compute Pricing
 
@@ -355,9 +355,9 @@ A hypothetical object storage service costs $0.025 per GB-month.
 
 If 1,000 GB is stored for one month:
 
-\[
+$$
 1000 \times 0.025 = \$25
-\]
+$$
 
 ### 🖆 Storage Operations
 
@@ -417,9 +417,9 @@ Assume a hypothetical provider charges $0.08 per GB for eligible outbound data t
 
 An application transfers 2,000 GB.
 
-\[
+$$
 2000 \times 0.08 = \$160
-\]
+$$
 
 The final bill may include additional networking components.
 
@@ -493,9 +493,9 @@ For serverless functions, relevant dimensions may include:
 
 A simplified cost model is:
 
-\[
+$$
 C = C_{\text{requests}} + C_{\text{compute}} + C_{\text{network}}
-\]
+$$
 
 ### 🖆 Example: Function Execution
 
@@ -507,9 +507,9 @@ Assume a hypothetical function workload has:
 
 The request-related calculation is:
 
-\[
+$$
 1,000,000 \times 0.00001 = \$10
-\]
+$$
 
 This example simplifies compute billing. Actual serverless pricing may use invocation and memory-duration dimensions separately.
 
@@ -818,13 +818,13 @@ Assumptions:
 * Hourly rate: $0.10.
 * Running time: 600 hours.
 
-\[
+$$
 C = 600 \times 0.10
-\]
+$$
 
-\[
+$$
 C = \$60
-\]
+$$
 
 ### 🖆 Example: Combined Compute and Storage Cost
 
@@ -836,15 +836,15 @@ Assumptions:
 
 Storage cost:
 
-\[
+$$
 500 \times 0.02 = \$10
-\]
+$$
 
 Total:
 
-\[
+$$
 60 + 10 = \$70
-\]
+$$
 
 ### 🖆 Example: Application Infrastructure Cost
 
@@ -867,15 +867,15 @@ Suppose a service costs $200 in January and $260 in February.
 
 Absolute increase:
 
-\[
+$$
 260 - 200 = \$60
-\]
+$$
 
 Percentage increase:
 
-\[
+$$
 \frac{260-200}{200} \times 100 = 30\%
-\]
+$$
 
 The service's monthly expenditure increased by 30%.
 

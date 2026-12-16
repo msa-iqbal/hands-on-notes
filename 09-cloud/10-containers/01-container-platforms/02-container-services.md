@@ -41,7 +41,7 @@ Important ECS concepts:
 
 ECS supports different compute options, including EC2 and Fargate.
 
-```mermaid id="kq8f1n"
+```mermaid
 flowchart TD
     A["ECS Cluster"] --> B["ECS Service"]
     B --> C["Task Definition"]
@@ -110,7 +110,7 @@ Example image reference:
 
 # 🗁 AWS Container Architecture
 
-```mermaid id="0k0f8c"
+```mermaid
 flowchart TD
     A["Developer"] --> B["CI/CD Pipeline"]
     B --> C["Build Container Image"]
@@ -204,7 +204,7 @@ myregistry.azurecr.io/my-app:1.0
 
 # 🗁 Azure Container Architecture
 
-```mermaid id="p4zk8y"
+```mermaid
 flowchart TD
     A["Developer"] --> B["Build Pipeline"]
     B --> C["Container Image"]
@@ -290,7 +290,7 @@ us-central1-docker.pkg.dev/my-project/my-repository/my-app:1.0
 
 # 🗁 Google Cloud Container Architecture
 
-```mermaid id="t7h1pw"
+```mermaid
 flowchart TD
     A["Developer"] --> B["Cloud Build"]
     B --> C["Container Image"]
@@ -374,7 +374,7 @@ A typical deployment process is:
 11. Verify application health.
 12. Review logs and metrics.
 
-```mermaid id="3s8n1p"
+```mermaid
 flowchart TD
     A["REST API Source Code"] --> B["Dockerfile"]
     B --> C["Container Image"]

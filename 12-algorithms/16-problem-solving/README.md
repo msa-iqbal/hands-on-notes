@@ -99,9 +99,9 @@ function containsDuplicateBruteForce(
 
 This approach takes:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 A hash set improves the expected time complexity:
 

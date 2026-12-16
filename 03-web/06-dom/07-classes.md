@@ -50,7 +50,7 @@ The `className` property gets or sets the complete class attribute as a string.
 **Reading classes**
 
 ```html
-<div id="card" class="card active"></div>
+<div class="card active"></div>
 ```
 
 ```javascript
@@ -74,7 +74,7 @@ card.className = "card featured";
 The resulting markup becomes:
 
 ```html
-<div id="card" class="card featured"></div>
+<div class="card featured"></div>
 ```
 
 The previous `active` class is removed because `className` replaces the entire class attribute value.
@@ -100,7 +100,7 @@ It provides methods for managing individual classes.
 Example:
 
 ```html
-<div id="card" class="card active"></div>
+<div class="card active"></div>
 ```
 
 ```javascript
@@ -138,7 +138,7 @@ card.classList.add("highlighted");
 Result:
 
 ```html
-<div id="card" class="card active highlighted"></div>
+<div class="card active highlighted"></div>
 ```
 
 **Adding multiple classes**
@@ -180,7 +180,7 @@ card.classList.remove("active");
 Result:
 
 ```html
-<div id="card" class="card highlighted"></div>
+<div class="card highlighted"></div>
 ```
 
 **Removing multiple classes**
@@ -289,7 +289,7 @@ card.classList.replace("active", "inactive");
 Result:
 
 ```html
-<div id="card" class="card inactive"></div>
+<div class="card inactive"></div>
 ```
 
 The method returns:
@@ -346,7 +346,7 @@ The `length` property returns the number of classes assigned to an element.
 Example:
 
 ```html
-<div id="card" class="card active featured"></div>
+<div class="card active featured"></div>
 ```
 
 ```javascript
@@ -426,11 +426,11 @@ Use `classList` for individual class management.
 HTML:
 
 ```html
-<button id="menu-button" type="button">
+<button type="button">
   Toggle Menu
 </button>
 
-<nav id="navigation" class="navigation">
+<nav class="navigation">
   <a href="/">Home</a>
   <a href="/about">About</a>
   <a href="/contact">Contact</a>
@@ -504,10 +504,10 @@ For real navigation, the browser may load another page before the visual state i
 HTML:
 
 ```html
-<form id="registration-form">
-  <input id="username" type="text" placeholder="Username">
+<form>
+  <input type="text" placeholder="Username">
 
-  <p id="message"></p>
+  <p></p>
 
   <button type="submit">Register</button>
 </form>

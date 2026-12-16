@@ -98,7 +98,7 @@ However, making a generic element focusable does not automatically provide the k
 Use `tabindex="-1"` when an element needs to receive focus programmatically.
 
 ```html
-<h2 id="results" tabindex="-1">
+<h2 tabindex="-1">
   Search Results
 </h2>
 ```
@@ -266,10 +266,10 @@ Example:
 
   <form>
     <label for="name">Name</label>
-    <input id="name" name="name">
+    <input name="name">
 
     <label for="email">Email</label>
-    <input id="email" name="email">
+    <input name="email">
 
     <button type="submit">Send</button>
   </form>
@@ -299,7 +299,7 @@ This is especially useful for keyboard and screen reader users.
   </nav>
 </header>
 
-<main id="main-content">
+<main>
   <h1>Welcome</h1>
   <p>Main page content.</p>
 </main>
@@ -356,7 +356,7 @@ Example:
 <div
   role="button"
   tabindex="0"
-  id="custom-button"
+
 >
   Save
 </div>
@@ -392,7 +392,7 @@ For example:
   Select Country
 </label>
 
-<select id="country" name="country">
+<select name="country">
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
   <option value="uk">United Kingdom</option>
@@ -425,16 +425,16 @@ When a modal dialog opens:
 Native HTML `<dialog>` with `showModal()` provides built-in modal behavior.
 
 ```html
-<button id="open-dialog" type="button">
+<button type="button">
   Open Dialog
 </button>
 
-<dialog id="dialog">
+<dialog>
   <h2>Confirm Action</h2>
 
   <p>Do you want to continue?</p>
 
-  <button id="close-dialog" type="button">
+  <button type="button">
     Close
   </button>
 </dialog>
@@ -494,7 +494,7 @@ A common solution is to move focus to the new page heading.
 
 ```html
 <main>
-  <h1 id="page-title" tabindex="-1">
+  <h1 tabindex="-1">
     Dashboard
   </h1>
 </main>

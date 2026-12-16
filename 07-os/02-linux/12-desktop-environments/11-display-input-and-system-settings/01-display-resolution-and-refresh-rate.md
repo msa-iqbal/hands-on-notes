@@ -31,9 +31,9 @@ This means the display contains:
 
 The total number of pixels is:
 
-\[
+$$
 1920 \times 1080 = 2,073,600
-\]
+$$
 
 A display resolution determines how much visual information can fit on the screen.
 
@@ -184,9 +184,9 @@ A higher pixel density generally produces sharper text and images, assuming appr
 
 The approximate pixel density can be calculated using:
 
-\[
+$$
 PPI = \frac{\sqrt{W^2 + H^2}}{D}
-\]
+$$
 
 Where:
 
@@ -196,9 +196,9 @@ Where:
 
 For a 27-inch monitor with a 2560 × 1440 resolution:
 
-\[
+$$
 PPI = \frac{\sqrt{2560^2 + 1440^2}}{27}
-\]
+$$
 
 The result is approximately 109 PPI.
 

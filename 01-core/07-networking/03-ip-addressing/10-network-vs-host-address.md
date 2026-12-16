@@ -202,12 +202,12 @@ Network Address: 192.168.1.0
 
 ### 🖆 Mathematical Representation
 
-\[
+$$
 \text{Network Address}
 =
 
 \text{IP Address} \land \text{Subnet Mask}
-\]
+$$
 
 The symbol \(\land\) represents the bitwise AND operation.
 
@@ -413,9 +413,9 @@ Subnet Mask: 255.255.255.192
 
 The block size is:
 
-\[
+$$
 256 - 192 = 64
-\]
+$$
 
 The subnet boundaries are:
 
@@ -449,9 +449,9 @@ Subnet Mask: 255.255.255.224
 
 Block size:
 
-\[
+$$
 256 - 224 = 32
-\]
+$$
 
 Subnet boundaries:
 
@@ -768,9 +768,9 @@ The network address identifies the subnet. The default gateway is a router inter
 
 The formula:
 
-\[
+$$
 2^h - 2
-\]
+$$
 
 does not apply universally. `/31` point-to-point links and `/32` host routes have special behavior.
 

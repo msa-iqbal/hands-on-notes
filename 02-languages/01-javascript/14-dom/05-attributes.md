@@ -6,7 +6,7 @@ For example:
 
 ```html
 <input
-  id="username"
+
   type="text"
   class="form-control"
   placeholder="Enter your username"
@@ -35,7 +35,7 @@ HTML attributes and DOM properties are related, but they are not the same thing.
 Example:
 
 ```html
-<input id="username" value="Alice">
+<input value="Alice">
 ```
 
 Accessing the attribute:
@@ -84,7 +84,7 @@ Example:
 
 ```html
 <input
-  id="username"
+
   type="text"
   placeholder="Enter username"
 >
@@ -125,7 +125,7 @@ element.setAttribute(attributeName, value);
 Example:
 
 ```html
-<input id="username" type="text">
+<input type="text">
 ```
 
 ```javascript
@@ -140,7 +140,7 @@ Result:
 
 ```html
 <input
-  id="username"
+
   type="text"
   placeholder="Enter username"
   maxlength="30"
@@ -175,7 +175,7 @@ Example:
 
 ```html
 <input
-  id="username"
+
   type="text"
   placeholder="Enter username"
   disabled
@@ -207,7 +207,7 @@ element.hasAttribute(attributeName);
 Example:
 
 ```html
-<button id="submit" disabled>
+<button disabled>
   Submit
 </button>
 ```
@@ -240,7 +240,7 @@ element.toggleAttribute(attributeName);
 Example:
 
 ```html
-<button id="submit">Submit</button>
+<button>Submit</button>
 ```
 
 ```javascript
@@ -290,7 +290,7 @@ For these attributes, presence means true and absence means false.
 Example:
 
 ```html
-<input id="email" type="email" required>
+<input type="email" required>
 ```
 
 Checking:
@@ -337,7 +337,7 @@ Example:
 
 ```html
 <a
-  id="website"
+
   href="https://example.com"
   target="_blank"
 >
@@ -389,7 +389,7 @@ Some property values may be normalized by the browser. For example, an anchor el
 Consider this HTML:
 
 ```html
-<a id="link" href="/about">About</a>
+<a href="/about">About</a>
 ```
 
 JavaScript:
@@ -422,7 +422,7 @@ The `class` and `id` attributes are commonly accessed through dedicated properti
 Example:
 
 ```html
-<div id="container" class="box active"></div>
+<div class="box active"></div>
 ```
 
 Accessing the ID:
@@ -473,7 +473,7 @@ Example:
 
 ```html
 <button
-  id="delete-user"
+
   data-user-id="42"
   data-action="delete"
 >
@@ -554,7 +554,7 @@ The `attributes` property returns a live `NamedNodeMap` containing an element's 
 Example:
 
 ```html
-<div id="container" class="box" data-role="admin"></div>
+<div class="box" data-role="admin"></div>
 ```
 
 ```javascript
@@ -598,7 +598,7 @@ Form controls are a common example.
 Consider:
 
 ```html
-<input id="username" type="text" value="Alice">
+<input type="text" value="Alice">
 ```
 
 ```javascript
@@ -638,7 +638,7 @@ The `defaultValue` property reflects the initial/default value represented by th
 For checkboxes, a similar distinction exists:
 
 ```html
-<input id="subscribe" type="checkbox" checked>
+<input type="checkbox" checked>
 ```
 
 ```javascript
@@ -664,14 +664,14 @@ This distinction is important when handling forms and user interactions.
 HTML:
 
 ```html
-<div id="app">
-  <input id="username" type="text">
+<div>
+  <input type="text">
 
-  <button id="enable">Enable Input</button>
+  <button>Enable Input</button>
 
-  <button id="disable">Disable Input</button>
+  <button>Disable Input</button>
 
-  <button id="update">Update Placeholder</button>
+  <button>Update Placeholder</button>
 </div>
 ```
 
@@ -706,7 +706,7 @@ This example demonstrates how JavaScript can dynamically manage attributes in re
 HTML:
 
 ```html
-<div id="products">
+<div>
   <button data-product-id="101">Product A</button>
   <button data-product-id="102">Product B</button>
   <button data-product-id="103">Product C</button>

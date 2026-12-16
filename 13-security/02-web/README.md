@@ -495,7 +495,7 @@ Best practices:
 
 Web security should be incorporated into the complete application lifecycle.
 
-```mermaid id="g8z2vm"
+```mermaid
 flowchart TD
     A["Planning"] --> B["Security Requirements"]
     B --> C["Threat Modeling"]

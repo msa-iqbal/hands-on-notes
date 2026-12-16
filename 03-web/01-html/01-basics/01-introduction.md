@@ -118,11 +118,11 @@ Modern web development relies on three core technologies.
 **HTML:**
 
 ```html
-<button id="messageButton">
+<button>
     Click Me
 </button>
 
-<p id="message"></p>
+<p></p>
 ```
 
 **CSS:**

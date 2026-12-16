@@ -1,4 +1,4 @@
-# Networking Basics
+# # Networking Basics
 
 Networking is the process of connecting two or more computing devices so they can communicate, exchange data, and share resources.
 
@@ -24,17 +24,14 @@ Consider a small office with:
 
 All computers can communicate through the local network, access the shared printer, and connect to the Internet through the router.
 
-```text
-                  Internet
-                     |
-                  [Router]
-                     |
-                  [Switch]
-                /    |    \
-               /     |     \
-            [PC-1] [PC-2] [PC-3]
-                     |
-                 [Printer]
+```mermaid
+flowchart TD
+    A((Internet)) --> B[Router]
+    B --> C[Switch]
+    C --> D[PC-1]
+    C --> E[PC-2]
+    C --> F[PC-3]
+    C --> G[Printer]
 ```
 
 This is a basic example of a local area network.

@@ -217,7 +217,7 @@ A typical debugging workflow:
 
 When source maps are available and correctly configured, developer tools can display the original TypeScript source and map breakpoints to generated JavaScript.
 
-<text>Source maps are also useful when debugging exceptions because stack traces can be mapped back to original source locations.</text>
+Source maps are also useful when debugging exceptions because stack traces can be mapped back to original source locations.
 
 # 🗁 Source Maps with Vite
 

@@ -396,9 +396,31 @@ TypeScript's compiler performs static type checking, although TypeScript types a
 
 ### 🖆 Semgrep
 
-<AsyncImage query="Semgrep static analysis code scanning interface screenshot" aspectRatio="16:9" width="100%" />
+[Semgrep](https://semgrep.dev/) is a code analysis tool that supports pattern-based and security-focused scanning.
 
-<Entity value="Semgrep" category="software" disambig="Static analysis and code security scanning tool"/> is a code analysis tool that supports pattern-based and security-focused scanning.
+```mermaid
+flowchart TD
+    A["Source Code"] --> B["Semgrep Scanner"]
+
+    B --> C["Pattern-Based Analysis"]
+    B --> D["Security Rule Scanning"]
+
+    C --> E["Code Quality Issues"]
+    D --> F["Security Vulnerabilities"]
+
+    E --> G["Scan Results"]
+    F --> G
+
+    G --> H["File and Line References"]
+    G --> I["Severity Classification"]
+    G --> J["Suggested Fixes"]
+
+    H --> K["Developer Review"]
+    I --> K
+    J --> K
+
+    K --> L["Fix Issues and Improve Code"]
+```
 
 Example:
 
@@ -418,9 +440,32 @@ Website: <https://semgrep.dev/>
 
 ### 🖆 CodeQL
 
-<AsyncImage query="GitHub CodeQL code scanning security alerts interface" aspectRatio="16:9" width="100%" />
+[CodeQL](https://codeql.github.com/) analyzes code by constructing a queryable representation of the program.
 
-<Entity value="CodeQL" category="software" disambig="Semantic code analysis engine"/> analyzes code by constructing a queryable representation of the program.
+```mermaid
+flowchart TD
+    A["Source Code Repository"] --> B["GitHub CodeQL"]
+
+    B --> C["Build Code Database"]
+    C --> D["Analyze Code Structure"]
+
+    D --> E["CodeQL Queries"]
+    E --> F["Security Vulnerability Detection"]
+
+    F --> G["Code Scanning Results"]
+
+    G --> H["Security Alerts"]
+    G --> I["Vulnerability Details"]
+    G --> J["Affected Code Locations"]
+
+    H --> K["Developer Review"]
+    I --> K
+    J --> K
+
+    K --> L["Fix Vulnerabilities"]
+    L --> M["Commit and Push Changes"]
+    M --> B
+```
 
 It supports security queries for finding data-flow and code-structure vulnerabilities.
 
@@ -430,9 +475,31 @@ Website: <https://codeql.github.com/>
 
 ### 🖆 SonarQube
 
-<AsyncImage query="SonarQube code quality security dashboard screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Source Code Repository"] --> B["SonarQube Scanner"]
+    B --> C["Code Analysis Engine"]
+    C --> D["Code Quality Analysis"]
+    C --> E["Security Analysis"]
+    C --> F["Code Coverage Analysis"]
+    C --> G["Code Duplication Detection"]
+    D --> H["Analysis Results"]
+    E --> H
+    F --> H
+    G --> H
+    H --> I["SonarQube Dashboard"]
+    I --> J["Bugs and Code Smells"]
+    I --> K["Security Vulnerabilities"]
+    I --> L["Quality Gates"]
+    I --> M["Technical Debt and Metrics"]
+    J --> N["Developer Review and Fixes"]
+    K --> N
+    L --> N
+    M --> N
+    N --> O["Improved Code Quality and Security"]
+```
 
-<Entity value="SonarQube" category="software" disambig="Code quality and security analysis platform"/> analyzes source code for code-quality issues and security-related findings.
+[SonarQube](https://www.sonarsource.com/products/sonarqube/) analyzes source code for code-quality issues and security-related findings.
 
 It provides:
 
@@ -446,9 +513,29 @@ Website: <https://www.sonarsource.com/products/sonarqube/>
 
 ### 🖆 ESLint
 
-<AsyncImage query="ESLint JavaScript linting code editor diagnostics screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["JavaScript / TypeScript Source Code"] --> B["ESLint"]
+    B --> C["Load ESLint Configuration"]
+    C --> D["Parse Source Code"]
+    D --> E["Apply Linting Rules"]
+    E --> F["Analyze Code"]
+    F --> G["Detect Issues"]
+    G --> H["Syntax and Code Errors"]
+    G --> I["Style Violations"]
+    G --> J["Potential Bugs"]
+    G --> K["Best Practice Violations"]
+    H --> L["Linting Results"]
+    I --> L
+    J --> L
+    K --> L
+    L --> M["Editor Diagnostics"]
+    L --> N["Terminal Reports"]
+    L --> O["Automatic Fixes"]
+    O --> P["Improved Code Quality"]
+```
 
-<Entity value="ESLint" category="software" disambig="JavaScript and TypeScript linting tool"/> identifies JavaScript and TypeScript coding problems through configurable rules.
+[ESLint](https://eslint.org/) identifies JavaScript and TypeScript coding problems through configurable rules.
 
 Install:
 
@@ -468,7 +555,7 @@ Website: <https://eslint.org/>
 
 ### 🖆 Bandit
 
-<Entity value="Bandit" category="software" disambig="Python security static analysis tool"/> analyzes Python source code for common security issues.
+[Bandit](https://bandit.readthedocs.io/) analyzes Python source code for common security issues.
 
 Example:
 

@@ -189,10 +189,10 @@ A `<form>` creates a `form` landmark when it has an accessible name.
 
 ```html
 <form aria-labelledby="contact-heading">
-  <h2 id="contact-heading">Contact Us</h2>
+  <h2>Contact Us</h2>
 
   <label for="email">Email</label>
-  <input type="email" id="email" name="email">
+  <input type="email" name="email">
 
   <button type="submit">Send</button>
 </form>
@@ -208,7 +208,7 @@ The `<search>` element identifies a section containing search functionality.
 <search aria-label="Site search">
   <form action="/search" method="get">
     <label for="site-search">Search</label>
-    <input type="search" id="site-search" name="q">
+    <input type="search" name="q">
 
     <button type="submit">Search</button>
   </form>
@@ -245,7 +245,7 @@ When it has an accessible name, it can expose a `region` landmark.
 
 ```html
 <section aria-labelledby="features-heading">
-  <h2 id="features-heading">Our Features</h2>
+  <h2>Our Features</h2>
 
   <p>Explore the features available on our platform.</p>
 </section>
@@ -303,7 +303,7 @@ Use `aria-labelledby` when an existing visible heading or text element can name 
 
 ```html
 <section aria-labelledby="news-heading">
-  <h2 id="news-heading">Latest News</h2>
+  <h2>Latest News</h2>
 
   <p>Read the latest updates.</p>
 </section>
@@ -373,7 +373,7 @@ Search and important forms can provide additional navigation points.
 
     <input
       type="search"
-      id="product-search"
+
       name="q"
     >
 
@@ -386,12 +386,12 @@ Search and important forms can provide additional navigation points.
 
 ```html
 <form aria-labelledby="registration-heading">
-  <h2 id="registration-heading">Create an Account</h2>
+  <h2>Create an Account</h2>
 
   <label for="username">Username</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     autocomplete="username"
   >
@@ -399,7 +399,7 @@ Search and important forms can provide additional navigation points.
   <label for="email">Email Address</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     autocomplete="email"
   >
@@ -418,7 +418,7 @@ A named `<section>` can create a region landmark.
 
 ```html
 <section aria-labelledby="popular-heading">
-  <h2 id="popular-heading">Popular Articles</h2>
+  <h2>Popular Articles</h2>
 
   <ul>
     <li><a href="/article-1">Article One</a></li>
@@ -533,7 +533,7 @@ The following example demonstrates a well-structured page with meaningful landma
   <search aria-label="Site search">
     <form action="/search" method="get">
       <label for="search-input">Search</label>
-      <input type="search" id="search-input" name="q">
+      <input type="search" name="q">
       <button type="submit">Search</button>
     </form>
   </search>
@@ -544,12 +544,12 @@ The following example demonstrates a well-structured page with meaningful landma
     <h1>Welcome to Our Website</h1>
 
     <section aria-labelledby="about-heading">
-      <h2 id="about-heading">About Us</h2>
+      <h2>About Us</h2>
       <p>Learn more about our company.</p>
     </section>
 
     <section aria-labelledby="services-heading">
-      <h2 id="services-heading">Our Services</h2>
+      <h2>Our Services</h2>
       <p>Explore the services we provide.</p>
     </section>
 
@@ -570,7 +570,7 @@ The following example demonstrates a well-structured page with meaningful landma
 
   <!-- Complementary content -->
   <aside aria-labelledby="related-heading">
-    <h2 id="related-heading">Related Resources</h2>
+    <h2>Related Resources</h2>
 
     <ul>
       <li><a href="/html">HTML Guide</a></li>

@@ -35,19 +35,19 @@ Dynamic programming avoids repeatedly solving the same subproblem.
 
 Consider the Fibonacci sequence:
 
-\[
+$$
 F(n) = F(n-1) + F(n-2)
-\]
+$$
 
 With base cases:
 
-\[
+$$
 F(0) = 0
-\]
+$$
 
-\[
+$$
 F(1) = 1
-\]
+$$
 
 A straightforward recursive implementation calculates the same Fibonacci values many times.
 
@@ -129,9 +129,9 @@ Many dynamic programming solutions begin with a recursive definition.
 
 Consider:
 
-\[
+$$
 F(n) = F(n-1) + F(n-2)
-\]
+$$
 
 A recursive implementation directly follows this recurrence.
 
@@ -174,22 +174,22 @@ TypeScript types help make state representations and function contracts explicit
 
 Dynamic programming complexity is usually determined by two factors:
 
-\[
+$$
 Time =
 NumberOfStates \times WorkPerState
-\]
+$$
 
 For example, if there are \(n\) states and each state requires constant work:
 
-\[
+$$
 O(n) \times O(1) = O(n)
-\]
+$$
 
 If a problem has \(n \times m\) states with constant work per state:
 
-\[
+$$
 O(nm)
-\]
+$$
 
 Space complexity commonly includes:
 

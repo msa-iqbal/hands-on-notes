@@ -56,7 +56,7 @@ A typical data retrieval process:
 6. Grafana receives the results.
 7. The panel transforms and visualizes the returned data.
 
-```mermaid id="xj8h7m"
+```mermaid
 flowchart TD
     A[User] --> B[Grafana Dashboard]
     B --> C[Panel Query]
@@ -363,7 +363,7 @@ Loki is commonly used with Grafana for centralized application and infrastructur
 
 A simplified logging architecture:
 
-```mermaid id="d4f0bp"
+```mermaid
 flowchart TD
     A[Applications] --> B[Log Collector]
     C[Containers] --> B

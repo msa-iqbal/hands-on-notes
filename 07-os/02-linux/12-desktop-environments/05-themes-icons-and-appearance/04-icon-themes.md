@@ -70,7 +70,7 @@ Ubuntu lets you change your desktop icons to make your system look more modern a
 
 ### 🖆 Papirus Icon Theme
 
-<text>Colorful, modern icons with excellent application and folder coverage.</text>
+Colorful, modern icons with excellent application and folder coverage.
 
 **Features:**
 

@@ -14,7 +14,7 @@ Applications cannot freely access every device resource. Access to protected res
 
 ### 🖆 Permission Architecture
 
-```mermaid id="5kq4nx"
+```mermaid
 flowchart TD
     A["iOS Application"]
     B["Requests Protected Resource"]
@@ -94,7 +94,7 @@ The required keys depend on the APIs and authorization levels used by the applic
 
 ### 🖆 Example Usage Description
 
-```xml id="vtc5zp"
+```xml
 <key>NSCameraUsageDescription</key>
 <string>Camera access is required to capture profile photos.</string>
 
@@ -128,7 +128,7 @@ Not every framework provides all these states. Some frameworks define their own 
 
 ### 🖆 Permission Decision Flow
 
-```mermaid id="84xm8v"
+```mermaid
 flowchart TD
     A["Application Needs Resource"]
     B["Check Authorization Status"]
@@ -158,7 +158,7 @@ Requesting permissions at the appropriate moment helps users understand why acce
 
 ### 🖆 Requesting Permission Workflow
 
-```mermaid id="x3bsvh"
+```mermaid
 flowchart TD
     A["User Opens Feature"]
     B["Application Checks Permission"]
@@ -194,7 +194,7 @@ The AVFoundation framework provides camera authorization and capture APIs.
 
 ### 🖆 Check Camera Authorization
 
-```swift id="6g7s6r"
+```swift
 import AVFoundation
 
 func checkCameraPermission() {
@@ -223,7 +223,7 @@ func checkCameraPermission() {
 
 ### 🖆 Request Camera Permission
 
-```swift id="5s3e8g"
+```swift
 import AVFoundation
 
 func requestCameraPermission() {
@@ -260,7 +260,7 @@ It is commonly used by:
 
 ### 🖆 Check Microphone Authorization
 
-```swift id="e4x3y6"
+```swift
 import AVFoundation
 
 func checkMicrophonePermission() {
@@ -284,7 +284,7 @@ func checkMicrophonePermission() {
 
 ### 🖆 Request Microphone Permission
 
-```swift id="m6d8y4"
+```swift
 import AVFoundation
 
 func requestMicrophonePermission() {
@@ -330,7 +330,7 @@ Users may also grant approximate location instead of precise location.
 
 ### 🖆 Check Location Authorization
 
-```swift id="c4v8j2"
+```swift
 import CoreLocation
 
 final class LocationManager: NSObject, CLLocationManagerDelegate {
@@ -370,7 +370,7 @@ final class LocationManager: NSObject, CLLocationManagerDelegate {
 
 ### 🖆 Request When In Use Authorization
 
-```swift id="5z4p3q"
+```swift
 import CoreLocation
 
 final class LocationManager: NSObject, CLLocationManagerDelegate {
@@ -419,7 +419,7 @@ The authorization status should be checked for the specific access level require
 
 ### 🖆 Check Photo Authorization
 
-```swift id="x6p3g8"
+```swift
 import Photos
 
 func checkPhotoPermission() {
@@ -451,7 +451,7 @@ func checkPhotoPermission() {
 
 ### 🖆 Request Photo Permission
 
-```swift id="f4n6x8"
+```swift
 import Photos
 
 func requestPhotoPermission() {
@@ -496,7 +496,7 @@ When an application only needs users to select photos, Apple's system photo pick
 
 SwiftUI example:
 
-```swift id="m2f8g4"
+```swift
 import SwiftUI
 import PhotosUI
 
@@ -528,7 +528,7 @@ The Contacts framework provides APIs for reading and managing contacts.
 
 ### 🖆 Check Contacts Authorization
 
-```swift id="t7k3z6"
+```swift
 import Contacts
 
 func checkContactsPermission() {
@@ -562,7 +562,7 @@ The `.limited` state is available in newer Contacts authorization APIs; deployme
 
 ### 🖆 Request Contacts Permission
 
-```swift id="q8k2m5"
+```swift
 import Contacts
 
 func requestContactsPermission() {
@@ -603,7 +603,7 @@ Calendar access can allow an application to read or modify calendar events, depe
 
 The relevant usage-description keys include:
 
-```text id="4y2q8k"
+```text
 NSCalendarsFullAccessUsageDescription
 NSCalendarsWriteOnlyAccessUsageDescription
 ```
@@ -614,13 +614,13 @@ Reminder access allows applications to work with the user's reminder lists and i
 
 The relevant usage-description key is:
 
-```text id="8m2q5v"
+```text
 NSRemindersFullAccessUsageDescription
 ```
 
 ### 🖆 EventKit Authorization
 
-```swift id="n5k7x2"
+```swift
 import EventKit
 
 let eventStore = EKEventStore()
@@ -652,7 +652,7 @@ Core Bluetooth provides APIs for discovering and communicating with Bluetooth Lo
 
 ### 🖆 Bluetooth Authorization
 
-```swift id="q6m3x8"
+```swift
 import CoreBluetooth
 
 final class BluetoothManager: NSObject, CBCentralManagerDelegate {
@@ -701,7 +701,7 @@ final class BluetoothManager: NSObject, CBCentralManagerDelegate {
 
 For applications using Core Bluetooth, configure:
 
-```text id="m9x4p2"
+```text
 NSBluetoothAlwaysUsageDescription
 ```
 
@@ -715,7 +715,7 @@ The Speech framework provides speech recognition functionality.
 
 ### 🖆 Speech Recognition Authorization
 
-```swift id="j8w4x3"
+```swift
 import Speech
 
 func requestSpeechPermission() {
@@ -745,7 +745,7 @@ func requestSpeechPermission() {
 
 Speech recognition applications commonly require:
 
-```text id="u7m2q4"
+```text
 NSSpeechRecognitionUsageDescription
 NSMicrophoneUsageDescription
 ```
@@ -762,7 +762,7 @@ Applications can use Face ID or Touch ID when supported by the device.
 
 ### 🖆 Biometric Authentication
 
-```swift id="b3n8q6"
+```swift
 import LocalAuthentication
 
 func authenticateUser() {
@@ -800,7 +800,7 @@ func authenticateUser() {
 
 Applications that use Face ID should include the required usage description:
 
-```text id="w6j4m9"
+```text
 NSFaceIDUsageDescription
 ```
 
@@ -820,7 +820,7 @@ Applications must request access to specific data types.
 
 ### 🖆 HealthKit Authorization
 
-```swift id="z8k5m3"
+```swift
 import HealthKit
 
 let healthStore = HKHealthStore()
@@ -896,7 +896,7 @@ A reliable application should:
 
 When a permission has been denied and cannot be requested again through the normal prompt flow, the application can direct users to its Settings page.
 
-```swift id="g6p4z8"
+```swift
 import UIKit
 
 func openApplicationSettings() {
@@ -932,7 +932,7 @@ The alternative depends on the application's functionality.
 
 ### 🖆 Permission Denial Flow
 
-```mermaid id="v7x2m5"
+```mermaid
 flowchart TD
     A["User Opens Feature"]
     B["Check Permission"]

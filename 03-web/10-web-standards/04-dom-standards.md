@@ -125,7 +125,7 @@ Common examples include:
 Example:
 
 ```html
-<p id="message">Hello DOM</p>
+<p>Hello DOM</p>
 ```
 
 ```javascript
@@ -176,7 +176,7 @@ It provides methods and properties for inspecting and modifying elements.
 Example:
 
 ```html
-<div id="app" class="container">
+<div class="container">
   <p>Hello World</p>
 </div>
 ```

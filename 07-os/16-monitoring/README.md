@@ -459,8 +459,6 @@ Monitoring platforms collect and visualize system information across multiple ma
 
 ### 🖆 Prometheus
 
-<text> </text>
-
 Prometheus is an open-source monitoring and alerting toolkit commonly used in infrastructure and cloud-native environments.
 
 Important features:

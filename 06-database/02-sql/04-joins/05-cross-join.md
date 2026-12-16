@@ -148,9 +148,9 @@ Result:
 
 The number of rows is calculated as:
 
-\[
+$$
 R = A \times B
-\]
+$$
 
 Where:
 
@@ -224,9 +224,9 @@ Result:
 
 The total number of combinations is:
 
-\[
+$$
 2 \times 2 \times 2 = 8
-\]
+$$
 
 This approach is useful for generating product configurations and testing different combinations.
 
@@ -395,9 +395,9 @@ Result conceptually:
 
 Total combinations:
 
-\[
+$$
 7 \times 24 = 168
-\]
+$$
 
 This is particularly useful for:
 
@@ -472,9 +472,9 @@ Result:
 
 Total variations:
 
-\[
+$$
 3 \times 4 = 12
-\]
+$$
 
 This can help generate candidate product variants before applying business rules such as stock availability or pricing.
 
@@ -593,9 +593,9 @@ Result:
 
 The row-count formula still applies:
 
-\[
+$$
 0 \times N = 0
-\]
+$$
 
 # 🗁 CROSS JOIN and NULL Values
 

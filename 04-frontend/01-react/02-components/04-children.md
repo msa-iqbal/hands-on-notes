@@ -718,7 +718,7 @@ function Modal({
         aria-labelledby="modal-title"
       >
         <header className="modal-header">
-          <h2 id="modal-title">{title}</h2>
+          <h2>{title}</h2>
 
           <button
             type="button"

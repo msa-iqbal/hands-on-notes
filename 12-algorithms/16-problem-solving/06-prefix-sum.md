@@ -50,21 +50,21 @@ Each prefix value contains the sum of all elements up to that index.
 
 For an input array `numbers`, define:
 
-\[
+$$
 prefix[i] = \sum_{j=0}^{i} numbers[j]
-\]
+$$
 
 The recurrence relation is:
 
-\[
+$$
 prefix[i] = prefix[i-1] + numbers[i]
-\]
+$$
 
 The initial value is:
 
-\[
+$$
 prefix[0] = numbers[0]
-\]
+$$
 
 This definition uses an inclusive prefix array.
 
@@ -74,13 +74,13 @@ A commonly preferred implementation uses an additional initial zero.
 
 For an array of length `n`, the prefix array has length `n + 1`.
 
-\[
+$$
 prefix[0] = 0
-\]
+$$
 
-\[
+$$
 prefix[i+1] = prefix[i] + numbers[i]
-\]
+$$
 
 Example:
 
@@ -145,9 +145,9 @@ Suppose we need the sum of elements from index `left` through index `right`, inc
 
 Using a half-open prefix array:
 
-\[
+$$
 sum(left,right) = prefix[right+1] - prefix[left]
-\]
+$$
 
 Why does this work?
 
@@ -250,15 +250,15 @@ Given an integer array and a target `k`, count the number of contiguous subarray
 
 The key relationship is:
 
-\[
+$$
 currentPrefix - previousPrefix = k
-\]
+$$
 
 Therefore:
 
-\[
+$$
 previousPrefix = currentPrefix - k
-\]
+$$
 
 We can count how many previous prefix sums equal `currentPrefix - k`.
 
@@ -447,32 +447,32 @@ Prefix XOR supports efficient range-XOR queries.
 
 Define:
 
-\[
+$$
 prefixXor[0] = 0
-\]
+$$
 
-\[
+$$
 prefixXor[i+1] = prefixXor[i] \oplus numbers[i]
-\]
+$$
 
 The XOR of an inclusive range is:
 
-\[
+$$
 rangeXor(left,right) =
 prefixXor[right+1] \oplus prefixXor[left]
-\]
+$$
 
 This works because:
 
-\[
+$$
 a \oplus a = 0
-\]
+$$
 
 and:
 
-\[
+$$
 a \oplus 0 = a
-\]
+$$
 
 Implementation:
 
@@ -546,7 +546,7 @@ The two-dimensional prefix matrix uses an additional zero row and zero column.
 
 Its recurrence is:
 
-\[
+$$
 prefix[i+1][j+1] =
 matrix[i][j]
 
@@ -554,7 +554,7 @@ matrix[i][j]
 * prefix[i+1][j]
 
 * prefix[i][j]
-\]
+$$
 
 The last subtraction removes the overlapping upper-left region, which was counted twice.
 
@@ -608,7 +608,7 @@ Given inclusive coordinates:
 
 The rectangle sum is:
 
-\[
+$$
 \begin{aligned}
 sum ={}&
 prefix[bottom+1][right+1]\\
@@ -616,7 +616,7 @@ prefix[bottom+1][right+1]\\
 &- prefix[bottom+1][left]\\
 &+ prefix[top][left]
 \end{aligned}
-\]
+$$
 
 The addition restores the overlapping region that was subtracted twice.
 
@@ -764,9 +764,9 @@ Without it, special cases are required.
 
 A range query must satisfy:
 
-\[
+$$
 0 \leq left \leq right < n
-\]
+$$
 
 Always validate the range when the function contract requires it.
 
@@ -827,9 +827,9 @@ Prefix Sum is a fundamental technique for efficiently processing cumulative info
 
 A half-open prefix array begins with zero and stores cumulative results, allowing an inclusive range sum to be calculated using:
 
-\[
+$$
 sum(left,right) = prefix[right+1] - prefix[left]
-\]
+$$
 
 Prefix sums are especially valuable when many range queries must be answered against an unchanged array.
 

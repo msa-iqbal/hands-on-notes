@@ -423,7 +423,7 @@ function LoginPage() {
           <label htmlFor="email">Email</label>
 
           <input
-            id="email"
+
             name="email"
             type="email"
             value={form.email}
@@ -437,7 +437,7 @@ function LoginPage() {
           <label htmlFor="password">Password</label>
 
           <input
-            id="password"
+
             name="password"
             type="password"
             value={form.password}

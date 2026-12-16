@@ -48,7 +48,7 @@ The actual bandwidth distribution depends on the classifier, queue configuration
 
 # 🗁 PCQ Architecture Diagram
 
-```mermaid id="r9p3xw"
+```mermaid
 flowchart TD
     A[Incoming Network Traffic] --> B[PCQ Queue]
     B --> C{PCQ Classifier}
@@ -99,7 +99,7 @@ When `pcq-rate` is greater than zero, each subqueue is limited to the configured
 
 Example:
 
-```routeros id="7h4n9x"
+```routeros
 /queue type
 add name="PCQ-Download-10M" kind=pcq \
     pcq-rate=10M pcq-classifier=dst-address
@@ -113,7 +113,7 @@ When `pcq-rate` is set to `0`, PCQ distributes available bandwidth dynamically a
 
 Example:
 
-```routeros id="3kq8jm"
+```routeros
 /queue type
 add name="PCQ-Download" kind=pcq \
     pcq-rate=0 pcq-classifier=dst-address
@@ -141,7 +141,7 @@ Upload and download traffic should normally use different PCQ classifiers.
 
 Consider this network:
 
-```text id="z8p3ft"
+```text
 Customers
     |
     |
@@ -171,7 +171,7 @@ The ISP will create two queue types:
 
 ### 🖆 Upload PCQ Type
 
-```routeros id="x7m2vn"
+```routeros
 /queue type
 add name="PCQ-Upload" kind=pcq \
     pcq-rate=0 pcq-classifier=src-address
@@ -183,7 +183,7 @@ Each customer source address gets its own PCQ subqueue.
 
 ### 🖆 Download PCQ Type
 
-```routeros id="c4w8lp"
+```routeros
 /queue type
 add name="PCQ-Download" kind=pcq \
     pcq-rate=0 pcq-classifier=dst-address
@@ -199,7 +199,7 @@ PCQ queue types can be assigned to Simple Queues.
 
 Example:
 
-```routeros id="m5q1rd"
+```routeros
 /queue simple
 add name="Customer-Network" target=192.168.10.0/24 \
     max-limit=50M/100M \
@@ -225,7 +225,7 @@ PCQ can also be used with Queue Trees for more flexible traffic management.
 
 Example:
 
-```routeros id="q6z3pt"
+```routeros
 /queue tree
 add name="Upload-PCQ" parent=ether1 \
     queue=PCQ-Upload max-limit=50M
@@ -256,17 +256,17 @@ If all 10 customers are actively using the connection and traffic is distributed
 
 **Upload:**
 
-\[
+$$
 \frac{50\text{ Mbps}}{10}=5\text{ Mbps}
-\]
+$$
 
 **Download:**
 
-\[
+$$
 \frac{100\text{ Mbps}}{10}=10\text{ Mbps}
-\]
+$$
 
-<text>These figures illustrate an idealized equal-sharing scenario. Actual throughput depends on active traffic, packet sizes, queue scheduling, parent capacity, and other network conditions.</text>
+These figures illustrate an idealized equal-sharing scenario. Actual throughput depends on active traffic, packet sizes, queue scheduling, parent capacity, and other network conditions.
 
 # 🗁 PCQ and Fair Bandwidth Distribution
 
@@ -288,31 +288,31 @@ RouterOS provides commands for inspecting queue types and queue activity.
 
 Display configured queue types:
 
-```routeros id="p2x8jm"
+```routeros
 /queue type print
 ```
 
 Display Simple Queues:
 
-```routeros id="v6c3nk"
+```routeros
 /queue simple print
 ```
 
 Display Queue Trees:
 
-```routeros id="k1w7fq"
+```routeros
 /queue tree print
 ```
 
 Monitor a Simple Queue:
 
-```routeros id="z5m9bx"
+```routeros
 /queue simple monitor [find name="Customer-Network"]
 ```
 
 Monitor Queue Tree statistics:
 
-```routeros id="a8r4jd"
+```routeros
 /queue tree monitor [find]
 ```
 

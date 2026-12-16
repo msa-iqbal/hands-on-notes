@@ -36,7 +36,7 @@ The system controls how notifications are presented according to user settings, 
 
 A typical notification workflow involves several components.
 
-```mermaid id="n6q3tx"
+```mermaid
 flowchart TD
     A["Application Event"] --> B["Notification Manager"]
     B --> C["Notification Builder"]
@@ -853,7 +853,7 @@ Firebase Cloud Messaging (FCM) is a commonly used push messaging platform.
 
 A typical architecture:
 
-```mermaid id="bq3s8j"
+```mermaid
 flowchart TD
     A["Backend Server"] --> B["Firebase Cloud Messaging"]
     B --> C["Android Device"]
@@ -1017,7 +1017,7 @@ Example workflow:
 5. Download finishes.
 6. Application updates the notification with a completion message.
 
-```mermaid id="5xg8qn"
+```mermaid
 sequenceDiagram
     participant U as User
     participant A as Android App

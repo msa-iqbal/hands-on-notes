@@ -373,7 +373,7 @@ A pipeline can execute multiple stages without requiring engineers to manually p
 
 ### 🖆 CI/CD Workflow
 
-```mermaid id="1qk7mx"
+```mermaid
 flowchart TD
     A["Developer Pushes Code"] --> B["Source Control Event"]
     B --> C["Install Dependencies"]
@@ -534,7 +534,7 @@ These two practices are related but have different responsibilities.
 
 A common workflow uses Terraform to provision infrastructure and Ansible to configure the resulting servers.
 
-```mermaid id="x8x6r5"
+```mermaid
 flowchart TD
     A["Infrastructure Requirements"] --> B["Terraform"]
     B --> C["Provision Servers and Networks"]
@@ -558,7 +558,7 @@ Examples:
 
 ### 🖆 Event-Driven Workflow
 
-```mermaid id="kg9d5b"
+```mermaid
 flowchart TD
     A["Event Occurs"] --> B["Event Detection"]
     B --> C["Evaluate Conditions"]
@@ -762,7 +762,7 @@ The deployment workflow includes:
 9. A health check verifies the deployment.
 10. The pipeline reports the result.
 
-```mermaid id="4knvqb"
+```mermaid
 flowchart TD
     A["Git Push"] --> B["GitHub Actions"]
     B --> C["Install Dependencies"]

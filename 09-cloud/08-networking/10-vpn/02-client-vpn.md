@@ -485,7 +485,7 @@ Major components include:
 * Route configuration.
 * VPN client configuration file.
 
-<text>Official documentation: <Link url="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html" title="AWS Client VPN documentation"/></text>
+Official documentation: <Link url="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html" title="AWS Client VPN documentation"/>
 
 **AWS Client VPN Architecture**
 
@@ -574,7 +574,7 @@ Common protocol options include:
 
 Supported protocols and authentication options depend on the VPN Gateway SKU and configuration.
 
-<text>Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about" title="Azure Point-to-Site VPN overview"/></text>
+Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about" title="Azure Point-to-Site VPN overview"/>
 
 **Azure P2S Architecture**
 
@@ -658,7 +658,7 @@ Organizations commonly implement remote user connectivity using:
 
 Cloud VPN is primarily designed for network-to-network connectivity rather than direct individual client access.
 
-<text>Official documentation: <Link url="https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview" title="Google Cloud VPN overview"/></text>
+Official documentation: <Link url="https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview" title="Google Cloud VPN overview"/>
 
 **Example Architecture Using a Compute Engine VPN Server**
 

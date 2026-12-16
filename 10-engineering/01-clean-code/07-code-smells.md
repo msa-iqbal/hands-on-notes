@@ -845,7 +845,7 @@ Avoid large-scale refactoring simply because code does not match personal style 
 
 Use this workflow when examining an existing codebase:
 
-```mermaid id="x1yq0b"
+```mermaid
 flowchart TD
     A["Inspect source code"] --> B["Identify suspicious patterns"]
     B --> C["Classify possible code smells"]

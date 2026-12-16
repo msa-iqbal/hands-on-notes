@@ -273,14 +273,14 @@ Unlike Binary Search, which always checks the middle, Interpolation Search estim
 
 Its position formula is:
 
-\[
+$$
 pos=low+
 \left(
 \frac{target-A[low]}
 {A[high]-A[low]}
 \right)
 (high-low)
-\]
+$$
 
 It is most effective on sorted, approximately uniformly distributed numeric data.
 
@@ -376,9 +376,9 @@ Breadth-First Search and Depth-First Search explore graph vertices and edges.
 
 Their adjacency-list traversal complexity is:
 
-\[
+$$
 O(V+E)
-\]
+$$
 
 Where:
 

@@ -910,9 +910,9 @@ Object URLs are useful for previewing images selected from the user's device.
 HTML:
 
 ```html
-<input type="file" id="imageInput" accept="image/*">
+<input type="file" accept="image/*">
 
-<img id="preview" alt="Image preview" width="300">
+<img alt="Image preview" width="300">
 ```
 
 JavaScript:

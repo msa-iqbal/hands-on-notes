@@ -677,29 +677,29 @@ Every element has two choices.
 
 Therefore, the total number of subsets is:
 
-\[
+$$
 2^n
-\]
+$$
 
 Time complexity:
 
-\[
+$$
 O(n \times 2^n)
-\]
+$$
 
 The additional factor of \(n\) accounts for copying each completed subset.
 
 Auxiliary recursion space:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Output space:
 
-\[
+$$
 O(n \times 2^n)
-\]
+$$
 
 # 🗁 Generate Permutations
 
@@ -724,9 +724,9 @@ The permutations are:
 
 The number of permutations of \(n\) distinct elements is:
 
-\[
+$$
 n!
-\]
+$$
 
 ### 🖆 TypeScript Implementation
 

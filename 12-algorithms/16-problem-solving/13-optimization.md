@@ -42,9 +42,9 @@ function hasDuplicateBruteForce(
 
 Its worst-case time complexity is:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 A hash-set implementation can solve the same problem more efficiently on average.
 
@@ -68,9 +68,9 @@ function hasDuplicate(
 
 Its expected time complexity is:
 
-\[
+$$
 O(n)
-\]
+$$
 
 The optimized implementation trades additional memory for fewer comparisons.
 
@@ -289,15 +289,15 @@ If data is sorted and supports efficient indexed access, binary search can reduc
 
 Linear search:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Binary search:
 
-\[
+$$
 O(\log n)
-\]
+$$
 
 ```typescript
 function binarySearch(
@@ -556,15 +556,15 @@ The best structure depends on the complete workload, not only one operation.
 
 Arrays provide efficient indexed access:
 
-\[
+$$
 O(1)
-\]
+$$
 
 Inserting an element near the beginning usually requires shifting elements:
 
-\[
+$$
 O(n)
-\]
+$$
 
 A linked list can insert or delete a node in O(1) time when the relevant node or insertion position is already known.
 
@@ -889,15 +889,15 @@ Merge Sort is a standard example.
 
 Its recurrence is:
 
-\[
+$$
 T(n)=2T(n/2)+O(n)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 T(n)=O(n\log n)
-\]
+$$
 
 This improves on simple quadratic sorting algorithms for large inputs.
 
@@ -929,27 +929,27 @@ Suppose a collection requires many searches.
 
 Sorting once costs:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Each subsequent binary search costs:
 
-\[
+$$
 O(\log n)
-\]
+$$
 
 For `q` searches, the total cost is:
 
-\[
+$$
 O(n\log n+q\log n)
-\]
+$$
 
 This can be more efficient than performing `q` linear searches:
 
-\[
+$$
 O(qn)
-\]
+$$
 
 The optimization is most useful when the data remains unchanged between queries.
 
@@ -1104,9 +1104,9 @@ However, with geometric capacity growth, a sequence of `n` append operations has
 
 Therefore, the amortized append cost is:
 
-\[
+$$
 O(1)
-\]
+$$
 
 ### 🖆 Dynamic Array Growth
 

@@ -39,7 +39,7 @@ Understanding database encryption requires familiarity with several cryptographi
 
 The original readable information before encryption.
 
-```text id="0tk5iw"
+```text
 customer@example.com
 ```
 
@@ -47,7 +47,7 @@ customer@example.com
 
 The encrypted representation of plaintext.
 
-```text id="qpj2hw"
+```text
 8f4a2d9c...encrypted-data...
 ```
 
@@ -97,7 +97,7 @@ Encryption in transit protects information while it travels between systems.
 
 For example:
 
-```text id="y2zzjh"
+```text
 Application
     |
     | Encrypted TLS Connection
@@ -122,7 +122,7 @@ A PostgreSQL server can be configured to support TLS.
 
 Example server configuration:
 
-```ini id="05x1hp"
+```ini
 ssl = on
 ssl_cert_file = 'server.crt'
 ssl_key_file = 'server.key'
@@ -130,7 +130,7 @@ ssl_key_file = 'server.key'
 
 Client connection:
 
-```text id="2ohf6z"
+```text
 postgresql://app_runtime:password@db.example.com:5432/app_db?sslmode=verify-full
 ```
 
@@ -142,7 +142,7 @@ For production systems, use certificates issued by an appropriate trusted certif
 
 A MySQL server can require secure transport:
 
-```ini id="qec9ef"
+```ini
 [mysqld]
 require_secure_transport = ON
 ```
@@ -155,7 +155,7 @@ MongoDB supports TLS for client and internal connections.
 
 Example configuration:
 
-```yaml id="a6m2ud"
+```yaml
 net:
   tls:
     mode: requireTLS
@@ -171,7 +171,7 @@ Redis supports TLS-enabled client connections.
 
 Example:
 
-```bash id="6ebx80"
+```bash
 redis-cli \
   --tls \
   --cacert ca.crt \
@@ -196,7 +196,7 @@ It may protect:
 
 A simplified architecture:
 
-```text id="i6rjwy"
+```text
 Application
     |
     v
@@ -221,7 +221,7 @@ The database engine performs encryption and decryption without requiring every a
 
 Conceptual workflow:
 
-```text id="kq4s01"
+```text
 Application Query
        |
        v
@@ -278,7 +278,7 @@ A typical InnoDB tablespace encryption configuration uses a keyring component or
 
 Conceptual configuration:
 
-```ini id="wsc71a"
+```ini
 [mysqld]
 early-plugin-load=keyring_file.so
 ```
@@ -287,7 +287,7 @@ The exact keyring configuration is version-dependent. The keyring must be initia
 
 Table encryption can be enabled where supported:
 
-```sql id="ojfxvh"
+```sql
 CREATE TABLE customers (
     id BIGINT PRIMARY KEY,
     email VARCHAR(255) NOT NULL
@@ -336,7 +336,7 @@ For example, an application might encrypt:
 
 A simplified table:
 
-```sql id="h5m00n"
+```sql
 CREATE TABLE customers (
     id BIGINT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
@@ -357,7 +357,7 @@ Application-level encryption occurs before sensitive information is stored in th
 
 Conceptual architecture:
 
-```text id="p5xpx3"
+```text
 Application
     |
     v
@@ -375,7 +375,7 @@ Database
 
 When authorized application logic needs the original information:
 
-```text id="v5rv7p"
+```text
 Database
     |
     v
@@ -410,7 +410,7 @@ Limitations:
 
 Symmetric encryption uses the same secret key for encryption and decryption.
 
-```text id="x0qvzh"
+```text
 Plaintext
     |
     | Encryption + Secret Key
@@ -442,7 +442,7 @@ Node.js provides cryptographic functionality through the built-in `crypto` modul
 
 The following example encrypts and decrypts a string using AES-256-GCM.
 
-```javascript id="vht0bd"
+```javascript
 import {
     randomBytes,
     createCipheriv,
@@ -525,7 +525,7 @@ Asymmetric encryption uses a public key and a private key.
 
 Conceptually:
 
-```text id="cfrzfk"
+```text
 Plaintext
     |
     | Encrypt with Public Key
@@ -568,7 +568,7 @@ Encrypts or protects the DEK.
 
 Conceptual workflow:
 
-```text id="z7ix4m"
+```text
 Sensitive Data
       |
       v
@@ -623,7 +623,7 @@ Never store encryption keys directly beside the ciphertext without an appropriat
 
 For example, this is unsafe:
 
-```text id="jyr52j"
+```text
 database/
     customers.db
     encryption.key
@@ -673,7 +673,7 @@ Passwords should normally be hashed rather than encrypted.
 
 Example using Argon2id:
 
-```javascript id="oxq1nh"
+```javascript
 import argon2 from "argon2";
 
 const passwordHash = await argon2.hash(
@@ -697,7 +697,7 @@ Cryptographic hashing converts input into a fixed-length digest.
 
 For example:
 
-```javascript id="8e8jbp"
+```javascript
 import { createHash } from "node:crypto";
 
 const digest = createHash("sha256")
@@ -759,7 +759,7 @@ function createEmailIndex(email, indexKey) {
 
 The database stores:
 
-```text id="r5m8jn"
+```text
 encrypted_email
 email_lookup_hash
 ```
@@ -832,7 +832,7 @@ The application encrypts selected fields before sending documents to MongoDB.
 
 Conceptually:
 
-```text id="4t6fpe"
+```text
 Application
     |
     v
@@ -869,7 +869,7 @@ Protect:
 
 A secure backup workflow:
 
-```text id="k74a3k"
+```text
 Database Backup
       |
       v
@@ -935,7 +935,7 @@ Design an encryption strategy for an e-commerce database.
 
 Assume the database stores:
 
-```text id="f01kvc"
+```text
 users
 customers
 orders

@@ -715,7 +715,7 @@ export function RegisterForm({
       </label>
 
       <input
-        id="register-email"
+
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}

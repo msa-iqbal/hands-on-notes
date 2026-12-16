@@ -16,9 +16,9 @@ For example, suppose an application contains 100 executable statements and autom
 
 The statement coverage is:
 
-\[
+$$
 \text{Coverage} = \frac{80}{100} \times 100 = 80\%
-\]
+$$
 
 This indicates that 80% of the measured statements were executed during testing.
 
@@ -140,11 +140,11 @@ updateUser();
 
 Then two out of three functions have been executed.
 
-\[
+$$
 \text{Function Coverage} = \frac{2}{3} \times 100
-\]
+$$
 
-<text color="success" weight="semibold" tabularNums>66.67%</text>
+66.67%
 
 Function coverage does not prove that all branches or statements inside those functions have been tested.
 
@@ -827,11 +827,11 @@ This indicates that the tests may not adequately distinguish correct behavior fr
 
 **Mutation score:**
 
-\[
+$$
 \text{Mutation Score} =
 \frac{\text{Killed Mutants}}{\text{Total Non-Equivalent Mutants}}
 \times 100
-\]
+$$
 
 Mutation testing provides information about test effectiveness that ordinary code coverage cannot provide.
 

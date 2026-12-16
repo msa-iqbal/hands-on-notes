@@ -80,9 +80,9 @@ function hasPairBruteForce(
 
 Time complexity:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 If the array is sorted, two pointers can eliminate impossible pairs without checking every combination.
 
@@ -114,15 +114,15 @@ function hasPairWithSum(
 
 Time complexity:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Auxiliary space:
 
-\[
+$$
 O(1)
-\]
+$$
 
 The improvement is possible because sorting establishes an ordering relationship between the elements.
 
@@ -134,7 +134,7 @@ Two-pointer problems commonly use different pointer arrangements.
 
 Both pointers start at opposite ends and move toward each other.
 
-```mermaid id="a0h2zm"
+```mermaid
 flowchart LR
     A["Index 0"] --- B["Index 1"]
     B --- C["Index 2"]
@@ -158,7 +158,7 @@ Typical applications:
 
 Both pointers move from left to right, often at different speeds or for different purposes.
 
-```mermaid id="w0xg72"
+```mermaid
 flowchart LR
     A["0"] --- B["1"] --- C["2"] --- D["3"] --- E["4"] --- F["5"]
     A -->|Slow pointer| C
@@ -327,9 +327,9 @@ Given an array of non-negative heights, find two positions that form a container
 
 The area is:
 
-\[
+$$
 Area = \min(h_l,h_r)(r-l)
-\]
+$$
 
 Implementation:
 

@@ -14,15 +14,15 @@ In one-dimensional DP, a single array stores the results of subproblems.
 
 A typical state is:
 
-\[
+$$
 DP[i] = \text{answer to the subproblem at index } i
-\]
+$$
 
 For example, consider the Fibonacci recurrence:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 The state depends on the two preceding states.
 
@@ -74,19 +74,19 @@ Fibonacci is the simplest example of one-dimensional DP.
 
 The recurrence is:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0] = 0
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 Implementation:
 
@@ -130,9 +130,9 @@ Calculate the number of distinct ways to reach the top.
 
 Define:
 
-\[
+$$
 DP[i] = \text{number of ways to reach step } i
-\]
+$$
 
 The final move can come from either:
 
@@ -141,19 +141,19 @@ The final move can come from either:
 
 Therefore:
 
-\[
+$$
 DP[i] = DP[i-1] + DP[i-2]
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
-\[
+$$
 DP[1] = 1
-\]
+$$
 
 Implementation:
 
@@ -198,26 +198,26 @@ The destination is the position immediately beyond the last array element.
 
 Define:
 
-\[
+$$
 DP[i] = \text{minimum cost to reach position } i
-\]
+$$
 
 For positions inside the array:
 
-\[
+$$
 DP[i] =
 cost[i] + \min(DP[i-1], DP[i-2])
-\]
+$$
 
 Initialize:
 
-\[
+$$
 DP[0] = cost[0]
-\]
+$$
 
-\[
+$$
 DP[1] = cost[1]
-\]
+$$
 
 The destination can be reached from either of the last two positions.
 
@@ -310,46 +310,46 @@ const numbers = [2, 7, 9, 3, 1];
 
 The optimal selection is:
 
-\[
+$$
 2 + 9 + 1 = 12
-\]
+$$
 
 Define:
 
-\[
+$$
 DP[i] = \text{maximum sum using the first } i \text{ elements}
-\]
+$$
 
 For each element, there are two choices:
 
 **Skip the current element**
 
-\[
+$$
 DP[i-1]
-\]
+$$
 
 **Take the current element**
 
-\[
+$$
 numbers[i-1] + DP[i-2]
-\]
+$$
 
 Therefore:
 
-\[
+$$
 DP[i] =
 \max(DP[i-1], numbers[i-1] + DP[i-2])
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0] = 0
-\]
+$$
 
-\[
+$$
 DP[1] = \max(0, numbers[0])
-\]
+$$
 
 Implementation:
 
@@ -433,16 +433,16 @@ The objective is to maximize the total amount without robbing adjacent houses.
 
 Define:
 
-\[
+$$
 DP[i] = \text{maximum money obtainable from the first } i \text{ houses}
-\]
+$$
 
 The recurrence is:
 
-\[
+$$
 DP[i] =
 \max(DP[i-1], money[i-1] + DP[i-2])
-\]
+$$
 
 Implementation:
 
@@ -484,9 +484,9 @@ This problem can be solved using Kadane's algorithm, which is a space-optimized 
 
 Define:
 
-\[
+$$
 DP[i] = \text{maximum subarray sum ending exactly at index } i
-\]
+$$
 
 At each position, either:
 
@@ -495,10 +495,10 @@ At each position, either:
 
 The recurrence is:
 
-\[
+$$
 DP[i] =
 \max(numbers[i], DP[i-1] + numbers[i])
-\]
+$$
 
 Implementation:
 
@@ -536,9 +536,9 @@ The maximum subarray is:
 
 Its sum is:
 
-\[
+$$
 4 - 1 + 2 + 1 = 6
-\]
+$$
 
 **Complexity analysis**
 
@@ -555,21 +555,21 @@ Assume an unlimited supply of each denomination.
 
 Define:
 
-\[
+$$
 DP[x] = \text{minimum coins needed to make amount } x
-\]
+$$
 
 For every coin denomination `coin`:
 
-\[
+$$
 DP[x] = \min(DP[x], 1 + DP[x-coin])
-\]
+$$
 
 The base case is:
 
-\[
+$$
 DP[0] = 0
-\]
+$$
 
 Amounts that cannot be formed retain an unreachable sentinel value.
 
@@ -642,21 +642,21 @@ Assume an unlimited supply of each denomination and that coin order does not mat
 
 Define:
 
-\[
+$$
 DP[x] = \text{number of combinations that make amount } x
-\]
+$$
 
 Initialize:
 
-\[
+$$
 DP[0] = 1
-\]
+$$
 
 For each coin, update amounts in ascending order:
 
-\[
+$$
 DP[x] = DP[x] + DP[x-coin]
-\]
+$$
 
 Implementation:
 
@@ -887,33 +887,33 @@ Space optimization may remove historical states needed to recover the actual sol
 
 For a typical one-dimensional DP algorithm:
 
-\[
+$$
 Time = NumberOfStates \times WorkPerState
-\]
+$$
 
 If there are `n` states and each requires constant work:
 
-\[
+$$
 O(n)
-\]
+$$
 
 If every state examines `k` possible transitions:
 
-\[
+$$
 O(nk)
-\]
+$$
 
 Space complexity commonly depends on the number of stored states:
 
-\[
+$$
 O(n)
-\]
+$$
 
 If only a fixed number of previous states is needed, auxiliary space may be reduced to:
 
-\[
+$$
 O(1)
-\]
+$$
 
 # 🗁 Key Takeaways
 

@@ -164,11 +164,11 @@ It allows CI/CD pipelines to publish build outputs and deployment systems to ret
 
 Common artifact repository solutions include:
 
-* <Entity value="JFrog Artifactory" category="software" disambig="Universal artifact repository manager"/>.
-* <Entity value="Sonatype Nexus Repository" category="software" disambig="Software artifact and dependency repository manager"/>.
-* <Entity value="GitHub Packages" category="software" disambig="GitHub package hosting service"/>.
-* <Entity value="GitLab Package Registry" category="software" disambig="GitLab integrated package repository"/>.
-* <Entity value="Amazon Elastic Container Registry" category="software" disambig="AWS managed container image registry"/>.
+* [JFrog Artifactory](https://jfrog.com/artifactory/)
+* [Sonatype Nexus Repository](https://www.sonatype.com/products/sonatype-nexus-repository)
+* [GitHub Packages](https://github.com/features/packages)
+* [GitLab Package Registry](https://docs.gitlab.com/user/packages/package_registry/)
+* [Amazon Elastic Container Registry (ECR)](https://aws.amazon.com/ecr/)
 
 ### 🖆 Repository Types
 
@@ -383,7 +383,7 @@ The private signing key must be protected carefully.
 
 ### 🖆 Signing with Cosign
 
-<Entity value="Cosign" category="software" disambig="Container image and software artifact signing tool from the Sigstore project"/> is a tool for signing and verifying container images and other artifacts.
+[Cosign](https://docs.sigstore.dev/cosign/overview/) is a tool for signing and verifying container images and other artifacts.
 
 Example signing with a locally managed key pair:
 
@@ -533,7 +533,7 @@ Provenance allows consumers to evaluate whether an artifact was created through 
 
 ### 🖆 SLSA Framework
 
-<Entity value="SLSA" category="software security framework" disambig="Supply-chain Levels for Software Artifacts framework"/> is a security framework for improving software supply-chain integrity.
+[SLSA](https://slsa.dev/) is a security framework for improving software supply-chain integrity.
 
 It defines requirements and maturity levels for protecting the software build and distribution process.
 

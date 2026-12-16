@@ -10,15 +10,15 @@ The DP table stores solutions to smaller subproblems, allowing larger problems t
 
 In one-dimensional DP, a state is commonly represented as:
 
-\[
+$$
 DP[i]
-\]
+$$
 
 In two-dimensional DP, a state uses two indices:
 
-\[
+$$
 DP[i][j]
-\]
+$$
 
 The meaning of each dimension depends on the problem.
 
@@ -77,9 +77,9 @@ Calculate the number of distinct paths.
 
 Define:
 
-\[
+$$
 DP[i][j] = \text{number of ways to reach cell } (i,j)
-\]
+$$
 
 A cell can be reached from:
 
@@ -88,19 +88,19 @@ A cell can be reached from:
 
 Therefore:
 
-\[
+$$
 DP[i][j] = DP[i-1][j] + DP[i][j-1]
-\]
+$$
 
 The first row and first column each contain only one possible path.
 
-\[
+$$
 DP[0][j] = 1
-\]
+$$
 
-\[
+$$
 DP[i][0] = 1
-\]
+$$
 
 Implementation:
 
@@ -174,13 +174,13 @@ Represent an obstacle using `1` and an available cell using `0`.
 
 The transition becomes:
 
-\[
+$$
 DP[i][j] =
 \begin{cases}
 0 & \text{if the cell is blocked}\\
 DP[i-1][j] + DP[i][j-1] & \text{otherwise}
 \end{cases}
-\]
+$$
 
 The starting cell must also be checked.
 
@@ -260,35 +260,35 @@ Only right and down movements are allowed.
 
 Define:
 
-\[
+$$
 DP[i][j] = \text{minimum path sum to reach cell } (i,j)
-\]
+$$
 
 For the starting cell:
 
-\[
+$$
 DP[0][0] = grid[0][0]
-\]
+$$
 
 For the first row:
 
-\[
+$$
 DP[0][j] = DP[0][j-1] + grid[0][j]
-\]
+$$
 
 For the first column:
 
-\[
+$$
 DP[i][0] = DP[i-1][0] + grid[i][0]
-\]
+$$
 
 For other cells:
 
-\[
+$$
 DP[i][j] =
 grid[i][j] +
 \min(DP[i-1][j], DP[i][j-1])
-\]
+$$
 
 Implementation:
 
@@ -368,34 +368,34 @@ Length: 3
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{LCS length of the first } i
 \text{ characters and first } j \text{ characters}
-\]
+$$
 
 If the current characters match:
 
-\[
+$$
 DP[i][j] = DP[i-1][j-1] + 1
-\]
+$$
 
 Otherwise:
 
-\[
+$$
 DP[i][j] =
 \max(DP[i-1][j], DP[i][j-1])
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0][j] = 0
-\]
+$$
 
-\[
+$$
 DP[i][0] = 0
-\]
+$$
 
 Implementation:
 
@@ -520,31 +520,31 @@ The allowed operations are:
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{minimum operations to transform the first } i
 \text{ characters into the first } j \text{ characters}
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[i][0] = i
-\]
+$$
 
-\[
+$$
 DP[0][j] = j
-\]
+$$
 
 If the current characters match:
 
-\[
+$$
 DP[i][j] = DP[i-1][j-1]
-\]
+$$
 
 Otherwise:
 
-\[
+$$
 DP[i][j] =
 1 + \min
 \begin{cases}
@@ -552,7 +552,7 @@ DP[i-1][j] & \text{delete}\\
 DP[i][j-1] & \text{insert}\\
 DP[i-1][j-1] & \text{replace}
 \end{cases}
-\]
+$$
 
 Implementation:
 
@@ -612,48 +612,48 @@ Each item can be selected at most once.
 
 Define:
 
-\[
+$$
 DP[i][w] =
 \text{maximum value using the first } i
 \text{ items with capacity } w
-\]
+$$
 
 For each item, choose between:
 
 **Skip the item**
 
-\[
+$$
 DP[i-1][w]
-\]
+$$
 
 **Take the item**
 
-\[
+$$
 value[i-1] + DP[i-1][w-weight[i-1]]
-\]
+$$
 
 The take transition is valid only when the item fits.
 
 Therefore:
 
-\[
+$$
 DP[i][w] =
 \max
 \begin{cases}
 DP[i-1][w]\\
 value[i-1] + DP[i-1][w-weight[i-1]]
 \end{cases}
-\]
+$$
 
 Base cases:
 
-\[
+$$
 DP[0][w] = 0
-\]
+$$
 
-\[
+$$
 DP[i][0] = 0
-\]
+$$
 
 Implementation:
 
@@ -728,23 +728,23 @@ This differs from a subsequence, where characters can be separated by other char
 
 Define:
 
-\[
+$$
 DP[i][j] =
 \text{length of the common substring ending at }
 first[i-1], second[j-1]
-\]
+$$
 
 If the characters match:
 
-\[
+$$
 DP[i][j] = DP[i-1][j-1] + 1
-\]
+$$
 
 Otherwise:
 
-\[
+$$
 DP[i][j] = 0
-\]
+$$
 
 Track the maximum value encountered.
 
@@ -926,27 +926,27 @@ If the actual path, subsequence, or selected items are required, preserve enough
 
 For a typical two-dimensional DP table with `m` rows and `n` columns:
 
-\[
+$$
 NumberOfStates = O(mn)
-\]
+$$
 
 If each state requires constant work:
 
-\[
+$$
 Time = O(mn)
-\]
+$$
 
 The full table requires:
 
-\[
+$$
 Space = O(mn)
-\]
+$$
 
 If only the previous row and current row are needed:
 
-\[
+$$
 Space = O(n)
-\]
+$$
 
 If a problem requires arbitrary access to previously calculated states, reducing memory may not be possible without changing the algorithm.
 

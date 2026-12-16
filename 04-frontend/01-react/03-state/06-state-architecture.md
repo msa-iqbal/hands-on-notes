@@ -136,7 +136,7 @@ A state value should have a clear owner.
 
 Consider:
 
-```jsx id="t9rj1a"
+```jsx
 import { useState } from "react";
 
 function Dropdown() {
@@ -158,7 +158,7 @@ The dropdown owns its visibility state because no other component needs to manag
 
 Now consider a shared shopping cart:
 
-```jsx id="u8hx4f"
+```jsx
 function App() {
   const [cartItems, setCartItems] = useState([]);
 
@@ -194,7 +194,7 @@ The location of state depends on its scope and responsibilities.
 
 A practical decision process:
 
-```text id="p8p4ja"
+```text
 Does only one component need the state?
              |
        +-----+-----+
@@ -240,7 +240,7 @@ An application should not independently maintain conflicting cart contents in:
 
 Instead, these components should consume the same authoritative cart state.
 
-```text id="b7xg6f"
+```text
              Cart State
                  |
        +---------+---------+
@@ -256,7 +256,7 @@ This approach prevents synchronization problems.
 
 **Incorrect architecture:**
 
-```jsx id="e1b4mg"
+```jsx
 function App() {
   const [headerCart, setHeaderCart] = useState([]);
   const [pageCart, setPageCart] = useState([]);
@@ -270,7 +270,7 @@ Each state variable can become inconsistent with the others.
 
 **Better architecture:**
 
-```jsx id="0qf0r8"
+```jsx
 function App() {
   const [cartItems, setCartItems] = useState([]);
 
@@ -297,7 +297,7 @@ Local state belongs to the component that uses it.
 
 It is appropriate for short-lived interactions and isolated UI behavior.
 
-```jsx id="7qsp2r"
+```jsx
 function Accordion() {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -333,7 +333,7 @@ Shared state is needed when multiple components depend on the same changing info
 
 For small component trees, lifting state to a common parent is usually sufficient.
 
-```jsx id="9fjk4w"
+```jsx
 function App() {
   const [theme, setTheme] = useState("light");
 
@@ -393,7 +393,7 @@ Unlike ordinary local state, server data has additional characteristics:
 
 A simple implementation can use local state and an effect:
 
-```jsx id="m1vtxz"
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -468,7 +468,7 @@ URL state stores application information in the browser's address.
 
 For example:
 
-```text id="4d8v3n"
+```text
 https://example.com/products?category=electronics&page=2&sort=price
 ```
 
@@ -482,7 +482,7 @@ In React applications, the browser's `URLSearchParams` API can read and update q
 
 **Reading URL state:**
 
-```jsx id="1yqprz"
+```jsx
 const params = new URLSearchParams(window.location.search);
 
 const category = params.get("category") ?? "all";
@@ -491,7 +491,7 @@ const page = Number(params.get("page") ?? 1);
 
 **Updating URL state:**
 
-```jsx id="8whb83"
+```jsx
 const params = new URLSearchParams(window.location.search);
 
 params.set("category", "electronics");
@@ -530,7 +530,7 @@ A form may contain:
 
 For a small form, component-local state may be sufficient.
 
-```jsx id="0nbq8x"
+```jsx
 function LoginForm() {
   const [formData, setFormData] = useState({
     email: "",
@@ -603,7 +603,7 @@ State colocation means keeping state near the components that actually need it.
 
 Consider:
 
-```text id="e6pzfn"
+```text
 App
  |
  +-- Dashboard
@@ -639,7 +639,7 @@ Consider an application that stores users and their posts.
 
 **Nested structure:**
 
-```jsx id="e9i2nt"
+```jsx
 const [data, setData] = useState({
   users: [
     {
@@ -662,7 +662,7 @@ For larger datasets, this can become difficult to maintain.
 
 **Normalized structure:**
 
-```jsx id="o1k9rj"
+```jsx
 const [data, setData] = useState({
   users: {
     1: {
@@ -699,7 +699,7 @@ Some application features have several related states and transitions.
 
 For example, a network request might have:
 
-```text id="3z9mrf"
+```text
 Idle
  |
  v
@@ -714,7 +714,7 @@ Managing these states through unrelated boolean variables can produce invalid co
 
 For example:
 
-```jsx id="n9p3rf"
+```jsx
 const [isLoading, setIsLoading] = useState(false);
 const [isSuccess, setIsSuccess] = useState(false);
 const [isError, setIsError] = useState(false);
@@ -722,7 +722,7 @@ const [isError, setIsError] = useState(false);
 
 This allows combinations such as:
 
-```text id="0v6wqa"
+```text
 isLoading = true
 isSuccess = true
 isError = true
@@ -732,7 +732,7 @@ Such a combination may not make sense for a single request.
 
 A single status value is often clearer:
 
-```jsx id="d2i0ks"
+```jsx
 const [status, setStatus] = useState("idle");
 ```
 
@@ -751,7 +751,7 @@ A reducer centralizes state transitions in one function.
 
 This is useful when several actions modify related state values.
 
-```jsx id="0r78xa"
+```jsx
 const initialState = {
   count: 0,
 };
@@ -781,7 +781,7 @@ function counterReducer(state, action) {
 
 The component can use the reducer:
 
-```jsx id="e1fz1x"
+```jsx
 import { useReducer } from "react";
 
 function Counter() {
@@ -827,7 +827,7 @@ It is useful for shared values such as:
 
 A basic example:
 
-```jsx id="m1c8wd"
+```jsx
 import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
@@ -918,7 +918,7 @@ These are guidelines rather than strict rules. An application can combine severa
 
 Consider an e-commerce application with the following structure:
 
-```text id="r1g8yt"
+```text
 src/
 |
 +-- app/

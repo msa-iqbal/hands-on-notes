@@ -310,9 +310,9 @@ console.log(numbers);
 
 The in-place implementation requires constant auxiliary space:
 
-\[
+$$
 O(1)
-\]
+$$
 
 # 🗁 Descending Order
 
@@ -562,17 +562,17 @@ The array is already sorted.
 
 Each element requires one comparison and no shifting.
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Average Case**
 
 Elements are generally distributed across different insertion positions, resulting in a quadratic number of comparisons and shifts.
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Worst Case**
 
@@ -582,23 +582,23 @@ Every new element must be inserted at the beginning of the sorted portion.
 
 The number of shifts is:
 
-\[
+$$
 (n-1)+(n-2)+\cdots+1
-\]
+$$
 
 Therefore:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Auxiliary Space**
 
 The in-place implementation uses a fixed number of variables.
 
-\[
+$$
 O(1)
-\]
+$$
 
 The copy-returning implementation requires \(O(n)\) additional space.
 

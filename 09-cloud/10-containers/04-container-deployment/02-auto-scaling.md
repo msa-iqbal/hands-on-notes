@@ -290,13 +290,13 @@ HPA uses observed metrics and the target utilization to calculate a desired repl
 
 A simplified formula is:
 
-\[
+$$
 DesiredReplicas =
 \left\lceil
 CurrentReplicas \times
 \frac{CurrentMetric}{TargetMetric}
 \right\rceil
-\]
+$$
 
 Example:
 
@@ -304,14 +304,14 @@ Example:
 * Current CPU utilization: 90%
 * Target CPU utilization: 60%
 
-\[
+$$
 DesiredReplicas =
 \left\lceil 4 \times \frac{90}{60} \right\rceil
-\]
+$$
 
-\[
+$$
 DesiredReplicas = 6
-\]
+$$
 
 The controller also considers configured minimum and maximum replicas, scaling tolerance, stabilization, and other control behavior.
 

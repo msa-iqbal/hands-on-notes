@@ -58,7 +58,7 @@ A permission model usually involves three fundamental concepts:
 
 Example:
 
-```text id="ypw9x8"
+```text
 Subject:
     Alice
 
@@ -80,7 +80,7 @@ Authentication and authorization are separate security processes.
 
 **Authorization** determines whether that identity can perform a requested operation.
 
-```mermaid id="x5j9v1"
+```mermaid
 flowchart TD
     A["Incoming Request"] --> B["Authentication"]
     B --> C{"Identity Verified?"}
@@ -110,7 +110,7 @@ For example, a document owner may grant another employee permission to:
 
 ### 🖆 DAC Example
 
-```text id="qv8kps"
+```text
 Document Owner
       |
       v
@@ -192,7 +192,7 @@ MAC is commonly associated with systems that enforce strict information classifi
 
 A MAC system may classify information into levels such as:
 
-```text id="z29bvx"
+```text
 Top Secret
     |
     v
@@ -274,7 +274,7 @@ Users receive permissions through their assigned roles.
 
 Example:
 
-```mermaid id="4b8kzr"
+```mermaid
 flowchart TD
     U["Users"] --> A["Role Assignments"]
     A --> R["Roles"]
@@ -333,7 +333,7 @@ Instead of depending exclusively on assigned roles, ABAC evaluates contextual po
 
 An application may permit a user to read a document only when:
 
-```text id="8k1l2z"
+```text
 Subject.department == Resource.department
 
 AND
@@ -404,7 +404,7 @@ A user may access a project document because:
 * They manage a team assigned to the project.
 * The document was explicitly shared with them.
 
-```mermaid id="z4p2kf"
+```mermaid
 flowchart TD
     U["User: Alice"] --> M["Member Of"]
     M --> P["Project: Alpha"]
@@ -461,7 +461,7 @@ Each entry specifies a subject or group and the permissions it receives.
 
 For example:
 
-```text id="e2j3gv"
+```text
 Resource: financial-report.pdf
 
 Access Control List:
@@ -563,7 +563,7 @@ For example, an application may issue a capability that allows a user to upload 
 
 ### 🖆 Capability Example
 
-```text id="0p9v5a"
+```text
 Application
     |
     v
@@ -729,7 +729,7 @@ For example:
 * ACLs support explicit resource sharing.
 * Capabilities provide temporary delegated access.
 
-```mermaid id="n9z3bf"
+```mermaid
 flowchart TD
     A["Authenticated Subject"] --> B["Authorization Request"]
     B --> C["RBAC Evaluation"]
@@ -785,7 +785,7 @@ A dedicated authorization service centralizes policy evaluation.
 
 Example architecture:
 
-```mermaid id="l8d2vk"
+```mermaid
 flowchart TD
     A["Browser or API Client"] --> B["API Gateway"]
     B --> C["Authentication Service"]
@@ -868,7 +868,7 @@ An Insecure Direct Object Reference (IDOR) occurs when an application exposes a 
 
 Example:
 
-```text id="5r5y7q"
+```text
 GET /api/invoices/1001
 GET /api/invoices/1002
 ```

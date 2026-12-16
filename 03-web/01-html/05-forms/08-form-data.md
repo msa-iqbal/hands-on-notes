@@ -15,7 +15,7 @@ Consider a simple HTML form:
   <label for="username">Username</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     value="john"
   >
@@ -23,7 +23,7 @@ Consider a simple HTML form:
   <label for="email">Email</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     value="john@example.com"
   >
@@ -55,13 +55,13 @@ It is essential for including ordinary form controls in submitted form data.
 <form action="/login" method="POST">
   <input
     type="text"
-    id="username"
+
     name="username"
   >
 
   <input
     type="password"
-    id="password"
+
     name="password"
   >
 
@@ -88,10 +88,10 @@ An `id` does not replace a `name` attribute.
 
 ```html
 <!-- Not included as a named form value -->
-<input type="text" id="username" value="john">
+<input type="text" value="john">
 
 <!-- Included in form data -->
-<input type="text" id="username" name="username" value="john">
+<input type="text" name="username" value="john">
 ```
 
 # 🗁 Successful Form Controls
@@ -325,7 +325,7 @@ It is especially useful when submitting forms asynchronously with `fetch()`.
 ### 🖆 Creating FormData
 
 ```html
-<form id="registerForm">
+<form>
   <input type="text" name="username" value="john">
 
   <input type="email" name="email" value="john@example.com">
@@ -449,7 +449,7 @@ JavaScript can intercept the form's `submit` event and process data without relo
 ### 🖆 Basic Submit Event
 
 ```html
-<form id="contactForm">
+<form>
   <input type="text" name="name" required>
 
   <input type="email" name="email" required>
@@ -485,7 +485,7 @@ The `preventDefault()` method prevents the browser's normal form navigation and 
 ### 🖆 Sending FormData with Fetch
 
 ```html
-<form id="contactForm">
+<form>
   <input type="text" name="name" required>
 
   <input type="email" name="email" required>
@@ -534,7 +534,7 @@ Multiple form controls can share the same `name`.
 This is particularly useful for checkbox groups.
 
 ```html
-<form id="skillsForm">
+<form>
   <label>
     <input type="checkbox" name="skills" value="HTML">
     HTML
@@ -584,7 +584,7 @@ The `FormData` API supports file uploads through file input controls.
 
 ```html
 <form
-  id="uploadForm"
+
   method="POST"
   enctype="multipart/form-data"
 >
@@ -592,7 +592,7 @@ The `FormData` API supports file uploads through file input controls.
 
   <input
     type="file"
-    id="document"
+
     name="document"
     required
   >
@@ -653,7 +653,7 @@ Server-side upload handling must still validate file size, content, and allowed 
 A form can contain multiple submit buttons with different actions.
 
 ```html
-<form id="articleForm" action="/articles" method="POST">
+<form action="/articles" method="POST">
   <input type="text" name="title" required>
 
   <button
@@ -714,7 +714,7 @@ HTML forms provide built-in methods for resetting form controls.
 ### 🖆 Reset Button
 
 ```html
-<form id="profileForm">
+<form>
   <input type="text" name="username">
 
   <input type="email" name="email">

@@ -108,9 +108,42 @@ PSQL is especially useful for:
 
 # 🗁 pgAdmin — Graphical Administration Tool
 
-<text>pgAdmin 4 is a graphical administration and development platform for PostgreSQL.</text>
+pgAdmin 4 is a graphical administration and development platform for PostgreSQL.
 
-<AsyncImage query="pgAdmin 4 PostgreSQL graphical interface browser dashboard object explorer query tool screenshot" aspectRatio="16:9" width="100%" />
+```mermaid
+flowchart TD
+    A["Database Administrator"]
+    B["Web Browser"]
+    C["pgAdmin 4 Interface"]
+
+    subgraph PG["pgAdmin 4"]
+        D["Dashboard"]
+        E["Object Explorer"]
+        F["Query Tool"]
+        G["Server Management"]
+    end
+
+    H["PostgreSQL Server"]
+    I["Databases"]
+    J["Schemas"]
+    K["Tables / Views / Functions"]
+
+    A --> B --> C
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+
+    D --> H
+    E --> H
+    F -->|Execute SQL| H
+    G -->|Manage Connection| H
+
+    H --> I --> J --> K
+
+    style PG fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style H fill:#d1fae5,stroke:#059669,color:#064e3b
+```
 
 It provides a graphical interface for managing database objects and executing SQL queries without relying entirely on terminal commands.
 
@@ -153,40 +186,142 @@ pgAdmin is useful when you prefer a visual interface for database administration
 
 # 🗁 DBeaver — Universal Database Client
 
-<text>DBeaver is a universal database management tool that supports PostgreSQL and many other database systems.</text>
+DBeaver is a universal database management tool and SQL client that supports PostgreSQL, MySQL, MariaDB, SQLite, Oracle, Microsoft SQL Server, and many other database systems.
 
-<AsyncImage query="DBeaver database management PostgreSQL SQL editor interface screenshot" aspectRatio="16:9" width="100%" />
+It provides a unified graphical interface for database development, administration, SQL execution, data browsing, and database structure management.
 
-It provides a unified interface for working with multiple database engines.
+### 🖆 DBeaver Architecture
 
-Important features include:
+```mermaid
+flowchart TD
+    A["Database Developer / Administrator"]
+    B["DBeaver Desktop Application"]
 
-* SQL editor with syntax highlighting
+    subgraph DB["DBeaver"]
+        C["Database Navigator"]
+        D["SQL Editor"]
+        E["Data Editor"]
+        F["ER Diagrams"]
+        G["Connection Manager"]
+    end
+
+    H["Database Drivers (JDBC / ODBC)"]
+
+    subgraph SERVERS["Database Systems"]
+        I["PostgreSQL"]
+        J["MySQL / MariaDB"]
+        K["SQLite"]
+        L["Oracle / SQL Server"]
+        M["Other Supported Databases"]
+    end
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+    B --> G
+
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I
+    H --> J
+    H --> K
+    H --> L
+    H --> M
+
+    style DB fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style SERVERS fill:#d1fae5,stroke:#059669,color:#064e3b
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f
+```
+
+### 🖆 Main Components
+
+| Component | Purpose |
+|---|---|
+| Database Navigator | Browses database connections, schemas, tables, and other objects |
+| SQL Editor | Writes, formats, and executes SQL queries |
+| Data Editor | Views, filters, sorts, and edits table records |
+| ER Diagrams | Visualizes database tables and their relationships |
+| Connection Manager | Creates and manages database connections |
+| Database Drivers | Enable communication with supported database systems |
+| Data Transfer | Imports and exports data between databases and files |
+
+### 🖆 Database Connection Workflow
+
+```mermaid
+sequenceDiagram
+    participant U as Developer
+    participant D as DBeaver
+    participant J as Database Driver
+    participant S as Database Server
+
+    U->>D: Create database connection
+    D->>J: Load appropriate driver
+    U->>D: Enter connection details
+    D->>J: Establish connection
+    J->>S: Connect to database
+    S-->>J: Connection established
+    J-->>D: Connection successful
+    U->>D: Execute SQL query
+    D->>J: Send SQL statement
+    J->>S: Execute query
+    S-->>J: Return query results
+    J-->>D: Return results
+    D-->>U: Display results
+```
+
+### 🖆 Important Features
+
+* SQL editor with syntax highlighting and code completion
 * Database object explorer
-* Table data browsing
-* ER diagrams
+* Table data browsing and editing
+* Entity Relationship (ER) diagrams
 * Database connection management
 * Data import and export
 * Query execution and result inspection
+* Database structure comparison
 * Support for multiple database systems
+
+### 🖆 Basic PostgreSQL Connection
+
+1. Open DBeaver.
+2. Select **Database → New Database Connection**.
+3. Select **PostgreSQL**.
+4. Enter the hostname (for example, `localhost`).
+5. Enter the port, usually `5432`.
+6. Enter the database name.
+7. Enter the username and password.
+8. Click **Test Connection**.
+9. Click **Finish** to save the connection.
+
+### 🖆 Common Use Cases
+
+* **Database Development:** Create tables, write SQL queries, and manage database objects.
+* **Database Administration:** Inspect database structures and manage connections.
+* **Data Analysis:** Browse, filter, sort, and export database records.
+* **Database Migration:** Transfer data between supported database systems.
+* **Database Design:** Visualize table relationships using ER diagrams.
+* **Multi-Database Management:** Work with different database engines through one interface.
+
+### 🖆 Key Concept
+
+DBeaver is a **database client**, not a database server.
+
+* **DBeaver:** Provides the graphical interface for database management.
+* **Database Driver:** Enables communication between DBeaver and a database system.
+* **PostgreSQL / MySQL / SQLite:** Database management systems that store and process data.
+* **SQL:** Language used to query and manipulate relational databases.
+
+DBeaver is particularly useful for developers and database administrators who work with multiple database systems.
 
 **Official website:**
 
 [DBeaver](https://dbeaver.io/)
-
-**Basic PostgreSQL connection:**
-
-* Open DBeaver.
-* Create a new database connection.
-* Select PostgreSQL.
-* Enter the hostname.
-* Enter the port, usually `5432`.
-* Enter the database name.
-* Enter the username and password.
-* Test the connection.
-* Save the connection.
-
-DBeaver is particularly useful for developers who work with multiple database systems.
 
 # 🗁 Database Drivers
 

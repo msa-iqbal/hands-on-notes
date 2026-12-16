@@ -36,21 +36,21 @@ The objective is to maximize the total value without exceeding the knapsack capa
 
 The mathematical formulation is:
 
-\[
+$$
 \text{Maximize } \sum_{i=1}^{n} x_i v_i
-\]
+$$
 
 Subject to:
 
-\[
+$$
 \sum_{i=1}^{n} x_i w_i \leq W
-\]
+$$
 
 And:
 
-\[
+$$
 0 \leq x_i \leq 1
-\]
+$$
 
 Here, \(x_i\) represents the fraction of item \(i\) selected.
 
@@ -72,9 +72,9 @@ Available items:
 
 Calculate the value per unit of weight:
 
-\[
+$$
 ratio_i = \frac{v_i}{w_i}
-\]
+$$
 
 | Item | Weight | Value | Value per Unit |
 |---|---:|---:|---:|
@@ -93,13 +93,13 @@ Selection:
 
 The final result is:
 
-\[
+$$
 TotalWeight = 10 + 20 + 20 = 50
-\]
+$$
 
-\[
+$$
 TotalValue = 60 + 100 + 80 = 240
-\]
+$$
 
 <badge color="success">Maximum value: 240</badge>
 
@@ -109,9 +109,9 @@ The greedy strategy is based on the value-to-weight ratio.
 
 For each item:
 
-\[
+$$
 ratio_i = \frac{v_i}{w_i}
-\]
+$$
 
 The algorithm follows these steps:
 
@@ -339,9 +339,9 @@ The greedy algorithm selects items in descending order of value density.
 
 The value density of an item is:
 
-\[
+$$
 d_i = \frac{v_i}{w_i}
-\]
+$$
 
 To understand why this strategy is optimal, consider an optimal solution that does not select items in descending value-density order.
 
@@ -357,33 +357,33 @@ Because the higher-density item is not yet fully selected, this exchange is feas
 
 The value gained is:
 
-\[
+$$
 \delta d_h
-\]
+$$
 
 The value lost is:
 
-\[
+$$
 \delta d_l
-\]
+$$
 
 The net change is:
 
-\[
+$$
 \delta(d_h-d_l)
-\]
+$$
 
 Since:
 
-\[
+$$
 d_h \geq d_l
-\]
+$$
 
 It follows that:
 
-\[
+$$
 \delta(d_h-d_l) \geq 0
-\]
+$$
 
 The exchange never decreases the total value.
 
@@ -410,9 +410,9 @@ With a capacity of 30, fractional knapsack selects:
 
 Total value:
 
-\[
+$$
 60 + 100 = 160
-\]
+$$
 
 For the 0/1 version, the best feasible selection is also A and B in this example.
 
@@ -434,9 +434,9 @@ With a capacity of 40:
 
 Total value:
 
-\[
+$$
 60 + 100 + 40 = 200
-\]
+$$
 
 **0/1 knapsack:**
 

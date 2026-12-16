@@ -79,7 +79,7 @@ function ContactForm() {
         <label htmlFor="name">Name</label>
 
         <input
-          id="name"
+
           name="name"
           type="text"
           required
@@ -92,7 +92,7 @@ function ContactForm() {
         <label htmlFor="email">Email</label>
 
         <input
-          id="email"
+
           name="email"
           type="email"
           required
@@ -103,7 +103,7 @@ function ContactForm() {
         <label htmlFor="age">Age</label>
 
         <input
-          id="age"
+
           name="age"
           type="number"
           min={18}
@@ -230,7 +230,7 @@ function RegisterForm() {
         <label htmlFor="name">Name</label>
 
         <input
-          id="name"
+
           name="name"
           value={values.name}
           onChange={handleChange}
@@ -239,7 +239,7 @@ function RegisterForm() {
         />
 
         {errors.name && (
-          <p id="name-error" role="alert">
+          <p role="alert">
             {errors.name}
           </p>
         )}
@@ -249,7 +249,7 @@ function RegisterForm() {
         <label htmlFor="email">Email</label>
 
         <input
-          id="email"
+
           name="email"
           type="email"
           value={values.email}
@@ -259,7 +259,7 @@ function RegisterForm() {
         />
 
         {errors.email && (
-          <p id="email-error" role="alert">
+          <p role="alert">
             {errors.email}
           </p>
         )}
@@ -269,7 +269,7 @@ function RegisterForm() {
         <label htmlFor="password">Password</label>
 
         <input
-          id="password"
+
           name="password"
           type="password"
           value={values.password}
@@ -279,7 +279,7 @@ function RegisterForm() {
         />
 
         {errors.password && (
-          <p id="password-error" role="alert">
+          <p role="alert">
             {errors.password}
           </p>
         )}
@@ -289,7 +289,7 @@ function RegisterForm() {
         <label htmlFor="confirmPassword">Confirm Password</label>
 
         <input
-          id="confirmPassword"
+
           name="confirmPassword"
           type="password"
           value={values.confirmPassword}
@@ -301,7 +301,7 @@ function RegisterForm() {
         />
 
         {errors.confirmPassword && (
-          <p id="confirm-password-error" role="alert">
+          <p role="alert">
             {errors.confirmPassword}
           </p>
         )}
@@ -464,14 +464,14 @@ function RegisterForm() {
         <label htmlFor="name">Name</label>
 
         <input
-          id="name"
+
           {...register("name")}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "name-error" : undefined}
         />
 
         {errors.name && (
-          <p id="name-error" role="alert">
+          <p role="alert">
             {errors.name.message}
           </p>
         )}
@@ -481,7 +481,7 @@ function RegisterForm() {
         <label htmlFor="email">Email</label>
 
         <input
-          id="email"
+
           type="email"
           {...register("email")}
           aria-invalid={Boolean(errors.email)}
@@ -489,7 +489,7 @@ function RegisterForm() {
         />
 
         {errors.email && (
-          <p id="email-error" role="alert">
+          <p role="alert">
             {errors.email.message}
           </p>
         )}
@@ -499,7 +499,7 @@ function RegisterForm() {
         <label htmlFor="password">Password</label>
 
         <input
-          id="password"
+
           type="password"
           {...register("password")}
           aria-invalid={Boolean(errors.password)}
@@ -507,7 +507,7 @@ function RegisterForm() {
         />
 
         {errors.password && (
-          <p id="password-error" role="alert">
+          <p role="alert">
             {errors.password.message}
           </p>
         )}
@@ -517,7 +517,7 @@ function RegisterForm() {
         <label htmlFor="confirmPassword">Confirm Password</label>
 
         <input
-          id="confirmPassword"
+
           type="password"
           {...register("confirmPassword")}
           aria-invalid={Boolean(errors.confirmPassword)}
@@ -527,7 +527,7 @@ function RegisterForm() {
         />
 
         {errors.confirmPassword && (
-          <p id="confirm-password-error" role="alert">
+          <p role="alert">
             {errors.confirmPassword.message}
           </p>
         )}

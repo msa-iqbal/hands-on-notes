@@ -18,7 +18,7 @@ Every HTML element exposes a `style` property that provides access to its inline
 Example:
 
 ```html
-<div id="box" style="color: red; background-color: yellow;">
+<div style="color: red; background-color: yellow;">
   Hello World
 </div>
 ```
@@ -67,7 +67,7 @@ Result:
 
 ```html
 <div
-  id="box"
+
   style="
     color: blue;
     background-color: lightgray;
@@ -268,7 +268,7 @@ Example:
 HTML:
 
 ```html
-<div id="box" class="box">
+<div class="box">
   Hello World
 </div>
 ```
@@ -324,7 +324,7 @@ These APIs serve different purposes.
 Example:
 
 ```html
-<div id="box" class="box"></div>
+<div class="box"></div>
 ```
 
 ```css
@@ -458,11 +458,11 @@ Example:
 HTML:
 
 ```html
-<button id="theme-button" type="button">
+<button type="button">
   Change Theme
 </button>
 
-<div id="card" class="card">
+<div class="card">
   Welcome
 </div>
 ```
@@ -509,7 +509,7 @@ For more details about class manipulation, see `07-classes.md`.
 HTML:
 
 ```html
-<button id="theme-toggle" type="button">
+<button type="button">
   Toggle Theme
 </button>
 
@@ -664,7 +664,7 @@ Example:
 HTML:
 
 ```html
-<style id="main-styles">
+<style>
   .card {
     color: blue;
     padding: 20px;

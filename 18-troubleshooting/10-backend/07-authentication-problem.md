@@ -40,7 +40,7 @@ The objective is to identify the authentication mechanism, inspect the failure, 
 
 A typical backend authentication process follows these stages:
 
-```mermaid id="a8f6v2"
+```mermaid
 flowchart TD
     A["Client Sends Login Request"] --> B["Backend Receives Credentials"]
     B --> C["Validate Request Format"]
@@ -359,7 +359,7 @@ Inspect:
 
 Example token refresh flow:
 
-```mermaid id="j8x4np"
+```mermaid
 sequenceDiagram
     participant C as Client
     participant B as Backend

@@ -27,7 +27,7 @@ The Producer-Consumer pattern separates message creation from message processing
 
 A producer publishes messages to a Redis Stream, while one or more consumers process them independently.
 
-<text weight="medium" size="sm">Architecture</text>
+**Architecture**
 
 ```text
        Producer

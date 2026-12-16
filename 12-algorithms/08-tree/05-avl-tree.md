@@ -74,9 +74,9 @@ For every node, the height difference between its left and right subtrees must b
 
 Formally:
 
-\[
+$$
 |H(left) - H(right)| \leq 1
-\]
+$$
 
 This condition must hold for every node, not only the root.
 
@@ -91,9 +91,9 @@ This document uses the following convention:
 
 The height of a node is:
 
-\[
+$$
 H(node) = 1 + \max(H(left), H(right))
-\]
+$$
 
 This convention makes leaf nodes have height zero and simplifies balance-factor calculations.
 
@@ -101,15 +101,15 @@ This convention makes leaf nodes have height zero and simplifies balance-factor 
 
 The **balance factor (BF)** measures the difference between the heights of a node's left and right subtrees.
 
-\[
+$$
 BF(node) = H(left) - H(right)
-\]
+$$
 
 The valid balance factors for an AVL node are:
 
-\[
+$$
 BF \in \{-1, 0, 1\}
-\]
+$$
 
 Interpretation:
 
@@ -135,9 +135,9 @@ The left subtree has height `0`, while the right subtree is empty and has height
 
 Therefore:
 
-\[
+$$
 BF(30) = 0 - (-1) = 1
-\]
+$$
 
 The node is balanced.
 

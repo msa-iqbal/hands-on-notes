@@ -133,7 +133,7 @@ An orchestrator can restart the container to recover the service.
 
 ### 🖆 Combined Behavior
 
-```mermaid id="b4n6w1"
+```mermaid
 flowchart TD
     A[Application Starts] --> B[Initialization]
     B --> C{Application Ready?}

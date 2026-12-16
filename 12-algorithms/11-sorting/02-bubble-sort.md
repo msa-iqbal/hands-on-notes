@@ -288,9 +288,9 @@ console.log(numbers);
 
 This version uses constant auxiliary space:
 
-\[
+$$
 O(1)
-\]
+$$
 
 # 🗁 Descending Order
 
@@ -448,17 +448,17 @@ The array is already sorted.
 
 With the optimized implementation, only one pass is required.
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Average Case**
 
 The algorithm performs a quadratic number of comparisons and potentially many swaps.
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Worst Case**
 
@@ -466,33 +466,33 @@ The array is sorted in reverse order.
 
 The algorithm performs approximately:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 Comparisons and swaps.
 
 Therefore:
 
-\[
+$$
 O(n^2)
-\]
+$$
 
 **Space Complexity**
 
 The in-place implementation uses:
 
-\[
+$$
 O(1)
-\]
+$$
 
 Auxiliary space.
 
 The copy-returning implementations require:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Additional space for the copied array.
 
@@ -500,21 +500,21 @@ Additional space for the copied array.
 
 For the standard implementation, the number of comparisons is:
 
-\[
+$$
 (n-1)+(n-2)+\cdots+1
-\]
+$$
 
 Using the arithmetic series formula:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 For example, with five elements:
 
-\[
+$$
 \frac{5(5-1)}{2}=10
-\]
+$$
 
 The algorithm performs ten comparisons in the worst case.
 

@@ -91,7 +91,7 @@ Git objects are identified by cryptographic object IDs.
 
 A commit references a tree object, and tree objects reference blobs and other trees.
 
-```mermaid id="6e9z7a"
+```mermaid
 flowchart TD
     A["Commit Object"] --> B["Root Tree"]
     B --> C["Source Directory Tree"]
@@ -999,7 +999,7 @@ Avoid simultaneously modifying the same repository from multiple unsynchronized 
 
 # 🗁 Diagnose Repository Corruption
 
-```mermaid id="g5u3pk"
+```mermaid
 flowchart TD
     A["Git Repository Error"] --> B["Preserve Repository Backup"]
     B --> C["Run git fsck --full"]

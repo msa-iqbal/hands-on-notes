@@ -14,7 +14,7 @@ Example:
 
 ```html
 <input
-  id="username"
+
   class="form-control"
   type="text"
   placeholder="Enter your username"
@@ -44,7 +44,7 @@ HTML attributes and DOM properties are related, but they are not the same thing.
 Consider:
 
 ```html
-<input id="username" type="text" value="Guest">
+<input type="text" value="Guest">
 ```
 
 JavaScript:
@@ -105,7 +105,7 @@ element.getAttribute(attributeName);
 Example:
 
 ```html
-<a id="website" href="https://example.com">
+<a href="https://example.com">
   Visit Website
 </a>
 ```
@@ -230,7 +230,7 @@ element.removeAttribute(attributeName);
 Example:
 
 ```html
-<input id="username" type="text" disabled>
+<input type="text" disabled>
 ```
 
 ```javascript
@@ -264,7 +264,7 @@ element.hasAttribute(attributeName);
 Example:
 
 ```html
-<input id="email" type="email" required>
+<input type="email" required>
 ```
 
 ```javascript
@@ -341,7 +341,7 @@ HTML boolean attributes and their corresponding DOM properties often reflect one
 Example:
 
 ```html
-<button id="submit" disabled>Submit</button>
+<button disabled>Submit</button>
 ```
 
 ```javascript
@@ -372,7 +372,7 @@ This means updating the property also updates the associated attribute, and upda
 Example:
 
 ```html
-<input id="username" type="text">
+<input type="text">
 ```
 
 ```javascript
@@ -427,7 +427,7 @@ Example:
 
 ```html
 <div
-  id="container"
+
   class="box active"
   data-role="main"
 ></div>
@@ -474,7 +474,7 @@ Example:
 
 ```html
 <div
-  id="container"
+
   class="box"
   data-role="main"
 ></div>
@@ -628,7 +628,7 @@ Example:
 
 ```html
 <div
-  id="user"
+
   data-user-name="Alice"
   data-user-role="admin"
 ></div>
@@ -646,7 +646,7 @@ console.log(user.dataset.userRole);
 Both APIs can access custom data attributes, but they have different interfaces.
 
 ```html
-<div id="product" data-product-id="101"></div>
+<div data-product-id="101"></div>
 ```
 
 ```javascript
@@ -677,7 +677,7 @@ Some reflected DOM properties return normalized absolute URLs rather than the ex
 Example:
 
 ```html
-<a id="website" href="/about">About</a>
+<a href="/about">About</a>
 ```
 
 ```javascript
@@ -707,11 +707,11 @@ HTML:
 <div class="product-card" data-id="101">
   <h2>Mechanical Keyboard</h2>
 
-  <button id="favorite" type="button">
+  <button type="button">
     Add to Favorites
   </button>
 
-  <button id="disable" type="button">
+  <button type="button">
     Disable Product
   </button>
 </div>
@@ -758,7 +758,7 @@ This example demonstrates:
 HTML:
 
 ```html
-<form id="registration-form">
+<form>
   <input
     type="text"
     name="username"

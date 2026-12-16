@@ -227,9 +227,9 @@ Attempt 4
 
 Formula:
 
-\[
+$$
 D_n = D
-\]
+$$
 
 Where:
 
@@ -310,9 +310,9 @@ Attempt 5
 
 Formula:
 
-\[
+$$
 D_n = D_0 \times 2^{n-1}
-\]
+$$
 
 Where:
 
@@ -340,9 +340,9 @@ A maximum delay limits the growth.
 
 Formula:
 
-\[
+$$
 D_n = \min(D_{\max}, D_0 \times 2^{n-1})
-\]
+$$
 
 Example:
 
@@ -413,9 +413,9 @@ A common full-jitter strategy selects a random delay between zero and the calcul
 
 Formula:
 
-\[
+$$
 D_n = \operatorname{random}(0, \min(D_{\max}, D_0 \times 2^n))
-\]
+$$
 
 Example:
 

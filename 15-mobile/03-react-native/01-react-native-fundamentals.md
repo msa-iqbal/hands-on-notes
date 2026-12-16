@@ -71,7 +71,7 @@ React Native applications combine several layers that work together to execute a
 
 **Simplified architecture:**
 
-```mermaid id="g0j4mx"
+```mermaid
 flowchart TD
     A["React Native Application"] --> B["React Components"]
     B --> C["JavaScript / TypeScript"]
@@ -121,7 +121,7 @@ JavaScript Interface provides a mechanism for JavaScript and native code to comm
 
 **Architecture overview:**
 
-```mermaid id="h5b8kd"
+```mermaid
 flowchart TD
     A["JavaScript / TypeScript"] --> B["Hermes or Supported JS Runtime"]
     B --> C["JSI"]
@@ -150,7 +150,7 @@ The legacy architecture relied on an asynchronous Bridge for communication betwe
 
 **Simplified legacy architecture:**
 
-```mermaid id="u8c6nq"
+```mermaid
 flowchart TD
     A["JavaScript Thread"] --> B["Bridge"]
     B --> C["Native Modules"]
@@ -187,7 +187,7 @@ React Native commonly uses Hermes, a JavaScript engine designed to work efficien
 
 **Runtime execution flow:**
 
-```mermaid id="2hmq3g"
+```mermaid
 flowchart TD
     A["JavaScript / TypeScript Source"] --> B["Build Transformation"]
     B --> C["JavaScript Bundle"]
@@ -226,7 +226,7 @@ It is responsible for tasks such as:
 
 **Simplified execution model:**
 
-```mermaid id="9o8y8x"
+```mermaid
 flowchart TD
     A["User Interaction"] --> B["Native UI Thread"]
     B --> C["Application Event"]
@@ -247,7 +247,7 @@ A component represents a part of the user interface and can contain its own prop
 
 **Example component hierarchy:**
 
-```mermaid id="30z5do"
+```mermaid
 flowchart TD
     A["Application"] --> B["Home Screen"]
     A --> C["Profile Screen"]
@@ -723,7 +723,7 @@ React Native does not provide a complete built-in application navigation solutio
 
 **Example navigation structure:**
 
-```mermaid id="a5mh8p"
+```mermaid
 flowchart TD
     A["Application"] --> B["Authentication"]
     B --> C["Main Navigation"]

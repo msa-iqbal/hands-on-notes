@@ -153,19 +153,19 @@ Create an ADMIN queue:
 
 Create a STAFF queue:
 
-```routeros id="w1d5bx"
+```routeros
 /queue/simple/add name=STAFF target=192.168.20.0/24 max-limit=20M/40M
 ```
 
 Create a GUEST queue:
 
-```routeros id="4bx6gp"
+```routeros
 /queue/simple/add name=GUEST target=192.168.30.0/24 max-limit=10M/20M
 ```
 
 Create a SERVERS queue:
 
-```routeros id="p0p58x"
+```routeros
 /queue/simple/add name=SERVERS target=192.168.40.0/24 max-limit=5M/10M
 ```
 
@@ -182,7 +182,7 @@ Priority matters when queues compete for available bandwidth under a shared pare
 
 Example:
 
-```routeros id="r0n1g8"
+```routeros
 /queue/simple/set [find name=ADMIN] priority=1/1
 /queue/simple/set [find name=STAFF] priority=3/3
 /queue/simple/set [find name=GUEST] priority=8/8
@@ -224,13 +224,13 @@ The actual rate depends on active traffic, queue limits, packet classification, 
 
 Create a PCQ type for download traffic:
 
-```routeros id="2m1v6f"
+```routeros
 /queue/type/add name=pcq-download kind=pcq pcq-classifier=dst-address pcq-rate=0
 ```
 
 Create a PCQ type for upload traffic:
 
-```routeros id="7n3r5c"
+```routeros
 /queue/type/add name=pcq-upload kind=pcq pcq-classifier=src-address pcq-rate=0
 ```
 
@@ -240,7 +240,7 @@ The `pcq-rate=0` setting allows active subqueues to share the available parent b
 
 Create a shared STAFF queue:
 
-```routeros id="q1z7v8"
+```routeros
 /queue/simple/add name=STAFF-PCQ target=192.168.20.0/24 max-limit=20M/40M queue=pcq-upload/pcq-download
 ```
 
@@ -276,7 +276,7 @@ For example:
 
 Create individual Simple Queues:
 
-```routeros id="w8k3mj"
+```routeros
 /queue/simple/add name=USER-A target=192.168.20.101/32 max-limit=2M/5M
 /queue/simple/add name=USER-B target=192.168.20.102/32 max-limit=2M/5M
 /queue/simple/add name=USER-C target=192.168.20.103/32 max-limit=3M/8M
@@ -336,7 +336,7 @@ For a queue-managed network, you may need to:
 
 For example, in a lab environment, you can temporarily disable an existing FastTrack rule:
 
-```routeros id="j9z7vf"
+```routeros
 /ip/firewall/filter/disable [find action=fasttrack-connection]
 ```
 
@@ -348,7 +348,7 @@ The Simple Queue examples can be applied to individual VLAN subnets.
 
 For example:
 
-```routeros id="f5n8vk"
+```routeros
 /queue/simple/add name=ADMIN-VLAN target=192.168.10.0/24 max-limit=15M/30M
 /queue/simple/add name=STAFF-VLAN target=192.168.20.0/24 max-limit=20M/40M
 /queue/simple/add name=GUEST-VLAN target=192.168.30.0/24 max-limit=10M/20M
@@ -361,25 +361,25 @@ Ensure that these queues do not duplicate or conflict with existing queues targe
 
 Inspect Simple Queues:
 
-```routeros id="f6t3ks"
+```routeros
 /queue/simple/print
 ```
 
 Display detailed queue information:
 
-```routeros id="8d1h5w"
+```routeros
 /queue/simple/print stats
 ```
 
 Monitor a specific queue:
 
-```routeros id="m3j7pn"
+```routeros
 /queue/simple/monitor [find name=STAFF-VLAN]
 ```
 
 Inspect queue types:
 
-```routeros id="0t6g3b"
+```routeros
 /queue/type/print detail
 ```
 

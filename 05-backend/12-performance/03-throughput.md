@@ -140,10 +140,10 @@ A system that handles 2,000 RPS with a 5% error rate and extremely high latency 
 
 The basic throughput formula is:
 
-\[
+$$
 \text{Throughput} =
 \frac{\text{Completed Operations}}{\text{Elapsed Time}}
-\]
+$$
 
 Example:
 
@@ -169,10 +169,10 @@ Throughput = 2,000 messages/second
 
 For data transfer:
 
-\[
+$$
 \text{Throughput} =
 \frac{\text{Transferred Data}}{\text{Elapsed Time}}
-\]
+$$
 
 Example:
 
@@ -326,9 +326,9 @@ The goal is not to maximize concurrency indefinitely. The goal is to find an eff
 
 Little's Law describes the relationship between the average number of items in a system, throughput, and average time spent in the system.
 
-\[
+$$
 L = \lambda W
-\]
+$$
 
 Where:
 

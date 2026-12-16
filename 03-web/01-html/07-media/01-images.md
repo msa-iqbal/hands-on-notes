@@ -194,7 +194,7 @@ Provide a concise alternative text and a longer description elsewhere in the doc
         aria-describedby="sales-chart-description"
     >
 
-    <figcaption id="sales-chart-description">
+    <figcaption>
         Sales increased from $10,000 in January to $25,000 in December.
         The largest increase occurred between September and October.
     </figcaption>

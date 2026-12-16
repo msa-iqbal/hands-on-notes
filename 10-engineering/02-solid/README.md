@@ -36,31 +36,31 @@ They are not strict rules requiring every application to use a particular class 
 
 # 🗁 The Five SOLID Principles
 
-<text weight="semibold">S — Single Responsibility Principle</text>
+**S — Single Responsibility Principle**
 
 A class should have one responsibility and one reason to change.
 
 Example: Separate user registration from email delivery.
 
-<text weight="semibold">O — Open/Closed Principle</text>
+**O — Open/Closed Principle**
 
 Software entities should be open for extension but closed for modification.
 
 Example: Add a new payment strategy without repeatedly modifying existing payment-processing logic.
 
-<text weight="semibold">L — Liskov Substitution Principle</text>
+**L — Liskov Substitution Principle**
 
 Objects of a subtype should be usable wherever objects of their base type are expected without breaking correctness.
 
 Example: A specialized implementation should honor the behavior promised by its parent abstraction.
 
-<text weight="semibold">I — Interface Segregation Principle</text>
+**I — Interface Segregation Principle**
 
 Clients should not be forced to depend on methods they do not use.
 
 Example: Separate printing, scanning, and faxing capabilities instead of forcing every device to implement all three.
 
-<text weight="semibold">D — Dependency Inversion Principle</text>
+**D — Dependency Inversion Principle**
 
 High-level modules should depend on abstractions rather than directly depending on low-level implementations.
 
@@ -68,7 +68,7 @@ Example: A service should depend on a repository interface rather than construct
 
 # 🗁 SOLID Overview Diagram
 
-```mermaid id="k1m4vd"
+```mermaid
 flowchart TD
     A["SOLID Principles"] --> B["S: Single Responsibility"]
     A --> C["O: Open/Closed"]
@@ -124,7 +124,7 @@ Without good design principles, one large class might manage all these operation
 
 A SOLID-oriented architecture separates responsibilities and defines clear dependencies.
 
-```mermaid id="2c9n6z"
+```mermaid
 flowchart TD
     A["Presentation Layer"] --> B["Application Services"]
     B --> C["Domain Components"]
@@ -208,7 +208,7 @@ Incorrect. Design decisions should reflect the actual complexity, requirements, 
 
 When designing or reviewing a class-based application, consider this workflow:
 
-```mermaid id="j0x3vu"
+```mermaid
 flowchart TD
     A["Identify application responsibilities"] --> B["Separate unrelated responsibilities"]
     B --> C["Identify expected changes"]
@@ -263,7 +263,7 @@ Design a small e-commerce application and evaluate its architecture using SOLID.
 
 **Suggested project structure**
 
-```text id="2qv7ea"
+```text
 solid-ecommerce/
 ├── src/
 │   ├── users/

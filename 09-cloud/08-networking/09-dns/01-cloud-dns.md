@@ -528,7 +528,7 @@ It provides:
 * Domain registration.
 * DNSSEC signing for supported configurations.
 
-<text>Official documentation: <Link url="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html" title="Amazon Route 53 Developer Guide"/></text>
+Official documentation: <Link url="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html" title="Amazon Route 53 Developer Guide"/>
 
 **Hosted Zone Types**
 
@@ -616,7 +616,7 @@ It supports:
 * Alias records for supported Azure resources.
 * Private application name resolution.
 
-<text>Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/dns/dns-overview" title="Azure DNS overview"/></text>
+Official documentation: <Link url="https://learn.microsoft.com/en-us/azure/dns/dns-overview" title="Azure DNS overview"/>
 
 **Create a Public DNS Zone**
 
@@ -680,7 +680,7 @@ Major capabilities include:
 * Record management.
 * Integration with Google Cloud networking.
 
-<text>Official documentation: <Link url="https://cloud.google.com/dns/docs/overview" title="Cloud DNS overview"/></text>
+Official documentation: <Link url="https://cloud.google.com/dns/docs/overview" title="Cloud DNS overview"/>
 
 **Create a Public DNS Zone**
 

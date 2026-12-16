@@ -275,17 +275,17 @@ The destination element needs an `id` attribute.
     <a href="#contact">Contact</a>
 </nav>
 
-<section id="introduction">
+<section>
     <h2>Introduction</h2>
     <p>Welcome to our website.</p>
 </section>
 
-<section id="features">
+<section>
     <h2>Features</h2>
     <p>Explore our features.</p>
 </section>
 
-<section id="contact">
+<section>
     <h2>Contact</h2>
     <p>Get in touch with us.</p>
 </section>
@@ -616,8 +616,8 @@ When opening external pages in a new tab, consider whether the behavior is usefu
 Incorrect:
 
 ```html
-<h2 id="contact">Contact</h2>
-<h2 id="contact">Contact Details</h2>
+<h2>Contact</h2>
+<h2>Contact Details</h2>
 ```
 
 IDs should be unique within a document.
@@ -625,8 +625,8 @@ IDs should be unique within a document.
 Correct:
 
 ```html
-<h2 id="contact">Contact</h2>
-<h2 id="contact-details">Contact Details</h2>
+<h2>Contact</h2>
+<h2>Contact Details</h2>
 ```
 
 # 🗁 Practical Examples
@@ -686,17 +686,17 @@ Correct:
 </nav>
 
 <main>
-    <section id="overview">
+    <section>
         <h2>Overview</h2>
         <p>Learn about our product.</p>
     </section>
 
-    <section id="features">
+    <section>
         <h2>Features</h2>
         <p>Explore the available features.</p>
     </section>
 
-    <section id="pricing">
+    <section>
         <h2>Pricing</h2>
         <p>Review our pricing plans.</p>
     </section>

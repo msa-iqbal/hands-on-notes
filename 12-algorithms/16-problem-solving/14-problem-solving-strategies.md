@@ -315,19 +315,19 @@ Prefix sums are useful when many queries require sums over contiguous ranges.
 
 For an array \(a\), define:
 
-\[
+$$
 P[0]=0
-\]
+$$
 
-\[
+$$
 P[i+1]=P[i]+a[i]
-\]
+$$
 
 The sum of an inclusive range from `left` to `right` is:
 
-\[
+$$
 P[right+1]-P[left]
-\]
+$$
 
 This converts repeated range calculations into constant-time queries after preprocessing.
 
@@ -337,9 +337,9 @@ Binary search is useful when searching a sorted collection or finding a boundary
 
 Its search space is reduced by approximately half at each iteration.
 
-\[
+$$
 T(n)=O(\log n)
-\]
+$$
 
 Typical applications:
 
@@ -515,9 +515,9 @@ Example: calculate the sum of the first `n` positive integers.
 
 Instead of iterating over every number:
 
-\[
+$$
 S=\frac{n(n+1)}{2}
-\]
+$$
 
 ```typescript
 function sumFirstN(n: number): bigint {
@@ -547,9 +547,9 @@ Parity can simplify problems involving:
 
 For example, the XOR of a value with itself is zero:
 
-\[
+$$
 x\oplus x=0
-\]
+$$
 
 This property can help find a unique element when every other element occurs exactly twice.
 

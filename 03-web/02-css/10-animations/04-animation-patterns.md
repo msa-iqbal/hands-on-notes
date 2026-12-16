@@ -684,7 +684,7 @@ JavaScript can control CSS animations by adding or removing classes.
 HTML:
 
 ```html
-<button id="animate-button">Animate</button>
+<button>Animate</button>
 
 <div class="box"></div>
 ```

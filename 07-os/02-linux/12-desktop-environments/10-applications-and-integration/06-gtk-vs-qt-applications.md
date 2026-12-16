@@ -26,7 +26,33 @@ Examples of GTK-based applications include:
 * GNOME Calculator.
 * File Roller.
 
-<AsyncImage query="GNOME desktop environment GTK applications GNOME Files Settings Text Editor interface screenshots" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Desktop Environment"]
+
+    A --> B["GNOME Applications"]
+
+    B --> C["File Management"]
+    B --> D["System Configuration"]
+    B --> E["Text Editing"]
+    B --> F["Terminal"]
+    B --> G["Software Management"]
+
+    C --> C1["GNOME Files (Nautilus)"]
+    D --> D1["GNOME Settings"]
+    E --> E1["GNOME Text Editor"]
+    F --> F1["GNOME Console"]
+    G --> G1["GNOME Software"]
+
+    C1 --> H["GTK Toolkit"]
+    D1 --> H
+    E1 --> H
+    F1 --> H
+    G1 --> H
+
+    H --> I["GNOME Platform Libraries"]
+    I --> J["Linux Operating System"]
+```
 
 GTK supports several programming languages through language bindings, including:
 
@@ -52,7 +78,36 @@ Examples of Qt-based applications include:
 * Krita.
 * VLC.
 
-<AsyncImage query="KDE Plasma desktop Qt applications Dolphin KDE System Settings Okular interface screenshots" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["KDE Plasma Desktop Environment"]
+
+    A --> B["KDE Applications"]
+
+    B --> C["File Management"]
+    B --> D["System Configuration"]
+    B --> E["Text Editing"]
+    B --> F["Terminal"]
+    B --> G["Document Management"]
+    B --> H["Software Management"]
+
+    C --> C1["Dolphin"]
+    D --> D1["System Settings"]
+    E --> E1["Kate"]
+    F --> F1["Konsole"]
+    G --> G1["Okular"]
+    H --> H1["Discover"]
+
+    C1 --> I["Qt Framework"]
+    D1 --> I
+    E1 --> I
+    F1 --> I
+    G1 --> I
+    H1 --> I
+
+    I --> J["KDE Frameworks"]
+    J --> K["Linux Operating System"]
+```
 
 Qt supports multiple programming languages, including:
 
@@ -218,7 +273,7 @@ GTK and Qt use different application programming interfaces and development mode
 
 A simplified GTK application structure:
 
-```mermaid id="h4k8xe"
+```mermaid
 flowchart TD
     A[GTK Application] --> B[GTK Application API]
     B --> C[GTK Widgets]
@@ -229,7 +284,7 @@ flowchart TD
 
 A simplified Qt application structure:
 
-```mermaid id="o7mxzd"
+```mermaid
 flowchart TD
     A[Qt Application] --> B[Qt Application API]
     B --> C[Qt Widgets or Qt Quick]

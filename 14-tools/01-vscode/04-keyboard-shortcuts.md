@@ -273,7 +273,7 @@ Some VS Code shortcuts use key sequences, also called chord shortcuts.
 
 For example:
 
-```text id="ny9yaz"
+```text
 Ctrl + K
 Ctrl + S
 ```
@@ -300,14 +300,14 @@ VS Code allows developers to customize existing shortcuts and create new ones.
 
 Open Keyboard Shortcuts:
 
-```text id="9q9jge"
+```text
 Ctrl + K
 Ctrl + S
 ```
 
 On macOS:
 
-```text id="n2d8fw"
+```text
 Cmd + K
 Cmd + S
 ```
@@ -326,13 +326,13 @@ Custom shortcuts are stored in `keybindings.json`.
 
 Open it using the Command Palette:
 
-```text id="0a1bx8"
+```text
 Preferences: Open Keyboard Shortcuts (JSON)
 ```
 
 Example:
 
-```json id="j6w99m"
+```json
 [
     {
         "key": "ctrl+alt+f",
@@ -365,7 +365,7 @@ The `when` clause controls when a shortcut is active.
 
 Example:
 
-```json id="r7f2am"
+```json
 [
     {
         "key": "ctrl+alt+r",
@@ -391,7 +391,7 @@ To investigate:
 
 Use the command:
 
-```text id="g6kx5y"
+```text
 Developer: Toggle Keyboard Shortcuts Troubleshooting
 ```
 

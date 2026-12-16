@@ -60,7 +60,7 @@ The part that reduces the current problem and calls the function again.
 
 A general recursive definition is:
 
-\[
+$$
 f(n)=
 \begin{cases}
 baseResult & \text{if } baseCondition(n)\\
@@ -72,7 +72,7 @@ The exact structure depends on the problem.
 
 For example, factorial is defined as:
 
-\[
+$$
 factorial(n)=
 \begin{cases}
 1 & n=0\\
@@ -134,19 +134,19 @@ The recursive case describes how to solve the current problem using a smaller in
 
 Consider calculating the sum of natural numbers:
 
-\[
+$$
 S(n)=1+2+\cdots+n
 $$
 
 The recursive relationship is:
 
-\[
+$$
 S(n)=n+S(n-1)
 $$
 
 The base case is:
 
-\[
+$$
 S(0)=0
 $$
 
@@ -185,7 +185,7 @@ Every recursive call must make progress toward a reachable base case.
 
 For decreasing integer recursion:
 
-\[
+$$
 n\rightarrow n-1\rightarrow n-2\rightarrow\cdots\rightarrow0
 $$
 
@@ -314,13 +314,13 @@ A recursive call tree represents the branching structure of recursive function i
 
 Consider Fibonacci:
 
-\[
+$$
 F(n)=F(n-1)+F(n-2)
 $$
 
 With:
 
-\[
+$$
 F(0)=0,\qquad F(1)=1
 $$
 
@@ -545,25 +545,25 @@ Show that using the smaller result produces the correct result for the current i
 
 For factorial:
 
-\[
+$$
 factorial(0)=1
 $$
 
 Assume:
 
-\[
+$$
 factorial(n-1)=(n-1)!
 $$
 
 Then:
 
-\[
+$$
 factorial(n)=n\times factorial(n-1)
 $$
 
 Therefore:
 
-\[
+$$
 factorial(n)=n\times(n-1)!=n!
 $$
 
@@ -575,13 +575,13 @@ Recursive algorithms often require recurrence relations to describe their runnin
 
 For factorial:
 
-\[
+$$
 T(n)=T(n-1)+O(1)
 $$
 
 Expanding the recurrence:
 
-\[
+$$
 T(n)=O(1)+O(1)+\cdots+O(1)
 $$
 
@@ -589,13 +589,13 @@ There are approximately \(n\) recursive levels.
 
 Therefore:
 
-\[
+$$
 T(n)=O(n)
 $$
 
 For recursive Binary Search:
 
-\[
+$$
 T(n)=T(n/2)+O(1)
 $$
 
@@ -603,19 +603,19 @@ The problem size is halved on each recursive call.
 
 Therefore:
 
-\[
+$$
 T(n)=O(\log n)
 $$
 
 For naive Fibonacci:
 
-\[
+$$
 T(n)=T(n-1)+T(n-2)+O(1)
 $$
 
 The number of calls grows exponentially:
 
-\[
+$$
 T(n)=O(2^n)
 $$
 
@@ -627,7 +627,7 @@ Recursive algorithms consume stack space for active function invocations.
 
 If the maximum recursion depth is \(d\), the call stack generally requires:
 
-\[
+$$
 S(n)=O(d)
 $$
 

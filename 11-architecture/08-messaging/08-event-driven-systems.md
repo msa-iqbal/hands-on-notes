@@ -27,7 +27,7 @@ Consider an e-commerce application.
 
 When a customer places an order, the order service publishes an `order.created` event. Other services can react independently.
 
-```mermaid id="2dkx4b"
+```mermaid
 flowchart TD
     A[Customer Places Order] --> B[Order Service]
     B --> C[Publish order.created Event]
@@ -46,7 +46,7 @@ An event is an immutable record describing something that happened in the past.
 
 For example:
 
-```json id="xv6h7m"
+```json
 {
   "eventId": "evt-10001",
   "eventType": "order.created",
@@ -106,7 +106,7 @@ Examples:
 | Naming | Past tense | Action-oriented |
 | Typical response | Consumers react independently | Handler accepts or rejects execution |
 
-```mermaid id="e8x2tz"
+```mermaid
 flowchart TD
     A[Order Request] --> B[CreateOrder Command]
     B --> C[Order Service]
@@ -134,7 +134,7 @@ Examples include:
 
 Example:
 
-```javascript id="n7qu3e"
+```javascript
 async function createOrder(order) {
   const savedOrder = await database.orders.insert(order);
 
@@ -162,7 +162,7 @@ An event consumer subscribes to events and performs operations when those events
 
 Example:
 
-```javascript id="y7gk7z"
+```javascript
 async function handleOrderCreated(event) {
   const orderId = event.data.orderId;
 
@@ -184,7 +184,7 @@ Examples include:
 * Apache Pulsar.
 * Cloud-managed event services.
 
-```mermaid id="g5h8kj"
+```mermaid
 flowchart LR
     P1[Producer A] --> B[Event Broker]
     P2[Producer B] --> B
@@ -217,7 +217,7 @@ An event handler is the application logic responsible for processing a particula
 
 Example:
 
-```javascript id="m7fgwx"
+```javascript
 const handlers = {
   "order.created": async (event) => {
     await inventoryService.reserveStock(
@@ -259,7 +259,7 @@ A typical event-driven workflow follows these stages:
 6. Consumers execute their own business logic.
 7. Consumers may publish additional events.
 
-```mermaid id="s1v74b"
+```mermaid
 flowchart TD
     A[Business Operation] --> B[Generate Event]
     B --> C[Publish Event]
@@ -296,7 +296,7 @@ Event notification communicates that something important happened without necess
 
 For example:
 
-```json id="v6gtdp"
+```json
 {
   "eventType": "order.updated",
   "orderId": 101
@@ -313,7 +313,7 @@ Event-carried state transfer includes the relevant business data directly in the
 
 Example:
 
-```json id="k8zq10"
+```json
 {
   "eventType": "customer.updated",
   "data": {
@@ -351,7 +351,7 @@ MoneyDeposited
 
 The current state is reconstructed by applying the events in order.
 
-```mermaid id="0v9b4j"
+```mermaid
 flowchart TD
     A[Account Opened] --> B[Money Deposited]
     B --> C[Money Withdrawn]
@@ -390,7 +390,7 @@ This means that related data across multiple services may temporarily differ but
 
 Example:
 
-```mermaid id="x0t8vx"
+```mermaid
 sequenceDiagram
     participant O as Order Service
     participant B as Event Broker
@@ -419,7 +419,7 @@ If a later operation fails, compensating transactions can reverse or counteract 
 
 Example:
 
-```mermaid id="94af17"
+```mermaid
 flowchart TD
     A[Create Order] --> B[Reserve Inventory]
     B --> C[Process Payment]
@@ -437,7 +437,7 @@ Event choreography allows services to coordinate by publishing and consuming eve
 
 Each service reacts to events and publishes subsequent events.
 
-```mermaid id="g7z8kc"
+```mermaid
 flowchart TD
     A[Order Service] -->|order.created| B[Inventory Service]
     B -->|inventory.reserved| C[Payment Service]
@@ -463,7 +463,7 @@ Event orchestration uses a central coordinator to control the workflow.
 
 The orchestrator determines which operation should execute next and handles the results.
 
-```mermaid id="7p8lqf"
+```mermaid
 flowchart TD
     A[Order Request] --> B[Saga Orchestrator]
     B --> C[Reserve Inventory]
@@ -501,7 +501,7 @@ A good event schema should be:
 
 Example:
 
-```json id="d9x3ae"
+```json
 {
   "eventId": "evt-10002",
   "eventType": "payment.completed",
@@ -526,7 +526,7 @@ Event versioning allows event structures to evolve without unnecessarily breakin
 
 Suppose the original event contains:
 
-```json id="6zj6nh"
+```json
 {
   "eventType": "user.registered",
   "data": {
@@ -538,7 +538,7 @@ Suppose the original event contains:
 
 A later version may introduce a display name:
 
-```json id="qjv6sm"
+```json
 {
   "eventType": "user.registered",
   "eventVersion": 2,
@@ -566,7 +566,7 @@ A consumer may receive the same event multiple times because of retries, consume
 
 A common solution is to store processed event identifiers.
 
-```javascript id="1b7k5a"
+```javascript
 async function handleEvent(event) {
   await database.transaction(async (tx) => {
     const existing = await tx.processedEvents.findOne({
@@ -594,7 +594,7 @@ The transactional outbox pattern ensures that a business database change and its
 
 Without this pattern, an application may save a business record successfully but fail to publish the corresponding event.
 
-```mermaid id="k6z1et"
+```mermaid
 flowchart TD
     A[Business Request] --> B[Database Transaction]
     B --> C[Save Business Record]
@@ -645,7 +645,7 @@ A broker may route messages based on:
 * Message attributes.
 * Subscription filters.
 
-```mermaid id="m3b7qu"
+```mermaid
 flowchart TD
     A[Event Producer] --> B[Event Broker]
     B --> C{Event Type}
@@ -670,7 +670,7 @@ A reliable event-driven system should define:
 * Failure notifications.
 * Manual recovery procedures.
 
-```mermaid id="jv9jqs"
+```mermaid
 flowchart TD
     A[Event Received] --> B[Process Event]
     B --> C{Successful?}
@@ -851,7 +851,7 @@ When a customer places an order, the order service publishes an event.
 
 Other services consume the event and perform their own operations.
 
-```mermaid id="9z3qxa"
+```mermaid
 flowchart TD
     U[Customer] --> O[Order Service]
     O --> E[order.created Event]

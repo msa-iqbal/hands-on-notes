@@ -46,7 +46,7 @@ The HTML `<form>` element represents a section containing interactive controls f
   <label for="username">Username</label>
   <input
     type="text"
-    id="username"
+
     name="username"
     required
   />
@@ -54,7 +54,7 @@ The HTML `<form>` element represents a section containing interactive controls f
   <label for="email">Email</label>
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   />
@@ -107,10 +107,10 @@ The browser performs native constraint validation unless validation is disabled 
 JavaScript can intercept the submission through the `submit` event.
 
 ```html
-<form id="contact-form">
+<form>
   <label for="message">Message</label>
   <textarea
-    id="message"
+
     name="message"
     required
   ></textarea>
@@ -279,13 +279,13 @@ GET submits form values as URL query parameters.
 
   <input
     type="search"
-    id="query"
+
     name="q"
   />
 
   <label for="category">Category</label>
 
-  <select id="category" name="category">
+  <select name="category">
     <option value="frontend">Frontend</option>
     <option value="backend">Backend</option>
   </select>
@@ -324,7 +324,7 @@ POST sends form data in the HTTP request body.
 
   <input
     type="text"
-    id="name"
+
     name="name"
     required
   />
@@ -333,7 +333,7 @@ POST sends form data in the HTTP request body.
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   />
@@ -617,7 +617,7 @@ Allows users to select a value within a range.
 
 <input
   type="range"
-  id="volume"
+
   name="volume"
   min="0"
   max="100"
@@ -673,7 +673,7 @@ The `<textarea>` element collects multiline text.
 <label for="message">Message</label>
 
 <textarea
-  id="message"
+
   name="message"
   rows="5"
   cols="40"
@@ -704,7 +704,7 @@ The `<select>` element creates a dropdown list.
 ```html
 <label for="country">Country</label>
 
-<select id="country" name="country">
+<select name="country">
   <option value="">Select a country</option>
   <option value="bd">Bangladesh</option>
   <option value="us">United States</option>
@@ -786,7 +786,7 @@ Always specify the intended type to prevent accidental submissions.
 A button can also be associated with a form outside its parent structure using the `form` attribute.
 
 ```html
-<form id="profile-form">
+<form>
   <input type="text" name="displayName" />
 </form>
 
@@ -807,10 +807,10 @@ The `<legend>` element provides a caption for that group.
     <legend>Personal Information</legend>
 
     <label for="firstName">First Name</label>
-    <input id="firstName" name="firstName" />
+    <input name="firstName" />
 
     <label for="lastName">Last Name</label>
-    <input id="lastName" name="lastName" />
+    <input name="lastName" />
   </fieldset>
 </form>
 ```
@@ -841,7 +841,7 @@ Connect a label to a control using `for` and `id`.
 
 <input
   type="email"
-  id="email"
+
   name="email"
 />
 ```
@@ -878,7 +878,7 @@ The `<output>` element represents the result of a calculation or user action.
   <label for="price">Price</label>
   <input
     type="number"
-    id="price"
+
     name="price"
     value="100"
   />
@@ -886,7 +886,7 @@ The `<output>` element represents the result of a calculation or user action.
   <label for="quantity">Quantity</label>
   <input
     type="number"
-    id="quantity"
+
     name="quantity"
     value="2"
   />
@@ -911,12 +911,12 @@ The `<datalist>` element provides predefined suggestions for an input.
 
 <input
   type="text"
-  id="browser"
+
   name="browser"
   list="browser-options"
 />
 
-<datalist id="browser-options">
+<datalist>
   <option value="Chrome"></option>
   <option value="Firefox"></option>
   <option value="Safari"></option>
@@ -1226,7 +1226,7 @@ Use it selectively. Unexpected autofocus can disrupt keyboard and screen-reader 
 Associates a control with a form by its ID.
 
 ```html
-<form id="account-form">
+<form>
   <input name="username" />
 </form>
 
@@ -1339,7 +1339,7 @@ The `FormData` API provides a convenient way to read and construct form data in 
 ### 🖆 Creating FormData
 
 ```html
-<form id="registration-form">
+<form>
   <input
     type="text"
     name="username"
@@ -1448,7 +1448,7 @@ const data = {
 For file inputs, FormData provides `File` objects.
 
 ```html
-<form id="upload-form">
+<form>
   <input
     type="file"
     name="avatar"
@@ -1609,7 +1609,7 @@ An empty string clears the custom validation error.
 ```html
 <input
   type="text"
-  id="username"
+
   name="username"
 />
 ```
@@ -1688,11 +1688,11 @@ Examples:
 A common approach combines native HTML constraints with custom application validation.
 
 ```html
-<form id="signup-form">
+<form>
   <label for="password">Password</label>
   <input
     type="password"
-    id="password"
+
     name="password"
     minlength="8"
     required
@@ -1701,7 +1701,7 @@ A common approach combines native HTML constraints with custom application valid
   <label for="confirmPassword">Confirm Password</label>
   <input
     type="password"
-    id="confirmPassword"
+
     name="confirmPassword"
     required
   />
@@ -1779,7 +1779,7 @@ function ContactForm() {
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
       <input
-        id="name"
+
         name="name"
         type="text"
         required
@@ -1787,7 +1787,7 @@ function ContactForm() {
 
       <label htmlFor="email">Email</label>
       <input
-        id="email"
+
         name="email"
         type="email"
         required
@@ -1795,7 +1795,7 @@ function ContactForm() {
 
       <label htmlFor="message">Message</label>
       <textarea
-        id="message"
+
         name="message"
         required
       />
@@ -1862,7 +1862,7 @@ A well-structured HTML form can submit information even without client-side Java
 
   <input
     type="email"
-    id="email"
+
     name="email"
     required
   />
@@ -1870,7 +1870,7 @@ A well-structured HTML form can submit information even without client-side Java
   <label for="message">Message</label>
 
   <textarea
-    id="message"
+
     name="message"
     required
   ></textarea>
@@ -1900,7 +1900,7 @@ Every form control should have an accessible name.
 
 ```html
 <label for="email">Email Address</label>
-<input id="email" name="email" type="email" />
+<input name="email" type="email" />
 ```
 
 ### 🖆 Group Related Controls
@@ -1930,13 +1930,13 @@ Explain important requirements before users submit information.
 ```html
 <label for="password">Password</label>
 
-<p id="password-help">
+<p>
   Use at least 8 characters.
 </p>
 
 <input
   type="password"
-  id="password"
+
   name="password"
   minlength="8"
   aria-describedby="password-help"
@@ -1952,12 +1952,12 @@ Use `aria-describedby` to connect a control with its error message.
 
 <input
   type="email"
-  id="email"
+
   name="email"
   aria-describedby="email-error"
 />
 
-<p id="email-error">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -2021,7 +2021,7 @@ Better:
 
 <input
   type="email"
-  id="email"
+
   name="email"
   placeholder="name@example.com"
 />
@@ -2032,7 +2032,7 @@ Better:
 Incorrect:
 
 ```html
-<input type="text" id="username" />
+<input type="text" />
 ```
 
 Better:
@@ -2040,7 +2040,7 @@ Better:
 ```html
 <input
   type="text"
-  id="username"
+
   name="username"
 />
 ```

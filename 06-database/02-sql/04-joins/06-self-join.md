@@ -569,17 +569,17 @@ SELF JOIN can be expensive when a table contains many records.
 
 For example, comparing every row against every other row can potentially produce:
 
-\[
+$$
 N \times N
-\]
+$$
 
 candidate combinations before filtering.
 
 For a table containing 10,000 rows:
 
-\[
+$$
 10,000 \times 10,000 = 100,000,000
-\]
+$$
 
 This does not mean every SELF JOIN necessarily generates that many output rows. The join condition and query plan determine the actual work.
 

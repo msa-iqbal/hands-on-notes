@@ -335,11 +335,11 @@ Ping statistics for 8.8.8.8:
 
 Packet loss percentage:
 
-\[
+$$
 \text{Packet Loss} =
 \frac{\text{Sent} - \text{Received}}{\text{Sent}}
 \times 100
-\]
+$$
 
 High packet loss can indicate:
 

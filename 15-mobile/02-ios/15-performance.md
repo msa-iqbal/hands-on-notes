@@ -79,27 +79,27 @@ Open Instruments:
 
 Common profiling instruments:
 
-<text weight="semibold">Time Profiler</text>
+**Time Profiler**
 
 Identifies functions consuming significant CPU time.
 
-<text weight="semibold">Allocations</text>
+**Allocations**
 
 Tracks memory allocations and object lifetimes.
 
-<text weight="semibold">Leaks</text>
+**Leaks**
 
 Detects memory that remains allocated but is no longer reachable through the application's ownership graph.
 
-<text weight="semibold">Core Animation</text>
+**Core Animation**
 
 Helps investigate rendering problems, animation performance, and frame-rate issues.
 
-<text weight="semibold">Network</text>
+**Network**
 
 Helps analyze network requests, connection behavior, and data transfer.
 
-<text weight="semibold">Energy Log</text>
+**Energy Log**
 
 Provides insight into energy-intensive application activity.
 
@@ -402,9 +402,9 @@ Consider an image with dimensions of 4000 × 3000 pixels.
 
 An uncompressed 32-bit RGBA representation can require approximately:
 
-\[
+$$
 4000 \times 3000 \times 4 = 48,000,000
-\]
+$$
 
 That is approximately 48 MB of pixel data before additional overhead.
 
@@ -920,9 +920,9 @@ Use controlled retry behavior:
 
 Example exponential backoff calculation:
 
-\[
+$$
 delay = \min(maxDelay, baseDelay \times 2^{attempt})
-\]
+$$
 
 Jitter can be added to avoid many clients retrying simultaneously.
 

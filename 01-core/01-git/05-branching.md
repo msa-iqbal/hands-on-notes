@@ -23,11 +23,9 @@ A Git branch is a named reference pointing to a commit.
 
 For example:
 
-```text
-main
-  |
-  v
-A --- B --- C
+```mermaid
+flowchart LR
+    A["main"] --> B["Commit A"] --> C["Commit B"] --> D["Commit C"]
 ```
 
 Here, `main` points to commit `C`.
@@ -40,25 +38,22 @@ git branch development
 
 The repository now has two branches pointing to the same commit:
 
-```text
-main -----------+
-                |
-                v
-A --- B --- C
-                ^
-                |
-development ----+
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"]
+    D["main"] --> C
+    E["development"] --> C
 ```
 
 Both branches initially point to the same commit.
 
 When you switch to `development` and create a new commit, only that branch reference moves forward.
 
-```text
-A --- B --- C --- D
-            ^     ^
-            |     |
-           main  development
+```mermaid
+flowchart LR
+    A["A"] --> B["B"] --> C["C"] --> D["D"]
+    C --> E["main"]
+    D --> F["development"]
 ```
 
 The `main` branch remains at `C`, while `development` points to `D`.
@@ -189,43 +184,35 @@ git rev-parse HEAD
 
 Suppose the repository has two branches:
 
-```text
-A --- B --- C
-            ^
-            |
-           main
-
-development -> C
+```mermaid
+flowchart LR
+    A["A"] --> B["B"] --> C["C"]
+    C --> D["main"]
+    E["development"] --> C
 ```
 
 When `HEAD` points to `main`, new commits advance `main`.
 
 When `HEAD` points to `development`, new commits advance `development`.
 
-```text
-Before switching:
-
-HEAD -> main
-
-A --- B --- C
-            ^
-            |
-           main
-            |
-       development
+```mermaid
+flowchart TD
+    A["HEAD"] --> B["main"]
+    B --> C["Commit C"]
+    C --> D["Commit B"]
+    D --> E["Commit A"]
+    F["development"] --> B
 ```
 
 After switching:
 
-```text
-HEAD -> development
-
-A --- B --- C
-            ^
-            |
-           main
-            |
-       development
+```mermaid
+flowchart TD
+    A["HEAD"] --> B["development"]
+    B --> C["Commit C"]
+    D["main"] --> C
+    C --> E["Commit B"]
+    E --> F["Commit A"]
 ```
 
 The branch references do not move merely because you switch branches. `HEAD` changes its target.

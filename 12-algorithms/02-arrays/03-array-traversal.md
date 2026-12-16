@@ -27,9 +27,9 @@ An array stores elements at indexed positions. Traversal uses these indexes to a
 
 For an array with length \(n\), valid indexes are:
 
-\[
+$$
 0, 1, 2, \ldots, n-1
-\]
+$$
 
 A basic traversal starts at index zero and continues until the final valid index.
 
@@ -425,17 +425,17 @@ flowchart TD
 
 For a matrix with \(r\) rows and \(c\) columns:
 
-\[
+$$
 T(r,c) = O(r \times c)
-\]
+$$
 
 The algorithm visits every matrix element once.
 
 If the matrix is square with \(n\) rows and \(n\) columns:
 
-\[
+$$
 T(n) = O(n^2)
-\]
+$$
 
 The nested loops themselves use \(O(1)\) auxiliary space when they do not create additional collections.
 
@@ -600,17 +600,17 @@ The time complexity of traversal depends on how many elements the algorithm visi
 
 Visiting every element exactly once requires linear time.
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 **Nested traversal**
 
 When every element is compared with every other element using two independent loops:
 
-\[
+$$
 T(n) = O(n^2)
-\]
+$$
 
 **Early termination**
 

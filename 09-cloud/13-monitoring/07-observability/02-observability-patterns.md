@@ -818,15 +818,15 @@ An SLI measures a specific service characteristic.
 
 Example request availability:
 
-\[
+$$
 SLI = \frac{Successful\ Valid\ Requests}{Total\ Valid\ Requests}
-\]
+$$
 
 Example latency SLI:
 
-\[
+$$
 SLI = \frac{Requests\ Below\ Latency\ Threshold}{Eligible\ Requests}
-\]
+$$
 
 Define eligible requests and measurement windows carefully so that the calculation represents the intended user experience.
 

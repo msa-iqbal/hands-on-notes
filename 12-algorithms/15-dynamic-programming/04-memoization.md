@@ -14,14 +14,14 @@ Memoization is based on a simple principle:
 
 Consider the Fibonacci recurrence:
 
-\[
+$$
 F(n) =
 \begin{cases}
 0 & n = 0 \\
 1 & n = 1 \\
 F(n-1) + F(n-2) & n \geq 2
 \end{cases}
-\]
+$$
 
 A basic recursive implementation recalculates the same Fibonacci values repeatedly.
 
@@ -77,15 +77,15 @@ This implementation is easy to understand but performs repeated calculations.
 
 Its time complexity is exponential:
 
-\[
+$$
 O(2^n)
-\]
+$$
 
 A tighter bound is:
 
-\[
+$$
 \Theta(\varphi^n)
-\]
+$$
 
 where \(\varphi\) is the golden ratio.
 
@@ -197,9 +197,9 @@ Consider a function whose result depends on both an array index and a remaining 
 
 The state is:
 
-\[
+$$
 DP(i, target)
-\]
+$$
 
 Both values must be included in the cache key.
 
@@ -277,9 +277,9 @@ Let:
 
 There are at most:
 
-\[
+$$
 (n+1)(T+1)
-\]
+$$
 
 distinct states.
 
@@ -298,9 +298,9 @@ Consider the 0/1 knapsack problem.
 
 Define:
 
-\[
+$$
 DP(i, capacity)
-\]
+$$
 
 This represents the maximum value obtainable using items from index `i` onward with the remaining capacity.
 
@@ -634,35 +634,35 @@ A cache must be scoped to the problem instance or include every input parameter 
 
 A useful formula for memoized algorithms is:
 
-\[
+$$
 Time =
 DistinctStates \times WorkPerState
-\]
+$$
 
 For example, if there are `n` states and each state performs constant work:
 
-\[
+$$
 O(n) \times O(1) = O(n)
-\]
+$$
 
 For a problem with two state dimensions:
 
-\[
+$$
 O(nm)
-\]
+$$
 
 If each state examines up to `k` transitions:
 
-\[
+$$
 O(nmk)
-\]
+$$
 
 Auxiliary space commonly includes:
 
-\[
+$$
 Space =
 CacheSpace + RecursionStackSpace
-\]
+$$
 
 The exact complexity depends on the number of reachable states, the cost of cache operations, and the maximum recursion depth.
 

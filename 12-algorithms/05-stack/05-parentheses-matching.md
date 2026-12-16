@@ -635,15 +635,15 @@ Each opening delimiter is pushed once and popped at most once.
 
 Therefore:
 
-\[
+$$
 T(n) = O(n)
-\]
+$$
 
 The worst-case auxiliary space is:
 
-\[
+$$
 S(n) = O(n)
-\]
+$$
 
 This occurs when the input contains many opening delimiters without corresponding closing delimiters.
 

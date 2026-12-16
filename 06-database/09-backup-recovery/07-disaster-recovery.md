@@ -103,7 +103,7 @@ An RTO of thirty minutes means the organization aims to restore service within t
 | RPO | Maximum acceptable data loss | 5 minutes |
 | RTO | Maximum acceptable downtime | 30 minutes |
 
-<text>These objectives should be defined according to business requirements, not chosen solely from technical capabilities.</text>
+These objectives should be defined according to business requirements, not chosen solely from technical capabilities.
 
 # 🗁 Recovery Strategy Types
 

@@ -83,15 +83,15 @@ The factorial of a non-negative integer is the product of all positive integers 
 
 Mathematical definition:
 
-\[
+$$
 n! = n \times (n-1)!
-\]
+$$
 
 Base case:
 
-\[
+$$
 0! = 1
-\]
+$$
 
 JavaScript implementation:
 
@@ -125,15 +125,15 @@ The recursive calls must return before the multiplication operations can finish.
 
 The Fibonacci sequence is defined by adding the previous two numbers.
 
-\[
+$$
 F(n) = F(n-1) + F(n-2)
-\]
+$$
 
 Base cases:
 
-\[
+$$
 F(0) = 0,\quad F(1) = 1
-\]
+$$
 
 Implementation:
 

@@ -608,14 +608,14 @@ Consider:
 
 A simplified cost model:
 
-\[
+$$
 C_{\text{total}} =
 C_{\text{storage}} +
 C_{\text{retrieval}} +
 C_{\text{requests}} +
 C_{\text{transfer}} +
 C_{\text{early deletion}}
-\]
+$$
 
 For example, a storage class with a very low monthly storage price may become expensive if large volumes of data are frequently restored.
 

@@ -31,8 +31,6 @@ This creates a component with too many responsibilities.
 
 Layered architecture separates these responsibilities into different layers.
 
-<text></text>
-
 ```text
 ┌──────────────────────────────┐
 │     Presentation Layer       │

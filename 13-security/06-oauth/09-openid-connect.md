@@ -59,7 +59,7 @@ The application redirects the user to the OpenID Provider, which authenticates t
 
 The client exchanges that code for an ID token and usually an access token.
 
-```mermaid id="c8n3mh"
+```mermaid
 sequenceDiagram
     participant U as End User
     participant RP as Relying Party
@@ -87,7 +87,7 @@ OpenID Connect is activated by requesting the `openid` scope.
 
 Example:
 
-```text id="7am3qs"
+```text
 scope=openid profile email
 ```
 
@@ -112,7 +112,7 @@ It is usually represented as a signed JSON Web Token (JWT).
 
 Example:
 
-```json id="wq6ksc"
+```json
 {
   "iss": "https://identity.example.com",
   "sub": "248289761001",
@@ -173,7 +173,7 @@ The `iss` claim identifies the OpenID Provider that issued the ID token.
 
 Example:
 
-```json id="39ktbp"
+```json
 {
   "iss": "https://identity.example.com"
 }
@@ -189,7 +189,7 @@ The `sub` claim identifies the authenticated end user within the issuer's namesp
 
 Example:
 
-```json id="3pr8jw"
+```json
 {
   "iss": "https://identity.example.com",
   "sub": "user-123456"
@@ -208,7 +208,7 @@ The `aud` claim identifies the intended recipient of the ID token.
 
 Example:
 
-```json id="9lv8ea"
+```json
 {
   "aud": "web-client"
 }
@@ -236,7 +236,7 @@ The relying party validates that the returned value matches the original request
 
 Example authorization request:
 
-```http id="bn2gxp"
+```http
 GET /authorize?
   response_type=code&
   client_id=web-client&
@@ -249,7 +249,7 @@ Host: identity.example.com
 
 Example ID token claim:
 
-```json id="am4kn7"
+```json
 {
   "nonce": "RANDOM_NONCE_VALUE"
 }
@@ -298,7 +298,7 @@ An ID token is commonly signed using an asymmetric signing algorithm.
 
 For example:
 
-```text id="5m4f7x"
+```text
 Header:
 {
   "alg": "RS256",
@@ -321,13 +321,13 @@ OIDC Discovery allows applications to obtain provider configuration from a stand
 
 The common discovery URL is:
 
-```text id="7s5brc"
+```text
 https://identity.example.com/.well-known/openid-configuration
 ```
 
 Example response:
 
-```json id="8rdx0g"
+```json
 {
   "issuer": "https://identity.example.com",
   "authorization_endpoint": "https://identity.example.com/authorize",
@@ -356,13 +356,13 @@ Applications should use trusted issuer configuration and validate that the metad
 
 Example endpoint:
 
-```text id="u4k3jx"
+```text
 https://identity.example.com/.well-known/jwks.json
 ```
 
 Example response:
 
-```json id="q1ns4p"
+```json
 {
   "keys": [
     {
@@ -396,7 +396,7 @@ The client calls it using an access token.
 
 Example:
 
-```http id="5p2yfw"
+```http
 GET /userinfo HTTP/1.1
 Host: identity.example.com
 Authorization: Bearer ACCESS_TOKEN_VALUE
@@ -404,7 +404,7 @@ Authorization: Bearer ACCESS_TOKEN_VALUE
 
 Example response:
 
-```json id="4g8lrr"
+```json
 {
   "sub": "user-123456",
   "name": "Alex Morgan",
@@ -456,7 +456,7 @@ OpenID Connect can support Single Sign-On across multiple applications that trus
 
 The user authenticates with the identity provider, and other relying parties may use the existing provider session to complete authentication without asking the user to enter credentials again.
 
-```mermaid id="9c87pm"
+```mermaid
 flowchart TD
     U[User] --> OP[OpenID Provider]
     OP --> A[Application A]
@@ -524,7 +524,7 @@ The flow includes:
 
 Example authorization request:
 
-```http id="2mkkv7"
+```http
 GET /authorize?
   response_type=code&
   client_id=web-client&
@@ -547,7 +547,7 @@ The following example uses the `jose` library to verify a signed ID token agains
 
 It assumes that the application has securely obtained and validated the provider configuration.
 
-```javascript id="9m4trw"
+```javascript
 import {
   createRemoteJWKSet,
   jwtVerify,

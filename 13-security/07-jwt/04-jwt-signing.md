@@ -54,7 +54,7 @@ Signing does not encrypt the JWT payload. A signed JWT remains readable by anyon
 
 A typical signing architecture separates the token issuer from the token verifier.
 
-```mermaid id="7y4j8b"
+```mermaid
 flowchart TD
     A[Token Issuer] --> B[Create Header]
     B --> C[Create Payload]
@@ -140,7 +140,7 @@ HS256 uses HMAC with SHA-256.
 
 Both the issuer and verifier must possess the same secret key.
 
-```mermaid id="8trw6c"
+```mermaid
 flowchart LR
     K[Shared Secret] --> A[Issuer]
     K --> B[Verifier]
@@ -208,7 +208,7 @@ RS256 uses RSASSA-PKCS1-v1_5 with SHA-256.
 
 The issuer signs using a private key. Resource servers verify using the corresponding public key.
 
-```mermaid id="v7w3pn"
+```mermaid
 flowchart LR
     A[Issuer] --> B[Private Key]
     B --> C[Create Signature]

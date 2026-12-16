@@ -42,7 +42,7 @@ The maximum number of compatible activities is four.
 
 ### 🖆 Timeline Visualization
 
-```mermaid id="b3m7qk"
+```mermaid
 gantt
     title Activity Selection Example
     dateFormat HH:mm
@@ -81,7 +81,7 @@ The reasoning is straightforward:
 
 ### 🖆 Greedy Workflow
 
-```mermaid id="c9u5ra"
+```mermaid
 flowchart TD
     A["Receive activities"] --> B["Sort by finish time"]
     B --> C["Select earliest-finishing activity"]
@@ -231,15 +231,15 @@ Now process the activities.
 
 Final selection:
 
-\[
+$$
 S=\{A,C,D,F\}
-\]
+$$
 
 Maximum activity count:
 
-\[
+$$
 |S|=4
-\]
+$$
 
 # 🗁 Correctness Proof
 
@@ -255,9 +255,9 @@ Consider an arbitrary optimal schedule whose first selected activity is `a`.
 
 Since `g` finishes no later than `a`:
 
-\[
+$$
 finish(g)\leq finish(a)
-\]
+$$
 
 Replace `a` with `g`.
 
@@ -277,9 +277,9 @@ Thus, there exists an optimal schedule containing the greedy choice `g`.
 
 After selecting `g`, only activities satisfying:
 
-\[
+$$
 start(activity)\geq finish(g)
-\]
+$$
 
 can be selected next.
 
@@ -297,21 +297,21 @@ Let `n` represent the number of activities.
 
 Sorting:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 Scanning all activities:
 
-\[
+$$
 O(n)
-\]
+$$
 
 Total:
 
-\[
+$$
 O(n\log n)+O(n)=O(n\log n)
-\]
+$$
 
 For an already sorted collection, the selection scan takes O(n).
 
@@ -325,9 +325,9 @@ The implementation creates:
 
 Total auxiliary storage, including the returned result:
 
-\[
+$$
 O(n)
-\]
+$$
 
 If input is already sorted and the algorithm uses a streaming iterator without collecting results, the selection process itself requires O(1) additional working space.
 

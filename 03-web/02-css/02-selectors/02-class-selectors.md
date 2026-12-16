@@ -480,7 +480,7 @@ Class and ID selectors both target elements using HTML attributes, but they serv
 Example:
 
 ```html
-<header id="site-header" class="header">
+<header class="header">
   <h1 class="title">My Website</h1>
 </header>
 ```

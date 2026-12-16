@@ -36,7 +36,7 @@ It connects application telemetry with the broader Azure Monitor ecosystem.
 
 Application Insights receives telemetry from instrumented applications and makes it available for analysis through Azure Monitor.
 
-```mermaid id="7f6xkd"
+```mermaid
 flowchart TD
     A["Web Application"] --> B["Application Instrumentation"]
     C["Backend API"] --> B
@@ -115,7 +115,7 @@ A workspace-based Application Insights resource sends its telemetry to an associ
 
 This provides integration with Azure Monitor Logs and KQL-based analysis.
 
-```mermaid id="8m3e2q"
+```mermaid
 flowchart TD
     A["Instrumented Application"] --> B["Application Insights Resource"]
     B --> C["Log Analytics Workspace"]
@@ -389,7 +389,7 @@ Examples include:
 
 Suppose an API takes 2 seconds to respond. Dependency telemetry may reveal that a database query consumed 1.7 seconds.
 
-```mermaid id="wq7g1d"
+```mermaid
 sequenceDiagram
     participant Client
     participant API
@@ -468,7 +468,7 @@ It helps identify:
 * Failed components.
 * Performance bottlenecks.
 
-```mermaid id="t9cdw5"
+```mermaid
 flowchart TD
     A["Frontend"] --> B["API Gateway"]
     B --> C["User Service"]
@@ -574,7 +574,7 @@ The supported test types and configuration options depend on the current platfor
 
 ### 🖆 Availability Monitoring Workflow
 
-```mermaid id="y1xb7d"
+```mermaid
 flowchart TD
     A["Configured Test"] --> B["Test Location"]
     B --> C["Send HTTP Request"]
@@ -607,7 +607,7 @@ Important concepts:
 
 Example:
 
-```mermaid id="r5tw0d"
+```mermaid
 flowchart TD
     A["Incoming HTTP Request"] --> B["API Span"]
     B --> C["Authentication Span"]
@@ -655,7 +655,7 @@ Examples include:
 
 Alerts can use supported metric conditions or log search queries.
 
-```mermaid id="lq0m8b"
+```mermaid
 flowchart TD
     A["Application Telemetry"] --> B["Azure Monitor"]
     B --> C["Metric Alert"]

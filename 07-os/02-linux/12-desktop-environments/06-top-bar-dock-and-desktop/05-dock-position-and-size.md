@@ -36,7 +36,24 @@ Follow these steps:
 
 Depending on the Ubuntu release, the settings interface and option names may differ.
 
-<AsyncImage query="Ubuntu GNOME Ubuntu Desktop dock position left right bottom settings screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Ubuntu GNOME Desktop"]
+    A --> B["Ubuntu Dock"]
+    B --> C{"Choose Dock Position"}
+
+    C --> D["Left"]
+    C --> E["Right"]
+    C --> F["Bottom"]
+
+    D --> G["Vertical Dock on Left Edge"]
+    E --> H["Vertical Dock on Right Edge"]
+    F --> I["Horizontal Dock at Bottom"]
+
+    G --> J["Desktop Workspace"]
+    H --> J
+    I --> J
+```
 
 # 🗁 Change Dock Position Using GSettings
 
@@ -106,7 +123,24 @@ To change icon size graphically:
 
 The maximum and minimum values depend on the Ubuntu release.
 
-<AsyncImage query="Ubuntu GNOME dock icon size slider Ubuntu Desktop settings screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Ubuntu GNOME Desktop"]
+    A --> B["Ubuntu Dock"]
+    B --> C["Icon Size Configuration"]
+
+    C --> D["Small Icons"]
+    C --> E["Medium Icons"]
+    C --> F["Large Icons"]
+
+    D --> G["Compact Dock"]
+    E --> H["Balanced Dock"]
+    F --> I["Prominent Dock"]
+
+    G --> J["Desktop Workspace"]
+    H --> J
+    I --> J
+```
 
 # 🗁 Change Dock Icon Size Using GSettings
 

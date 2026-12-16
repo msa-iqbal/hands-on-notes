@@ -23,7 +23,7 @@ The exact implementation depends on the cluster's Container Network Interface (C
 
 A typical Kubernetes cluster contains multiple networking layers.
 
-```mermaid id="m7v2q1"
+```mermaid
 flowchart TD
     A["External Client"] --> B["Ingress or LoadBalancer"]
     B --> C["Kubernetes Service"]
@@ -60,11 +60,11 @@ Kubernetes relies on a container runtime and networking implementation to establ
 
 Common CNI implementations include:
 
-* <Entity value="Calico" category="software" disambig="Kubernetes networking and network security plugin"/>.
-* <Entity value="Cilium" category="software" disambig="eBPF-based Kubernetes networking and security platform"/>.
-* <Entity value="Flannel" category="software" disambig="Kubernetes network fabric"/>.
-* <Entity value="Weave Net" category="software" disambig="Container networking plugin"/>.
-* <Entity value="Antrea" category="software" disambig="Kubernetes networking and security solution"/>.
+* [Calico](https://www.tigera.io/project-calico/)
+* [Cilium](https://cilium.io/)
+* [Flannel](https://github.com/flannel-io/flannel)
+* [Weave Net](https://github.com/weaveworks/weave)
+* [Antrea](https://antrea.io/)
 
 CNI implementations may provide:
 

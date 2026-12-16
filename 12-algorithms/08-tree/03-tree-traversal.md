@@ -92,9 +92,9 @@ Preorder traversal visits nodes in this order:
 
 The pattern is:
 
-\[
+$$
 Root \rightarrow Left \rightarrow Right
-\]
+$$
 
 For the example tree:
 
@@ -224,9 +224,9 @@ Inorder traversal visits nodes in this order:
 
 The pattern is:
 
-\[
+$$
 Left \rightarrow Root \rightarrow Right
-\]
+$$
 
 For the example tree:
 
@@ -336,9 +336,9 @@ Postorder traversal visits nodes in this order:
 
 The pattern is:
 
-\[
+$$
 Left \rightarrow Right \rightarrow Root
-\]
+$$
 
 For the example tree:
 

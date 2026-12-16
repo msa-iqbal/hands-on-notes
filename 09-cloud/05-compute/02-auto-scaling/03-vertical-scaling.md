@@ -56,7 +56,7 @@ Storage: 100 GB
 
 The application continues running on the same logical VM, but the underlying resource capacity has changed.
 
-```mermaid id="vscale01"
+```mermaid
 flowchart TD
     A["Existing Virtual Machine"] --> B["2 vCPUs / 4 GB RAM"]
     B --> C["Scale Up"]
@@ -126,7 +126,7 @@ Vertical scaling generally follows a controlled resource modification process.
 9. Start the VM.
 10. Validate application functionality and performance.
 
-```mermaid id="vscale02"
+```mermaid
 flowchart TD
     A["Monitor VM"] --> B["Identify Resource Bottleneck"]
     B --> C["Select New Machine Configuration"]
@@ -429,7 +429,7 @@ Typical examples include:
 * Moving between incompatible machine families.
 * Applying changes that require a different hardware allocation.
 
-```mermaid id="vscale03"
+```mermaid
 flowchart TD
     A["Resize Request"] --> B{"Supported Online?"}
     B -->|Yes| C["Apply Online Change"]
@@ -706,7 +706,7 @@ Real-world cloud architectures often combine both approaches.
 
 For example, a web application might use multiple application servers, with each server having sufficient CPU and memory for its workload.
 
-```mermaid id="vscale04"
+```mermaid
 flowchart TD
     A["Users"] --> B["Load Balancer"]
     B --> C["Application VM 1"]

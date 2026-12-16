@@ -190,9 +190,9 @@ These formulas are fundamental to IPv4 subnetting.
 
 ### 🖆 Total Number of Addresses
 
-\[
+$$
 \text{Total Addresses}=2^h
-\]
+$$
 
 Where `h` is the number of host bits.
 
@@ -210,9 +210,9 @@ Total Addresses = 2^8
 
 For conventional IPv4 subnets with a prefix from `/0` through `/30`:
 
-\[
+$$
 \text{Usable Hosts}=2^h-2
-\]
+$$
 
 The subtraction accounts for the network and broadcast addresses.
 
@@ -236,9 +236,9 @@ Remember:
 
 When subnetting an existing network:
 
-\[
+$$
 \text{Number of Subnets}=2^s
-\]
+$$
 
 Where `s` is the number of bits borrowed from the original host portion.
 
@@ -257,9 +257,9 @@ Number of Subnets = 2^3
 
 ### 🖆 Number of Borrowed Bits
 
-\[
+$$
 s=\text{New Prefix}-\text{Original Prefix}
-\]
+$$
 
 Example:
 
@@ -272,9 +272,9 @@ Borrowed Bits = 26 - 24 = 2
 
 ### 🖆 Host Bits
 
-\[
+$$
 h=32-\text{Prefix Length}
-\]
+$$
 
 Example:
 
@@ -289,9 +289,9 @@ Host Bits = 32 - 27
 
 For a conventional subnet requiring a specific number of usable hosts:
 
-\[
+$$
 h=\lceil\log_2(H+2)\rceil
-\]
+$$
 
 Where:
 
@@ -301,9 +301,9 @@ Where:
 
 Then:
 
-\[
+$$
 \text{Prefix Length}=32-h
-\]
+$$
 
 Example: A network requires 50 usable host addresses.
 
@@ -327,9 +327,9 @@ Block size is one of the fastest ways to calculate subnet ranges.
 
 ### 🖆 Block Size Formula
 
-\[
+$$
 \text{Block Size}=256-\text{Mask Value}
-\]
+$$
 
 Use the octet containing the subnet boundary.
 
@@ -404,9 +404,9 @@ The network address identifies the subnet. The broadcast address is the highest 
 
 The network address is calculated using a bitwise AND operation between the IP address and subnet mask.
 
-\[
+$$
 \text{Network Address}=\text{IP Address}\ \text{AND}\ \text{Subnet Mask}
-\]
+$$
 
 Example:
 

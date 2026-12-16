@@ -37,7 +37,7 @@ Common use cases include:
 
 A typical Queue Tree contains one parent queue and multiple child queues.
 
-```mermaid id="k3p8wq"
+```mermaid
 flowchart TD
     A[Network Interface or Global Parent] --> B[Parent Queue]
     B --> C[VoIP Queue]

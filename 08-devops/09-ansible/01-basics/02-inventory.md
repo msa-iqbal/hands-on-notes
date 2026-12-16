@@ -216,7 +216,7 @@ All hosts in the child groups can inherit variables from the parent group.
 
 Hierarchy:
 
-```mermaid id="p9k1wz"
+```mermaid
 flowchart TD
     A["production"] --> B["webservers"]
     A --> C["databases"]

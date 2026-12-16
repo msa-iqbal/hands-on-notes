@@ -44,21 +44,21 @@ For an element at index \(i\), its child and parent indexes are:
 
 **Left Child**
 
-\[
+$$
 2i+1
-\]
+$$
 
 **Right Child**
 
-\[
+$$
 2i+2
-\]
+$$
 
 **Parent**
 
-\[
+$$
 \left\lfloor\frac{i-1}{2}\right\rfloor
-\]
+$$
 
 Example:
 
@@ -363,9 +363,9 @@ However, Heap Sort can construct a heap more efficiently using bottom-up heap co
 
 The last non-leaf node is:
 
-\[
+$$
 \left\lfloor\frac{n}{2}\right\rfloor-1
-\]
+$$
 
 Why?
 
@@ -387,23 +387,23 @@ For a complete binary tree:
 
 The total work is bounded by:
 
-\[
+$$
 O\left(
 n\sum_{h=0}^{\infty}\frac{h}{2^h}
 \right)
-\]
+$$
 
 Since the series converges:
 
-\[
+$$
 \sum_{h=0}^{\infty}\frac{h}{2^h}=2
-\]
+$$
 
 Therefore:
 
-\[
+$$
 O(n)
-\]
+$$
 
 This makes bottom-up construction more efficient than inserting all elements individually.
 
@@ -541,9 +541,9 @@ console.log(numbers);
 
 This implementation uses constant auxiliary space:
 
-\[
+$$
 O(1)
-\]
+$$
 
 It does not allocate another array proportional to the input size and uses iterative sift-down rather than recursion.
 
@@ -776,9 +776,9 @@ Heap Sort has two main phases.
 
 Bottom-up heap construction requires:
 
-\[
+$$
 O(n)
-\]
+$$
 
 **Extracting Elements**
 
@@ -788,55 +788,55 @@ Each extraction restores the heap property using sift-down.
 
 A sift-down operation takes:
 
-\[
+$$
 O(\log n)
-\]
+$$
 
 Therefore, extraction requires:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Total Time Complexity**
 
-\[
+$$
 O(n)+O(n\log n)
-\]
+$$
 
 Therefore:
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Best Case**
 
 The algorithm still builds a heap and performs extraction operations.
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Average Case**
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Worst Case**
 
-\[
+$$
 O(n\log n)
-\]
+$$
 
 **Auxiliary Space**
 
 The iterative in-place implementation uses a fixed number of variables.
 
-\[
+$$
 O(1)
-\]
+$$
 
 A recursive sift-down implementation can require \(O(\log n)\) call-stack space.
 

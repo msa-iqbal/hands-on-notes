@@ -283,9 +283,9 @@ PPPoE adds 8 bytes of overhead:
 
 Therefore:
 
-\[
+$$
 1500 - 8 = 1492
-\]
+$$
 
 The typical PPPoE IP MTU is `1492` bytes when using a standard 1500-byte Ethernet payload.
 

@@ -36,11 +36,12 @@ git revert HEAD
 
 Git creates a new commit `E` that reverses the changes introduced by `D`.
 
-```text
-A --- B --- C --- D --- E
-                  |     |
-              Original Revert
-               Commit  Commit
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> C["Commit C"] --> D["Commit D"] --> E["Commit E"]
+
+    ORIGINAL["Original Commit"] --> D
+    REVERT["Revert Commit"] --> E
 ```
 
 Important points:
@@ -150,8 +151,8 @@ Original history:
 
 ```text
 A --- B --- C
-          |
-         HEAD
+            |
+           HEAD
 ```
 
 Run:
@@ -291,10 +292,11 @@ A merge commit has more than one parent.
 
 Example:
 
-```text
-          C --- D
-         /       \
-A --- B ---------- M
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"]
+    B --> C["Commit C"] --> D["Commit D"] --> M["Merge Commit M"]
+    B --> M
 ```
 
 Here, `M` is a merge commit with two parents.
@@ -313,13 +315,10 @@ The `-m` option specifies the mainline parent number.
 
 For a typical merge:
 
-```text
-          feature commits
-               |
-               v
-A --- B ------- M
-      \        /
-       \------/
+```mermaid
+flowchart LR
+    A["Commit A"] --> B["Commit B"] --> M["Merge Commit M"]
+    B --> F["Feature Commits"] --> M
 ```
 
 If the first parent of `M` is the branch that was checked out when the merge happened, then:
@@ -356,8 +355,8 @@ Example history:
 
 ```text
 A --- B --- C --- D
-          |     |
-       Feature  Revert
+            |     |
+        Feature  Revert
 ```
 
 Suppose:
@@ -377,8 +376,8 @@ Result:
 
 ```text
 A --- B --- C --- D --- E
-          |     |     |
-       Feature Revert Restore
+            |     |     |
+        Feature Revert Restore
 ```
 
 The original feature changes are effectively reintroduced.
@@ -481,37 +480,22 @@ git revert --help
 
 A typical revert workflow looks like this:
 
-```text
-       Identify Commit
-              |
-              v
-       git log --oneline
-              |
-              v
-        Select Commit
-              |
-              v
-       git revert <hash>
-              |
-              v
-       Conflict Occurred?
-          /       \
-        Yes        No
-         |          |
-         v          v
-   Resolve Files   Revert Commit
-         |
-         v
-      git add
-         |
-         v
-  git revert --continue
-         |
-         v
-      Verify Changes
-         |
-         v
-      Push Changes
+```mermaid
+flowchart TD
+    A["Identify Commit"] --> B["git log --oneline"]
+    B --> C["Select Commit"]
+    C --> D["git revert <hash>"]
+    D --> E{"Conflict Occurred?"}
+
+    E -->|Yes| F["Resolve Files"]
+    F --> G["git add"]
+    G --> H["git revert --continue"]
+    H --> I["Verify Changes"]
+
+    E -->|No| J["Revert Commit"]
+    J --> I
+
+    I --> K["Push Changes"]
 ```
 
 After a successful revert:

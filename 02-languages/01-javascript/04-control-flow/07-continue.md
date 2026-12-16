@@ -87,7 +87,7 @@ When JavaScript encounters `continue`:
 * The next condition check or iteration begins.
 * The loop terminates normally when its condition becomes false.
 
-<CodeBlock language="mermaid" editable>
+```mermaid
 flowchart TD
     A([Start]) --> B[Execute loop body]
     B --> C{Continue condition?}
@@ -97,7 +97,7 @@ flowchart TD
     C -->|No| F[Execute remaining statements]
     F --> G[Proceed to next iteration]
     G --> B
-</CodeBlock>
+```
 
 The exact continuation point depends on the loop type.
 

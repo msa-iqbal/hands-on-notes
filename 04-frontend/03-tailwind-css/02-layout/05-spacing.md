@@ -698,7 +698,7 @@ For project-wide consistency, define reusable design tokens instead of scatterin
     </label>
 
     <input
-      id="name"
+
       type="text"
       class="w-full rounded-lg border px-4 py-3"
     />
@@ -710,7 +710,7 @@ For project-wide consistency, define reusable design tokens instead of scatterin
     </label>
 
     <input
-      id="email"
+
       type="email"
       class="w-full rounded-lg border px-4 py-3"
     />
@@ -857,7 +857,7 @@ Suggested structure:
       </button>
     </section>
 
-    <section id="features" class="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+    <section class="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
       <article class="rounded-xl border p-6">
         <h2 class="text-xl font-bold">Feature One</h2>
         <p class="mt-3 text-gray-600">Description of feature one.</p>
@@ -874,7 +874,7 @@ Suggested structure:
       </article>
     </section>
 
-    <section id="contact" class="mx-auto mt-16 max-w-xl rounded-xl border p-6 sm:p-8">
+    <section class="mx-auto mt-16 max-w-xl rounded-xl border p-6 sm:p-8">
       <h2 class="text-2xl font-bold">Contact Us</h2>
 
       <form class="mt-6 space-y-4">

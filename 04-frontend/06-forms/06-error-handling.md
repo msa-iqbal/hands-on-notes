@@ -145,14 +145,14 @@ Example:
 <label htmlFor="email">Email</label>
 
 <input
-  id="email"
+
   type="email"
   aria-invalid={Boolean(errors.email)}
   aria-describedby={errors.email ? "email-error" : undefined}
 />
 
 {errors.email && (
-  <p id="email-error">{errors.email}</p>
+  <p>{errors.email}</p>
 )}
 ```
 
@@ -286,7 +286,7 @@ function RegistrationForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         value={values.name}
         onChange={(event) =>
           setValues((previous) => ({
@@ -299,13 +299,13 @@ function RegistrationForm() {
       />
 
       {errors.name && (
-        <p id="name-error">{errors.name}</p>
+        <p>{errors.name}</p>
       )}
 
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={values.email}
         onChange={(event) =>
@@ -319,7 +319,7 @@ function RegistrationForm() {
       />
 
       {errors.email && (
-        <p id="email-error">{errors.email}</p>
+        <p>{errors.email}</p>
       )}
 
       <button type="submit">Register</button>
@@ -509,7 +509,7 @@ function RegistrationForm() {
       <label htmlFor="name">Name</label>
 
       <input
-        id="name"
+
         value={values.name}
         onChange={(event) =>
           setValues((previous) => ({
@@ -526,7 +526,7 @@ function RegistrationForm() {
       <label htmlFor="email">Email</label>
 
       <input
-        id="email"
+
         type="email"
         value={values.email}
         onChange={(event) =>
@@ -544,7 +544,7 @@ function RegistrationForm() {
       <label htmlFor="password">Password</label>
 
       <input
-        id="password"
+
         type="password"
         value={values.password}
         onChange={(event) =>
@@ -867,7 +867,7 @@ Indicates that a field currently contains an invalid value.
 
 ```tsx
 <input
-  id="email"
+
   aria-invalid={Boolean(errors.email)}
 />
 ```
@@ -878,12 +878,12 @@ Associates a field with its error message.
 
 ```tsx
 <input
-  id="email"
+
   aria-invalid="true"
   aria-describedby="email-error"
 />
 
-<p id="email-error">
+<p>
   Enter a valid email address.
 </p>
 ```
@@ -932,7 +932,7 @@ function EmailForm() {
 
       <input
         ref={emailRef}
-        id="email"
+
         type="email"
       />
 

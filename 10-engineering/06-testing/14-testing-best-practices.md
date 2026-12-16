@@ -721,7 +721,7 @@ Automated tests should run consistently in the development workflow.
 
 ### 🖆 CI Testing Workflow
 
-```mermaid id="8pt3kd"
+```mermaid
 flowchart TD
     A["Developer creates commit"] --> B["Push changes"]
     B --> C["CI pipeline starts"]

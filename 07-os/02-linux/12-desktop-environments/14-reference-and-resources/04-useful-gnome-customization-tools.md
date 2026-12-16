@@ -24,7 +24,7 @@ This guide covers useful GNOME customization tools, their purposes, installation
 
 ### 🖆 What Is GNOME Tweaks?
 
-<text>**GNOME Tweaks** is a graphical configuration utility that exposes additional GNOME desktop preferences not available in the standard GNOME Settings application.</text>
+**GNOME Tweaks** is a graphical configuration utility that exposes additional GNOME desktop preferences not available in the standard GNOME Settings application.
 
 It is particularly useful for:
 
@@ -37,7 +37,41 @@ It is particularly useful for:
 * Customizing keyboard and input behavior.
 * Configuring startup applications.
 
-<AsyncImage query="GNOME Tweaks application Ubuntu interface appearance fonts windows" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Desktop Environment"]
+    A --> B["GNOME Tweaks"]
+
+    B --> C["Appearance"]
+    B --> D["Fonts"]
+    B --> E["Windows"]
+    B --> F["Keyboard and Mouse"]
+    B --> G["Startup Applications"]
+
+    C --> C1["GTK Theme"]
+    C --> C2["Icon Theme"]
+    C --> C3["Cursor Theme"]
+    C --> C4["Shell Theme"]
+
+    D --> D1["Interface Font"]
+    D --> D2["Document Font"]
+    D --> D3["Monospace Font"]
+    D --> D4["Font Scaling"]
+
+    E --> E1["Titlebar Buttons"]
+    E --> E2["Window Focus"]
+    E --> E3["Window Actions"]
+
+    F --> F1["Keyboard Behavior"]
+    F --> F2["Mouse Behavior"]
+    F --> F3["Touchpad Settings"]
+
+    G --> G1["Applications at Login"]
+
+    B --> H["GNOME Configuration"]
+    H --> I["GSettings and dconf"]
+    I --> J["GNOME Desktop"]
+```
 
 ### 🖆 Install GNOME Tweaks on Ubuntu
 
@@ -130,7 +164,28 @@ Common customization areas include:
 * Desktop appearance.
 * Productivity shortcuts.
 
-<AsyncImage query="GNOME Extensions website extension browsing interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Desktop Environment"]
+    A --> B["GNOME Shell"]
+    B --> C["GNOME Extensions"]
+
+    C --> D["Appearance Extensions"]
+    C --> E["Productivity Extensions"]
+    C --> F["System Indicator Extensions"]
+    C --> G["Dock and Panel Extensions"]
+    C --> H["Window Management Extensions"]
+
+    D --> D1["User Themes"]
+    E --> E1["Clipboard Indicator"]
+    F --> F1["Vitals"]
+    G --> G1["Dash to Dock"]
+    H --> H1["Tiling Assistant"]
+
+    C --> I["Extension Management"]
+    I --> J["Enable / Disable / Configure"]
+    J --> B
+```
 
 ### 🖆 Install Extension Manager
 
@@ -174,62 +229,99 @@ Depending on the application version, you can:
 
 ### 🖆 Popular GNOME Extensions
 
-<box gap={3}>
-  <row align=start gap={3}>
-    <AsyncImage query="Dash to Dock GNOME extension Ubuntu dock screenshot" aspectRatio="5:4" maxWidth="112px"/>
-    <box flex="1" gap={1}>
-      **Dash to Dock**
+GNOME Extensions enhance the functionality, appearance, and productivity of the GNOME Desktop Environment. The following extensions provide useful customization options for everyday desktop workflows.
 
-      Provides a customizable application dock with positioning, visibility, and appearance options.
+#### 🗎 Recommended GNOME Extensions
 
-      <text color="secondary" size="xs">Useful for dock customization and application launching.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="Dash to Panel GNOME extension screenshot" aspectRatio="5:4" maxWidth="112px"/>
-    <box flex="1" gap={1}>
-      **Dash to Panel**
+**Dash to Dock**
 
-      Combines desktop panel functionality and application launching into a configurable panel.
+Provides a customizable application dock with positioning, visibility, and appearance options.
 
-      <text color="secondary" size="xs">Useful for a traditional desktop layout.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="User Themes GNOME extension screenshot" aspectRatio="5:4" maxWidth="112px"/>
-    <box flex="1" gap={1}>
-      **User Themes**
+Useful for dock customization and application launching.
 
-      Enables selection of supported GNOME Shell themes.
+**Dash to Panel**
 
-      <text color="secondary" size="xs">Useful for GNOME Shell appearance customization.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="Just Perfection GNOME extension settings screenshot" aspectRatio="5:4" maxWidth="112px"/>
-    <box flex="1" gap={1}>
-      **Just Perfection**
+Combines desktop panel functionality and application launching into a configurable panel.
 
-      Provides detailed controls for GNOME Shell interface elements and behavior.
+Useful for a traditional desktop layout.
 
-      <text color="secondary" size="xs">Useful for hiding or adjusting desktop components.</text>
-    </box>
-  </row>
-  <divider color="subtle"/>
-  <row align=start gap={3}>
-    <AsyncImage query="Clipboard Indicator GNOME extension screenshot" aspectRatio="5:4" maxWidth="112px"/>
-    <box flex="1" gap={1}>
-      **Clipboard Indicator**
+**User Themes**
 
-      Adds clipboard history and clipboard-management functionality.
+Enables selection of supported GNOME Shell themes.
 
-      <text color="secondary" size="xs">Useful for productivity workflows.</text>
-    </box>
-  </row>
-</box>
+Useful for GNOME Shell appearance customization.
+
+**Just Perfection**
+
+Provides detailed controls for GNOME Shell interface elements and behavior.
+
+Useful for hiding or adjusting desktop components.
+
+**Clipboard Indicator**
+
+Adds clipboard history and clipboard-management functionality.
+
+Useful for productivity workflows.
+
+#### 🗎 GNOME Extensions Overview
+
+```mermaid
+flowchart TD
+    A[GNOME Desktop Environment] --> B[GNOME Shell]
+    B --> C[GNOME Extensions]
+
+    C --> D[Dash to Dock]
+    C --> E[Dash to Panel]
+    C --> F[User Themes]
+    C --> G[Just Perfection]
+    C --> H[Clipboard Indicator]
+
+    D --> I[Dock Customization]
+    E --> J[Traditional Desktop Panel]
+    F --> K[Shell Theme Customization]
+    G --> L[Interface Customization]
+    H --> M[Clipboard History]
+
+    I --> N[Enhanced Desktop Experience]
+    J --> N
+    K --> N
+    L --> N
+    M --> N
+```
+
+#### 🗎 Extension Comparison
+
+| Extension | Main Purpose | Category |
+|---|---|---|
+| Dash to Dock | Customizable application dock | Appearance and workflow |
+| Dash to Panel | Traditional desktop panel | Appearance and workflow |
+| User Themes | GNOME Shell themes | Appearance |
+| Just Perfection | Shell interface controls | Customization |
+| Clipboard Indicator | Clipboard history | Productivity |
+
+#### 🗎 Installation and Management
+
+Install Extension Manager:
+
+```bash
+sudo apt update && sudo apt install -y gnome-shell-extension-manager
+```
+
+Launch it:
+
+```bash
+gnome-extensions-app
+```
+
+Official extension website: GNOME Extensions
+
+**💡 Important Notes**
+
+* Extension compatibility depends on the installed GNOME Shell version.
+* Dash to Dock and Dash to Panel provide alternative panel and dock layouts; choose the one that matches your preferred workflow.
+* User Themes requires the appropriate GNOME Shell extension support.
+* Just Perfection offers fine-grained control over GNOME Shell interface elements.
+* Clipboard Indicator is useful when frequently copying and reusing text.
 
 ### 🖆 GNOME Extensions Website
 
@@ -277,7 +369,31 @@ Dconf Editor is a graphical utility for inspecting and modifying settings stored
 
 It exposes many configuration options that are not available through ordinary GNOME Settings interfaces.
 
-<AsyncImage query="Dconf Editor GNOME application configuration interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Desktop Environment"]
+
+    A --> B["GNOME Applications"]
+    A --> C["GNOME Shell"]
+    A --> D["GNOME Settings"]
+
+    B --> E["GSettings API"]
+    C --> E
+    D --> E
+
+    E --> F["dconf Backend"]
+    F --> G[("dconf Database")]
+
+    H["Dconf Editor"] --> G
+
+    G --> I["Application Preferences"]
+    G --> J["Desktop Settings"]
+    G --> K["GNOME Shell and Extension Settings"]
+
+    I --> L["Customized GNOME Environment"]
+    J --> L
+    K --> L
+```
 
 ### 🖆 Install Dconf Editor
 
@@ -421,7 +537,29 @@ A GTK theme can change:
 
 The actual appearance depends on GTK version and application design.
 
-<AsyncImage query="GTK theme manager Linux GTK themes customization application screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Linux Desktop Environment"]
+
+    A --> B["GTK Applications"]
+    A --> C["GTK Theme Configuration"]
+
+    C --> D["GTK Theme"]
+    C --> E["Icon Theme"]
+    C --> F["Cursor Theme"]
+
+    D --> G["Widget Appearance"]
+    D --> H["Colors and Decorations"]
+    D --> I["Controls and Buttons"]
+
+    B --> J["GTK Toolkit"]
+    J --> K["Theme Engine and CSS"]
+    D --> K
+
+    K --> L["Customized Application Interface"]
+    E --> L
+    F --> L
+```
 
 ### 🖆 GNOME Tweaks for GTK Themes
 
@@ -493,7 +631,37 @@ Common icon theme projects include:
 * Numix.
 * Adwaita.
 
-<AsyncImageGroup query={["Papirus icon theme Linux desktop icons","Tela icon theme Linux icons","Numix icon theme Linux desktop icons","Adwaita GNOME icon theme"]} aspectRatio="5:4" layout="carousel"/>
+```mermaid
+flowchart TD
+    A["Linux Desktop Environment"]
+
+    A --> B["Icon Theme Configuration"]
+    B --> C["Papirus"]
+    B --> D["Tela"]
+    B --> E["Numix"]
+    B --> F["Adwaita"]
+
+    C --> G["Application Icons"]
+    D --> G
+    E --> G
+    F --> G
+
+    C --> H["Folder and File Icons"]
+    D --> H
+    E --> H
+    F --> H
+
+    C --> I["System and Device Icons"]
+    D --> I
+    E --> I
+    F --> I
+
+    G --> J["GTK and Desktop Applications"]
+    H --> J
+    I --> J
+
+    J --> K["Consistent Desktop Appearance"]
+```
 
 ### 🖆 Install Papirus Icon Theme
 
@@ -551,7 +719,28 @@ You can configure:
 * Legacy window title font.
 * Text scaling factor.
 
-<AsyncImage query="GNOME Tweaks fonts configuration screenshot Linux" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Tweaks"] --> B["Fonts Configuration"]
+
+    B --> C["Interface Text"]
+    B --> D["Document Text"]
+    B --> E["Monospace Text"]
+    B --> F["Legacy Window Titles"]
+
+    B --> G["Font Scaling Factor"]
+    B --> H["Hinting"]
+    B --> I["Antialiasing"]
+
+    C --> J["Application Appearance"]
+    D --> J
+    E --> K["Terminal and Code Editors"]
+    F --> L["Window Title Appearance"]
+
+    G --> M["Readable Desktop Interface"]
+    H --> M
+    I --> M
+```
 
 ### 🖆 Font Viewer
 
@@ -632,7 +821,29 @@ It provides:
 * Visibility controls.
 * Application switching.
 
-<AsyncImage query="Ubuntu GNOME desktop Ubuntu Dock left side screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["Ubuntu GNOME Desktop"] --> B["GNOME Shell"]
+    B --> C["Ubuntu Dock"]
+
+    C --> D["Application Launcher"]
+    C --> E["Running Applications"]
+    C --> F["Pinned Applications"]
+
+    C --> G["Dock Position"]
+    C --> H["Icon Size"]
+    C --> I["Auto-Hide"]
+    C --> J["Transparency"]
+
+    D --> K["Application Management"]
+    E --> K
+    F --> K
+
+    G --> L["Customized Ubuntu Desktop"]
+    H --> L
+    I --> L
+    J --> L
+```
 
 ### 🖆 GNOME Extensions for Dock Customization
 
@@ -688,7 +899,26 @@ It can expose controls for elements such as:
 * Search interface.
 * Panel appearance.
 
-<AsyncImage query="Just Perfection GNOME extension preferences interface" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Desktop"] --> B["GNOME Shell"]
+    B --> C["Just Perfection Extension"]
+
+    C --> D["Panel Customization"]
+    C --> E["Overview Customization"]
+    C --> F["Workspace Customization"]
+    C --> G["Window and Animation Settings"]
+
+    D --> H["Show or Hide UI Elements"]
+    E --> I["Customize Activities Overview"]
+    F --> J["Adjust Workspace Behavior"]
+    G --> K["Control Animations and Appearance"]
+
+    H --> L["Customized GNOME Interface"]
+    I --> L
+    J --> L
+    K --> L
+```
 
 ### 🖆 Application Indicator Extensions
 
@@ -787,7 +1017,32 @@ Launch:
 gnome-control-center
 ```
 
-<AsyncImage query="GNOME Control Center Ubuntu settings application screenshot" aspectRatio="16:9" width="100%"/>
+```mermaid
+flowchart TD
+    A["GNOME Control Center"] --> B["System Settings"]
+
+    B --> C["Network"]
+    B --> D["Displays"]
+    B --> E["Sound"]
+    B --> F["Power"]
+    B --> G["Appearance"]
+    B --> H["Privacy and Security"]
+    B --> I["Keyboard and Mouse"]
+    B --> J["Users and Accounts"]
+    B --> K["Date and Language"]
+
+    C --> L["System Configuration"]
+    D --> L
+    E --> L
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M["Customized GNOME Desktop"]
+```
 
 ### 🖆 Extension-Based Desktop Layout Customization
 

@@ -69,7 +69,7 @@ A cloud network can be organized into logical layers.
 
 A layered design makes responsibilities easier to understand and manage.
 
-```mermaid id="x4j8pa"
+```mermaid
 flowchart TD
     Internet["Internet and External Networks"] --> Edge["Edge Layer"]
     Edge --> Connectivity["Connectivity Layer"]
@@ -98,7 +98,7 @@ Processes business logic and communicates with required internal services.
 
 Stores persistent application data and permits access only from authorized workloads.
 
-```mermaid id="m3g7qz"
+```mermaid
 flowchart TD
     Internet["Internet"] --> WAF["Web Application Firewall"]
     WAF --> LB["Public Load Balancer"]
@@ -124,7 +124,7 @@ A single-VPC architecture places an application environment inside one virtual n
 
 Example:
 
-```mermaid id="p8d2rf"
+```mermaid
 flowchart TD
     Internet["Internet"] --> IGW["Internet Gateway"]
     IGW --> VPC["Production VPC"]
@@ -156,7 +156,7 @@ A multi-VPC architecture uses multiple isolated virtual networks for different a
 
 Example:
 
-```mermaid id="g6r4vt"
+```mermaid
 flowchart TD
     Shared["Shared Services VPC"] --> Prod["Production VPC"]
     Shared --> Dev["Development VPC"]
@@ -201,7 +201,7 @@ Examples:
 * Transit routing.
 * Administrative access.
 
-```mermaid id="h2j7kd"
+```mermaid
 flowchart TD
     Internet["Internet"] --> Hub["Hub Network"]
     OnPrem["On-Premises Data Center"] --> Hub
@@ -238,7 +238,7 @@ flowchart TD
 
 A full-mesh topology connects each network directly to every other network.
 
-```mermaid id="w8p4cz"
+```mermaid
 flowchart TD
     A["Network A"] <--> B["Network B"]
     A <--> C["Network C"]
@@ -250,9 +250,9 @@ flowchart TD
 
 For \(n\) networks, the number of unique connections in a full mesh is:
 
-\[
+$$
 \frac{n(n-1)}{2}
-\]
+$$
 
 For example:
 
@@ -290,7 +290,7 @@ Cloud providers offer different transit services.
 
 A transit architecture can simplify connectivity across many networks.
 
-```mermaid id="c9z5nm"
+```mermaid
 flowchart TD
     Transit["Transit Network"] --> A["Production VPC"]
     Transit --> B["Development VPC"]
@@ -307,7 +307,7 @@ Separating development, testing, staging, and production environments helps redu
 
 Example:
 
-```mermaid id="e2x6wv"
+```mermaid
 flowchart TD
     Organization["Cloud Organization"] --> Development["Development Network"]
     Organization --> Testing["Testing Network"]
@@ -369,7 +369,7 @@ Deploying workloads across multiple availability zones helps protect application
 
 Example:
 
-```mermaid id="t6b4kv"
+```mermaid
 flowchart TD
     Internet["Internet"] --> LB["Regional Load Balancer"]
     LB --> AZ1["Availability Zone A"]
@@ -397,7 +397,7 @@ A multi-region architecture deploys workloads in multiple geographic regions.
 
 It can support disaster recovery, geographic distribution, and regional resilience.
 
-```mermaid id="u8c4yf"
+```mermaid
 flowchart TD
     Users["Global Users"] --> DNS["Global Traffic Management"]
     DNS --> R1["Region A"]
@@ -453,7 +453,7 @@ Typical services include:
 
 Example:
 
-```mermaid id="m5j3qx"
+```mermaid
 flowchart TD
     Hub["Shared Network Services"]
     Hub --> DNS["Central DNS"]
@@ -516,7 +516,7 @@ Important controls include:
 
 Example security architecture:
 
-```mermaid id="v4p7nc"
+```mermaid
 flowchart TD
     Internet["Internet"] --> DDoS["DDoS Protection"]
     DDoS --> WAF["Web Application Firewall"]
@@ -594,7 +594,7 @@ On-Premises:     10.40.0.0/16
 
 **Step 3: Design the architecture**
 
-```mermaid id="k7d2sx"
+```mermaid
 flowchart TD
     Internet["Internet"] --> WAF["WAF and DDoS Protection"]
     WAF --> LB["Public Load Balancer"]
