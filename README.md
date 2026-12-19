@@ -6,17 +6,17 @@ A practical knowledge base for **software development, engineering, DevOps, clou
 
 | # | Category | Purpose | # | Category | Purpose |
 |---:|---|---|---:|---|---|
-| 00 | [Index](./docs/00-index/00-master.md) | Main index | 11 | [Architecture](./docs/11-architecture/README.md) | System design |
-| 01 | [Core](./docs/01-core/README.md) | Fundamental concepts | 12 | [Algorithms](./docs/12-algorithms/README.md) | Logic and problem solving |
-| 02 | [Languages](./docs/02-languages/README.md) | Programming languages | 13 | [Security](./docs/13-security/README.md) | Digital security |
-| 03 | [Web](./docs/03-web/README.md) | Web technologies | 14 | [Tools](./docs/14-tools/README.md) | Developer tools |
-| 04 | [Frontend](./docs/04-frontend/README.md) | User interfaces | 15 | [Mobile](./docs/15-mobile/README.md) | Mobile applications |
-| 05 | [Backend](./docs/05-backend/README.md) | Server-side development | 16 | [Snippets](./docs/16-snippets/README.md) | Reusable code |
-| 06 | [Database](./docs/06-database/README.md) | Data storage | 17 | [Recipes](./docs/17-recipes/README.md) | Practical how-to guides |
-| 07 | [OS](./docs/07-os/README.md) | Operating systems | 18 | [Troubleshooting](./docs/18-troubleshooting/README.md) | Problem solving |
-| 08 | [DevOps](./docs/08-devops/README.md) | Deployment and operations | 19 | [Reference](./docs/19-reference/README.md) | Quick references |
-| 09 | [Cloud](./docs/09-cloud/README.md) | Cloud services | 20 | [Resources](./docs/20-resources/README.md) | Learning materials |
-| 10 | [Engineering](./docs/10-engineering/README.md) | Software engineering practices | | | |
+| 00 | [Index](./docs/00-index/) | Main index | 11 | [Architecture](./docs/11-architecture/) | System design |
+| 01 | [Core](./docs/01-core/) | Fundamental concepts | 12 | [Algorithms](./docs/12-algorithms/) | Logic and problem solving |
+| 02 | [Languages](./docs/02-languages/) | Programming languages | 13 | [Security](./docs/13-security/) | Digital security |
+| 03 | [Web](./docs/03-web/) | Web technologies | 14 | [Tools](./docs/14-tools/) | Developer tools |
+| 04 | [Frontend](./docs/04-frontend/) | User interfaces | 15 | [Mobile](./docs/15-mobile/) | Mobile applications |
+| 05 | [Backend](./docs/05-backend/) | Server-side development | 16 | [Snippets](./docs/16-snippets/) | Reusable code |
+| 06 | [Database](./docs/06-database/) | Data storage | 17 | [Recipes](./docs/17-recipes/) | Practical how-to guides |
+| 07 | [OS](./docs/07-os/) | Operating systems | 18 | [Troubleshooting](./docs/18-troubleshooting/) | Problem solving |
+| 08 | [DevOps](./docs/08-devops/) | Deployment and operations | 19 | [Reference](./docs/19-reference/) | Quick references |
+| 09 | [Cloud](./docs/09-cloud/) | Cloud services | 20 | [Resources](./docs/20-resources/) | Learning materials |
+| 10 | [Engineering](./docs/10-engineering/) | Software engineering practices | | | |
 
 ### 🖆 Master Index
 
